@@ -19,9 +19,110 @@
   },
   {
    "name": "New Hero: Zul'jin",
-   "key": "new_hero_zul_jin",
+   "key": "new_hero",
    "html": "Before the elves and their Alliance, the forests of Lordaeron belonged to the trolls of the Amani empire. As their warlord, Zul’jin has united the tribes into an army that stands ready to take back what is theirs and to slay the elves who stole it from them.\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Berserker (D)</strong></span>\n<ul>\n<li>Activate to increase Zul’jin’s Basic Attack damage by 25%, but consume 2% maximum Health per attack.</li>\n<li>Passive: Zul’jin attacks 1% faster for every 1% of maximum Health missing.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Grievous Throw (Q)</strong></span>\n<ul>\n<li>Zul’jin throws an axe forward, dealing damage to the first 2 enemies hit and marking them for 8 seconds. Marked enemies take 50% bonus damage from Zul’jin’s next 3 Basic Attacks against them.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Twin Cleave (W)</strong></span>\n<ul>\n<li>Throw 2 axes in a large circular arc, dealing damage and slowing affected enemies by 15% per axe for 2 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Regeneration (E)</strong></span>\n<ul>\n<li>Zul’jin channels to regenerate 25% of his maximum Health over 4 seconds. Moving or taking damage while channeling will interrupt this effect.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Taz’dingo (R)</strong></span>\n<ul>\n<li>Zul’jin is Unkillable for the next 4 seconds, and cannot be reduced to less than 1 Health. Taz’dingo!</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Guillotine (R)</strong></span>\n<ul>\n<li>Zul’jin throws a massive guillotine blade into the sky that crashes down on enemies in the targeted area. The lower Zul’jin’s Health, the more damage it deals. </li>\n</ul>\n</li>\n</ul>\n<p><img alt=\"\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/19RBT3IUQUYB1403137112368.png\"/></p>",
-   "nameKo": ""
+   "heroes": [
+    {
+     "name": "Zul'jin",
+     "heroId": "Zuljin",
+     "heroIds": [
+      "Zuljin"
+     ],
+     "changes": [
+      {
+       "name": "Berserker",
+       "key": "D",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Activate to increase Zul’jin’s Basic Attack damage by 25%, but consume 2% maximum Health per attack.",
+         "html": "Activate to increase Zul’jin’s Basic Attack damage by 25%, but consume 2% maximum Health per attack.",
+         "added": false
+        },
+        {
+         "text": "Passive: Zul’jin attacks 1% faster for every 1% of maximum Health missing.",
+         "html": "Passive: Zul’jin attacks 1% faster for every 1% of maximum Health missing.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Grievous Throw",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin throws an axe forward, dealing damage to the first 2 enemies hit and marking them for 8 seconds. Marked enemies take 50% bonus damage from Zul’jin’s next 3 Basic Attacks against them.",
+         "html": "Zul’jin throws an axe forward, dealing damage to the first 2 enemies hit and marking them for 8 seconds. Marked enemies take 50% bonus damage from Zul’jin’s next 3 Basic Attacks against them.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Twin Cleave",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Throw 2 axes in a large circular arc, dealing damage and slowing affected enemies by 15% per axe for 2 seconds.",
+         "html": "Throw 2 axes in a large circular arc, dealing damage and slowing affected enemies by 15% per axe for 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Regeneration",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin channels to regenerate 25% of his maximum Health over 4 seconds. Moving or taking damage while channeling will interrupt this effect.",
+         "html": "Zul’jin channels to regenerate 25% of his maximum Health over 4 seconds. Moving or taking damage while channeling will interrupt this effect.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Taz’dingo",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin is Unkillable for the next 4 seconds, and cannot be reduced to less than 1 Health. Taz’dingo!",
+         "html": "Zul’jin is Unkillable for the next 4 seconds, and cannot be reduced to less than 1 Health. Taz’dingo!",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Guillotine",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin throws a massive guillotine blade into the sky that crashes down on enemies in the targeted area. The lower Zul’jin’s Health, the more damage it deals.",
+         "html": "Zul’jin throws a massive guillotine blade into the sky that crashes down on enemies in the targeted area. The lower Zul’jin’s Health, the more damage it deals.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "Before the elves and their Alliance, the forests of Lordaeron belonged to the trolls of the Amani empire. As their warlord, Zul’jin has united the tribes into an army that stands ready to take back what is theirs and to slay the elves who stole it from them.\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Berserker (D)</strong></span>\n<ul>\n<li>Activate to increase Zul’jin’s Basic Attack damage by 25%, but consume 2% maximum Health per attack.</li>\n<li>Passive: Zul’jin attacks 1% faster for every 1% of maximum Health missing.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Grievous Throw (Q)</strong></span>\n<ul>\n<li>Zul’jin throws an axe forward, dealing damage to the first 2 enemies hit and marking them for 8 seconds. Marked enemies take 50% bonus damage from Zul’jin’s next 3 Basic Attacks against them.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Twin Cleave (W)</strong></span>\n<ul>\n<li>Throw 2 axes in a large circular arc, dealing damage and slowing affected enemies by 15% per axe for 2 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Regeneration (E)</strong></span>\n<ul>\n<li>Zul’jin channels to regenerate 25% of his maximum Health over 4 seconds. Moving or taking damage while channeling will interrupt this effect.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Taz’dingo (R)</strong></span>\n<ul>\n<li>Zul’jin is Unkillable for the next 4 seconds, and cannot be reduced to less than 1 Health. Taz’dingo!</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Guillotine (R)</strong></span>\n<ul>\n<li>Zul’jin throws a massive guillotine blade into the sky that crashes down on enemies in the targeted area. The lower Zul’jin’s Health, the more damage it deals. </li>\n</ul>\n</li>\n</ul>\n<p><img alt=\"\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/19RBT3IUQUYB1403137112368.png\"/></p>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
   },
   {
    "name": "Shop",

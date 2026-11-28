@@ -1,0 +1,1041 @@
+{
+ "date": "2018-08-27",
+ "kind": "ptr",
+ "title": "Heroes of the Storm PTR Patch Notes – August 27, 2018",
+ "source": "https://news.blizzard.com/en-us/article/22358471/heroes-of-the-storm-ptr-patch-notes-august-27-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our next Heroes of the Storm patch has just hit the Public Test Realm and will be available for playtesting until September 3. As always, if you encounter any bugs during your PTR play sessions, please stop by the <a href=\"http://us.battle.net/heroes/en/forum/20013840/\">PTR Bug Report forum</a> to let us know about your experiences.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "General",
+   "key": "general",
+   "html": "<ul>\n<li>Certain game visuals now appear smoother, such as Channel/Duration progress bars and Fog of War.</li>\n<li><span class=\"pn-h\"><strong>Dynamic Spell Power Updating</strong></span>\n<ul>\n<li>Ability Damage is now calculated while abilities are in flight instead of only at the time of cast.</li>\n</ul>\n</li>\n</ul>",
+   "nameKo": "일반"
+  },
+  {
+   "name": "Battlegrounds",
+   "key": "battlegrounds",
+   "html": "<ul>\n<li><span class=\"pn-h\"><strong>Hanamura Temple</strong></span>\n<ul>\n<li>Hanamura has been renamed to Hanamura Temple and has received a significant gameplay update.</li>\n<li>Hanamura Temple has been added to the Battleground Rotation.</li>\n</ul>\n</li>\n</ul>\n<iframe allowfullscreen=\"\" height=\"315\" src=\"https://www.youtube.com/embed/48Xyjr5kCQk?theme=light&amp;color=white&amp;cc_load_policy=1&amp;HD=1&amp;rel=0&amp;showinfo=0\" width=\"560\"></iframe>\n<ul>\n<li><span class=\"pn-h\"><strong>Battleground Rotation</strong></span>\n<ul>\n<li>The Unranked Battleground Rotation has been updated to the following (For PTR, only Hanamura Temple will be available in queues):\n<ul>\n<li>Cursed Hollow</li>\n<li>Dragon Shire</li>\n<li>Alterac Pass</li>\n<li>Hanamura Temple</li>\n<li>Towers of Doom</li>\n<li>Infernal Shrines</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<ul>\n</ul>",
+   "items": [
+    {
+     "name": "Hanamura Temple",
+     "battleground": "hanamura_temple",
+     "html": "<span class=\"pn-h\"><strong>Hanamura Temple</strong></span>\n<ul>\n<li>Hanamura has been renamed to Hanamura Temple and has received a significant gameplay update.</li>\n<li>Hanamura Temple has been added to the Battleground Rotation.</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전장"
+  },
+  {
+   "name": "New Hero: Mephisto",
+   "key": "new_hero",
+   "html": "<p>Dul’Mephistos, the Lord of Hatred, is said to the be most cunning among his brethren. Even while imprisoned in a soulstone, his vile influence corrupted the Zakarum and manipulated them into breaking the seal, giving him free reign to reunite the Prime Evils and enslave humanity.</p>\n<p><strong class=\"pn-h\">Trait</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Lord of Hatred</strong></span>\n<ul>\n<li>Hitting enemy Heroes with Basic Abilities reduces Mephisto's Basic Ability cooldowns.</li>\n<li>Skull Missile and Shade of Mephisto grant 1.5 seconds of cooldown reduction per Hero hit, and Lightning Nova grants 0.3 seconds per Hero hit.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Skull Missile (Q)</strong></span>\n<ul>\n<li>Conjure a skull that travels in the target direction after 0.75 seconds, dealing 127 damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lightning Nova (W)</strong></span>\n<ul>\n<li>A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 48 damage every 0.25 seconds.</li>\n<li>Each time a cast of Lightning Nova hits a Hero, its damage is increased by 4%, up to 40%.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shade of Mephisto (E)</strong></span>\n<ul>\n<li>Teleport to a location, dealing 78 damage to nearby enemies and leaving behind a Shade of Mephisto at Mephisto's original location. After 2.5 seconds, Mephisto is teleported back to the Shade's location.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Consume Souls (R)</strong></span>\n<ul>\n<li>Channel for 2.5 seconds, revealing all enemy Heroes. After the Channel completes, all enemy Heroes take 357 damage and are Slowed by 40% for 2.5 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Durance of Hate (R)</strong></span>\n<ul>\n<li>After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2 seconds and deal 160 damage to them over the same duration.</li>\n<li>Durance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Mephisto",
+     "heroId": "Mephisto",
+     "heroIds": [
+      "Mephisto"
+     ],
+     "changes": [
+      {
+       "name": "Lord of Hatred",
+       "key": null,
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hitting enemy Heroes with Basic Abilities reduces Mephisto's Basic Ability cooldowns.",
+         "html": "Hitting enemy Heroes with Basic Abilities reduces Mephisto's Basic Ability cooldowns.",
+         "added": false
+        },
+        {
+         "text": "Skull Missile and Shade of Mephisto grant 1.5 seconds of cooldown reduction per Hero hit, and Lightning Nova grants 0.3 seconds per Hero hit.",
+         "html": "Skull Missile and Shade of Mephisto grant 1.5 seconds of cooldown reduction per Hero hit, and Lightning Nova grants 0.3 seconds per Hero hit.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Skull Missile",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Conjure a skull that travels in the target direction after 0.75 seconds, dealing 127 damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.",
+         "html": "Conjure a skull that travels in the target direction after 0.75 seconds, dealing 127 damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lightning Nova",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 48 damage every 0.25 seconds.",
+         "html": "A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 48 damage every 0.25 seconds.",
+         "added": false
+        },
+        {
+         "text": "Each time a cast of Lightning Nova hits a Hero, its damage is increased by 4%, up to 40%.",
+         "html": "Each time a cast of Lightning Nova hits a Hero, its damage is increased by 4%, up to 40%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shade of Mephisto",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Teleport to a location, dealing 78 damage to nearby enemies and leaving behind a Shade of Mephisto at Mephisto's original location. After 2.5 seconds, Mephisto is teleported back to the Shade's location.",
+         "html": "Teleport to a location, dealing 78 damage to nearby enemies and leaving behind a Shade of Mephisto at Mephisto's original location. After 2.5 seconds, Mephisto is teleported back to the Shade's location.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Consume Souls",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Channel for 2.5 seconds, revealing all enemy Heroes. After the Channel completes, all enemy Heroes take 357 damage and are Slowed by 40% for 2.5 seconds.",
+         "html": "Channel for 2.5 seconds, revealing all enemy Heroes. After the Channel completes, all enemy Heroes take 357 damage and are Slowed by 40% for 2.5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Durance of Hate",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2 seconds and deal 160 damage to them over the same duration.",
+         "html": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2 seconds and deal 160 damage to them over the same duration.",
+         "added": false
+        },
+        {
+         "text": "Durance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+         "html": "Durance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>Dul’Mephistos, the Lord of Hatred, is said to the be most cunning among his brethren. Even while imprisoned in a soulstone, his vile influence corrupted the Zakarum and manipulated them into breaking the seal, giving him free reign to reunite the Prime Evils and enslave humanity.</p>\n<p><strong class=\"pn-h\">Trait</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Lord of Hatred</strong></span>\n<ul>\n<li>Hitting enemy Heroes with Basic Abilities reduces Mephisto's Basic Ability cooldowns.</li>\n<li>Skull Missile and Shade of Mephisto grant 1.5 seconds of cooldown reduction per Hero hit, and Lightning Nova grants 0.3 seconds per Hero hit.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Skull Missile (Q)</strong></span>\n<ul>\n<li>Conjure a skull that travels in the target direction after 0.75 seconds, dealing 127 damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lightning Nova (W)</strong></span>\n<ul>\n<li>A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 48 damage every 0.25 seconds.</li>\n<li>Each time a cast of Lightning Nova hits a Hero, its damage is increased by 4%, up to 40%.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shade of Mephisto (E)</strong></span>\n<ul>\n<li>Teleport to a location, dealing 78 damage to nearby enemies and leaving behind a Shade of Mephisto at Mephisto's original location. After 2.5 seconds, Mephisto is teleported back to the Shade's location.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Consume Souls (R)</strong></span>\n<ul>\n<li>Channel for 2.5 seconds, revealing all enemy Heroes. After the Channel completes, all enemy Heroes take 357 damage and are Slowed by 40% for 2.5 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Durance of Hate (R)</strong></span>\n<ul>\n<li>After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2 seconds and deal 160 damage to them over the same duration.</li>\n<li>Durance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<p><span class=\"pn-h\"><strong>Jaina </strong></span></p>\n<ul>\n<li>Jaina has received updated UI elements for her baseline Frostbite quest</li>\n</ul>",
+   "items": [
+    {
+     "name": "Jaina",
+     "heroId": "Jaina",
+     "heroIds": [
+      "Jaina"
+     ],
+     "under": null,
+     "html": "<ul>\n<li>Jaina has received updated UI elements for her baseline Frostbite quest</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Jaina has received updated UI elements for her baseline Frostbite quest",
+         "html": "Jaina has received updated UI elements for her baseline Frostbite quest",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n</tr>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Support",
+   "key": "role_support",
+   "html": "<h4>Tyrande</h4>\n<img alt=\"Divider_Hero_Tyrande_Crop.png\" data-id=\"17042307\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Basic Attack damage reduced from 82 to 55</li>\n<li>Basic Attack range increased from 5.5 to 6</li>\n</ul>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Light of Elune (Q)</strong></span>\n<ul>\n<li>Heal increased from 270 to 275</li>\n<li>Cooldown increased from 11 to 15 seconds</li>\n<li>Mana cost reduced from 30 to 10</li>\n<li>New functionality:\n<ul>\n<li>Now has two charges that refresh simultaneously.</li>\n<li>The cooldown is lowered by 1.5 seconds every time you Basic Attack.</li>\n<li>The cooldown is lowered by 1.5 seconds every time you damage an enemy Hero with an ability.</li>\n<li>There is a one second cooldown between charge uses.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Sentinel (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 70 to 50</li>\n<li>Cooldown reduced from 18 to 15 seconds</li>\n<li>Damage reduced from 165 to 120</li>\n<li>The Sentinel baseline quest has been removed.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lunar Flare (E)</strong></span>\n<ul>\n<li>Damage reduced from 195 to 150</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Hunter’s Mark (D)</strong></span>\n<ul>\n<li>Armor reduction decreased from 25 to 15</li>\n<li>Range increased from 5.5 to 6</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shadowstalk (R)</strong></span>\n<ul>\n<li>Cooldown increased from 60 to 80 seconds</li>\n<li>New functionality:\n<ul>\n<li>Grant Stealth to all Allied Heroes and heal them for 400 Health over 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Moonlit Arrows (Q)\n<ul>\n<li>Moved from Level 4</li>\n</ul>\n</li>\n<li>Celestial Attunement (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>New functionality:\n<ul>\n<li>Light of Elune now removes all Stuns and Slows from its target</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Kaldorei Resistance (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>Duration of Spell Armor decreased from 6 to 3 seconds</li>\n<li>Maximum stacks of Spell Armor decreased from 3 to 2</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Ranger (W)\n<ul>\n<li>Moved from Level 1</li>\n<li>Bonus travel damage increased from 75 to 150%</li>\n<li>Added functionality:\n<ul>\n<li>Activate to have your next Sentinel pierce all targets. 30 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Lunar Blaze (E)\n<ul>\n<li>Moved from Level 1</li>\n<li>New functionality:\n<ul>\n<li>Increase the range of Lunar Flare by 50%</li>\n<li>Quest: Hitting a Hero increases the damage of Lunar Flare by 5% up to a maximum of 100%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Trueshot Aura (Active)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Tyrande permanently gains 20% Basic Attack damage.</li>\n<li>Activate - Instantly reset Hunter’s Mark and grant nearby allies 20% additional Basic Attack damage for 5 seconds. 60 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Mark of Mending (D)\n<ul>\n<li>Moved from Level 16</li>\n</ul>\n</li>\n<li>Elune’s Chosen (Active)\n<ul>\n<li>Moved from Level 16</li>\n<li>Duration increased from 5 to 10 seconds</li>\n<li>Your Basic Attacks heal your target for 200% of the damage they deal. 30 second Cooldown.</li>\n</ul>\n</li>\n<li><strong>New Talent: Everlasting Light (Q)</strong>\n<ul>\n<li>The healing granted by the second charge of Light of Elune is increased by 40% if used on a different target.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Quickening Blessing (Q)\n<ul>\n<li>Movement Speed decreased from 30 to 20%</li>\n<li>Added functionality:\n<ul>\n<li>Tyrande permanently gains 10% Movement Speed</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Ranger’s Mark (D)\n<ul>\n<li>Moved from Level 1</li>\n<li>New functionality:\n<ul>\n<li>Basic Attacks lower the cooldown of Hunter’s Mark by 1 second. Tyrande’s Basic Attacks against marked targets extend the duration of Hunter’s Mark by .5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Harsh Moonlight (W)\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>The first Hero hit with Sentinel is slowed by 40% and deals 40% less damage for 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Overflowing Light (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Huntress’ Fury (D)\n<ul>\n<li>Moved from Level 7</li>\n<li>Basic Attacks now splash to all nearby targets</li>\n<li>Range increase reduced from 50 to 25%</li>\n<li>Added functionality:\n<ul>\n<li>Increases the duration of Hunter’s Mark by 1 second</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Empower (W)\n<ul>\n<li>Moved from Level 13</li>\n<li>New functionality:\n<ul>\n<li>Reduce the cooldown of Sentinel by 3 seconds. The first enemy hit takes an additional 7% of their Maximum Health in damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Darnassian Archery (Passive)\n<ul>\n<li>Moved from Level 7</li>\n<li>Damage bonus per attack increased from 5 to 10%</li>\n<li>Duration increased from 4 to 8 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Eyes of the Huntress (R)\n<ul>\n<li>Enemy reveal duration reduced from 3 to 2 seconds</li>\n<li>Added functionality:\n<ul>\n<li>Increase Shadowstalk’s heal by 50% for allies who are under 50% of their Maximum Health</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Shooting Star (Passive)\n<ul>\n<li>Attacks needed reduced from 10 to 8</li>\n<li>No longer requires Heroic targets to gain stacks</li>\n<li>No longer only targets Heroic units (but does prefer them)</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<ul>\n</ul>\n<blockquote><strong>Developer Comment:</strong> While we enjoy the flexibility of Tyrande's kit, she has struggled to find a home in the current meta. As we started looking at broadening our Hero roles, we felt like we had an opportunity to make some simple yet very substantial changes to our Night Elf Priestess. This rework pulls her slightly away from her hybrid status, reducing her damage output potential while introducing a lot more healing potential. While she keeps the vast majority of her older talents, they have been updated and shuffled to better coincide with her changes. We have enjoyed playing her internally and are excited to see what our players can do with her!   </blockquote>",
+   "heroes": [
+    {
+     "name": "Tyrande",
+     "heroId": "Tyrande",
+     "heroIds": [
+      "Tyrande"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack damage reduced from 82 to 55",
+         "html": "Basic Attack damage reduced from 82 to 55",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack range increased from 5.5 to 6",
+         "html": "Basic Attack range increased from 5.5 to 6",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Light of Elune",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Heal increased from 270 to 275",
+         "html": "Heal increased from 270 to 275",
+         "added": false
+        },
+        {
+         "text": "Cooldown increased from 11 to 15 seconds",
+         "html": "Cooldown increased from 11 to 15 seconds",
+         "added": false
+        },
+        {
+         "text": "Mana cost reduced from 30 to 10",
+         "html": "Mana cost reduced from 30 to 10",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Now has two charges that refresh simultaneously.",
+         "html": "Now has two charges that refresh simultaneously.",
+         "added": false
+        },
+        {
+         "text": "The cooldown is lowered by 1.5 seconds every time you Basic Attack.",
+         "html": "The cooldown is lowered by 1.5 seconds every time you Basic Attack.",
+         "added": false
+        },
+        {
+         "text": "The cooldown is lowered by 1.5 seconds every time you damage an enemy Hero with an ability.",
+         "html": "The cooldown is lowered by 1.5 seconds every time you damage an enemy Hero with an ability.",
+         "added": false
+        },
+        {
+         "text": "There is a one second cooldown between charge uses.",
+         "html": "There is a one second cooldown between charge uses.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Sentinel",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost reduced from 70 to 50",
+         "html": "Mana cost reduced from 70 to 50",
+         "added": false
+        },
+        {
+         "text": "Cooldown reduced from 18 to 15 seconds",
+         "html": "Cooldown reduced from 18 to 15 seconds",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 165 to 120",
+         "html": "Damage reduced from 165 to 120",
+         "added": false
+        },
+        {
+         "text": "The Sentinel baseline quest has been removed.",
+         "html": "The Sentinel baseline quest has been removed.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lunar Flare",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 195 to 150",
+         "html": "Damage reduced from 195 to 150",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Hunter’s Mark",
+       "key": "D",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor reduction decreased from 25 to 15",
+         "html": "Armor reduction decreased from 25 to 15",
+         "added": false
+        },
+        {
+         "text": "Range increased from 5.5 to 6",
+         "html": "Range increased from 5.5 to 6",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shadowstalk",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown increased from 60 to 80 seconds",
+         "html": "Cooldown increased from 60 to 80 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Grant Stealth to all Allied Heroes and heal them for 400 Health over 10 seconds.",
+         "html": "Grant Stealth to all Allied Heroes and heal them for 400 Health over 10 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Moonlit Arrows",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Celestial Attunement",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Light of Elune now removes all Stuns and Slows from its target",
+         "html": "Light of Elune now removes all Stuns and Slows from its target",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Kaldorei Resistance",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        },
+        {
+         "text": "Duration of Spell Armor decreased from 6 to 3 seconds",
+         "html": "Duration of Spell Armor decreased from 6 to 3 seconds",
+         "added": false
+        },
+        {
+         "text": "Maximum stacks of Spell Armor decreased from 3 to 2",
+         "html": "Maximum stacks of Spell Armor decreased from 3 to 2",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ranger",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 1",
+         "html": "Moved from Level 1",
+         "added": false
+        },
+        {
+         "text": "Bonus travel damage increased from 75 to 150%",
+         "html": "Bonus travel damage increased from 75 to 150%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Activate to have your next Sentinel pierce all targets. 30 second cooldown.",
+         "html": "Activate to have your next Sentinel pierce all targets. 30 second cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lunar Blaze",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 1",
+         "html": "Moved from Level 1",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Increase the range of Lunar Flare by 50%",
+         "html": "Increase the range of Lunar Flare by 50%",
+         "added": false
+        },
+        {
+         "text": "Quest: Hitting a Hero increases the damage of Lunar Flare by 5% up to a maximum of 100%",
+         "html": "Quest: Hitting a Hero increases the damage of Lunar Flare by 5% up to a maximum of 100%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Trueshot Aura",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Tyrande permanently gains 20% Basic Attack damage.",
+         "html": "Tyrande permanently gains 20% Basic Attack damage.",
+         "added": false
+        },
+        {
+         "text": "Activate - Instantly reset Hunter’s Mark and grant nearby allies 20% additional Basic Attack damage for 5 seconds. 60 second cooldown.",
+         "html": "Activate - Instantly reset Hunter’s Mark and grant nearby allies 20% additional Basic Attack damage for 5 seconds. 60 second cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mark of Mending",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Elune’s Chosen",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        },
+        {
+         "text": "Duration increased from 5 to 10 seconds",
+         "html": "Duration increased from 5 to 10 seconds",
+         "added": false
+        },
+        {
+         "text": "Your Basic Attacks heal your target for 200% of the damage they deal. 30 second Cooldown.",
+         "html": "Your Basic Attacks heal your target for 200% of the damage they deal. 30 second Cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Everlasting Light",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "The healing granted by the second charge of Light of Elune is increased by 40% if used on a different target.",
+         "html": "The healing granted by the second charge of Light of Elune is increased by 40% if used on a different target.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Quickening Blessing",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Movement Speed decreased from 30 to 20%",
+         "html": "Movement Speed decreased from 30 to 20%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Tyrande permanently gains 10% Movement Speed",
+         "html": "Tyrande permanently gains 10% Movement Speed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ranger’s Mark",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 1",
+         "html": "Moved from Level 1",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Basic Attacks lower the cooldown of Hunter’s Mark by 1 second. Tyrande’s Basic Attacks against marked targets extend the duration of Hunter’s Mark by .5 seconds",
+         "html": "Basic Attacks lower the cooldown of Hunter’s Mark by 1 second. Tyrande’s Basic Attacks against marked targets extend the duration of Hunter’s Mark by .5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Harsh Moonlight",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": []
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "The first Hero hit with Sentinel is slowed by 40% and deals 40% less damage for 4 seconds.",
+         "html": "The first Hero hit with Sentinel is slowed by 40% and deals 40% less damage for 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Overflowing Light",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Huntress’ Fury",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        },
+        {
+         "text": "Basic Attacks now splash to all nearby targets",
+         "html": "Basic Attacks now splash to all nearby targets",
+         "added": false
+        },
+        {
+         "text": "Range increase reduced from 50 to 25%",
+         "html": "Range increase reduced from 50 to 25%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Increases the duration of Hunter’s Mark by 1 second",
+         "html": "Increases the duration of Hunter’s Mark by 1 second",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Empower",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Moved from Level 13",
+         "html": "Moved from Level 13",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Reduce the cooldown of Sentinel by 3 seconds. The first enemy hit takes an additional 7% of their Maximum Health in damage.",
+         "html": "Reduce the cooldown of Sentinel by 3 seconds. The first enemy hit takes an additional 7% of their Maximum Health in damage.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Darnassian Archery",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        },
+        {
+         "text": "Damage bonus per attack increased from 5 to 10%",
+         "html": "Damage bonus per attack increased from 5 to 10%",
+         "added": false
+        },
+        {
+         "text": "Duration increased from 4 to 8 seconds",
+         "html": "Duration increased from 4 to 8 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Eyes of the Huntress",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Enemy reveal duration reduced from 3 to 2 seconds",
+         "html": "Enemy reveal duration reduced from 3 to 2 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Increase Shadowstalk’s heal by 50% for allies who are under 50% of their Maximum Health",
+         "html": "Increase Shadowstalk’s heal by 50% for allies who are under 50% of their Maximum Health",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shooting Star",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Attacks needed reduced from 10 to 8",
+         "html": "Attacks needed reduced from 10 to 8",
+         "added": false
+        },
+        {
+         "text": "No longer requires Heroic targets to gain stacks",
+         "html": "No longer requires Heroic targets to gain stacks",
+         "added": false
+        },
+        {
+         "text": "No longer only targets Heroic units (but does prefer them)",
+         "html": "No longer only targets Heroic units (but does prefer them)",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Tyrande_Crop.png\" data-id=\"17042307\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L326XNRFITE41417483335724.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Basic Attack damage reduced from 82 to 55</li>\n<li>Basic Attack range increased from 5.5 to 6</li>\n</ul>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Light of Elune (Q)</strong></span>\n<ul>\n<li>Heal increased from 270 to 275</li>\n<li>Cooldown increased from 11 to 15 seconds</li>\n<li>Mana cost reduced from 30 to 10</li>\n<li>New functionality:\n<ul>\n<li>Now has two charges that refresh simultaneously.</li>\n<li>The cooldown is lowered by 1.5 seconds every time you Basic Attack.</li>\n<li>The cooldown is lowered by 1.5 seconds every time you damage an enemy Hero with an ability.</li>\n<li>There is a one second cooldown between charge uses.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Sentinel (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 70 to 50</li>\n<li>Cooldown reduced from 18 to 15 seconds</li>\n<li>Damage reduced from 165 to 120</li>\n<li>The Sentinel baseline quest has been removed.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lunar Flare (E)</strong></span>\n<ul>\n<li>Damage reduced from 195 to 150</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Hunter’s Mark (D)</strong></span>\n<ul>\n<li>Armor reduction decreased from 25 to 15</li>\n<li>Range increased from 5.5 to 6</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shadowstalk (R)</strong></span>\n<ul>\n<li>Cooldown increased from 60 to 80 seconds</li>\n<li>New functionality:\n<ul>\n<li>Grant Stealth to all Allied Heroes and heal them for 400 Health over 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Moonlit Arrows (Q)\n<ul>\n<li>Moved from Level 4</li>\n</ul>\n</li>\n<li>Celestial Attunement (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>New functionality:\n<ul>\n<li>Light of Elune now removes all Stuns and Slows from its target</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Kaldorei Resistance (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>Duration of Spell Armor decreased from 6 to 3 seconds</li>\n<li>Maximum stacks of Spell Armor decreased from 3 to 2</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Ranger (W)\n<ul>\n<li>Moved from Level 1</li>\n<li>Bonus travel damage increased from 75 to 150%</li>\n<li>Added functionality:\n<ul>\n<li>Activate to have your next Sentinel pierce all targets. 30 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Lunar Blaze (E)\n<ul>\n<li>Moved from Level 1</li>\n<li>New functionality:\n<ul>\n<li>Increase the range of Lunar Flare by 50%</li>\n<li>Quest: Hitting a Hero increases the damage of Lunar Flare by 5% up to a maximum of 100%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Trueshot Aura (Active)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Tyrande permanently gains 20% Basic Attack damage.</li>\n<li>Activate - Instantly reset Hunter’s Mark and grant nearby allies 20% additional Basic Attack damage for 5 seconds. 60 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Mark of Mending (D)\n<ul>\n<li>Moved from Level 16</li>\n</ul>\n</li>\n<li>Elune’s Chosen (Active)\n<ul>\n<li>Moved from Level 16</li>\n<li>Duration increased from 5 to 10 seconds</li>\n<li>Your Basic Attacks heal your target for 200% of the damage they deal. 30 second Cooldown.</li>\n</ul>\n</li>\n<li><strong>New Talent: Everlasting Light (Q)</strong>\n<ul>\n<li>The healing granted by the second charge of Light of Elune is increased by 40% if used on a different target.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Quickening Blessing (Q)\n<ul>\n<li>Movement Speed decreased from 30 to 20%</li>\n<li>Added functionality:\n<ul>\n<li>Tyrande permanently gains 10% Movement Speed</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Ranger’s Mark (D)\n<ul>\n<li>Moved from Level 1</li>\n<li>New functionality:\n<ul>\n<li>Basic Attacks lower the cooldown of Hunter’s Mark by 1 second. Tyrande’s Basic Attacks against marked targets extend the duration of Hunter’s Mark by .5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Harsh Moonlight (W)\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>The first Hero hit with Sentinel is slowed by 40% and deals 40% less damage for 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Overflowing Light (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Huntress’ Fury (D)\n<ul>\n<li>Moved from Level 7</li>\n<li>Basic Attacks now splash to all nearby targets</li>\n<li>Range increase reduced from 50 to 25%</li>\n<li>Added functionality:\n<ul>\n<li>Increases the duration of Hunter’s Mark by 1 second</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Empower (W)\n<ul>\n<li>Moved from Level 13</li>\n<li>New functionality:\n<ul>\n<li>Reduce the cooldown of Sentinel by 3 seconds. The first enemy hit takes an additional 7% of their Maximum Health in damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Darnassian Archery (Passive)\n<ul>\n<li>Moved from Level 7</li>\n<li>Damage bonus per attack increased from 5 to 10%</li>\n<li>Duration increased from 4 to 8 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Eyes of the Huntress (R)\n<ul>\n<li>Enemy reveal duration reduced from 3 to 2 seconds</li>\n<li>Added functionality:\n<ul>\n<li>Increase Shadowstalk’s heal by 50% for allies who are under 50% of their Maximum Health</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Shooting Star (Passive)\n<ul>\n<li>Attacks needed reduced from 10 to 8</li>\n<li>No longer requires Heroic targets to gain stacks</li>\n<li>No longer only targets Heroic units (but does prefer them)</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<ul>\n</ul>\n<blockquote><strong>Developer Comment:</strong> While we enjoy the flexibility of Tyrande's kit, she has struggled to find a home in the current meta. As we started looking at broadening our Hero roles, we felt like we had an opportunity to make some simple yet very substantial changes to our Night Elf Priestess. This rework pulls her slightly away from her hybrid status, reducing her damage output potential while introducing a lot more healing potential. While she keeps the vast majority of her older talents, they have been updated and shuffled to better coincide with her changes. We have enjoyed playing her internally and are excited to see what our players can do with her!   </blockquote>"
+    }
+   ],
+   "nameKo": "지원가"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<span class=\"pn-h\"><strong>New Bundles</strong></span>\n<ul>\n<li>The following new bundles are available for a limited time! Be sure to check out the latest In-Development blog for more details.\n<ul>\n<li>Mephisto Heroic Bundle</li>\n<li>Hellforged Heroes Bundle</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Announcers</strong></span>\n<ul>\n<li>Mephisto</li>\n<li>Beleth</li>\n<li>Athena</li>\n</ul>\n<span class=\"pn-h\"><strong>New Skins</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Mephisto</strong></span>\n<ul>\n<li>Star Wraith Mephisto</li>\n<li>Cybernetic Star Wraith Mephisto</li>\n<li>Eternal Star Wraith Mephisto</li>\n<li>Golden Mephisto</li>\n<li>Soulburn Mephisto</li>\n</ul>\n</li>\n</ul>\n<strong class=\"pn-h\">New Portraits, Sprays, and Emojis</strong>\n<ul>\n<li>Several new emoji packs and portraits have also been added to the game. You can get a look in our most recent In-Development blog.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Mephisto",
+     "heroId": "Mephisto",
+     "heroIds": [
+      "Mephisto"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Mephisto</strong></span>\n<ul>\n<li>Star Wraith Mephisto</li>\n<li>Cybernetic Star Wraith Mephisto</li>\n<li>Eternal Star Wraith Mephisto</li>\n<li>Golden Mephisto</li>\n<li>Soulburn Mephisto</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Star Wraith Mephisto",
+         "html": "Star Wraith Mephisto",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cybernetic Star Wraith Mephisto",
+         "html": "Cybernetic Star Wraith Mephisto",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Eternal Star Wraith Mephisto",
+         "html": "Eternal Star Wraith Mephisto",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Golden Mephisto",
+         "html": "Golden Mephisto",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Soulburn Mephisto",
+         "html": "Soulburn Mephisto",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<span class=\"pn-h\"><strong>General</strong></span>\n<ul>\n<li><strong>Loading Screen:</strong> Fixed an issue that could cause a vertical black line to appear on loading screens in certain resolutions.</li>\n<li><strong>Custom Games:</strong> Fixed an issue that could cause game stalls when launching custom games with more than 8 players.</li>\n</ul>\n<strong class=\"pn-h\">Art</strong>\n<ul>\n<li>Fixed an issue that could cause Heroes to appear to walk on their mounts if certain abilities were cast immediately after mounting.</li>\n</ul>\n<span class=\"pn-h\"><strong>Battlegrounds</strong></span>\n<ul>\n<li><strong>Volskaya Foundry:</strong> Fixed an issue that caused Time Stop effects to fail to cancel channels on the Volskaya Protector.</li>\n</ul>\n<strong class=\"pn-h\">User Interface</strong>\n<ul>\n<li>The Unstoppable effect now has a status duration bar underneath nameplates.</li>\n<li><strong>Alarak:</strong> Alarak's Deadly Charge now has an icon in the death recap screen.</li>\n<li><strong>Ana:</strong> Ana's abilities amplified by Nano Boost's Spell Power buff now display critical effects.</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span>\n<ul>\n<li><strong>Cassia:</strong> Fixed an issue that could cause the stun effect from Valkyrie to end early if the target collided with terrain.</li>\n<li><strong>Diablo:</strong> Fixed an issue that prevented Diablo from being thrown by Garrosh’s Wrecking Ball if Diablo was casting Overpower.</li>\n<li><strong>Johanna &amp; Li-Ming:</strong> Fixed an issue that prevented some “marked” effects from being consumed if the target was Shielded or Protected.</li>\n<li><strong>Lunara &amp; Stitches: </strong>Fixed an issue that could cause permanent screen shaking if Lunara was hooked by Stitches under certain conditions.</li>\n</ul>\n<p><strong class=\"pn-h\">Mac</strong></p>\n<ul>\n<li>Fixed an issue that caused responsiveness degradation when using the middle-mouse button on fullscreen settings.</li>\n</ul>\n<ul>\n</ul>\n<p><strong><a href=\"https://battle.net/forums/heroes/index\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums</a>.</strong></p>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Alarak",
+     "heroId": "Alarak",
+     "heroIds": [
+      "Alarak"
+     ],
+     "under": null,
+     "html": "<strong>Alarak:</strong> Alarak's Deadly Charge now has an icon in the death recap screen.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Alarak: Alarak's Deadly Charge now has an icon in the death recap screen.",
+         "html": "<strong>Alarak:</strong> Alarak's Deadly Charge now has an icon in the death recap screen.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ana",
+     "heroId": "Ana",
+     "heroIds": [
+      "Ana"
+     ],
+     "under": null,
+     "html": "<strong>Ana:</strong> Ana's abilities amplified by Nano Boost's Spell Power buff now display critical effects.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Ana: Ana's abilities amplified by Nano Boost's Spell Power buff now display critical effects.",
+         "html": "<strong>Ana:</strong> Ana's abilities amplified by Nano Boost's Spell Power buff now display critical effects.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cassia",
+     "heroId": "Amazon",
+     "heroIds": [
+      "Amazon"
+     ],
+     "under": null,
+     "html": "<strong>Cassia:</strong> Fixed an issue that could cause the stun effect from Valkyrie to end early if the target collided with terrain.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cassia: Fixed an issue that could cause the stun effect from Valkyrie to end early if the target collided with terrain.",
+         "html": "<strong>Cassia:</strong> Fixed an issue that could cause the stun effect from Valkyrie to end early if the target collided with terrain.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Diablo",
+     "heroId": "Diablo",
+     "heroIds": [
+      "Diablo"
+     ],
+     "under": null,
+     "html": "<strong>Diablo:</strong> Fixed an issue that prevented Diablo from being thrown by Garrosh’s Wrecking Ball if Diablo was casting Overpower.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Diablo: Fixed an issue that prevented Diablo from being thrown by Garrosh’s Wrecking Ball if Diablo was casting Overpower.",
+         "html": "<strong>Diablo:</strong> Fixed an issue that prevented Diablo from being thrown by Garrosh’s Wrecking Ball if Diablo was casting Overpower.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Alarak",
+  "Amazon",
+  "Ana",
+  "Diablo",
+  "Jaina",
+  "Mephisto",
+  "Tyrande"
+ ],
+ "battlegrounds": [
+  "hanamura_temple"
+ ],
+ "lang": "en",
+ "newsId": "22358471"
+}

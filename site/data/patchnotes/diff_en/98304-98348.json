@@ -1,0 +1,149 @@
+{
+ "from": "2.57.0.98304",
+ "to": "2.57.0.98348",
+ "fromBuild": 98304,
+ "toBuild": 98348,
+ "fromDate": "2026-09-29",
+ "toDate": "2026-10-05",
+ "toPtr": false,
+ "fromRepo": "heroes-data2",
+ "toRepo": "heroes-data2",
+ "heroes": {
+  "Xalatath": {
+   "name": "Xal'atath",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "XalatathVoidEruption|Heroic",
+     "name": "Void Eruption",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 112(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 175(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "after": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 166(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "diff": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take [[-112(+4%)-]]{{+90(+4%)+}} damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to [[-175(+4%)-]]{{+166(+4%)+}} and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidVolley|Trait",
+     "name": "Void Volley",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After attacking enemies with her Basic Attacks 5 times, Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing 90(+4%) damage on impact.\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n +50% Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold.",
+       "after": "Every basic attack against heroes, and every 2 basic attacks against non-heroes generate charge. Once fully charged Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing 72(+4%) damage on impact.\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n +50% Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold.",
+       "diff": "[[-After-]]{{+Every+}} [[-attacking-]]{{+basic+}} [[-enemies-]]{{+attack+}} [[-with-]]{{+against+}} [[-her-]]{{+heroes,+}} [[-Basic-]]{{+and+}} [[-Attacks-]]{{+every+}} [[-5-]]{{+2+}} [[-times,-]]{{+basic attacks against non-heroes generate charge. Once fully charged+}} Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing [[-90(+4%)-]]{{+72(+4%)+}} damage on impact.\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n +50% Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathAnchoredCore",
+     "name": "Anchored Core",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dark Heart Ritual:\n+50% Radius\n+25% Duration\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage.",
+       "after": "Dark Heart Ritual:\n+25% Radius\n+25% Duration\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage.",
+       "diff": "Dark Heart Ritual:\n[[-+50%-]]{{++25%+}} Radius\n+25% Duration\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathDarkBarrier",
+     "name": "Dark Barrier",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each time Dark Heart damages an enemy, Xal'atath gains a Shield equal to 2% of her maximum Health, up to 10%.",
+       "after": "Each time the Dark Heart damages an enemy Hero, Xal'atath gains a Shield equal to 2% of her maximum Health, up to 10%.",
+       "diff": "Each time{{+ the+}} Dark Heart damages an [[-enemy,-]]{{+enemy Hero,+}} Xal'atath gains a Shield equal to 2% of her maximum Health, up to 10%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathDarkHeartsProtection",
+     "name": "Dark Heart's Protection",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Dark Heart Ritual Silences enemies inside its radius for 1 second.\nXal'atath and allied Heroes gain 30 Spell Armor while inside the Dark Heart's radius.",
+       "after": "Detonating the Dark Heart now Silences enemies inside its radius for 1 second.\nXal'atath and allied Heroes gain 30 Spell Armor while inside the Dark Heart's radius.",
+       "diff": "[[-Casting-]]{{+Detonating the+}} Dark Heart [[-Ritual-]]{{+now+}} Silences enemies inside its radius for 1 second.\nXal'atath and allied Heroes gain 30 Spell Armor while inside the Dark Heart's radius."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathHeroicAbilityVoidEruption",
+     "name": "Void Eruption",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 112(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 175(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "after": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 166(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "diff": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take [[-112(+4%)-]]{{+90(+4%)+}} damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to [[-175(+4%)-]]{{+166(+4%)+}} and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathRiftInvasion",
+     "name": "Rift Invasion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Void Convergence's Void Portal no longer has a life duration, raises the active Void Portal limit to 2, and can spawn and sustain up to 4 Void Minions.",
+       "after": "Void Convergence's Void Portal self decay is no longer lethal, raises the active Void Portal limit to 2, and can spawn and sustain up to 4 Void Minions.",
+       "diff": "Void Convergence's Void Portal {{+self decay is +}}no longer [[-has a life duration,-]]{{+lethal,+}} raises the active Void Portal limit to 2, and can spawn and sustain up to 4 Void Minions."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathSilenceOfTheLamb",
+     "name": "Silence of the Lamb",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activating Void Step summons a seal of void magic on the ground. When the seal completes, it deals 250(+4%) damage to enemies inside and Silences them for 1 seconds.",
+       "after": "Activating Void Step summons a seal of void magic on the ground. When the seal completes, it deals 250(+4%) damage to enemies inside and Silences them for 2 seconds.",
+       "diff": "Activating Void Step summons a seal of void magic on the ground. When the seal completes, it deals 250(+4%) damage to enemies inside and Silences them for [[-1-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathVoidSummoner",
+     "name": "Void Summoner",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activating Void Step summons a single Void Minion in Xalatath's original postion. Void Minions are attracted to targets afflicted by Shadow Mark.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50(+4%) damage per hit.\nVoid Minion loses Health over 12 seconds.",
+       "after": "Activating Void Step summons a single Void Minion in Xal'atath's original postion. Void Minions are attracted to targets afflicted by Shadow Mark.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50(+4%) damage per hit.\nVoid Minion loses Health over 12 seconds.",
+       "diff": "Activating Void Step summons a single Void Minion in [[-Xalatath's-]]{{+Xal'atath's+}} original postion. Void Minions are attracted to targets afflicted by Shadow Mark.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50(+4%) damage per hit.\nVoid Minion loses Health over 12 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 1,
+  "changes": 9
+ },
+ "lang": "en"
+}

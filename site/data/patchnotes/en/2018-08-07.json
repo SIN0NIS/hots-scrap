@@ -1,0 +1,1437 @@
+{
+ "date": "2018-08-07",
+ "kind": "patch",
+ "title": "Heroes of the Storm Patch Notes – August 7, 2018",
+ "source": "https://news.blizzard.com/en-us/article/22012454/heroes-of-the-storm-patch-notes-august-7-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>We’ve just released a new patch to Heroes of the Storm to introduce Whitemane, some balance adjustments, bug fixes, and a number of other changes.</p>\n<p><span class=\"pn-new\"><strong>Note: Orange text indicates a difference between the Live and PTR notes.</strong></span></p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "General",
+   "key": "general",
+   "html": "<ul>\n<li>Reduced the amount of bandwidth required to transfer gameplay information between the client and server.</li>\n<li>Reduced the size of replay files.</li>\n</ul>",
+   "nameKo": "일반"
+  },
+  {
+   "name": "New Hero: Whitemane",
+   "key": "new_hero",
+   "html": "<p>As the High Inquisitor of the Scarlet Crusade, Sally Whitemane zealously leads her champions in a never-ending war against the undead. Under her guiding Light, all who have been touched by the plague of death will be purged by her cleansing flame… no matter how much they protest.</p>\n<span class=\"pn-h\"><strong>Trait </strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Zeal</strong></span>\n<ul>\n<li>Whitemane’s Healing abilities apply Zeal for 8 seconds.</li>\n<li>Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Desperate Plea (Q)</strong></span>\n<ul>\n<li>Mana: 30</li>\n<li>No cooldown</li>\n<li>Heal an allied Hero for 145 and gain Desperation for 4 seconds.</li>\n<li>Desperation increases Desperate Plea’s Mana cost by 60 and stacks up to 3 times.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Inquisition (W)</strong></span>\n<ul>\n<li>Channel on an enemy Hero for up to 3 seconds, dealing 53 damage every 0.5 seconds and slowing them by 30%</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Searing Lash (E)</strong></span>\n<ul>\n<li>After 0.5 seconds, smite enemies in a straight line for 82 damage.</li>\n<li>If the first strike hits an enemy Hero, a second strike will occur after a short delay.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Scarlet Aegis (R)</strong></span>\n<ul>\n<li>Cooldown: 60 seconds</li>\n<li>Bolster the spirits of nearby allied Heroes, healing them for 250 and granting them 40 Armor for 4 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Divine Reckoning (R)</strong></span>\n<ul>\n<li>Cooldown: 100 seconds</li>\n<li>After a 1 second delay, consecrate an area for 4 seconds, dealing 50 damage every 0.5 seconds to enemies in the area.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Whitemane",
+     "heroId": "Whitemane",
+     "heroIds": [
+      "Whitemane"
+     ],
+     "changes": [
+      {
+       "name": "Zeal",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Whitemane’s Healing abilities apply Zeal for 8 seconds.",
+         "html": "Whitemane’s Healing abilities apply Zeal for 8 seconds.",
+         "added": false
+        },
+        {
+         "text": "Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.",
+         "html": "Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Desperate Plea",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana: 30",
+         "html": "Mana: 30",
+         "added": false
+        },
+        {
+         "text": "No cooldown",
+         "html": "No cooldown",
+         "added": false
+        },
+        {
+         "text": "Heal an allied Hero for 145 and gain Desperation for 4 seconds.",
+         "html": "Heal an allied Hero for 145 and gain Desperation for 4 seconds.",
+         "added": false
+        },
+        {
+         "text": "Desperation increases Desperate Plea’s Mana cost by 60 and stacks up to 3 times.",
+         "html": "Desperation increases Desperate Plea’s Mana cost by 60 and stacks up to 3 times.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Inquisition",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Channel on an enemy Hero for up to 3 seconds, dealing 53 damage every 0.5 seconds and slowing them by 30%",
+         "html": "Channel on an enemy Hero for up to 3 seconds, dealing 53 damage every 0.5 seconds and slowing them by 30%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Searing Lash",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 0.5 seconds, smite enemies in a straight line for 82 damage.",
+         "html": "After 0.5 seconds, smite enemies in a straight line for 82 damage.",
+         "added": false
+        },
+        {
+         "text": "If the first strike hits an enemy Hero, a second strike will occur after a short delay.",
+         "html": "If the first strike hits an enemy Hero, a second strike will occur after a short delay.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Scarlet Aegis",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown: 60 seconds",
+         "html": "Cooldown: 60 seconds",
+         "added": false
+        },
+        {
+         "text": "Bolster the spirits of nearby allied Heroes, healing them for 250 and granting them 40 Armor for 4 seconds.",
+         "html": "Bolster the spirits of nearby allied Heroes, healing them for 250 and granting them 40 Armor for 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Divine Reckoning",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown: 100 seconds",
+         "html": "Cooldown: 100 seconds",
+         "added": false
+        },
+        {
+         "text": "After a 1 second delay, consecrate an area for 4 seconds, dealing 50 damage every 0.5 seconds to enemies in the area.",
+         "html": "After a 1 second delay, consecrate an area for 4 seconds, dealing 50 damage every 0.5 seconds to enemies in the area.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>As the High Inquisitor of the Scarlet Crusade, Sally Whitemane zealously leads her champions in a never-ending war against the undead. Under her guiding Light, all who have been touched by the plague of death will be purged by her cleansing flame… no matter how much they protest.</p>\n<span class=\"pn-h\"><strong>Trait </strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Zeal</strong></span>\n<ul>\n<li>Whitemane’s Healing abilities apply Zeal for 8 seconds.</li>\n<li>Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Desperate Plea (Q)</strong></span>\n<ul>\n<li>Mana: 30</li>\n<li>No cooldown</li>\n<li>Heal an allied Hero for 145 and gain Desperation for 4 seconds.</li>\n<li>Desperation increases Desperate Plea’s Mana cost by 60 and stacks up to 3 times.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Inquisition (W)</strong></span>\n<ul>\n<li>Channel on an enemy Hero for up to 3 seconds, dealing 53 damage every 0.5 seconds and slowing them by 30%</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Searing Lash (E)</strong></span>\n<ul>\n<li>After 0.5 seconds, smite enemies in a straight line for 82 damage.</li>\n<li>If the first strike hits an enemy Hero, a second strike will occur after a short delay.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Scarlet Aegis (R)</strong></span>\n<ul>\n<li>Cooldown: 60 seconds</li>\n<li>Bolster the spirits of nearby allied Heroes, healing them for 250 and granting them 40 Armor for 4 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Divine Reckoning (R)</strong></span>\n<ul>\n<li>Cooldown: 100 seconds</li>\n<li>After a 1 second delay, consecrate an area for 4 seconds, dealing 50 damage every 0.5 seconds to enemies in the area.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "Art",
+   "key": "art",
+   "html": "<ul>\n<li>Hero, Skin, and Mount platforms in the Collections menus have received a visual update.</li>\n</ul>",
+   "nameKo": "아트"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<ul>\n<li><span class=\"pn-new\">Checkbox options have been added to profiles to filter results by game mode.</span></li>\n</ul>",
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Design",
+   "key": "design",
+   "html": "<span class=\"pn-h\"><strong>Summon Abilities</strong></span>\n<ul>\n<li>Summoned creatures (Zagara Roaches, Azmodan Demons, etc.) now deal ability damage which can be enhanced by the Hero’s Ability Power.</li>\n<li>Summoned creatures now obey Blind and Evade rules.</li>\n</ul>",
+   "nameKo": "디자인"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Chromie</h4>\n<img alt=\"Divider_Hero_Chromie_Crop.png\" data-id=\"20131266\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Basic Attack Range has been increased from 5.5 to 7</li>\n</ul>\n<p><b>Abilities</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Sand Blast (Q)</strong></span>\n<ul>\n<li>No longer gains bonus damage when hitting enemy Heroes</li>\n<li>Range has been decreased from 17 to 15</li>\n<li>Scaling damage increased from 2 to 4%</li>\n<li>Echo scaling damage increased from 2 to 4%</li>\n<li>Cast time decreased from 1 to .8 seconds</li>\n<li>Mana cost decreased from 20 to 15</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Past and Future Me (Sand Blast Quest)</strong></span>\n<ul>\n<li>Echo unlock requirements reduced from 60 to 50 Sand Blast hits</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dragon’s Breath (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 70 to 50</li>\n<li>Range decreased from 17 to 15</li>\n<li>Dragon’s Breath’s ground splat is now visible to enemies .5 seconds after cast</li>\n<li>Damage reduced from 480 to 360</li>\n<li>Cooldown reduced from 12 to 9 seconds</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Trait Addition: Bronze Talons</strong></span>\n<ul>\n<li>Hitting an enemy Hero with a Basic Ability increases the damage of Chromie’s next Basic Attack by 100%</li>\n</ul>\n</li>\n</ul>\n<p><b>Talents</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Mounting Sand (Q)\n<ul>\n<li>Additional Functionality:\n<ul>\n<li>Now also increases the damage of Sand Blast’s Echo by 40%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Timewalker’s Pursuit (Active)\n<ul>\n<li>Adjusted Functionality:\n<ul>\n<li>No longer grants Mana Regeneration per Regen Globe gathered. Now grants 1 extra Mana Regeneration on quest complete.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 2</strong></span>\n<ul>\n<li>Bronze Talons (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent: Draconic Barrage (Trait)</strong>\n<ul>\n<li>Increase the bonus Basic Attack damage from casting Abilities by an additional 100%. Hitting an enemy Hero with Sand Blast grants 2 empowered Basic Attacks.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 5</strong></span>\n<ul>\n<li>Mobius Loop (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>If an enemy Hero is hit by Dragon’s Breath, lower the cooldown by 2 seconds and refund the Mana cost</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Chrono Sickness (E)\n<ul>\n<li>Slow amount reduced from 50 to 35%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 11</strong></span>\n<ul>\n<li>Time Out (Active)\n<ul>\n<li>Duration reduced from 7 to 5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 14</strong></span>\n<ul>\n<li>Fast Forward (Q)\n<ul>\n<li>Range requirement reduced from 75 to 70%</li>\n</ul>\n</li>\n<li>Quantum Overdrive (Active)\n<ul>\n<li>Ability Power bonus increased from 20 to 25%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> We’re making a few changes to Chromie to reduce the frustration when playing against her and to reduce her wide power variance between games. A number of these changes are designed to increase counter-play when playing against Chromie, like reducing her range on her abilities and letting enemies see Dragon’s Breath shortly after it has been cast. In exchange, Chromie’s Sand Blast has a shorter cast time, and she will now have a modified version of Bronze Talons baseline, where she can weave in auto-attacks for hitting enemy Heroes with her abilities. The reason we decided to give her the additional Bronze Talons trait is so that Chromie players are encouraged to interact more with their opponents. We’re rewarding them for getting into more dangerous positions with the possibility of increased damage output. This also lets us redistribute her damage away from her high burst, long range abilities, and more into something her opponents have a better opportunity to play around. We like Chromie’s unique place in our game as a long-range, artillery mage that requires enemies to pay attention to their positioning but over time we found that she simply had too much range and burst for players to feel like they had an engaging experience when playing against her. While we’ve had a blast with these changes, we’ll continue to keep an eye on her going forward and are prepared to make additional tweaks as needed. </blockquote>\n<h4>Jaina</h4>\n<img alt=\"Divider_Hero_Jaina_Crop.png\" data-id=\"17042286\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=1200 1200w\"/>\n<b class=\"pn-h\">Abilities</b>\n<ul>\n<li><span class=\"pn-name\"><strong>Summon Water Elemental (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 78 to 62</span></li>\n<li><span class=\"pn-new\">Damage now benefits from Frostbite</span></li>\n<li><span class=\"pn-new\">Damage now counts towards Frostbite’s quest</span></li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack Range has been increased from 5.5 to 7",
+         "html": "Basic Attack Range has been increased from 5.5 to 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Sand Blast",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "No longer gains bonus damage when hitting enemy Heroes",
+         "html": "No longer gains bonus damage when hitting enemy Heroes",
+         "added": false
+        },
+        {
+         "text": "Range has been decreased from 17 to 15",
+         "html": "Range has been decreased from 17 to 15",
+         "added": false
+        },
+        {
+         "text": "Scaling damage increased from 2 to 4%",
+         "html": "Scaling damage increased from 2 to 4%",
+         "added": false
+        },
+        {
+         "text": "Echo scaling damage increased from 2 to 4%",
+         "html": "Echo scaling damage increased from 2 to 4%",
+         "added": false
+        },
+        {
+         "text": "Cast time decreased from 1 to .8 seconds",
+         "html": "Cast time decreased from 1 to .8 seconds",
+         "added": false
+        },
+        {
+         "text": "Mana cost decreased from 20 to 15",
+         "html": "Mana cost decreased from 20 to 15",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Past and Future Me",
+       "key": "Sand Blast Quest",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Echo unlock requirements reduced from 60 to 50 Sand Blast hits",
+         "html": "Echo unlock requirements reduced from 60 to 50 Sand Blast hits",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dragon’s Breath",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost reduced from 70 to 50",
+         "html": "Mana cost reduced from 70 to 50",
+         "added": false
+        },
+        {
+         "text": "Range decreased from 17 to 15",
+         "html": "Range decreased from 17 to 15",
+         "added": false
+        },
+        {
+         "text": "Dragon’s Breath’s ground splat is now visible to enemies .5 seconds after cast",
+         "html": "Dragon’s Breath’s ground splat is now visible to enemies .5 seconds after cast",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 480 to 360",
+         "html": "Damage reduced from 480 to 360",
+         "added": false
+        },
+        {
+         "text": "Cooldown reduced from 12 to 9 seconds",
+         "html": "Cooldown reduced from 12 to 9 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Trait Addition: Bronze Talons",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hitting an enemy Hero with a Basic Ability increases the damage of Chromie’s next Basic Attack by 100%",
+         "html": "Hitting an enemy Hero with a Basic Ability increases the damage of Chromie’s next Basic Attack by 100%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mounting Sand",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "Additional Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Now also increases the damage of Sand Blast’s Echo by 40%",
+         "html": "Now also increases the damage of Sand Blast’s Echo by 40%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Timewalker’s Pursuit",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "Adjusted Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "No longer grants Mana Regeneration per Regen Globe gathered. Now grants 1 extra Mana Regeneration on quest complete.",
+         "html": "No longer grants Mana Regeneration per Regen Globe gathered. Now grants 1 extra Mana Regeneration on quest complete.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Bronze Talons",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 2,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Draconic Barrage",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 2,
+       "lines": [
+        {
+         "text": "Increase the bonus Basic Attack damage from casting Abilities by an additional 100%. Hitting an enemy Hero with Sand Blast grants 2 empowered Basic Attacks.",
+         "html": "Increase the bonus Basic Attack damage from casting Abilities by an additional 100%. Hitting an enemy Hero with Sand Blast grants 2 empowered Basic Attacks.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mobius Loop",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 5,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 5,
+       "lines": [
+        {
+         "text": "If an enemy Hero is hit by Dragon’s Breath, lower the cooldown by 2 seconds and refund the Mana cost",
+         "html": "If an enemy Hero is hit by Dragon’s Breath, lower the cooldown by 2 seconds and refund the Mana cost",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Chrono Sickness",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 5,
+       "lines": [
+        {
+         "text": "Slow amount reduced from 50 to 35%",
+         "html": "Slow amount reduced from 50 to 35%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Time Out",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 11,
+       "lines": [
+        {
+         "text": "Duration reduced from 7 to 5 seconds",
+         "html": "Duration reduced from 7 to 5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Fast Forward",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 14,
+       "lines": [
+        {
+         "text": "Range requirement reduced from 75 to 70%",
+         "html": "Range requirement reduced from 75 to 70%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Quantum Overdrive",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 14,
+       "lines": [
+        {
+         "text": "Ability Power bonus increased from 20 to 25%",
+         "html": "Ability Power bonus increased from 20 to 25%",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Chromie_Crop.png\" data-id=\"20131266\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Basic Attack Range has been increased from 5.5 to 7</li>\n</ul>\n<p><b>Abilities</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Sand Blast (Q)</strong></span>\n<ul>\n<li>No longer gains bonus damage when hitting enemy Heroes</li>\n<li>Range has been decreased from 17 to 15</li>\n<li>Scaling damage increased from 2 to 4%</li>\n<li>Echo scaling damage increased from 2 to 4%</li>\n<li>Cast time decreased from 1 to .8 seconds</li>\n<li>Mana cost decreased from 20 to 15</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Past and Future Me (Sand Blast Quest)</strong></span>\n<ul>\n<li>Echo unlock requirements reduced from 60 to 50 Sand Blast hits</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dragon’s Breath (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 70 to 50</li>\n<li>Range decreased from 17 to 15</li>\n<li>Dragon’s Breath’s ground splat is now visible to enemies .5 seconds after cast</li>\n<li>Damage reduced from 480 to 360</li>\n<li>Cooldown reduced from 12 to 9 seconds</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Trait Addition: Bronze Talons</strong></span>\n<ul>\n<li>Hitting an enemy Hero with a Basic Ability increases the damage of Chromie’s next Basic Attack by 100%</li>\n</ul>\n</li>\n</ul>\n<p><b>Talents</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Mounting Sand (Q)\n<ul>\n<li>Additional Functionality:\n<ul>\n<li>Now also increases the damage of Sand Blast’s Echo by 40%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Timewalker’s Pursuit (Active)\n<ul>\n<li>Adjusted Functionality:\n<ul>\n<li>No longer grants Mana Regeneration per Regen Globe gathered. Now grants 1 extra Mana Regeneration on quest complete.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 2</strong></span>\n<ul>\n<li>Bronze Talons (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent: Draconic Barrage (Trait)</strong>\n<ul>\n<li>Increase the bonus Basic Attack damage from casting Abilities by an additional 100%. Hitting an enemy Hero with Sand Blast grants 2 empowered Basic Attacks.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 5</strong></span>\n<ul>\n<li>Mobius Loop (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>If an enemy Hero is hit by Dragon’s Breath, lower the cooldown by 2 seconds and refund the Mana cost</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Chrono Sickness (E)\n<ul>\n<li>Slow amount reduced from 50 to 35%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 11</strong></span>\n<ul>\n<li>Time Out (Active)\n<ul>\n<li>Duration reduced from 7 to 5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 14</strong></span>\n<ul>\n<li>Fast Forward (Q)\n<ul>\n<li>Range requirement reduced from 75 to 70%</li>\n</ul>\n</li>\n<li>Quantum Overdrive (Active)\n<ul>\n<li>Ability Power bonus increased from 20 to 25%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> We’re making a few changes to Chromie to reduce the frustration when playing against her and to reduce her wide power variance between games. A number of these changes are designed to increase counter-play when playing against Chromie, like reducing her range on her abilities and letting enemies see Dragon’s Breath shortly after it has been cast. In exchange, Chromie’s Sand Blast has a shorter cast time, and she will now have a modified version of Bronze Talons baseline, where she can weave in auto-attacks for hitting enemy Heroes with her abilities. The reason we decided to give her the additional Bronze Talons trait is so that Chromie players are encouraged to interact more with their opponents. We’re rewarding them for getting into more dangerous positions with the possibility of increased damage output. This also lets us redistribute her damage away from her high burst, long range abilities, and more into something her opponents have a better opportunity to play around. We like Chromie’s unique place in our game as a long-range, artillery mage that requires enemies to pay attention to their positioning but over time we found that she simply had too much range and burst for players to feel like they had an engaging experience when playing against her. While we’ve had a blast with these changes, we’ll continue to keep an eye on her going forward and are prepared to make additional tweaks as needed. </blockquote>"
+    },
+    {
+     "name": "Jaina",
+     "heroId": "Jaina",
+     "heroIds": [
+      "Jaina"
+     ],
+     "changes": [
+      {
+       "name": "Summon Water Elemental",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 78 to 62",
+         "html": "<span class=\"pn-new\">Damage reduced from 78 to 62</span>",
+         "added": true
+        },
+        {
+         "text": "Damage now benefits from Frostbite",
+         "html": "<span class=\"pn-new\">Damage now benefits from Frostbite</span>",
+         "added": true
+        },
+        {
+         "text": "Damage now counts towards Frostbite’s quest",
+         "html": "<span class=\"pn-new\">Damage now counts towards Frostbite’s quest</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Jaina_Crop.png\" data-id=\"17042286\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/LTMUKLG8D4FC1417483334394.png?imwidth=1200 1200w\"/>\n<b class=\"pn-h\">Abilities</b>\n<ul>\n<li><span class=\"pn-name\"><strong>Summon Water Elemental (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 78 to 62</span></li>\n<li><span class=\"pn-new\">Damage now benefits from Frostbite</span></li>\n<li><span class=\"pn-new\">Damage now counts towards Frostbite’s quest</span></li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Support",
+   "key": "role_support",
+   "html": "<h4>Stukov</h4>\n<img alt=\"Divider_Hero_Stukov.png\" data-id=\"20888364\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Low Blow (E)\n<ul>\n<li>Moved from Level 13</li>\n<li>Bonus damage reduced from 150 to 100%</li>\n</ul>\n</li>\n<li>Poppin’ Pustules (D)\n<ul>\n<li>No longer has a Quest component</li>\n<li>New functionality:\n<ul>\n<li>Detonating a Weighted Pustule within 1.5 seconds of it expiring increases its damage by 100% and applies its damage and slow in an area</li>\n</ul>\n</li>\n<li>Explosion radius reduced from 4.5 to 3.75</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Biotic Armor (Q)\n<ul>\n<li>Physical Armor reduced from 50 to 15</li>\n<li>Now works on all targets that have Healing Pathogen</li>\n<li>Additional Functionality:\n<ul>\n<li>Now also grants 50 Physical Armor for 2.5 seconds to targets who have Healing Pathogen when Bio-Kill Switch is detonated</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Vigorous Reuptake (D)\n<ul>\n<li>No longer has a Quest component</li>\n<li>New functionality:\n<ul>\n<li>Bio-Kill Switch’s healing is increased by 25% if 3 or more targets have Healing Pathogen on them when Bio-Kill Switch is detonated</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Within My Reach (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>The Long Pitch (W)\n<ul>\n<li>Bonus range reduced from 100 to 50%</li>\n<li>Additional functionality:\n<ul>\n<li>Detonating 2 or more Weighted Pustules with a single cast of Bio-Kill Switch causes the cooldowns of non-Heroic abilities to recharge 100% faster for 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Growing Infestation (E)\n<ul>\n<li>Moved from Level 1</li>\n<li>No longer increases the cooldown of Lurking Arm</li>\n<li>New functionality:\n<ul>\n<li>Now reduces Lurking Arm’s channel duration to 4 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>It Hungers (E)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Increase the range of Lurking Arm by 20%. If Lurking Arm hits enemy Heroes 15 times, reset its cooldown and refund its Mana cost</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Push Comes to Shove (R)\n<ul>\n<li>Speed bonus removed</li>\n<li>Additional functionality:\n<ul>\n<li>After colliding with terrain, enemy Heroes are slowed by 50% for 4 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Top Off (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>Bonus healing reduced from 50% to 30%</li>\n<li>Adjusted Functionality:\n<ul>\n<li>Increased healing is now applied to all targets that have Healing Pathogen</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> In the same vein as our earlier changes to Kael’thas, we felt that Stukov could use some love in the talent diversity department. We’ve made a number of functionality changes that should open up new builds and play styles, particularly in his earlier talent tiers. </blockquote>",
+   "heroes": [
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "changes": [
+      {
+       "name": "Low Blow",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 13",
+         "html": "Moved from Level 13",
+         "added": false
+        },
+        {
+         "text": "Bonus damage reduced from 150 to 100%",
+         "html": "Bonus damage reduced from 150 to 100%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Poppin’ Pustules",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "No longer has a Quest component",
+         "html": "No longer has a Quest component",
+         "added": false
+        },
+        {
+         "text": "Explosion radius reduced from 4.5 to 3.75",
+         "html": "Explosion radius reduced from 4.5 to 3.75",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Detonating a Weighted Pustule within 1.5 seconds of it expiring increases its damage by 100% and applies its damage and slow in an area",
+         "html": "Detonating a Weighted Pustule within 1.5 seconds of it expiring increases its damage by 100% and applies its damage and slow in an area",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Biotic Armor",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Physical Armor reduced from 50 to 15",
+         "html": "Physical Armor reduced from 50 to 15",
+         "added": false
+        },
+        {
+         "text": "Now works on all targets that have Healing Pathogen",
+         "html": "Now works on all targets that have Healing Pathogen",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Additional Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Now also grants 50 Physical Armor for 2.5 seconds to targets who have Healing Pathogen when Bio-Kill Switch is detonated",
+         "html": "Now also grants 50 Physical Armor for 2.5 seconds to targets who have Healing Pathogen when Bio-Kill Switch is detonated",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Vigorous Reuptake",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "No longer has a Quest component",
+         "html": "No longer has a Quest component",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Bio-Kill Switch’s healing is increased by 25% if 3 or more targets have Healing Pathogen on them when Bio-Kill Switch is detonated",
+         "html": "Bio-Kill Switch’s healing is increased by 25% if 3 or more targets have Healing Pathogen on them when Bio-Kill Switch is detonated",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Within My Reach",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "The Long Pitch",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Bonus range reduced from 100 to 50%",
+         "html": "Bonus range reduced from 100 to 50%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Additional functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Detonating 2 or more Weighted Pustules with a single cast of Bio-Kill Switch causes the cooldowns of non-Heroic abilities to recharge 100% faster for 3 seconds.",
+         "html": "Detonating 2 or more Weighted Pustules with a single cast of Bio-Kill Switch causes the cooldowns of non-Heroic abilities to recharge 100% faster for 3 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Growing Infestation",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from Level 1",
+         "html": "Moved from Level 1",
+         "added": false
+        },
+        {
+         "text": "No longer increases the cooldown of Lurking Arm",
+         "html": "No longer increases the cooldown of Lurking Arm",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Now reduces Lurking Arm’s channel duration to 4 seconds",
+         "html": "Now reduces Lurking Arm’s channel duration to 4 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "It Hungers",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Increase the range of Lurking Arm by 20%. If Lurking Arm hits enemy Heroes 15 times, reset its cooldown and refund its Mana cost",
+         "html": "Increase the range of Lurking Arm by 20%. If Lurking Arm hits enemy Heroes 15 times, reset its cooldown and refund its Mana cost",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Push Comes to Shove",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Speed bonus removed",
+         "html": "Speed bonus removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Additional functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "After colliding with terrain, enemy Heroes are slowed by 50% for 4 seconds",
+         "html": "After colliding with terrain, enemy Heroes are slowed by 50% for 4 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Top Off",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        },
+        {
+         "text": "Bonus healing reduced from 50% to 30%",
+         "html": "Bonus healing reduced from 50% to 30%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Increased healing is now applied to all targets that have Healing Pathogen",
+         "html": "Increased healing is now applied to all targets that have Healing Pathogen",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Stukov.png\" data-id=\"20888364\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HVLATI65JATJ1498610396437.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Low Blow (E)\n<ul>\n<li>Moved from Level 13</li>\n<li>Bonus damage reduced from 150 to 100%</li>\n</ul>\n</li>\n<li>Poppin’ Pustules (D)\n<ul>\n<li>No longer has a Quest component</li>\n<li>New functionality:\n<ul>\n<li>Detonating a Weighted Pustule within 1.5 seconds of it expiring increases its damage by 100% and applies its damage and slow in an area</li>\n</ul>\n</li>\n<li>Explosion radius reduced from 4.5 to 3.75</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Biotic Armor (Q)\n<ul>\n<li>Physical Armor reduced from 50 to 15</li>\n<li>Now works on all targets that have Healing Pathogen</li>\n<li>Additional Functionality:\n<ul>\n<li>Now also grants 50 Physical Armor for 2.5 seconds to targets who have Healing Pathogen when Bio-Kill Switch is detonated</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Vigorous Reuptake (D)\n<ul>\n<li>No longer has a Quest component</li>\n<li>New functionality:\n<ul>\n<li>Bio-Kill Switch’s healing is increased by 25% if 3 or more targets have Healing Pathogen on them when Bio-Kill Switch is detonated</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Within My Reach (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>The Long Pitch (W)\n<ul>\n<li>Bonus range reduced from 100 to 50%</li>\n<li>Additional functionality:\n<ul>\n<li>Detonating 2 or more Weighted Pustules with a single cast of Bio-Kill Switch causes the cooldowns of non-Heroic abilities to recharge 100% faster for 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Growing Infestation (E)\n<ul>\n<li>Moved from Level 1</li>\n<li>No longer increases the cooldown of Lurking Arm</li>\n<li>New functionality:\n<ul>\n<li>Now reduces Lurking Arm’s channel duration to 4 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>It Hungers (E)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Increase the range of Lurking Arm by 20%. If Lurking Arm hits enemy Heroes 15 times, reset its cooldown and refund its Mana cost</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Push Comes to Shove (R)\n<ul>\n<li>Speed bonus removed</li>\n<li>Additional functionality:\n<ul>\n<li>After colliding with terrain, enemy Heroes are slowed by 50% for 4 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Top Off (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>Bonus healing reduced from 50% to 30%</li>\n<li>Adjusted Functionality:\n<ul>\n<li>Increased healing is now applied to all targets that have Healing Pathogen</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> In the same vein as our earlier changes to Kael’thas, we felt that Stukov could use some love in the talent diversity department. We’ve made a number of functionality changes that should open up new builds and play styles, particularly in his earlier talent tiers. </blockquote>"
+    }
+   ],
+   "nameKo": "지원가"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<span class=\"pn-h\"><strong>New Bundles</strong></span>\n<ul>\n<li>The following new bundles are available for a limited time! Be sure to check out the latest <a href=\"https://heroesofthestorm.com/en-us/blog/21992993\">In-Development blog</a> for more details.\n<ul>\n<li>Bow Before Viper Bundle</li>\n<li>Whitemane Heroic Bundle</li>\n<li>Sidewinder Ana Skin Pack</li>\n<li>Imperator Stukov Skin Pack</li>\n<li>Deathfang Genji Skin Pack</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Announcers</strong></span>\n<ul>\n<li>Whitemane</li>\n</ul>\n<span class=\"pn-h\"><strong>New Skins</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Whitemane</strong></span>\n<ul>\n<li>Scarlet Whitemane</li>\n<li>Twilight Whitemane</li>\n<li>Celestial Empress Whitemane</li>\n<li>Galactic Empress Whitemane</li>\n<li>Warpspace Empress Whitemane</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Ana</strong></span>\n<ul>\n<li>Sidewinder Ana</li>\n<li>Noxious Sidewinder Ana</li>\n<li>Arctic Sidewinder Ana</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Stukov</strong></span>\n<ul>\n<li>Imperator Stukov</li>\n<li>Noxious Imperator Stukov</li>\n<li>Arctic Imperator Stukov</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Genji</strong></span>\n<ul>\n<li>Deathfang Genji</li>\n<li>Noxious Deathfang Genji</li>\n<li>Arctic Deathfang Genji</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Muradin</strong></span>\n<ul>\n<li>Butterscotch Kandy King Muradin</li>\n<li>Frosted Kandy King Muradin</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lunara</strong></span>\n<ul>\n<li>Emerald Lunara</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Murky</strong></span>\n<ul>\n<li>Clownfish Murky</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Chen</strong></span>\n<ul>\n<li>Pristine Chen</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Chromie</strong></span>\n<ul>\n<li>Obsidian Chromie</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Mounts</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Viper Dominator</strong></span>\n<ul>\n<li>Hazardous Viper Dominator</li>\n<li>Noxious Viper Dominator</li>\n</ul>\n</li>\n</ul>\n<strong class=\"pn-h\">New Portraits, Sprays, and Emojis</strong>\n<ul>\n<li>Several new emoji packs and portraits have also been added to the game. You can get a look in our most recent <a href=\"https://heroesofthestorm.com/en-us/blog/21992993\">In-Development blog</a>.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Whitemane",
+     "heroId": "Whitemane",
+     "heroIds": [
+      "Whitemane"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Whitemane</strong></span>\n<ul>\n<li>Scarlet Whitemane</li>\n<li>Twilight Whitemane</li>\n<li>Celestial Empress Whitemane</li>\n<li>Galactic Empress Whitemane</li>\n<li>Warpspace Empress Whitemane</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Scarlet Whitemane",
+         "html": "Scarlet Whitemane",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Twilight Whitemane",
+         "html": "Twilight Whitemane",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Celestial Empress Whitemane",
+         "html": "Celestial Empress Whitemane",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Galactic Empress Whitemane",
+         "html": "Galactic Empress Whitemane",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Warpspace Empress Whitemane",
+         "html": "Warpspace Empress Whitemane",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ana",
+     "heroId": "Ana",
+     "heroIds": [
+      "Ana"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Ana</strong></span>\n<ul>\n<li>Sidewinder Ana</li>\n<li>Noxious Sidewinder Ana</li>\n<li>Arctic Sidewinder Ana</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sidewinder Ana",
+         "html": "Sidewinder Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Noxious Sidewinder Ana",
+         "html": "Noxious Sidewinder Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Arctic Sidewinder Ana",
+         "html": "Arctic Sidewinder Ana",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Stukov</strong></span>\n<ul>\n<li>Imperator Stukov</li>\n<li>Noxious Imperator Stukov</li>\n<li>Arctic Imperator Stukov</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Imperator Stukov",
+         "html": "Imperator Stukov",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Noxious Imperator Stukov",
+         "html": "Noxious Imperator Stukov",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Arctic Imperator Stukov",
+         "html": "Arctic Imperator Stukov",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Genji",
+     "heroId": "Genji",
+     "heroIds": [
+      "Genji"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Genji</strong></span>\n<ul>\n<li>Deathfang Genji</li>\n<li>Noxious Deathfang Genji</li>\n<li>Arctic Deathfang Genji</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deathfang Genji",
+         "html": "Deathfang Genji",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Noxious Deathfang Genji",
+         "html": "Noxious Deathfang Genji",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Arctic Deathfang Genji",
+         "html": "Arctic Deathfang Genji",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Muradin",
+     "heroId": "Muradin",
+     "heroIds": [
+      "Muradin"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Muradin</strong></span>\n<ul>\n<li>Butterscotch Kandy King Muradin</li>\n<li>Frosted Kandy King Muradin</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Butterscotch Kandy King Muradin",
+         "html": "Butterscotch Kandy King Muradin",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Frosted Kandy King Muradin",
+         "html": "Frosted Kandy King Muradin",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lunara",
+     "heroId": "Dryad",
+     "heroIds": [
+      "Dryad"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Lunara</strong></span>\n<ul>\n<li>Emerald Lunara</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Emerald Lunara",
+         "html": "Emerald Lunara",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Murky",
+     "heroId": "Murky",
+     "heroIds": [
+      "Murky"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Murky</strong></span>\n<ul>\n<li>Clownfish Murky</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Clownfish Murky",
+         "html": "Clownfish Murky",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chen",
+     "heroId": "Chen",
+     "heroIds": [
+      "Chen"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Chen</strong></span>\n<ul>\n<li>Pristine Chen</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Pristine Chen",
+         "html": "Pristine Chen",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Chromie</strong></span>\n<ul>\n<li>Obsidian Chromie</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Obsidian Chromie",
+         "html": "Obsidian Chromie",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<span class=\"pn-h\"><strong>General</strong></span>\n<ul>\n<li>Fixed a number of typo and tooltip errors across several aspects of the game.</li>\n<li>Fixed an issue causing some abilities to repeatedly automatically cast if right-click was held.</li>\n<li><span class=\"pn-new\">Fixed an issue that prevented players from responding to whispers from other players with the “Only allow friends to send me messages” option enabled.</span></li>\n<li><strong>Quick Cast: </strong>Fixed an issue causing some vector targeted abilities to behave as if quick cast was always enabled.</li>\n<li><span class=\"pn-new\"><strong>Quick Cast: </strong>‘On Release’ commands are now immediately fired when the hotkey for another ability is pressed. This should prevent some ‘lost keypress’ issues when firing abilities in rapid succession.</span></li>\n</ul>\n<span class=\"pn-h\"><strong>Sound</strong></span>\n<ul>\n<li>Increased the volume of Alarak’s announcer pack.</li>\n</ul>\n<span class=\"pn-h\"><strong>Art</strong></span>\n<ul>\n<li><strong>Diablo:</strong> Fixed an issue with the geometry of Diablo’s tail.</li>\n</ul>\n<span class=\"pn-h\"><strong>Battlegrounds</strong></span>\n<ul>\n<li><strong>Alterac Pass: </strong>Fixed an issue that could cause the Cavalry’s aura effect to fail to display on low settings.</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span>\n<ul>\n<li><span class=\"pn-new\"><strong>Abathur:</strong> Fixed an issue causing Abathur’s Monstosity to fail to gain damage when nearby enemy Minions are slain.</span></li>\n<li><span class=\"pn-new\"><strong>Chromie:</strong> Fixed an issue that could cause Chromie’s next attack after landing a Sand Blast hit to fail to gain the Bronze Talons effect if she was attacking from maximum range.</span></li>\n<li><strong>Hanzo: </strong>The Target Practice quest tracker will now differentiate between targets that have been hit 3 times and those who haven’t been hit at all.</li>\n<li><span class=\"pn-new\"><strong>Jaina:</strong> Fixed an issue that allowed the Water Elemental’s attacks to progress the Frostbite quest progress against unchilled targets.</span></li>\n<li><strong>Leoric:</strong> Fixed an issue causing the visual effect seen on Heroes affected by Ominous Wraith to fail to appear.</li>\n<li><strong>Lt.</strong> <strong>Morales:</strong> Healing Beam will no longer heal units affected by Time Stop.</li>\n<li><strong>Medivh:</strong> Medivh the Black’s raven has been updated to match the theme of the skin.</li>\n<li><strong>Medivh:</strong> Medivh can now be selected while in Raven Form when attempting to view his target info panel.</li>\n<li><strong>Medivh:</strong> Portal Mastery portals can now be affected by cooldown reduction.</li>\n<li><span class=\"pn-new\"><strong>Stukov:</strong> Fixed an issue that could prevent Virulent Reaction from rooting targets if the Poppin Pustules talent was chosen.</span></li>\n</ul>\n<p><strong><a href=\"https://battle.net/forums/heroes/index\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums</a>.</strong></p>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Diablo",
+     "heroId": "Diablo",
+     "heroIds": [
+      "Diablo"
+     ],
+     "under": null,
+     "html": "<strong>Diablo:</strong> Fixed an issue with the geometry of Diablo’s tail.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Diablo: Fixed an issue with the geometry of Diablo’s tail.",
+         "html": "<strong>Diablo:</strong> Fixed an issue with the geometry of Diablo’s tail.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Abathur",
+     "heroId": "Abathur",
+     "heroIds": [
+      "Abathur"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-new\"><strong>Abathur:</strong> Fixed an issue causing Abathur’s Monstosity to fail to gain damage when nearby enemy Minions are slain.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abathur: Fixed an issue causing Abathur’s Monstosity to fail to gain damage when nearby enemy Minions are slain.",
+         "html": "<span class=\"pn-new\"><strong>Abathur:</strong> Fixed an issue causing Abathur’s Monstosity to fail to gain damage when nearby enemy Minions are slain.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-new\"><strong>Chromie:</strong> Fixed an issue that could cause Chromie’s next attack after landing a Sand Blast hit to fail to gain the Bronze Talons effect if she was attacking from maximum range.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Chromie: Fixed an issue that could cause Chromie’s next attack after landing a Sand Blast hit to fail to gain the Bronze Talons effect if she was attacking from maximum range.",
+         "html": "<span class=\"pn-new\"><strong>Chromie:</strong> Fixed an issue that could cause Chromie’s next attack after landing a Sand Blast hit to fail to gain the Bronze Talons effect if she was attacking from maximum range.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hanzo",
+     "heroId": "Hanzo",
+     "heroIds": [
+      "Hanzo"
+     ],
+     "under": null,
+     "html": "<strong>Hanzo: </strong>The Target Practice quest tracker will now differentiate between targets that have been hit 3 times and those who haven’t been hit at all.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hanzo: The Target Practice quest tracker will now differentiate between targets that have been hit 3 times and those who haven’t been hit at all.",
+         "html": "<strong>Hanzo: </strong>The Target Practice quest tracker will now differentiate between targets that have been hit 3 times and those who haven’t been hit at all.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Jaina",
+     "heroId": "Jaina",
+     "heroIds": [
+      "Jaina"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-new\"><strong>Jaina:</strong> Fixed an issue that allowed the Water Elemental’s attacks to progress the Frostbite quest progress against unchilled targets.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Jaina: Fixed an issue that allowed the Water Elemental’s attacks to progress the Frostbite quest progress against unchilled targets.",
+         "html": "<span class=\"pn-new\"><strong>Jaina:</strong> Fixed an issue that allowed the Water Elemental’s attacks to progress the Frostbite quest progress against unchilled targets.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Leoric",
+     "heroId": "Leoric",
+     "heroIds": [
+      "Leoric"
+     ],
+     "under": null,
+     "html": "<strong>Leoric:</strong> Fixed an issue causing the visual effect seen on Heroes affected by Ominous Wraith to fail to appear.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Leoric: Fixed an issue causing the visual effect seen on Heroes affected by Ominous Wraith to fail to appear.",
+         "html": "<strong>Leoric:</strong> Fixed an issue causing the visual effect seen on Heroes affected by Ominous Wraith to fail to appear.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Medivh",
+     "heroId": "Medivh",
+     "heroIds": [
+      "Medivh"
+     ],
+     "under": null,
+     "html": "<strong>Medivh:</strong> Medivh the Black’s raven has been updated to match the theme of the skin.<strong>Medivh:</strong> Medivh can now be selected while in Raven Form when attempting to view his target info panel.<strong>Medivh:</strong> Portal Mastery portals can now be affected by cooldown reduction.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Medivh: Medivh the Black’s raven has been updated to match the theme of the skin.",
+         "html": "<strong>Medivh:</strong> Medivh the Black’s raven has been updated to match the theme of the skin.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Medivh: Medivh can now be selected while in Raven Form when attempting to view his target info panel.",
+         "html": "<strong>Medivh:</strong> Medivh can now be selected while in Raven Form when attempting to view his target info panel.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Medivh: Portal Mastery portals can now be affected by cooldown reduction.",
+         "html": "<strong>Medivh:</strong> Portal Mastery portals can now be affected by cooldown reduction.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-new\"><strong>Stukov:</strong> Fixed an issue that could prevent Virulent Reaction from rooting targets if the Poppin Pustules talent was chosen.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Stukov: Fixed an issue that could prevent Virulent Reaction from rooting targets if the Poppin Pustules talent was chosen.",
+         "html": "<span class=\"pn-new\"><strong>Stukov:</strong> Fixed an issue that could prevent Virulent Reaction from rooting targets if the Poppin Pustules talent was chosen.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Abathur",
+  "Ana",
+  "Chen",
+  "Chromie",
+  "Diablo",
+  "Dryad",
+  "Genji",
+  "Hanzo",
+  "Jaina",
+  "Leoric",
+  "Medivh",
+  "Muradin",
+  "Murky",
+  "Stukov",
+  "Whitemane"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "22012454"
+}

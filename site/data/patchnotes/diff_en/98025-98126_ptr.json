@@ -1,0 +1,384 @@
+{
+ "from": "2.55.17.98025",
+ "to": "2.57.0.98126",
+ "fromBuild": 98025,
+ "toBuild": 98126,
+ "fromDate": "2026-09-13",
+ "toDate": "2026-09-14",
+ "toPtr": true,
+ "fromRepo": "heroes-data2",
+ "toRepo": "heroes-data2",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AbathurCombatStyleSurvivalInstincts",
+     "name": "Survival Instincts",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Locust's Health by 100% and damage by 60%.",
+       "after": "Reduce damage taken by Locusts from non-Heroes by 50% and increase their damage by 60%.",
+       "diff": "[[-Increases Locust's Health by 100% and damage by 60%.-]]{{+Reduce damage taken by Locusts from non-Heroes by 50% and increase their damage by 60%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Garrosh": {
+   "name": "Garrosh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GarroshArmorUpDoubleUp",
+     "name": "Double Up",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Armor Up can be activated to increase its Armor bonus by 100% for 3 seconds.",
+       "after": "Armor Up can be activated to increase its Armor bonus by 100% for 5 seconds.",
+       "diff": "Armor Up can be activated to increase its Armor bonus by 100% for [[-3-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshBloodthirstBloodcraze",
+     "name": "Bloodcraze",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When hitting a Hero, Bloodthirst heals for an additional 15% of Garrosh's maximum Health over 3 seconds.",
+       "after": "When hitting a Hero, Bloodthirst heals for an additional 15% of Garrosh's maximum Health over 4 seconds.",
+       "diff": "When hitting a Hero, Bloodthirst heals for an additional 15% of Garrosh's maximum Health over [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshBloodthirstInFortheKill",
+     "name": "In For the Kill",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Bloodthirst's damage against non-Heroes by 70%. Killing enemies with Bloodthirst resets its cooldown and refunds its Mana cost.",
+       "after": "Increase Bloodthirst's damage against non-Heroes by 100%. Killing enemies with Bloodthirst resets its cooldown and refunds its Mana cost.",
+       "diff": "Increase Bloodthirst's damage against non-Heroes by [[-70%.-]]{{+100%.+}} Killing enemies with Bloodthirst resets its cooldown and refunds its Mana cost."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshOppressor",
+     "name": "Oppressor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks and Bloodthirst against Heroes reduce the target's Spell Power by 30% for 2.5 seconds.",
+       "after": "Basic Attacks and Bloodthirst against Heroes reduce the target's Spell Power by 25% for 2.5 seconds.",
+       "diff": "Basic Attacks and Bloodthirst against Heroes reduce the target's Spell Power by [[-30%-]]{{+25%+}} for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshWreckingBallUnrivaledStrength",
+     "name": "Unrivaled Strength",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Wrecking Ball's throw range by 15% and its damage by 125%.",
+       "after": "Increase Wrecking Ball's throw range by 15% and its damage by 75%.",
+       "diff": "Increase Wrecking Ball's throw range by 15% and its damage by [[-125%.-]]{{+75%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalGanisNightRush|E",
+     "name": "Night Rush",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, gain 50% Movement Speed for 2 seconds. While active, Mal'Ganis can move through enemy Heroes and put them to Sleep for 2.5 seconds.",
+       "after": "After 0.62 seconds, gain 50% Movement Speed for 2 seconds. While active, Mal'Ganis can move through enemy Heroes and put them to Sleep for 2.5 seconds.",
+       "diff": "After [[-0.75-]]{{+0.62+}} seconds, gain 50% Movement Speed for 2 seconds. While active, Mal'Ganis can move through enemy Heroes and put them to Sleep for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalGanisVampiricTouch|Trait",
+     "name": "Vampiric Touch",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mal'Ganis heals for 45% of damage dealt to enemy Heroes and 10% of damage dealt to non-Heroes.",
+       "after": "Mal'Ganis heals for 50% of damage dealt to enemy Heroes and 15% of damage dealt to non-Heroes.",
+       "diff": "Mal'Ganis heals for [[-45%-]]{{+50%+}} of damage dealt to enemy Heroes and [[-10%-]]{{+15%+}} of damage dealt to non-Heroes."
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinStormbolt|Q",
+     "name": "Storm Bolt",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack Heroes affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks. If the Hero dies within 3 seconds, gain 5 stacks.\nReward: Upon hitting 45 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "after": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack Heroes affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks. If the Hero dies within 3 seconds, gain 5 stacks.\nReward: Upon hitting 45 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds and restore 3 Mana.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "diff": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack Heroes affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks. If the Hero dies within 3 seconds, gain 5 stacks.\nReward: Upon hitting 45 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 [[-seconds.-]]{{+seconds and restore 3 Mana.+}}\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NexusHunterBloodRage|W",
+     "name": "Blood Rage",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Qhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.\nPassive: Basic Attack and Ability damage cause enemies to bleed for 32(+4%) damage over 4 seconds. Stacks 5 times.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by 0.24%. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.",
+       "after": "Qhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.\nPassive: Basic Attack and Ability damage cause enemies to bleed for 28(+4%) damage over 4 seconds. Stacks 5 times.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by 0.2%. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.",
+       "diff": "Qhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.\nPassive: Basic Attack and Ability damage cause enemies to bleed for [[-32(+4%)-]]{{+28(+4%)+}} damage over 4 seconds. Stacks 5 times.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by [[-0.24%.-]]{{+0.2%.+}} \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFatalWounds",
+     "name": "Fatal Wounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While at maximum stacks, Blood Rage's bleed deals 50% additional damage to enemy Heroes under 50% Health.",
+       "after": "While at maximum stacks, Blood Rage's bleed deals 70% additional damage to enemy Heroes under 50% Health.",
+       "diff": "While at maximum stacks, Blood Rage's bleed deals [[-50%-]]{{+70%+}} additional damage to enemy Heroes under 50% Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterPulsingPain",
+     "name": "Pulsing Pain",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional 135(+4%) damage.",
+       "after": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional 150(+4%) damage.",
+       "diff": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional [[-135(+4%)-]]{{+150(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepLingeringAilment",
+     "name": "Lingering Ailment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 35 for 4 seconds.",
+       "after": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 25 for 4 seconds.",
+       "diff": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by [[-35-]]{{+25+}} for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SylvanasBlackArrowsPassive|Trait",
+     "name": "Black Arrows",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage Heroes and Structures with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\nPinnacle Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 25% of damage dealt at 3 stacks, doubled against Heroes.",
+       "after": "Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage Heroes and Structures with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\nMythic Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 25% of damage dealt at 3 stacks, doubled against Heroes.",
+       "diff": "Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage Heroes and Structures with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\n[[-Pinnacle-]]{{+Mythic+}} Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 25% of damage dealt at 3 stacks, doubled against Heroes."
+      }
+     ],
+     "parent": "Black Arrows"
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WhitemaneDesperatePlea|Q",
+     "name": "Desperate Plea",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 40, and stacks up to 3 times.\nCurrent Mana Cost: 40",
+       "after": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 40, and stacks up to 3 times.\nCurrent Mana Cost: 45",
+       "diff": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 40, and stacks up to 3 times.\nCurrent Mana Cost: [[-40-]]{{+45+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 40",
+       "after": "Mana: 45",
+       "diff": "Mana: [[-40-]]{{+45+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaRadiance",
+     "name": "Radiance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reaching 3 stacks of Desperation heals for 175(+4%) and reapplies Zeal to allies with Zeal.",
+       "after": "Reaching 3 stacks of Desperation heals for 190(+4%) and reapplies Zeal to allies with Zeal.",
+       "diff": "Reaching 3 stacks of Desperation heals for [[-175(+4%)-]]{{+190(+4%)+}} and reapplies Zeal to allies with Zeal."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneIntercession",
+     "name": "Intercession",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-60-]]{{+75+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Xalatath": {
+   "name": "Xal'atath",
+   "added": true,
+   "changes": []
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "YrelSeraphim",
+     "name": "Seraphim",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 20 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-20-]]{{+30+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelVelensChosen",
+     "name": "Velen's Chosen",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with a Basic Ability at maximum charge grants 10% Spell Power for 10 seconds, up to 30%.",
+       "after": "Hitting an enemy Hero with a Basic Ability at maximum charge grants 8% Spell Power for 10 seconds, up to 24%.",
+       "diff": "Hitting an enemy Hero with a Basic Ability at maximum charge grants [[-10%-]]{{+8%+}} Spell Power for 10 seconds, up to [[-30%.-]]{{+24%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelVindicationAldorPeacekeeper",
+     "name": "Aldor Peacekeeper",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Vindication at maximum charge deal 40% less damage for 3 seconds.",
+       "after": "Enemy Heroes hit by Vindication at maximum charge deal 50% less damage for 4 seconds.",
+       "diff": "Enemy Heroes hit by Vindication at maximum charge deal [[-40%-]]{{+50%+}} less damage for [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ZagaraHunterKiller|W",
+     "name": "Hunter Killer",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. The Hydralisk loses Health over 10 seconds, and has 450(+4.5%) Health.",
+       "after": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. The Hydralisk loses Health over 10 seconds, and has 500(+4.5%) Health.",
+       "diff": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. The Hydralisk loses Health over 10 seconds, and has [[-450(+4.5%)-]]{{+500(+4.5%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryMutalisk",
+     "name": "Mutalisk",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce attack, lose Health over 42 seconds, and have 420(+4.5%) Health.",
+       "after": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce attack, lose Health over 42 seconds, and have 450(+4.5%) Health.",
+       "diff": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce attack, lose Health over 42 seconds, and have [[-420(+4.5%)-]]{{+450(+4.5%)+}} Health."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 10,
+  "changes": 22,
+  "subs": 1
+ },
+ "lang": "en"
+}

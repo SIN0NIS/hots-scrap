@@ -559,6 +559,10 @@
 <script src="../shared/search.js"></script>
 <script src="../shared/scrap.js" defer></script>
 <script>
+/* 영어판(scrap.lang=en)이면 회차 제목을 블리자드 영어 원문 제목으로(index.json titleEn, 2026-11-28) */
+window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') === 'en' && r && r.titleEn) return r.titleEn; } catch (e) {} return r ? r.title : ''; };
+</script>
+<script>
 (function () {
   const DATA = '../data/patchnotes/';
   const PORTRAIT = 'https://sin0nis.github.io/images/heroportraits/';
@@ -804,7 +808,7 @@
     const ext = r.source ? `<a class="ext" href="${esc(r.source)}" target="_blank" rel="noopener" title="블리자드 원문을 새 창에서 엽니다">블리자드 원문 ↗</a>` : '';
     return `<div class="row">
       <a class="rmain" href="?v=${patchKey(r)}">
-        <div class="top"><span class="date">${r.date}</span>${badges(r)}<span class="title">${esc(r.title)}</span></div>
+        <div class="top"><span class="date">${r.date}</span>${badges(r)}<span class="title">${esc(rowTitle(r))}</span></div>
         ${hs ? `<div class="heroes">${hs}${more}</div>` : ''}
       </a>
       <div class="meta">${lagTxt}${meta.map(m => `<span>${esc(m)}</span>`).join('')}${ext}</div></div>`;
@@ -827,7 +831,8 @@
     let official = null, diff = null, enDoc = null;
     const want = [];   // 지금 볼 탭의 것만 받는다 (공식 문서는 평균 81KB 라 그냥 받으면 아깝다)
     if (row.official && tab === 'official') want.push(getJSON(row.official).then(d => { official = d; }).catch(e => console.warn(e)));
-    if (row.diff && tab === 'data') want.push(getJSON(row.diff).then(d => { diff = d; }).catch(e => console.warn(e)));
+    // 영어판이면 영어 게임 글로 비교한 데이터 변경점(diffEn, 받아 둔 자료가 있는 최근 회차만)
+    if (row.diff && tab === 'data') want.push(getJSON((window.rowTitle && localStorage.getItem('scrap.lang') === 'en' && row.diffEn) || row.diff).then(d => { diff = d; }).catch(e => console.warn(e)));
     if (row.en && tab === 'en') want.push(getJSON(row.en).then(d => { enDoc = d; }).catch(e => console.warn(e)));
     await Promise.all(want);
     const tabs = `<div class="tabs">
@@ -835,7 +840,7 @@
       <button data-tab="data" class="${tab === 'data' ? 'on' : ''}" ${row.diff ? '' : 'disabled'}>데이터 변경점${row.summary ? ` (${row.summary.heroes}영웅 · ${row.summary.changes})` : ''}</button>
       ${row.en ? `<button data-tab="en" class="${tab === 'en' ? 'on' : ''}">영어 원문</button>` : ''}</div>`;
     app.innerHTML = headHTML('list') + `<a id="pn-back" href="?${backParams()}">← 목록</a>
-      <h2 style="margin:4px 0;font-size:22px">${badges(row)} ${esc(row.title)}</h2>
+      <h2 style="margin:4px 0;font-size:22px">${badges(row)} ${esc(rowTitle(row))}</h2>
       <p class="sub">${row.date}${row.version ? ` · 빌드 ${row.version}` : ''}${row.buildDate && row.buildDate !== row.date ? ` (데이터 추출일 ${row.buildDate})` : ''}</p>
       ${tabs}<div class="panel">${tab === 'en' ? officialHTML(enDoc, focus, row) : tab === 'official' ? officialHTML(official, focus, row) : dataHTML(diff, focus)}</div>${creditsHTML()}`;
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go({ v: date, b: build, tab: b.dataset.tab, hero: focus }));
@@ -953,7 +958,7 @@
   function pagerHTML(row) {
     const i = INDEX.indexOf(row);
     const cell = (r, dir) => r
-      ? `<a href="?v=${patchKey(r)}" title="${esc(r.title)}"><span class="d">${dir === 'prev' ? '←' : ''} ${r.date} ${dir === 'next' ? '→' : ''}</span>${esc(r.title.length > 34 ? r.title.slice(0, 33) + '…' : r.title)}</a>`
+      ? `<a href="?v=${patchKey(r)}" title="${esc(rowTitle(r))}"><span class="d">${dir === 'prev' ? '←' : ''} ${r.date} ${dir === 'next' ? '→' : ''}</span>${esc(r.title.length > 34 ? r.title.slice(0, 33) + '…' : r.title)}</a>`
       : `<span>${dir === 'prev' ? '← 더 이전 회차 없음' : '더 최신 회차 없음 →'}</span>`;
     return `<div class="pager">${cell(INDEX[i + 1], 'prev')}${cell(INDEX[i - 1], 'next')}</div>`;
   }
@@ -1867,7 +1872,7 @@
         const dots = list.map(r => {
           const x = wslot(r.date), row = Math.min(seen[x]++, 3);
           const on = sel.s === patchKey(r) ? ' sel' : '';
-          return `<span class="dot k-${kgrp(r)}${on}" style="--x:${x};--y:${row}" data-k="${patchKey(r)}" title="${esc(r.date + ' ' + r.title)}"></span>`;
+          return `<span class="dot k-${kgrp(r)}${on}" style="--x:${x};--y:${row}" data-k="${patchKey(r)}" title="${esc(r.date + ' ' + rowTitle(r))}"></span>`;
         }).join('');
         cells.push(`<a class="cal-c${dcls}${sel.m === k ? ' on' : ''}"${col} href="${mUrl(k)}" data-m="${k}" title="${esc(tip)}">${dots}</a>`);
       }
@@ -2101,7 +2106,7 @@
     const strip = h => h.replace(/^\s*<strong class="pn-h">[^<]*<\/strong>\s*/, '');
     const body = shown.map(x => {
       const e = x.e, href = `?v=${e.date}${e.build ? '&b=' + e.build : ''}`;
-      return `<div class="ent"><h3><a href="${href}">${e.date}</a>${badges({ ...e, official: 1 })}<span class="et">${esc(e.title)}</span></h3>
+      return `<div class="ent"><h3><a href="${href}">${e.date}</a>${badges({ ...e, official: 1 })}<span class="et">${esc(rowTitle(e))}</span></h3>
         <div class="box">${x.secs.map(o => `${secKind(o.section) === 'bug' ? '<span class="itag">버그 수정</span>' : ''}<div class="official">${strip(o.html)}</div>`).join('')}
         ${e.translated ? `<p class="hnote" style="margin:6px 0 0">한국어 공식판이 없어 Claude 가 영어 원문을 옮겼습니다 · <a href="${href}&tab=en">영어 원문</a></p>` : ''}</div></div>`;
     }).join('');

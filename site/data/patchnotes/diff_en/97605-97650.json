@@ -1,0 +1,151 @@
+{
+ "from": "2.55.17.97605",
+ "to": "2.55.17.97650",
+ "fromBuild": 97605,
+ "toBuild": 97650,
+ "fromDate": "2026-07-21",
+ "toDate": "2026-07-25",
+ "toPtr": false,
+ "fromRepo": "heroes-data2",
+ "toRepo": "heroes-data2",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AbathurSlapathur",
+     "name": "Slapathur",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Abathur’s Basic Attacks deal 500% additional damage and Stun non-Elite enemies and disable Structures for 1.5 seconds.\nThe same Hero or Structure can only be Stunned or disabled once every 6 seconds.",
+       "after": "Abathur’s Basic Attacks deal 350% additional damage and Stun non-Elite enemies and disable Structures for 1.5 seconds.\nThe same Hero or Structure can only be Stunned or disabled once every 6 seconds.",
+       "diff": "Abathur’s Basic Attacks deal [[-500%-]]{{+350%+}} additional damage and Stun non-Elite enemies and disable Structures for 1.5 seconds.\nThe same Hero or Structure can only be Stunned or disabled once every 6 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChenMasteryKegSmashATouchOfHoney",
+     "name": "A Touch of Honey",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Slows from Keg Smash by 30% and its duration by 0.5 seconds.",
+       "after": "Increase the Slows from Keg Smash by 20% and its duration by 0.5 seconds.",
+       "diff": "Increase the Slows from Keg Smash by [[-30%-]]{{+20%+}} and its duration by 0.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieTimeTrapChronicConditions",
+     "name": "Chronic Conditions",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Time Trap will activate on enemy Heroes automatically.\nAfter its Time Stop ends, enemies affected by Time Trap are Slowed by 20% for 3 seconds and allies gain 20% Movement Speed for 3 seconds.",
+       "after": "Time Trap will activate on enemy Heroes automatically.\nAfter its Time Stop ends, enemies affected by Time Trap are Slowed by 25% for 3 seconds and allies gain 25% Movement Speed for 3 seconds.",
+       "diff": "Time Trap will activate on enemy Heroes automatically.\nAfter its Time Stop ends, enemies affected by Time Trap are Slowed by [[-20%-]]{{+25%+}} for 3 seconds and allies gain [[-20%-]]{{+25%+}} Movement Speed for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallDoubleTrouble",
+     "name": "Double Trouble",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: If Shadowflame hits an enemy Hero that is afflicted by Cho's Consuming Blaze, its cooldown is reduced by 0.5 seconds.\nReward: After hitting 20 Heroes, Shadowflame's cooldown is instead permanently reduced by 0.5 seconds.",
+       "after": "Quest: If Shadowflame hits an enemy Hero that is afflicted by Cho's Consuming Blaze, its cooldown is reduced by 0.5 seconds.\nReward: After hitting 20 Heroes, Shadowflame's cooldown is instead permanently reduced by 1 second.",
+       "diff": "Quest: If Shadowflame hits an enemy Hero that is afflicted by Cho's Consuming Blaze, its cooldown is reduced by 0.5 seconds.\nReward: After hitting 20 Heroes, Shadowflame's cooldown is instead permanently reduced by [[-0.5-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GenjiDeflectPerfectDefense",
+     "name": "Perfect Defense",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deflected damage reduces the cooldown of Deflect by 2 seconds, up to a maximum of 12 seconds.",
+       "after": "Deflected damage reduces the cooldown of Deflect by 2.5 seconds, up to a maximum of 12.5 seconds.",
+       "diff": "Deflected damage reduces the cooldown of Deflect by [[-2-]]{{+2.5+}} seconds, up to a maximum of [[-12-]]{{+12.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Ragnaros": {
+   "name": "Ragnaros",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RagnarosMoltenCoreHeroicDifficulty",
+     "name": "Heroic Difficulty",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Molten Core's range is increased by 100% at the start of its duration. In addition, the cooldown of Molten Core is reduced by 110 seconds when used on a destroyed Fort or Keep.",
+       "after": "Molten Core's range is increased by 100% at the start of its duration. In addition, the cooldown of Molten Core is reduced by 90 seconds when used on a destroyed Fort or Keep.",
+       "diff": "Molten Core's range is increased by 100% at the start of its duration. In addition, the cooldown of Molten Core is reduced by [[-110-]]{{+90+}} seconds when used on a destroyed Fort or Keep."
+      }
+     ]
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "YrelVindicationLightOfKarabor",
+     "name": "Light of Karabor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by 45%. If more than one Hero is hit, the bonus is increased to 90%.",
+       "after": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by 40%. If more than one Hero is hit, the bonus is increased to 80%.",
+       "diff": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by [[-45%.-]]{{+40%.+}} If more than one Hero is hit, the bonus is increased to [[-90%.-]]{{+80%.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 7
+ },
+ "lang": "en"
+}

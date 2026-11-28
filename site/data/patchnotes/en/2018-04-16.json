@@ -1,0 +1,1373 @@
+{
+ "date": "2018-04-16",
+ "kind": "ptr",
+ "title": "Heroes of the Storm PTR Patch Notes – April 16, 2018",
+ "source": "https://news.blizzard.com/en-us/article/21671838/heroes-of-the-storm-ptr-patch-notes-april-16-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our next Heroes of the Storm patch has just hit the Public Test Realm and will be available for playtesting until April 23. As always, if you encounter any bugs during your PTR play sessions, please stop by the <a href=\"http://us.battle.net/heroes/en/forum/20013840/\" rel=\"noopener noreferrer\" target=\"_blank\">PTR Bug Report forum</a> to let us know about your experiences.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<figure class=\"pull-right\">\n<img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/YVG3RJMAZWDL1522275962173.jpg\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/YVG3RJMAZWDL1522275962173.jpg?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/YVG3RJMAZWDL1522275962173.jpg?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/YVG3RJMAZWDL1522275962173.jpg?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/YVG3RJMAZWDL1522275962173.jpg?imwidth=1200 1200w\"/>\n</figure>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "New Hero: Deckard",
+   "key": "new_hero",
+   "html": "<p>An avid scholar, Deckard Cain has dedicated his life to the pursuit of knowledge. He has been an advisor, storyteller, and friend to Sanctuary’s greatest heroes, guiding them through peril time and again. When Deckard speaks, it’s wise to stay awhile and listen.</p>\n<span class=\"pn-h\"><strong>Trait </strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Fortitude of the Faithful</strong></span>\n<ul>\n<li>When at least 1 other allied Hero is nearby, Deckard gains 10 Armor and his Basic Abilities recharge 50% faster.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Healing Potion (Q)</strong></span>\n<ul>\n<li>Toss a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 230.</li>\n<li>Limit 5 active Potions.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Horadric Cube (W)</strong></span>\n<ul>\n<li>Throw the Horadric Cube, dealing 80 damage to all enemies in the area and Slowing them by 40% for 1.75 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Scroll of Sealing (E)</strong></span>\n<ul>\n<li>Unfurl an enchanted scroll, forming a triangle that deals 150 damage to enemies inside and Roots them for 1.5 seconds.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Stay Awhile and Listen (R)</strong></span>\n<ul>\n<li>After 1 second, Channel for 3 seconds, putting enemy Heroes in front of Deckard to Sleep while Channeling, and for 2 seconds after.</li>\n<li>Enemies can only be put to Sleep once per cast, and Sleep’s effects end instantly if they take damage.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lorenado (R)</strong></span>\n<ul>\n<li>Vector Targeting.</li>\n<li>Create a swirling lorenado that travels in the targeted direction, continually knocking away any enemies that come into contact with it.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Deckard",
+     "heroId": "Deckard",
+     "heroIds": [
+      "Deckard"
+     ],
+     "changes": [
+      {
+       "name": "Fortitude of the Faithful",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "When at least 1 other allied Hero is nearby, Deckard gains 10 Armor and his Basic Abilities recharge 50% faster.",
+         "html": "When at least 1 other allied Hero is nearby, Deckard gains 10 Armor and his Basic Abilities recharge 50% faster.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Healing Potion",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Toss a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 230.",
+         "html": "Toss a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 230.",
+         "added": false
+        },
+        {
+         "text": "Limit 5 active Potions.",
+         "html": "Limit 5 active Potions.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Horadric Cube",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Throw the Horadric Cube, dealing 80 damage to all enemies in the area and Slowing them by 40% for 1.75 seconds.",
+         "html": "Throw the Horadric Cube, dealing 80 damage to all enemies in the area and Slowing them by 40% for 1.75 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Scroll of Sealing",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Unfurl an enchanted scroll, forming a triangle that deals 150 damage to enemies inside and Roots them for 1.5 seconds.",
+         "html": "Unfurl an enchanted scroll, forming a triangle that deals 150 damage to enemies inside and Roots them for 1.5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Stay Awhile and Listen",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 1 second, Channel for 3 seconds, putting enemy Heroes in front of Deckard to Sleep while Channeling, and for 2 seconds after.",
+         "html": "After 1 second, Channel for 3 seconds, putting enemy Heroes in front of Deckard to Sleep while Channeling, and for 2 seconds after.",
+         "added": false
+        },
+        {
+         "text": "Enemies can only be put to Sleep once per cast, and Sleep’s effects end instantly if they take damage.",
+         "html": "Enemies can only be put to Sleep once per cast, and Sleep’s effects end instantly if they take damage.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lorenado",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Vector Targeting.",
+         "html": "Vector Targeting.",
+         "added": false
+        },
+        {
+         "text": "Create a swirling lorenado that travels in the targeted direction, continually knocking away any enemies that come into contact with it.",
+         "html": "Create a swirling lorenado that travels in the targeted direction, continually knocking away any enemies that come into contact with it.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>An avid scholar, Deckard Cain has dedicated his life to the pursuit of knowledge. He has been an advisor, storyteller, and friend to Sanctuary’s greatest heroes, guiding them through peril time and again. When Deckard speaks, it’s wise to stay awhile and listen.</p>\n<span class=\"pn-h\"><strong>Trait </strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Fortitude of the Faithful</strong></span>\n<ul>\n<li>When at least 1 other allied Hero is nearby, Deckard gains 10 Armor and his Basic Abilities recharge 50% faster.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Basic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Healing Potion (Q)</strong></span>\n<ul>\n<li>Toss a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 230.</li>\n<li>Limit 5 active Potions.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Horadric Cube (W)</strong></span>\n<ul>\n<li>Throw the Horadric Cube, dealing 80 damage to all enemies in the area and Slowing them by 40% for 1.75 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Scroll of Sealing (E)</strong></span>\n<ul>\n<li>Unfurl an enchanted scroll, forming a triangle that deals 150 damage to enemies inside and Roots them for 1.5 seconds.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroic Abilities</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Stay Awhile and Listen (R)</strong></span>\n<ul>\n<li>After 1 second, Channel for 3 seconds, putting enemy Heroes in front of Deckard to Sleep while Channeling, and for 2 seconds after.</li>\n<li>Enemies can only be put to Sleep once per cast, and Sleep’s effects end instantly if they take damage.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lorenado (R)</strong></span>\n<ul>\n<li>Vector Targeting.</li>\n<li>Create a swirling lorenado that travels in the targeted direction, continually knocking away any enemies that come into contact with it.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "Art",
+   "key": "art",
+   "html": "<span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span>\n<ul>\n<li><strong>Gul’dan:</strong> Has received updated visual effects to make his Abilities easier to spot during battle.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Gul’dan",
+     "heroId": "Guldan",
+     "heroIds": [
+      "Guldan"
+     ],
+     "under": null,
+     "html": "<strong>Gul’dan:</strong> Has received updated visual effects to make his Abilities easier to spot during battle.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Gul’dan: Has received updated visual effects to make his Abilities easier to spot during battle.",
+         "html": "<strong>Gul’dan:</strong> Has received updated visual effects to make his Abilities easier to spot during battle.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "아트"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<span class=\"pn-h\"><strong>Draft Mode</strong></span>\n<ul>\n<li>Hero portraits in Draft Lobbies will now use 2D Base Hero art rather than animated 3D Hero Skin models in order to help make Hero picks easier to differentiate from one another at a glance.\n<ul>\n<li>For example: It should now be easier to tell whether a teammate has selected Falstad or Muradin during a draft.</li>\n</ul>\n</li>\n</ul>",
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Design",
+   "key": "design",
+   "html": "<span class=\"pn-h\"><strong>Quests</strong></span>\n<ul>\n<li>Skillshots, as well as other Abilities and Talents that search for targets, will now pass through Invulnerable targets without granting quest progress.</li>\n</ul>",
+   "nameKo": "디자인"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Cassia</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Surge of Light (Active)\n<ul>\n<li>Now has a 0.25 second cooldown between uses.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<h4>Fenix</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Mobile Offensive (Passive)\n<ul>\n<li>Now grants its Basic Attack damage bonus after any movement, rather than only after unmounted movement.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<h4>Genji</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Health increased from 1550 to 1620.</li>\n<li>Health Regen increased from 3.2304 to 3.3750.</li>\n<li>Basic Attack damage increased from 42 to 44.</li>\n</ul>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Cyber Agility (Trait) (D)</strong></span>\n<ul>\n<li>Cooldown increased from 10 to 12 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Swift Strike (E)</strong></span>\n<ul>\n<li>Range reduced from 14 to 12.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dragonblade (R)</strong></span>\n<ul>\n<li>Damage increased from 220 to 240.</li>\n<li>Removed functionality:\n<ul>\n<li>Killing an enemy Hero who was recently hit by Dragonblade no longer resets Swift Strike’s cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li><strong>Agile Dismount (Trait)</strong>\n<ul>\n<li>Cooldown reduction increased from 5 to 7 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li><strong>Double Jump (Trait)</strong>\n<ul>\n<li>No longer increases Cyber Agility’s cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><strong>The Dragon Becomes Me (R)</strong>\n<ul>\n<li>Additional Functionality:\n<ul>\n<li>Now also resets Swift Strike’s cooldown if an enemy Hero dies within 2 seconds after being hit by Dragonblade.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> We’re making some changes to Genji to try and make him less frustrating to play against and give opponents more options to counter him. While we think resetting Swift Strike’s cooldown after killing enemy Heroes with Dragonblade made for cool, flashy plays, it shut down too many other Heroes too often. It also caused too many games to become about how much value Genji was able to get out of Dragonblade. We like the flashiness that Dragonblade resets can provide, so we’re keeping that functionality, but we’re now adding it to his Level 20 Storm Talent version of the Heroic. We’re also increasing his Health and Basic Attack damage, reducing the range of Swift Strike, and increasing the cooldown of Cyber Agility to reduce his mobility while boosting his base stats to compensate.</blockquote>",
+   "heroes": [
+    {
+     "name": "Cassia",
+     "heroId": "Amazon",
+     "heroIds": [
+      "Amazon"
+     ],
+     "changes": [
+      {
+       "name": "Surge of Light",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Now has a 0.25 second cooldown between uses.",
+         "html": "Now has a 0.25 second cooldown between uses.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/xo/XO99KNWY86HC1490228462295.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Surge of Light (Active)\n<ul>\n<li>Now has a 0.25 second cooldown between uses.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+     "name": "Fenix",
+     "heroId": "Fenix",
+     "heroIds": [
+      "Fenix"
+     ],
+     "changes": [
+      {
+       "name": "Mobile Offensive",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Now grants its Basic Attack damage bonus after any movement, rather than only after unmounted movement.",
+         "html": "Now grants its Basic Attack damage bonus after any movement, rather than only after unmounted movement.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Mobile Offensive (Passive)\n<ul>\n<li>Now grants its Basic Attack damage bonus after any movement, rather than only after unmounted movement.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+     "name": "Genji",
+     "heroId": "Genji",
+     "heroIds": [
+      "Genji"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health increased from 1550 to 1620.",
+         "html": "Health increased from 1550 to 1620.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regen increased from 3.2304 to 3.3750.",
+         "html": "Health Regen increased from 3.2304 to 3.3750.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack damage increased from 42 to 44.",
+         "html": "Basic Attack damage increased from 42 to 44.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Cyber Agility (Trait)",
+       "key": "D",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown increased from 10 to 12 seconds.",
+         "html": "Cooldown increased from 10 to 12 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Swift Strike",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Range reduced from 14 to 12.",
+         "html": "Range reduced from 14 to 12.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dragonblade",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage increased from 220 to 240.",
+         "html": "Damage increased from 220 to 240.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Removed functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Killing an enemy Hero who was recently hit by Dragonblade no longer resets Swift Strike’s cooldown.",
+         "html": "Killing an enemy Hero who was recently hit by Dragonblade no longer resets Swift Strike’s cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Agile Dismount",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from 5 to 7 seconds.",
+         "html": "Cooldown reduction increased from 5 to 7 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Double Jump",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "No longer increases Cyber Agility’s cooldown.",
+         "html": "No longer increases Cyber Agility’s cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "The Dragon Becomes Me",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": []
+      },
+      {
+       "name": "Additional Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Now also resets Swift Strike’s cooldown if an enemy Hero dies within 2 seconds after being hit by Dragonblade.",
+         "html": "Now also resets Swift Strike’s cooldown if an enemy Hero dies within 2 seconds after being hit by Dragonblade.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/L1U82J9IR3NY1493916348655.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Stats</strong>\n<ul>\n<li>Health increased from 1550 to 1620.</li>\n<li>Health Regen increased from 3.2304 to 3.3750.</li>\n<li>Basic Attack damage increased from 42 to 44.</li>\n</ul>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Cyber Agility (Trait) (D)</strong></span>\n<ul>\n<li>Cooldown increased from 10 to 12 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Swift Strike (E)</strong></span>\n<ul>\n<li>Range reduced from 14 to 12.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dragonblade (R)</strong></span>\n<ul>\n<li>Damage increased from 220 to 240.</li>\n<li>Removed functionality:\n<ul>\n<li>Killing an enemy Hero who was recently hit by Dragonblade no longer resets Swift Strike’s cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li><strong>Agile Dismount (Trait)</strong>\n<ul>\n<li>Cooldown reduction increased from 5 to 7 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li><strong>Double Jump (Trait)</strong>\n<ul>\n<li>No longer increases Cyber Agility’s cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><strong>The Dragon Becomes Me (R)</strong>\n<ul>\n<li>Additional Functionality:\n<ul>\n<li>Now also resets Swift Strike’s cooldown if an enemy Hero dies within 2 seconds after being hit by Dragonblade.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment:</strong> We’re making some changes to Genji to try and make him less frustrating to play against and give opponents more options to counter him. While we think resetting Swift Strike’s cooldown after killing enemy Heroes with Dragonblade made for cool, flashy plays, it shut down too many other Heroes too often. It also caused too many games to become about how much value Genji was able to get out of Dragonblade. We like the flashiness that Dragonblade resets can provide, so we’re keeping that functionality, but we’re now adding it to his Level 20 Storm Talent version of the Heroic. We’re also increasing his Health and Basic Attack damage, reducing the range of Swift Strike, and increasing the cooldown of Cyber Agility to reduce his mobility while boosting his base stats to compensate.</blockquote>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Specialist",
+   "key": "role_specialist",
+   "html": "<h4>Sylvanas</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Dagger (W)</strong></span>\n<ul>\n<li>Shadow Dagger now briefly reveals enemies upon spreading to them.</li>\n</ul>\n</li>\n</ul>\n<h4>Zagara</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Nydus Network (R)</strong></span>\n<ul>\n<li>The player can now exit Nydus Worms in a direction of their choosing by right-clicking.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Sylvanas",
+     "heroId": "Sylvanas",
+     "heroIds": [
+      "Sylvanas"
+     ],
+     "changes": [
+      {
+       "name": "Shadow Dagger",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Shadow Dagger now briefly reveals enemies upon spreading to them.",
+         "html": "Shadow Dagger now briefly reveals enemies upon spreading to them.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Dagger (W)</strong></span>\n<ul>\n<li>Shadow Dagger now briefly reveals enemies upon spreading to them.</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+     "name": "Zagara",
+     "heroId": "Zagara",
+     "heroIds": [
+      "Zagara"
+     ],
+     "changes": [
+      {
+       "name": "Nydus Network",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "The player can now exit Nydus Worms in a direction of their choosing by right-clicking.",
+         "html": "The player can now exit Nydus Worms in a direction of their choosing by right-clicking.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XJJMXTLU20DP1417483335816.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Nydus Network (R)</strong></span>\n<ul>\n<li>The player can now exit Nydus Worms in a direction of their choosing by right-clicking.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전문가"
+  },
+  {
+   "name": "Warrior",
+   "key": "role_tank",
+   "html": "<h4>Blaze</h4>\n<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Bunker Drop (R)</strong></span>\n<ul>\n<li>Players can now exit Blaze's Bunker in the direction of their choosing by right-clicking.</li>\n<li>The Bunker’s hitbox has been adjusted to more closely match its model. This should reduce situations in which players could unintentionally enter Blaze’s bunker when clicking nearby.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "changes": [
+      {
+       "name": "Bunker Drop",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Players can now exit Blaze's Bunker in the direction of their choosing by right-clicking.",
+         "html": "Players can now exit Blaze's Bunker in the direction of their choosing by right-clicking.",
+         "added": false
+        },
+        {
+         "text": "The Bunker’s hitbox has been adjusted to more closely match its model. This should reduce situations in which players could unintentionally enter Blaze’s bunker when clicking nearby.",
+         "html": "The Bunker’s hitbox has been adjusted to more closely match its model. This should reduce situations in which players could unintentionally enter Blaze’s bunker when clicking nearby.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Abilities</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Bunker Drop (R)</strong></span>\n<ul>\n<li>Players can now exit Blaze's Bunker in the direction of their choosing by right-clicking.</li>\n<li>The Bunker’s hitbox has been adjusted to more closely match its model. This should reduce situations in which players could unintentionally enter Blaze’s bunker when clicking nearby.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전사"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<span class=\"pn-h\"><strong>New Bundles</strong></span>\n<ul>\n<li>The following new bundles are available for a limited time! Be sure to check out the latest <a href=\"https://battle.net/heroes/blog/21671839\" rel=\"noopener noreferrer\" target=\"_blank\">In-Development blog</a> for more details.\n<ul>\n<li>Deckard Heroic Bundle</li>\n<li>Nephalem Bundle</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Announcers</strong></span>\n<ul>\n<li>Deckard</li>\n<li>Raven Lord</li>\n<li>Grave Keeper</li>\n</ul>\n<span class=\"pn-h\"><strong>New Skins</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Deckard</strong></span>\n<ul>\n<li>Afflicted Deckard</li>\n<li>Angelic Deckard</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Wastewalker Deckard</strong></span>\n<ul>\n<li>Diesel Wastewalker Deckard</li>\n<li>Scourged Wastewalker Deckard</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Cassia</strong></span>\n<ul>\n<li>Soaring Cassia</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Johanna</strong></span>\n<ul>\n<li>Nephalem Johanna</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Kharazim</strong></span>\n<ul>\n<li>Nephalem Kharazim</li>\n<li>Northern Kharazim</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Li-Ming</strong></span>\n<ul>\n<li>Nephalem Li-Ming</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Malthael</strong></span>\n<ul>\n<li>Sinuous Grave Warden Malthael</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Nazeebo</strong></span>\n<ul>\n<li>Nephalem Nazeebo</li>\n<li>Ceremonial Nazeebo</li>\n<li>Rain Nazeebo</li>\n<li>Sunrise Nazeebo</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Sonya</strong></span>\n<ul>\n<li>Nephalem Sonya</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>The Butcher</strong></span>\n<ul>\n<li>Petrified Butcher</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Valla</strong></span>\n<ul>\n<li>Nephalem Valla</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Mounts</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Road Chariot</strong></span>\n<ul>\n<li>Exalted Road Chariot</li>\n<li>Hoarfrost Road Chariot</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Mount Removal</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Lucky Piggy Bank</strong></span>\n<ul>\n<li>The Lucky Piggy Bank Mount, which can only be purchased using gold, will be removed from the Collection when this patch is released to the live version of Heroes next week.</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Portraits and Sprays</strong></span>\n<ul>\n<li>We've once again teamed up with Carbot Animations to add even more HeroStorm-themed portraits and sprays in their signature art style! Catch a preview in the latest <a href=\"https://battle.net/heroes/blog/21671839\" rel=\"noopener noreferrer\" target=\"_blank\">In-Development blog</a>.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Deckard",
+     "heroId": "Deckard",
+     "heroIds": [
+      "Deckard"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Deckard</strong></span>\n<ul>\n<li>Afflicted Deckard</li>\n<li>Angelic Deckard</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Afflicted Deckard",
+         "html": "Afflicted Deckard",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Angelic Deckard",
+         "html": "Angelic Deckard",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cassia",
+     "heroId": "Amazon",
+     "heroIds": [
+      "Amazon"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Cassia</strong></span>\n<ul>\n<li>Soaring Cassia</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Soaring Cassia",
+         "html": "Soaring Cassia",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Johanna",
+     "heroId": "Crusader",
+     "heroIds": [
+      "Crusader"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Johanna</strong></span>\n<ul>\n<li>Nephalem Johanna</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Johanna",
+         "html": "Nephalem Johanna",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kharazim",
+     "heroId": "Monk",
+     "heroIds": [
+      "Monk"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Kharazim</strong></span>\n<ul>\n<li>Nephalem Kharazim</li>\n<li>Northern Kharazim</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Kharazim",
+         "html": "Nephalem Kharazim",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Northern Kharazim",
+         "html": "Northern Kharazim",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Li-Ming",
+     "heroId": "Wizard",
+     "heroIds": [
+      "Wizard"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Li-Ming</strong></span>\n<ul>\n<li>Nephalem Li-Ming</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Li-Ming",
+         "html": "Nephalem Li-Ming",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Malthael",
+     "heroId": "Malthael",
+     "heroIds": [
+      "Malthael"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Malthael</strong></span>\n<ul>\n<li>Sinuous Grave Warden Malthael</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sinuous Grave Warden Malthael",
+         "html": "Sinuous Grave Warden Malthael",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nazeebo",
+     "heroId": "WitchDoctor",
+     "heroIds": [
+      "WitchDoctor"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Nazeebo</strong></span>\n<ul>\n<li>Nephalem Nazeebo</li>\n<li>Ceremonial Nazeebo</li>\n<li>Rain Nazeebo</li>\n<li>Sunrise Nazeebo</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Nazeebo",
+         "html": "Nephalem Nazeebo",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Ceremonial Nazeebo",
+         "html": "Ceremonial Nazeebo",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Rain Nazeebo",
+         "html": "Rain Nazeebo",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sunrise Nazeebo",
+         "html": "Sunrise Nazeebo",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sonya",
+     "heroId": "Barbarian",
+     "heroIds": [
+      "Barbarian"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Sonya</strong></span>\n<ul>\n<li>Nephalem Sonya</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Sonya",
+         "html": "Nephalem Sonya",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Butcher",
+     "heroId": "Butcher",
+     "heroIds": [
+      "Butcher"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>The Butcher</strong></span>\n<ul>\n<li>Petrified Butcher</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Petrified Butcher",
+         "html": "Petrified Butcher",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valla",
+     "heroId": "DemonHunter",
+     "heroIds": [
+      "DemonHunter"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Valla</strong></span>\n<ul>\n<li>Nephalem Valla</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nephalem Valla",
+         "html": "Nephalem Valla",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<span class=\"pn-h\"><strong>General</strong></span>\n<ul>\n<li>Fixed a number of typo and tooltip errors across several aspects of the game.</li>\n</ul>\n<span class=\"pn-h\"><strong>A.I.</strong></span>\n<ul>\n<li><strong>Hanzo:</strong> Fixed an issue that could cause A.I. Hanzo to repeatedly Channel and cancel Storm Bow.</li>\n</ul>\n<span class=\"pn-h\"><strong>Art</strong></span>\n<ul>\n<li><strong>Blaze:</strong> Icon art has been swapped for the Adhesive Petroleum and Oil Dispersal Talents.</li>\n<li><strong>Lunar Sylvanas:</strong> Fixed an issue causing Lunar Sylvanas to play an incorrect animation on the Most Played screen.</li>\n</ul>\n<span class=\"pn-h\"><strong>Battlegrounds</strong></span>\n<ul>\n<li><strong>Checkpoint: Hanamura (Brawl):</strong> The Brawl Info tooltip now correctly states that Health Packs restore 35% Health and Mana.</li>\n<li><strong>Tomb of the Spider Queen:</strong> The left-side team’s bottom Fort can no longer attack enemy Heroes who are just beyond the Gate.</li>\n<li><strong>Try Mode:</strong> Tychus’ Dash Talent now correctly grants its Movement Speed reward after using the Complete Quests button.</li>\n<li><strong>Try Mode:</strong> Uther’s Silver Touch Talent now correctly grants its second Mana cost reduction reward to Holy Light after using the Complete Quests button.</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span>\n<ul>\n<li><strong>Abathur: </strong>The number of Minions Absorbed stacks no longer appear inconsistent in the Buff bar after Abathur dies while a Monstrosity is active.</li>\n<li><strong>Abathur:</strong> Fixed an issue causing Spike Burst’s visual effects to appear much larger than intended when cast while targeting a Mercenary with Symbiote.</li>\n<li><strong>Alarak:</strong> Free Lightning Surge casts granted by the Lightning Barrage Talent now correctly display its cast range indicator.</li>\n<li><strong>Ana:</strong> Nano Boost’s duration bar now appears next to, rather than replaces, any existing Ability duration bars for the targeted Ally, like Sonya’s Whirlwind.</li>\n<li><strong>Brightwing:</strong> Can now correctly cast Blink Heal on Turrets and Biotic Emitters that were placed by Brightwing herself.</li>\n<li><strong>Cho:</strong> Entering a Stasis effect, like Zeratul’s Void Prison, while Surging Fist is charging no longer places Surging Fist on full cooldown.</li>\n<li><strong>Fog of War:</strong> Hitting an enemy with certain targeted, ranged Abilities, like Sylvanas’ Shadow Dagger, just before the target enters Fog of War or a Line of Sight Blocker now correctly reveal that enemy.</li>\n<li><strong>Fog of War:</strong> Fixed an issue in which attempting to cast a targeted Ability through the Fog of War on a snapshot of a unit that no longer exists could cause the Hero to path into the terrain and become stuck.</li>\n<li><strong>Greymane:</strong> Partial progress earned toward the Wizened Duelist Talent’s next attack damage bonus will no longer persist after dying.</li>\n<li><strong>Hanzo:</strong> Natural Agility now activates correctly after being hit by Phase Prism near a tower.</li>\n<li><strong>Illidan:</strong> Can now correctly cast Dive on Ragnaros in Molten Core form.</li>\n<li><strong>Kel’Thuzad:</strong> Phylactery can no longer be activated before its animation completes.</li>\n<li><strong>Li-Ming:</strong> Spell Armor granted by the Force Armor Talent is now correctly consumed when hit by Ability damage from non-Heroic sources.</li>\n<li><strong>Rexxar:</strong> The tooltip for Misha, Focus! no longer lists a cooldown.</li>\n<li><strong>Rexxar:</strong> Switching seats in a Triglav Protector no longer causes Rexxar to become unresponsive.</li>\n<li><strong>The Lost Vikings:</strong> Stealth granted by the Spy Games Talent is now correctly applied for 3 seconds after Erik moves.</li>\n<li><strong>Thrall:</strong> Killing Minions who were hit by Chain Lightning now correctly causes Echo of the Elements quest progress visual effects to appear near Thrall, rather than allies.</li>\n<li><strong>Uther:</strong> Fixed an issue in which Uther could briefly use activated Talents after death, but prior to entering Eternal Vanguard form.</li>\n<li><strong>Uther:</strong> The Silver Touch Talent’s quest rewards no longer incorrectly benefit Flash of Light.</li>\n<li><strong>Zagara:</strong> The Infest Talent now correctly boosts nearby Ranged Minion damage by 100%.</li>\n<li><strong>Zeratul:</strong> After death, Zeratul’s body will no longer teleport to the location of his last Vorpal Blade target.</li>\n</ul>\n<span class=\"pn-h\"><strong>Sound</strong></span>\n<ul>\n<li><strong>Gul’dan:</strong> The voiceover line that plays while idling on Gul’dan’s Hero page in the Collection no longer ends early.</li>\n</ul>\n<span class=\"pn-h\"><strong>User Interface</strong></span>\n<ul>\n<li><strong>Pings: </strong>Fixed an issue in which muting a player would not prevent icons related to that player’s pings from appearing.</li>\n<li><strong>Hotkeys: </strong>Fixed an issue that could occasionally cause Heroes to ignore Force Move commands.</li>\n</ul>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Hanzo",
+     "heroId": "Hanzo",
+     "heroIds": [
+      "Hanzo"
+     ],
+     "under": null,
+     "html": "<strong>Hanzo:</strong> Fixed an issue that could cause A.I. Hanzo to repeatedly Channel and cancel Storm Bow.<strong>Hanzo:</strong> Natural Agility now activates correctly after being hit by Phase Prism near a tower.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hanzo: Fixed an issue that could cause A.I. Hanzo to repeatedly Channel and cancel Storm Bow.",
+         "html": "<strong>Hanzo:</strong> Fixed an issue that could cause A.I. Hanzo to repeatedly Channel and cancel Storm Bow.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hanzo: Natural Agility now activates correctly after being hit by Phase Prism near a tower.",
+         "html": "<strong>Hanzo:</strong> Natural Agility now activates correctly after being hit by Phase Prism near a tower.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "under": null,
+     "html": "<strong>Blaze:</strong> Icon art has been swapped for the Adhesive Petroleum and Oil Dispersal Talents.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Blaze: Icon art has been swapped for the Adhesive Petroleum and Oil Dispersal Talents.",
+         "html": "<strong>Blaze:</strong> Icon art has been swapped for the Adhesive Petroleum and Oil Dispersal Talents.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Abathur",
+     "heroId": "Abathur",
+     "heroIds": [
+      "Abathur"
+     ],
+     "under": null,
+     "html": "<strong>Abathur: </strong>The number of Minions Absorbed stacks no longer appear inconsistent in the Buff bar after Abathur dies while a Monstrosity is active.<strong>Abathur:</strong> Fixed an issue causing Spike Burst’s visual effects to appear much larger than intended when cast while targeting a Mercenary with Symbiote.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abathur: The number of Minions Absorbed stacks no longer appear inconsistent in the Buff bar after Abathur dies while a Monstrosity is active.",
+         "html": "<strong>Abathur: </strong>The number of Minions Absorbed stacks no longer appear inconsistent in the Buff bar after Abathur dies while a Monstrosity is active.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abathur: Fixed an issue causing Spike Burst’s visual effects to appear much larger than intended when cast while targeting a Mercenary with Symbiote.",
+         "html": "<strong>Abathur:</strong> Fixed an issue causing Spike Burst’s visual effects to appear much larger than intended when cast while targeting a Mercenary with Symbiote.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Alarak",
+     "heroId": "Alarak",
+     "heroIds": [
+      "Alarak"
+     ],
+     "under": null,
+     "html": "<strong>Alarak:</strong> Free Lightning Surge casts granted by the Lightning Barrage Talent now correctly display its cast range indicator.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Alarak: Free Lightning Surge casts granted by the Lightning Barrage Talent now correctly display its cast range indicator.",
+         "html": "<strong>Alarak:</strong> Free Lightning Surge casts granted by the Lightning Barrage Talent now correctly display its cast range indicator.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ana",
+     "heroId": "Ana",
+     "heroIds": [
+      "Ana"
+     ],
+     "under": null,
+     "html": "<strong>Ana:</strong> Nano Boost’s duration bar now appears next to, rather than replaces, any existing Ability duration bars for the targeted Ally, like Sonya’s Whirlwind.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Ana: Nano Boost’s duration bar now appears next to, rather than replaces, any existing Ability duration bars for the targeted Ally, like Sonya’s Whirlwind.",
+         "html": "<strong>Ana:</strong> Nano Boost’s duration bar now appears next to, rather than replaces, any existing Ability duration bars for the targeted Ally, like Sonya’s Whirlwind.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Brightwing",
+     "heroId": "FaerieDragon",
+     "heroIds": [
+      "FaerieDragon"
+     ],
+     "under": null,
+     "html": "<strong>Brightwing:</strong> Can now correctly cast Blink Heal on Turrets and Biotic Emitters that were placed by Brightwing herself.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Brightwing: Can now correctly cast Blink Heal on Turrets and Biotic Emitters that were placed by Brightwing herself.",
+         "html": "<strong>Brightwing:</strong> Can now correctly cast Blink Heal on Turrets and Biotic Emitters that were placed by Brightwing herself.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cho",
+     "heroId": "Cho",
+     "heroIds": [
+      "Cho"
+     ],
+     "under": null,
+     "html": "<strong>Cho:</strong> Entering a Stasis effect, like Zeratul’s Void Prison, while Surging Fist is charging no longer places Surging Fist on full cooldown.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cho: Entering a Stasis effect, like Zeratul’s Void Prison, while Surging Fist is charging no longer places Surging Fist on full cooldown.",
+         "html": "<strong>Cho:</strong> Entering a Stasis effect, like Zeratul’s Void Prison, while Surging Fist is charging no longer places Surging Fist on full cooldown.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Greymane",
+     "heroId": "Greymane",
+     "heroIds": [
+      "Greymane"
+     ],
+     "under": null,
+     "html": "<strong>Greymane:</strong> Partial progress earned toward the Wizened Duelist Talent’s next attack damage bonus will no longer persist after dying.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Greymane: Partial progress earned toward the Wizened Duelist Talent’s next attack damage bonus will no longer persist after dying.",
+         "html": "<strong>Greymane:</strong> Partial progress earned toward the Wizened Duelist Talent’s next attack damage bonus will no longer persist after dying.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Illidan",
+     "heroId": "Illidan",
+     "heroIds": [
+      "Illidan"
+     ],
+     "under": null,
+     "html": "<strong>Illidan:</strong> Can now correctly cast Dive on Ragnaros in Molten Core form.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Illidan: Can now correctly cast Dive on Ragnaros in Molten Core form.",
+         "html": "<strong>Illidan:</strong> Can now correctly cast Dive on Ragnaros in Molten Core form.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kel’Thuzad",
+     "heroId": "KelThuzad",
+     "heroIds": [
+      "KelThuzad"
+     ],
+     "under": null,
+     "html": "<strong>Kel’Thuzad:</strong> Phylactery can no longer be activated before its animation completes.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Kel’Thuzad: Phylactery can no longer be activated before its animation completes.",
+         "html": "<strong>Kel’Thuzad:</strong> Phylactery can no longer be activated before its animation completes.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Li-Ming",
+     "heroId": "Wizard",
+     "heroIds": [
+      "Wizard"
+     ],
+     "under": null,
+     "html": "<strong>Li-Ming:</strong> Spell Armor granted by the Force Armor Talent is now correctly consumed when hit by Ability damage from non-Heroic sources.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Li-Ming: Spell Armor granted by the Force Armor Talent is now correctly consumed when hit by Ability damage from non-Heroic sources.",
+         "html": "<strong>Li-Ming:</strong> Spell Armor granted by the Force Armor Talent is now correctly consumed when hit by Ability damage from non-Heroic sources.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rexxar",
+     "heroId": "Rexxar",
+     "heroIds": [
+      "Rexxar"
+     ],
+     "under": null,
+     "html": "<strong>Rexxar:</strong> The tooltip for Misha, Focus! no longer lists a cooldown.<strong>Rexxar:</strong> Switching seats in a Triglav Protector no longer causes Rexxar to become unresponsive.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Rexxar: The tooltip for Misha, Focus! no longer lists a cooldown.",
+         "html": "<strong>Rexxar:</strong> The tooltip for Misha, Focus! no longer lists a cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Rexxar: Switching seats in a Triglav Protector no longer causes Rexxar to become unresponsive.",
+         "html": "<strong>Rexxar:</strong> Switching seats in a Triglav Protector no longer causes Rexxar to become unresponsive.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Lost Vikings",
+     "heroId": "LostVikings",
+     "heroIds": [
+      "LostVikings"
+     ],
+     "under": null,
+     "html": "<strong>The Lost Vikings:</strong> Stealth granted by the Spy Games Talent is now correctly applied for 3 seconds after Erik moves.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "The Lost Vikings: Stealth granted by the Spy Games Talent is now correctly applied for 3 seconds after Erik moves.",
+         "html": "<strong>The Lost Vikings:</strong> Stealth granted by the Spy Games Talent is now correctly applied for 3 seconds after Erik moves.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thrall",
+     "heroId": "Thrall",
+     "heroIds": [
+      "Thrall"
+     ],
+     "under": null,
+     "html": "<strong>Thrall:</strong> Killing Minions who were hit by Chain Lightning now correctly causes Echo of the Elements quest progress visual effects to appear near Thrall, rather than allies.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Thrall: Killing Minions who were hit by Chain Lightning now correctly causes Echo of the Elements quest progress visual effects to appear near Thrall, rather than allies.",
+         "html": "<strong>Thrall:</strong> Killing Minions who were hit by Chain Lightning now correctly causes Echo of the Elements quest progress visual effects to appear near Thrall, rather than allies.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Uther",
+     "heroId": "Uther",
+     "heroIds": [
+      "Uther"
+     ],
+     "under": null,
+     "html": "<strong>Uther:</strong> Fixed an issue in which Uther could briefly use activated Talents after death, but prior to entering Eternal Vanguard form.<strong>Uther:</strong> The Silver Touch Talent’s quest rewards no longer incorrectly benefit Flash of Light.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Uther: Fixed an issue in which Uther could briefly use activated Talents after death, but prior to entering Eternal Vanguard form.",
+         "html": "<strong>Uther:</strong> Fixed an issue in which Uther could briefly use activated Talents after death, but prior to entering Eternal Vanguard form.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Uther: The Silver Touch Talent’s quest rewards no longer incorrectly benefit Flash of Light.",
+         "html": "<strong>Uther:</strong> The Silver Touch Talent’s quest rewards no longer incorrectly benefit Flash of Light.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zagara",
+     "heroId": "Zagara",
+     "heroIds": [
+      "Zagara"
+     ],
+     "under": null,
+     "html": "<strong>Zagara:</strong> The Infest Talent now correctly boosts nearby Ranged Minion damage by 100%.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zagara: The Infest Talent now correctly boosts nearby Ranged Minion damage by 100%.",
+         "html": "<strong>Zagara:</strong> The Infest Talent now correctly boosts nearby Ranged Minion damage by 100%.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zeratul",
+     "heroId": "Zeratul",
+     "heroIds": [
+      "Zeratul"
+     ],
+     "under": null,
+     "html": "<strong>Zeratul:</strong> After death, Zeratul’s body will no longer teleport to the location of his last Vorpal Blade target.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zeratul: After death, Zeratul’s body will no longer teleport to the location of his last Vorpal Blade target.",
+         "html": "<strong>Zeratul:</strong> After death, Zeratul’s body will no longer teleport to the location of his last Vorpal Blade target.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gul’dan",
+     "heroId": "Guldan",
+     "heroIds": [
+      "Guldan"
+     ],
+     "under": null,
+     "html": "<strong>Gul’dan:</strong> The voiceover line that plays while idling on Gul’dan’s Hero page in the Collection no longer ends early.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Gul’dan: The voiceover line that plays while idling on Gul’dan’s Hero page in the Collection no longer ends early.",
+         "html": "<strong>Gul’dan:</strong> The voiceover line that plays while idling on Gul’dan’s Hero page in the Collection no longer ends early.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Abathur",
+  "Alarak",
+  "Amazon",
+  "Ana",
+  "Barbarian",
+  "Butcher",
+  "Cho",
+  "Crusader",
+  "Deckard",
+  "DemonHunter",
+  "FaerieDragon",
+  "Fenix",
+  "Firebat",
+  "Genji",
+  "Greymane",
+  "Guldan",
+  "Hanzo",
+  "Illidan",
+  "KelThuzad",
+  "LostVikings",
+  "Malthael",
+  "Monk",
+  "Rexxar",
+  "Sylvanas",
+  "Thrall",
+  "Uther",
+  "WitchDoctor",
+  "Wizard",
+  "Zagara",
+  "Zeratul"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "21671838"
+}

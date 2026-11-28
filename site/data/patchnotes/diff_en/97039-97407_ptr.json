@@ -1,0 +1,1249 @@
+{
+ "from": "2.55.16.97039",
+ "to": "2.55.17.97407",
+ "fromBuild": 97039,
+ "toBuild": 97407,
+ "fromDate": "2026-05-17",
+ "toDate": "2026-07-02",
+ "toPtr": true,
+ "fromRepo": "heroes-data2",
+ "toRepo": "heroes-data2",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AbathurLocustStrain|Trait",
+     "name": "Locust Strain",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 58(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures.",
+       "after": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts heal for 20% of the damage they deal, and regain 20% of their Maximum health when a nearby minion dies.\nLocusts lose health over 17 seconds, have 225(+4%) health and deal 58(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures.",
+       "diff": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts [[-last-]]{{+heal+}} for [[-16-]]{{+20% of the damage they deal, and regain 20% of their Maximum health when a nearby minion dies.\nLocusts lose health over 17+}} seconds, have [[-350(+4%)-]]{{+225(+4%)+}} health and deal 58(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurCombatStyleBombardStrain",
+     "name": "Bombard Strain",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Locust's Basic Attacks become a long-range siege attack and their duration is increased by 75%.",
+       "after": "Locust's Basic Attacks become a long-range siege attack and they now lose health 50% more slowly.",
+       "diff": "Locust's Basic Attacks become a long-range siege attack and [[-their-]]{{+they+}} [[-duration-]]{{+now+}} [[-is-]]{{+lose+}} [[-increased-]]{{+health+}} [[-by-]]{{+50%+}} [[-75%.-]]{{+more slowly.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurCombatStyleLocustBrood",
+     "name": "Locust Brood",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 1
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-45-]]{{+75+}} seconds"
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 1,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "AbathurCombatStyleSurvivalInstincts",
+     "name": "Survival Instincts",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "Increases Locust's Health by 100% and damage by 60%.",
+       "after": "Increases Locust's Health by 200% and damage by 60%.",
+       "diff": "Increases Locust's Health by [[-100%-]]{{+200%+}} and damage by 60%."
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 16,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "AbathurMasteryEnvenomedNestsToxicNest",
+     "name": "Envenomed Nest",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Toxic Nests deal 75% more damage over 3 seconds and reduce the Armor of enemy Heroes hit by 10 for 4 seconds.",
+       "after": "Toxic Nests deal 75% more damage over 3 seconds and reduce the Armor of enemy Heroes hit by 15 for 4 seconds.",
+       "diff": "Toxic Nests deal 75% more damage over 3 seconds and reduce the Armor of enemy Heroes hit by [[-10-]]{{+15+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "AbathurSlapathur",
+     "name": "Slapathur",
+     "level": 4,
+     "full": "Abathur's Basic Attacks now Stun non-Heroic enemies and deal 500% damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_abathur_volatilemutation.png"
+    }
+   ]
+  },
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AlexstraszaDragonqueen|Trait",
+     "name": "Dragonqueen",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 150 seconds",
+       "after": "Cooldown: 130 seconds",
+       "diff": "Cooldown: [[-150-]]{{+130+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaAncientFlameFlameBuffet",
+     "name": "Ancient Flame",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Dragonqueen is active, Alexstrasza's Basic Attacks apply Flame Buffet.",
+       "after": "While Dragonqueen is active, Alexstrasza's Basic Attacks apply Flame Buffet. This does not grant quest stacks.",
+       "diff": "While Dragonqueen is active, Alexstrasza's Basic Attacks apply Flame Buffet.{{+ This does not grant quest stacks.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaDraconicDisciplineDragonqueen",
+     "name": "Draconic Discipline",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Dragonqueen's duration by 6 seconds, and Basic Attack healing by 50%.",
+       "after": "Increase Dragonqueen Basic Attack healing by 50%. For each allied Hero healed with Dragonqueen Basic Attacks, reduce Preservation's cooldown by 1.25 seconds.",
+       "diff": "[[-Increase Dragonqueen's duration by 6 seconds, and Basic Attack healing by 50%.-]]{{+Increase Dragonqueen Basic Attack healing by 50%. For each allied Hero healed with Dragonqueen Basic Attacks, reduce Preservation's cooldown by 1.25 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaFlamesOfFuryFlameBuffet",
+     "name": "Flames of Fury",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Flame Buffet from 50 to 40.\nQuest: Hit 20 Burning Heroes with Flame Buffet.\nReward: Hitting a Burning Hero with Flame Buffet reduces Dragonqueen's cooldown by 5 seconds.",
+       "after": "Reduce the Mana cost of Flame Buffet from 50 to 50.\nQuest: Hit Burning enemy Heroes with Flame Buffet. 20 hits unlocks a Mythic Quest.\nReward: After hitting 20 Heroes, hitting a Burning enemy Hero with Flame Buffet reduces Dragonqueen's cooldown by 5 seconds.\nMythic Quest: After hitting 40 more Heroes without dying, Dragonqueen damage against Heroes refreshes its duration.",
+       "diff": "Reduce the Mana cost of Flame Buffet from 50 to [[-40.-]]{{+50.+}}\nQuest: Hit [[-20-]]{{+Burning+}} [[-Burning-]]{{+enemy+}} Heroes with Flame Buffet.{{+ 20 hits unlocks a Mythic Quest.+}}\nReward: [[-Hitting-]]{{+After hitting 20 Heroes, hitting+}} a Burning{{+ enemy+}} Hero with Flame Buffet reduces Dragonqueen's cooldown by 5 seconds.{{+\nMythic Quest: After hitting 40 more Heroes without dying, Dragonqueen damage against Heroes refreshes its duration.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaLifeblossomGiftOfLife",
+     "name": "Lifeblossom",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Alexstrasza is above 75% Health, Gift of Life creates a Lifeblossom at the target's location. Alexstrasza can collect the Lifeblossom to make her next Gift of Life cost no Health.\nPassive: Reduces the cost of Gift of Life to 10% of Alexstrasza's current Health.",
+       "after": "While above 75% Health, casting Gift of Life creates a Lifeblossom at the target's location, Breath of Life instead removes Slows and Roots from the target.\nAfter collecting a Lifeblossom, the next Gift of Life costs no Health.\nPassive: Reduces the cost of Gift of Life to 10% of Alexstrasza's current Health.",
+       "diff": "While[[- Alexstrasza is-]] above 75% Health,{{+ casting+}} Gift of Life creates a Lifeblossom at the target's [[-location.-]]{{+location,+}} [[-Alexstrasza-]]{{+Breath+}} [[-can-]]{{+of+}} [[-collect-]]{{+Life instead removes Slows and Roots from+}} the [[-Lifeblossom-]]{{+target.\nAfter+}} [[-to-]]{{+collecting+}} [[-make-]]{{+a+}} [[-her-]]{{+Lifeblossom, the+}} next Gift of Life [[-cost-]]{{+costs+}} no Health.\nPassive: Reduces the cost of Gift of Life to 10% of Alexstrasza's current Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaLiveAndLetLiveGiftOfLife",
+     "name": "Live and Let Live",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Alexstrasza is above 75% Health, Gift of Life's cooldown recharges 125% faster.",
+       "after": "While above 75% Health, Gift of Life's cooldown recharges 125% faster.\nDragonqueen: While above 75% Health, Breath of Life's cooldown recharges 25% faster.",
+       "diff": "While[[- Alexstrasza is-]] above 75% Health, Gift of Life's cooldown recharges 125% faster.{{+\nDragonqueen: While above 75% Health, Breath of Life's cooldown recharges 25% faster.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaOnRubyWingsCleansingFlame",
+     "name": "On Ruby Wings",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing or damaging Heroes 8 or more times with Cleansing Flame activates Dragonqueen for 15 seconds upon landing.",
+       "after": "Healing or damaging 3 or more Heroes with a single Cleansing Flame fireball causes that fireball to not be consumed.",
+       "diff": "Healing or damaging [[-Heroes 8-]]{{+3+}} or more [[-times-]]{{+Heroes+}} with{{+ a single+}} Cleansing Flame [[-activates-]]{{+fireball+}} [[-Dragonqueen-]]{{+causes+}} [[-for-]]{{+that+}} [[-15-]]{{+fireball+}} [[-seconds-]]{{+to+}} [[-upon-]]{{+not+}} [[-landing.-]]{{+be consumed.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AlexstraszaBreathOfLife|Q",
+     "name": "Breath of Life",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an allied Hero for 20% of Alexstrasza's current Health.",
+       "after": "Heal an allied Hero for 15% of Alexstrasza's current Health.\nBreath of Life is also empowered by Gift of Life Talents.",
+       "diff": "Heal an allied Hero for [[-20%-]]{{+15%+}} of Alexstrasza's current Health.{{+\nBreath of Life is also empowered by Gift of Life Talents.+}}"
+      }
+     ],
+     "unit": "용 형태(용의 여왕)"
+    },
+    {
+     "type": "ability",
+     "id": "AlexstraszaPreservation|W",
+     "name": "Preservation",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Plant a seed of healing that blooms after 3 seconds, healing nearby allied Heroes for 30% of their maximum Health.",
+       "after": "Plant a seed of healing that blooms after 3 seconds, healing nearby allied Heroes for 25% of their maximum Health.\nPreservation is also empowered by Abundance Talents.",
+       "diff": "Plant a seed of healing that blooms after 3 seconds, healing nearby allied Heroes for [[-30%-]]{{+25%+}} of their maximum Health.{{+\nPreservation is also empowered by Abundance Talents.+}}"
+      }
+     ],
+     "unit": "용 형태(용의 여왕)"
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnubarakMasteryLeechingScarabs",
+     "name": "Leeching Scarabs",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Beetles gain 30% bonus attack damage and they heal Anub'arak for 50% of their damage with each attack if he is nearby.",
+       "after": "Beetles attacks deal 30% more damage and heal Anub'arak 50% of damage dealt if he is nearby.",
+       "diff": "Beetles [[-gain-]]{{+attacks deal+}} 30% [[-bonus attack-]]{{+more+}} damage and [[-they -]]heal Anub'arak[[- for-]] 50% of [[-their -]]damage [[-with each attack-]]{{+dealt+}} if he is nearby."
+      }
+     ]
+    }
+   ]
+  },
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArthasPathofFrost",
+     "name": "Path of Frost",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly mount with 648% additional Movement Speed. Taking damage does not dismount Arthas from this Mount. Lasts up to 5 seconds.\nWhen Arthas dismounts, Slow all nearby enemies by 30% for 2 seconds and deal 66(+4%) damage.",
+       "after": "Activate to instantly mount with 140% minimum Movement Speed. Taking damage does not dismount Arthas from this Mount. Lasts up to 5 seconds.\nWhen Arthas dismounts, Slow all nearby enemies by 30% for 2 seconds and deal 66(+4%) damage.",
+       "diff": "Activate to instantly mount with [[-648%-]]{{+140%+}} [[-additional-]]{{+minimum+}} Movement Speed. Taking damage does not dismount Arthas from this Mount. Lasts up to 5 seconds.\nWhen Arthas dismounts, Slow all nearby enemies by 30% for 2 seconds and deal 66(+4%) damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Cho": {
+   "name": "Cho",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChoCallousedHide",
+     "name": "Calloused Hide",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While under 60% maximum Health, Cho gains 15% increased Movement Speed and healing received.",
+       "after": "While under 40% maximum Health, Cho gains 15% increased Movement Speed and healing received.",
+       "diff": "While under [[-60%-]]{{+40%+}} maximum Health, Cho gains 15% increased Movement Speed and healing received."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoFirestarter",
+     "name": "Firestarter",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against ignited Heroes decreases the cooldown of Consuming Blaze by 1 second.\nPassive: Reduce the cooldown of Consuming Blaze by 3 seconds.",
+       "after": "Basic Attacks against ignited Heroes decreases the cooldown of Consuming Blaze by 1.5 second.\nPassive: Reduce the cooldown of Consuming Blaze by 3 seconds.",
+       "diff": "Basic Attacks against ignited Heroes decreases the cooldown of Consuming Blaze by [[-1-]]{{+1.5+}} second.\nPassive: Reduce the cooldown of Consuming Blaze by 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathDeepBreathing",
+     "name": "Deep Breathing",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 1%, up to 20%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40.",
+       "after": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 0.5%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40.",
+       "diff": "Quest: Every time Dragon's Breath hits a Hero increase its damage by [[-1%, up to 20%.-]]{{+0.5%.+}}\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastOnceAgainTheFirstTime",
+     "name": "Once Again the First Time",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 40 Heroes with Sand Blast from Chromie or her Echoes.\nReward: Increase the maximum number of active Echoes to 2, and increase Echo damage to 45%.",
+       "after": "Quest: Hit 20 Heroes with Sand Blast from Chromie or her Echoes without dying.\nReward: Increase the maximum number of active Echoes to 2, and increase Echo damage to 45%.",
+       "diff": "Quest: Hit [[-40-]]{{+20+}} Heroes with Sand Blast from Chromie or her [[-Echoes.-]]{{+Echoes without dying.+}}\nReward: Increase the maximum number of active Echoes to 2, and increase Echo damage to 45%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimeTrapChronicConditions",
+     "name": "Chronic Conditions",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After its Time Stop ends, enemies affected by Time Trap are Slowed by 30% for 3 seconds and allies gain 30% Movement Speed for 3 seconds.",
+       "after": "Time Trap will activate on enemy Heroes automatically.20% for 3 seconds and allies gain 20% Movement Speed for 3 seconds.",
+       "diff": "[[-After its Time Stop ends, enemies affected by -]]Time Trap [[-are-]]{{+will+}} [[-Slowed-]]{{+activate+}} [[-by-]]{{+on+}} [[-30%-]]{{+enemy Heroes automatically.20%+}} for 3 seconds and allies gain [[-30%-]]{{+20%+}} Movement Speed for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderBlessedShield|Heroic",
+     "name": "Blessed Shield",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 65 seconds",
+       "diff": "Cooldown: [[-60-]]{{+65+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "CrusaderShieldGlare|E",
+     "name": "Shield Glare",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 13 seconds",
+       "diff": "Cooldown: [[-12-]]{{+13+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderHeroicAbilityBlessedShield",
+     "name": "Blessed Shield",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 65 seconds",
+       "diff": "Cooldown: [[-60-]]{{+65+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DiabloFireStomp|W",
+     "name": "Fire Stomp",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Unleashes fire waves toward the targeted area that deal 12(+4%) damage each. Once they reach maximum range they return, dealing an additional 36(+4%) damage. Diablo heals for 130% of the damage dealt to Heroes.",
+       "after": "Unleashes fire waves toward the targeted area that deal 11(+4%) damage each. Once they reach maximum range they return, dealing an additional 34(+4%) damage. Diablo heals for 130% of the damage dealt to Heroes.",
+       "diff": "Unleashes fire waves toward the targeted area that deal [[-12(+4%)-]]{{+11(+4%)+}} damage each. Once they reach maximum range they return, dealing an additional [[-36(+4%)-]]{{+34(+4%)+}} damage. Diablo heals for 130% of the damage dealt to Heroes."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DiabloOverpower|E",
+     "name": "Overpower",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grabs the target and slams it behind Diablo, dealing 73(+4%) damage and Stunning for 0.25 seconds.",
+       "after": "Grabs the target and slams it behind Diablo, dealing 80(+4%) damage and Stunning for 0.25 seconds.",
+       "diff": "Grabs the target and slams it behind Diablo, dealing [[-73(+4%)-]]{{+80(+4%)+}} damage and Stunning for 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DiabloShadowCharge|Q",
+     "name": "Shadow Charge",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Charge an enemy, knocking them back, dealing 40(+4%) damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional 130(+4%) damage.",
+       "after": "Charge an enemy, knocking them back, dealing 45(+4%) damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional 140(+4%) damage.",
+       "diff": "Charge an enemy, knocking them back, dealing [[-40(+4%)-]]{{+45(+4%)+}} damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional [[-130(+4%)-]]{{+140(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloDiabolicalMomentum",
+     "name": "Diabolical Momentum",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of Shadow Charge and Overpower by 1.5 seconds.",
+       "after": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of Shadow Charge and Overpower by 2 seconds.",
+       "diff": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of Shadow Charge and Overpower by [[-1.5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloMasteryDyingBreathApocalypse",
+     "name": "Dying Breath",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Apocalypse's cooldown is reduced by 25 seconds for every enemy Hero hit (to a minimum of 5 seconds) and is cast for free when Diablo dies.",
+       "after": "Apocalypse's cooldown is reduced by 30 seconds for every enemy Hero hit (to a minimum of 5 seconds) and is cast for free when Diablo dies.",
+       "diff": "Apocalypse's cooldown is reduced by [[-25-]]{{+30+}} seconds for every enemy Hero hit (to a minimum of 5 seconds) and is cast for free when Diablo dies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloTalentLordOfTerror",
+     "name": "Lord of Terror",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to steal 10% of the maximum Health of nearby enemy Heroes and gain 5 Souls per Hero hit.",
+       "after": "Activate to steal 12% of the maximum Health of nearby enemy Heroes and gain 5 Souls per Hero hit.",
+       "diff": "Activate to steal [[-10%-]]{{+12%+}} of the maximum Health of nearby enemy Heroes and gain 5 Souls per Hero hit."
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FirebatBunkerDrop|Heroic",
+     "name": "Bunker Drop",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 85 seconds",
+       "diff": "Cooldown: [[-80-]]{{+85+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatAdrenalineStimpack",
+     "name": "Adrenaline Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: While over 80% Health, gain 20% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "after": "Passive: While over 80% Health, gain 20% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 85% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "diff": "Passive: While over 80% Health, gain 20% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain [[-100%-]]{{+85%+}} Attack Speed and 25% Movement Speed for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatHeroicAbilityBunkerDrop",
+     "name": "Bunker Drop",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 85 seconds",
+       "diff": "Cooldown: [[-80-]]{{+85+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallBombsAway",
+     "name": "Bomb's Away",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Damaging a Hero with Runic Blast increases its damage by 5, up to 200.\nReward: After damaging 20 Heroes, the range and speed of Cho's Rune Bomb is increased by 20%.",
+       "after": "Quest: Damaging a Hero with Runic Blast increases its damage by 4.\nReward: After damaging 20 Heroes, the range and speed of Cho's Rune Bomb is increased by 20%.",
+       "diff": "Quest: Damaging a Hero with Runic Blast increases its damage by [[-5, up to 200.-]]{{+4.+}}\nReward: After damaging 20 Heroes, the range and speed of Cho's Rune Bomb is increased by 20%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GallLeadenOrb",
+     "name": "Leaden Orb",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dread Orb Stuns enemy Heroes for 0.75 seconds.",
+       "after": "Dread Orb Stuns enemy Heroes for 0.6 seconds.",
+       "diff": "Dread Orb Stuns enemy Heroes for [[-0.75-]]{{+0.6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GallRisingDread",
+     "name": "Rising Dread",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each bounce of Dread Orb increases its radius by 25% and damage by 15%. Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce.",
+       "after": "Each bounce of Dread Orb increases its radius by 20% and damage by 15%. Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce.",
+       "diff": "Each bounce of Dread Orb increases its radius by [[-25%-]]{{+20%+}} and damage by 15%. Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce."
+      }
+     ]
+    }
+   ]
+  },
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityPathfinder",
+     "name": "Pathfinder",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 4 seconds.\nPassive: Genji's Heroic Ability heals him for 10% of the damage dealt to enemy Heroes, increasing up to 30% the lower Genji's Health is.",
+       "after": "Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 6 seconds.\nPassive: Genji's Heroic Ability heals him for 10% of the damage dealt to enemy Heroes, increasing up to 30% the lower Genji's Health is.",
+       "diff": "Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for [[-4-]]{{+6+}} seconds.\nPassive: Genji's Heroic Ability heals him for 10% of the damage dealt to enemy Heroes, increasing up to 30% the lower Genji's Health is."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiDeflectPerfectDefense",
+     "name": "Perfect Defense",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deflected damage reduces the cooldown of Deflect by 2 seconds, up to a maximum of 10 seconds.",
+       "after": "Deflected damage reduces the cooldown of Deflect by 2 seconds, up to a maximum of 12 seconds.",
+       "diff": "Deflected damage reduces the cooldown of Deflect by 2 seconds, up to a maximum of [[-10-]]{{+12+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiSwiftStrikeFinalCut",
+     "name": "Final Cut",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, Swift Strike deals an additional 125(+4%) damage to all enemies in the area.",
+       "after": "After 1 second, Swift Strike deals an additional 115(+4%) damage to all enemies in the area.",
+       "diff": "After 1 second, Swift Strike deals an additional [[-125(+4%)-]]{{+115(+4%)+}} damage to all enemies in the area."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiSwiftStrikeFlowLikeWater",
+     "name": "Flow Like Water",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit with Swift Strike reduces its cooldown by 3 seconds.",
+       "after": "Each enemy Hero hit with Swift Strike reduces its cooldown by 4 seconds.",
+       "diff": "Each enemy Hero hit with Swift Strike reduces its cooldown by [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiSwiftStrikeStrikeAtTheHeart",
+     "name": "Strike At The Heart",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by the end of Swift Strike take an additional 134(+4%) damage after 1 second.",
+       "after": "Enemies hit by the end of Swift Strike take an additional 142(+4%) damage after 1 second.",
+       "diff": "Enemies hit by the end of Swift Strike take an additional [[-134(+4%)-]]{{+142(+4%)+}} damage after 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiSwiftStrikeSwiftAsTheWind",
+     "name": "Swift as the Wind",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Swift Strike increases Genji's Movement Speed by 30% for 3 seconds.",
+       "after": "Hitting an enemy Hero with Swift Strike increases Genji's Movement Speed by 40% for 3 seconds.",
+       "diff": "Hitting an enemy Hero with Swift Strike increases Genji's Movement Speed by [[-30%-]]{{+40%+}} for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Illidan": {
+   "name": "Illidan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "IllidanMasteryBatteredAssaultSweepingStrike",
+     "name": "Battered Assault",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Sweeping Strike's Basic Attack damage bonus duration from 3 to 5 seconds. If Sweeping Strike hits 2 Heroes its damage bonus is increased from 35% to 125%.",
+       "after": "Increase Sweeping Strike's Basic Attack damage bonus duration from 3 to 5 seconds. If Sweeping Strike hits 2 Heroes its damage bonus is increased from 35% to 65%.",
+       "diff": "Increase Sweeping Strike's Basic Attack damage bonus duration from 3 to 5 seconds. If Sweeping Strike hits 2 Heroes its damage bonus is increased from 35% to [[-125%.-]]{{+65%.+}}",
+       "carried": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsWillOfTichondrius",
+     "name": "Will of Tichondrius",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Fel Claws to permanently increase Fel Claw's damage by 0.25.\nQuest: Hit 4 Heroes in the first 2 slashes to cause the final slash to increase damage by 1.\nReward: Upon gaining 20 bonus damage, the final Stun is increased by 0.5 seconds and the final slash steals 4% of enemy Hero Health.",
+       "after": "Quest: Hit Heroes with Fel Claws to permanently increase Fel Claw's damage by 0.25.\nQuest: Hit 4 Heroes in the first 2 slashes to cause the final slash to increase damage by 1.\nReward: Upon gaining 20 bonus damage, the final Stun is increased by 0.25 seconds and the final slash steals 4% of enemy Hero Health.",
+       "diff": "Quest: Hit Heroes with Fel Claws to permanently increase Fel Claw's damage by 0.25.\nQuest: Hit 4 Heroes in the first 2 slashes to cause the final slash to increase damage by 1.\nReward: Upon gaining 20 bonus damage, the final Stun is increased by [[-0.5-]]{{+0.25+}} seconds and the final slash steals 4% of enemy Hero Health."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NexusHunterBloodRage|W",
+     "name": "Blood Rage",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.",
+       "after": "Qhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.\nPassive: Basic Attack and Ability damage cause enemies to bleed for 32(+4%) damage over 4 seconds. Stacks 5 times.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by 0.24%. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.",
+       "diff": "[[-Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.-]]{{+Qhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.\nPassive: Basic Attack and Ability damage cause enemies to bleed for 32(+4%) damage over 4 seconds. Stacks 5 times.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by 0.24%. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFatalWounds",
+     "name": "Fatal Wounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.",
+       "after": "While at maximum stacks, Blood Rage's bleed deals 50% additional damage to enemy Heroes under 50% Health.",
+       "diff": "[[-While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.-]]{{+While at maximum stacks, Blood Rage's bleed deals 50% additional damage to enemy Heroes under 50% Health.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    }
+   ]
+  },
+  "Ragnaros": {
+   "name": "Ragnaros",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RagnarosBlastWave|E",
+     "name": "Blast Wave",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ignite Ragnaros or an ally, granting 25% Movement Speed for 1.5 seconds before exploding dealing 104(+4%) damage to nearby enemies.\nMolten Core: Explosive Rune\nCause a delayed explosion in a large area.",
+       "after": "Ignite Ragnaros or an ally, granting 25% Movement Speed for 1.5 seconds before exploding dealing 120(+4%) damage to nearby enemies.\nMolten Core: Explosive Rune\nCause a delayed explosion in a large area.",
+       "diff": "Ignite Ragnaros or an ally, granting 25% Movement Speed for 1.5 seconds before exploding dealing [[-104(+4%)-]]{{+120(+4%)+}} damage to nearby enemies.\nMolten Core: Explosive Rune\nCause a delayed explosion in a large area."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosMoltenCore|Trait",
+     "name": "Molten Core",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on an allied or destroyed Fort or Keep to replace it with Ragnaros's ultimate form, temporarily gaining new Abilities, having 3996(+4%) Health that burns away over 18 seconds.\nRagnaros returns to his normal form upon losing all Health in Molten Core.",
+       "after": "Channel on an allied or destroyed Fort or Keep to replace it with Ragnaros's ultimate form, temporarily gaining new Abilities, having 5000(+4%) Health that burns away over 23 seconds. Ragnaros's ability ranges increase over the duration of Molten Core.\nRagnaros returns to his normal form but is Stunned for 1 second upon losing all Health in Molten Core.",
+       "diff": "Channel on an allied or destroyed Fort or Keep to replace it with Ragnaros's ultimate form, temporarily gaining new Abilities, having [[-3996(+4%)-]]{{+5000(+4%)+}} Health that burns away over [[-18-]]{{+23+}} seconds.{{+ Ragnaros's ability ranges increase over the duration of Molten Core.+}}\nRagnaros returns to his normal form{{+ but is Stunned for 1 second+}} upon losing all Health in Molten Core."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 120 seconds",
+       "after": "Cooldown: 180 seconds",
+       "diff": "Cooldown: [[-120-]]{{+180+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosSulfurasSmash|Heroic",
+     "name": "Sulfuras Smash",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.",
+       "after": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.\nQuest: Hit 8 enemy Heroes in the center.\nMythic Reward: Sulfuras Smash gains an additional charge.",
+       "diff": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.{{+\nQuest: Hit 8 enemy Heroes in the center.\nMythic Reward: Sulfuras Smash gains an additional charge.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 1 second",
+       "diff": "Cooldown: [[-60-]]{{+1+}} [[-seconds-]]{{+second+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosBlastWaveEngulfingFlame",
+     "name": "Engulfing Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Blast Wave's damage by 75% and its radius by 15%.",
+       "after": "Increase Blast Wave's damage by 50% and its radius by 15%.",
+       "diff": "Increase Blast Wave's damage by [[-75%-]]{{+50%+}} and its radius by 15%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosLavaWaveLavaSurge",
+     "name": "Lava Surge",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lava Wave gains an additional charge and its cooldown is reduced by 30 seconds.",
+       "after": "Lava Wave gains an additional charge and causes allied Minions and Mercenaries to be carried with it.",
+       "diff": "Lava Wave gains an additional charge and [[-its-]]{{+causes+}} [[-cooldown-]]{{+allied+}} [[-is-]]{{+Minions+}} [[-reduced-]]{{+and+}} [[-by-]]{{+Mercenaries+}} [[-30-]]{{+to+}} [[-seconds.-]]{{+be carried with it.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosMoltenCoreHeroicDifficulty",
+     "name": "Heroic Difficulty",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Molten Core has 25% increased Health and Damage, and its cooldown is reduced by 50 seconds.",
+       "after": "Molten Core's range is increased by 100% at the start of its duration. In addition, the cooldown of Molten Core is reduced by 110 seconds when used on a destroyed Fort or Keep.",
+       "diff": "[[-Molten Core has 25% increased Health and Damage, and its cooldown is reduced by 50 seconds.-]]{{+Molten Core's range is increased by 100% at the start of its duration. In addition, the cooldown of Molten Core is reduced by 110 seconds when used on a destroyed Fort or Keep.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosSulfurasSmash",
+     "name": "Sulfuras Smash",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.",
+       "after": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.\nQuest: Hit 8 enemy Heroes in the center.\nMythic Reward: Sulfuras Smash gains an additional charge.",
+       "diff": "Hurl Sulfuras at the target area, landing after 0.75 seconds, dealing 250(+4%) damage. Enemies in the center take 594(+4%) damage instead and are Stunned for 0.5 seconds.{{+\nQuest: Hit 8 enemy Heroes in the center.\nMythic Reward: Sulfuras Smash gains an additional charge.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 1 second",
+       "diff": "Cooldown: [[-60-]]{{+1+}} [[-seconds-]]{{+second+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 3996,
+      "scale": 0.04,
+      "regenRate": -222,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 5000,
+      "scale": 0.04,
+      "regenRate": -222,
+      "regenScale": 0.04
+     },
+     "unit": "용암 거인(화산 심장부)"
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosBigRagExplosiveRune|E",
+     "name": "Explosive Rune",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a rune that deals 285(+4%) damage to non-Structure enemies after 1.5 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.",
+       "after": "Create a rune that erupts after 1.5 and sets enemies on fire, dealing 22(+4%) damage per second for 5 seconds.",
+       "diff": "[[-Create a rune that deals 285(+4%) damage to non-Structure enemies after 1.5 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.-]]{{+Create a rune that erupts after 1.5 and sets enemies on fire, dealing 22(+4%) damage per second for 5 seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 4 seconds",
+       "after": "Cooldown: 2.5 seconds",
+       "diff": "Cooldown: [[-4-]]{{+2.5+}} seconds"
+      }
+     ],
+     "unit": "용암 거인(화산 심장부)"
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosBigRagMeteorShower|W",
+     "name": "Meteor Shower",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals 151(+4%) damage and Slows enemies by 25% for 2 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.",
+       "after": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals 200(+4%) damage and Slows enemies by 35% for 2 seconds.",
+       "diff": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals [[-151(+4%)-]]{{+200(+4%)+}} damage and Slows enemies by [[-25%-]]{{+35%+}} for 2 seconds.[[-\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.-]]"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 2.5 seconds",
+       "after": "Cooldown: 6 seconds",
+       "diff": "Cooldown: [[-2.5-]]{{+6+}} seconds"
+      }
+     ],
+     "unit": "용암 거인(화산 심장부)"
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosBigRagMoltenSwing|Q",
+     "name": "Molten Swing",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Swing Sulfuras in a wide arc, dealing 161(+4%) damage and Stunning enemies for 1 second.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.",
+       "after": "Swing Sulfuras in a wide arc, dealing 250(+4%) damage and Stunning enemies for 1 second.",
+       "diff": "Swing Sulfuras in a wide arc, dealing [[-161(+4%)-]]{{+250(+4%)+}} damage and Stunning enemies for 1 second.[[-\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.-]]"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 6 seconds",
+       "after": "Cooldown: 9 seconds",
+       "diff": "Cooldown: [[-6-]]{{+9+}} seconds"
+      }
+     ],
+     "unit": "용암 거인(화산 심장부)"
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WhitemaneSearingLash|E",
+     "name": "Searing Lash",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, smite enemies in a straight line for 82(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.",
+       "after": "After 0.5 seconds, smite enemies in a straight line for 82(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.\nRepeatable Quest: Hit Heroes with Searing Lash.\nRepeatable Quest: Hit 3 Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum Health by 3 and Mana by 2. Heroes hit with the second strike of Searing Lash count as 2 hits.",
+       "diff": "[[-After 0.5 seconds, smite enemies in a straight line for 82(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.-]]{{+After 0.5 seconds, smite enemies in a straight line for 82(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.\nRepeatable Quest: Hit Heroes with Searing Lash.\nRepeatable Quest: Hit 3 Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum Health by 3 and Mana by 2. Heroes hit with the second strike of Searing Lash count as 2 hits.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneGuidingLight",
+     "name": "Guiding Light",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to cast a permanent Zeal on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.",
+       "after": "Activate to cast a permanent Zeal on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.\nIncreases the Spell Power bonus provided by Whitemane's trait by 15%.",
+       "diff": "Activate to cast a permanent Zeal on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.{{+\nIncreases the Spell Power bonus provided by Whitemane's trait by 15%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneInquisitorsPrayer",
+     "name": "Inquisitor's Prayer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Repeatable Quest: Hit Heroes with Searing Lash.\nRepeatable Quest: Hit 3 Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum Health by 3 and Mana by 2. Heroes hit with the second strike of Searing Lash count as 2 hits.",
+       "after": "Hitting a hero with Searing Lash restores 25 mana. In addition, the duration of Zeal is increased by 2 seconds.",
+       "diff": "[[-Repeatable Quest: Hit Heroes with Searing Lash.\nRepeatable Quest: Hit 3 Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum Health by 3 and Mana by 2. Heroes hit with the second strike of Searing Lash count as 2 hits.-]]{{+Hitting a hero with Searing Lash restores 25 mana. In addition, the duration of Zeal is increased by 2 seconds.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneIntercession",
+     "name": "Intercession",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-45-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealPityTheFrail",
+     "name": "Pity the Frail",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For every Hero hit with Searing Lash, lower the cooldown of Inquisition by 1.5 seconds. Allies below 30% Health receive 25% more healing from Whitemane.",
+       "after": "For every Hero hit with Searing Lash, lower the cooldown of Inquisition by 1 seconds. Allies below 30% Health receive 25% more healing from Whitemane.",
+       "diff": "For every Hero hit with Searing Lash, lower the cooldown of Inquisition by [[-1.5-]]{{+1+}} seconds. Allies below 30% Health receive 25% more healing from Whitemane."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealScarletWrath",
+     "name": "Scarlet Wrath",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds, restore 0.5% Mana to all Zeal targets, and lower the cooldown of Zeals activation by 4 seconds.",
+       "after": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds, restore 1% Mana to all Zeal targets, and lower the cooldown of Zeals activation by 4 seconds.",
+       "diff": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds, restore [[-0.5%-]]{{+1%+}} Mana to all Zeal targets, and lower the cooldown of Zeals activation by 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorVoodooRitualTrait|Trait",
+     "name": "Voodoo Ritual",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Nazeebo's Basic Attacks and Abilities poison Non-Heroic enemies, causing them to take 67(+4%) additional damage over 6 seconds. \nQuest: If a Minion dies while poisoned by Voodoo Ritual, Nazeebo permanently gains 6 Health and 1 Mana.",
+       "after": "Nazeebo's Basic Attacks and Abilities poison Non-Heroic enemies, causing them to take 66(+4%) additional damage over 6 seconds. \nQuest: If a Minion dies while poisoned by Voodoo Ritual, Nazeebo permanently gains 6 Health and 1 Mana.",
+       "diff": "Nazeebo's Basic Attacks and Abilities poison Non-Heroic enemies, causing them to take [[-67(+4%)-]]{{+66(+4%)+}} additional damage over 6 seconds. \nQuest: If a Minion dies while poisoned by Voodoo Ritual, Nazeebo permanently gains 6 Health and 1 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorVileInfection",
+     "name": "Vile Infection",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Reach 175 stacks of Voodoo Ritual.\nReward: After reaching 175 stacks of Voodoo Ritual, it can also be applied to Heroes and its damage is increased from 67(+4%) to 167(+4%) over 6 seconds.",
+       "after": "Quest: Reach 175 stacks of Voodoo Ritual.\nReward: After reaching 175 stacks of Voodoo Ritual, it can also be applied to Heroes and its damage is increased from 66(+4%) to 165(+4%) over 6 seconds.",
+       "diff": "Quest: Reach 175 stacks of Voodoo Ritual.\nReward: After reaching 175 stacks of Voodoo Ritual, it can also be applied to Heroes and its damage is increased from [[-67(+4%)-]]{{+66(+4%)+}} to [[-167(+4%)-]]{{+165(+4%)+}} over 6 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "YrelAvengingWrath|E",
+     "name": "Avenging Wrath",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to a location, dealing 225(+4%) damage to enemies in an area and Slowing them by 50% for 1 second.\nCharging up this Ability increases its range.",
+       "after": "Leap to a location, dealing 260(+4%) damage to enemies in an area and Slowing them by 60% for 1 second.\nCharging up this Ability increases its range.",
+       "diff": "Leap to a location, dealing [[-225(+4%)-]]{{+260(+4%)+}} damage to enemies in an area and Slowing them by [[-50%-]]{{+60%+}} for 1 second.\nCharging up this Ability increases its range."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "YrelDivinePurpose|Trait",
+     "name": "Divine Purpose",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly charge Yrel's next Basic Ability at no mana cost. Divine Purpose's cooldown is reset when Yrel casts a Heroic ability.\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%.",
+       "after": "Activate to instantly charge Yrel's next Basic Ability at no mana cost. Divine Purpose's cooldown is reduced by 8 seconds if Stunned or Silenced while charging her skills.\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%.",
+       "diff": "Activate to instantly charge Yrel's next Basic Ability at no mana cost. Divine Purpose's cooldown is [[-reset-]]{{+reduced+}} [[-when-]]{{+by+}} [[-Yrel-]]{{+8+}} [[-casts-]]{{+seconds+}} [[-a-]]{{+if+}} [[-Heroic-]]{{+Stunned+}} [[-ability.-]]{{+or Silenced while charging her skills.+}}\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "Cooldown: 16 seconds",
+       "diff": "Cooldown: [[-8-]]{{+16+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "YrelRighteousHammer|W",
+     "name": "Righteous Hammer",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Swing Yrel's hammer, dealing 38(+4%) damage to enemies in front of her and knocking them away.\nCharging up this Ability increases its knockback distance, and damage up to 125(+4%). Enemies hit at maximum charge are Stunned for 0.75 seconds.",
+       "after": "Swing Yrel's hammer, dealing 42(+4%) damage to enemies in front of her and knocking them away.\nCharging up this Ability increases its knockback distance, and damage up to 140(+4%). Enemies hit at maximum charge are Stunned for 1 seconds.",
+       "diff": "Swing Yrel's hammer, dealing [[-38(+4%)-]]{{+42(+4%)+}} damage to enemies in front of her and knocking them away.\nCharging up this Ability increases its knockback distance, and damage up to [[-125(+4%).-]]{{+140(+4%).+}} Enemies hit at maximum charge are Stunned for [[-0.75-]]{{+1+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "YrelVindication|Q",
+     "name": "Vindication",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Unleash holy energy around Yrel, dealing 42(+4%) damage to nearby enemies and healing her for 96(+4%).\nCharging up this Ability increases its damage up to 140(+4%), and healing up to 320(+4%).",
+       "after": "Unleash holy energy around Yrel, dealing 48(+4%) damage to nearby enemies and healing her for 111(+4%).\nCharging up this Ability increases its damage up to 160(+4%), and healing up to 370(+4%).",
+       "diff": "Unleash holy energy around Yrel, dealing [[-42(+4%)-]]{{+48(+4%)+}} damage to nearby enemies and healing her for [[-96(+4%).-]]{{+111(+4%).+}}\nCharging up this Ability increases its damage up to [[-140(+4%),-]]{{+160(+4%),+}} and healing up to [[-320(+4%).-]]{{+370(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelHandOfFreedom",
+     "name": "Hand of Freedom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant an allied Hero 30% Movement Speed for 3 seconds and remove all Slows and Roots from them.",
+       "after": "Grant an allied Hero 25% Movement Speed for 3 seconds and remove all Slows and Roots from them.",
+       "diff": "Grant an allied Hero [[-30%-]]{{+25%+}} Movement Speed for 3 seconds and remove all Slows and Roots from them."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-30-]]{{+40+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelRighteousHammerRighteousMomentum",
+     "name": "Righteous Momentum",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 5% Movement Speed. Yrel is no longer Slowed while Channeling Righteous Hammer, and instead this bonus is quadrupled.",
+       "after": "Quest: Hit enemy Heroes with a fully charged Righteous Hammer. This quest cannot be started until all previously selected quests are complete.\nReward: Upon hitting 10 Heroes, gain 5% Movement Speed. Yrel is no longer Slowed while Channeling Righteous Hammer, and instead this bonus is quadrupled.",
+       "diff": "[[-Gain 5% Movement Speed. Yrel is no longer Slowed while Channeling Righteous Hammer, and instead this bonus is quadrupled.-]]{{+Quest: Hit enemy Heroes with a fully charged Righteous Hammer. This quest cannot be started until all previously selected quests are complete.\nReward: Upon hitting 10 Heroes, gain 5% Movement Speed. Yrel is no longer Slowed while Channeling Righteous Hammer, and instead this bonus is quadrupled.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelSeraphim",
+     "name": "Seraphim",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-10-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelVindicationAldorPeacekeeper",
+     "name": "Aldor Peacekeeper",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Vindication at maximum charge deal 40% less damage for 3 seconds.",
+       "after": "Quest: Hit at least 2 Heroes with a maximum charge Light of Karabor, one of which must be an enemy. This quest cannot be started until all previously selected quests are complete.\nReward: After hitting multiple Heroes 10 times, Enemy Heroes hit by Vindication at maximum charge deal 40% less damage for 3 seconds.\nMythic Reward: If Yrel completes all 3 of her Quests, reduce the charge time of all of her Basic Abilities by 50%.",
+       "diff": "[[-Enemy Heroes hit by Vindication at maximum charge deal 40% less damage for 3 seconds.-]]{{+Quest: Hit at least 2 Heroes with a maximum charge Light of Karabor, one of which must be an enemy. This quest cannot be started until all previously selected quests are complete.\nReward: After hitting multiple Heroes 10 times, Enemy Heroes hit by Vindication at maximum charge deal 40% less damage for 3 seconds.\nMythic Reward: If Yrel completes all 3 of her Quests, reduce the charge time of all of her Basic Abilities by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelVindicationLightOfKarabor",
+     "name": "Light of Karabor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by 45%. If more than one Hero is hit, the bonus is increased to 90%.",
+       "after": "Quest: Collect Regeneration Globes.\nReward: Upon collecting 10 Globes, increase Vindication's radius by 15%.\nReward: Upon collecting 20 Globes, hitting an enemy Hero increases Vindication's healing by 45%. If more than one Hero is hit, the bonus is increased to 90%.",
+       "diff": "[[-Increase-]]{{+Quest: Collect Regeneration Globes.\nReward: Upon collecting 10 Globes, increase+}} Vindication's radius by 15%.{{+\nReward:+}} [[-Hitting-]]{{+Upon collecting 20 Globes, hitting+}} an enemy Hero increases Vindication's healing by 45%. If more than one Hero is hit, the bonus is increased to 90%."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 18,
+  "changes": 75,
+  "moved": 2,
+  "units": 6
+ },
+ "lang": "en"
+}

@@ -119,12 +119,14 @@
       if (el.tagName === 'INPUT' && el.value && HANGUL.test(el.value) && /^(button|submit)$/i.test(el.type)) { var z = tr(el.value); if (z != null) el.value = z; }
     }
   }
-  var queue = [], timer = 0;
+  var queue = [], timer = 0, T_ORIG = '', T_SET = null;
   function flush() {
     timer = 0;
     var q = queue; queue = [];
     for (var i = 0; i < q.length; i++) if (q[i].isConnected) walk(q[i]);
-    var t = document.title; var tt = tr(t); if (tt != null) document.title = tt;
+    // 탭 제목 — 화면이 새로 매긴 제목이면 그것을, 아니면 처음 제목을 다시 옮긴다(낱말표가 늦게 와도 따라잡게)
+    var t = document.title; if (t !== T_SET) T_ORIG = t;
+    var tt = tr(T_ORIG); if (tt != null && tt !== t) { T_SET = tt; document.title = tt; }
   }
   function watch() {
     new MutationObserver(function (ms) {

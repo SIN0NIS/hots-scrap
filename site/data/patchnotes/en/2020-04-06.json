@@ -1,0 +1,853 @@
+{
+ "date": "2020-04-06",
+ "kind": "ptr",
+ "title": "Heroes of the Storm PTR Patch Notes - April 6, 2020",
+ "source": "https://news.blizzard.com/en-us/article/23367312/heroes-of-the-storm-ptr-patch-notes-april-6-2020",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our next Heroes of the Storm patch has just hit the Public Test Realm and will be available for playtesting until the week of April 13, PDT. As always, if you encounter any bugs during your PTR play sessions, please stop by the <a href=\"https://us.forums.blizzard.com/en/heroes/c/ptr-bug-report\">PTR Bug Report forum</a> to let us know about your experiences.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "Nexus Anomaly - A Call For Help",
+   "key": "nexus_anomaly_a_call_for_help",
+   "html": "<p>We’ve heard feedback over the years that a lot of you would like to feel more protected by nearby friendly structures. Currently, Minions, Summons, and non-Heroic units can hold a structure’s attention for so long that defending players feel that they’re offered no additional protection when taking refuge under their Cannon Towers, Forts, Keeps and Cores. In order to address this issue, we will be making the following changes to structures:</p>\n<p><span class=\"pn-h\"><strong>Cannon Towers, Forts, Keeps and Cores</strong></span></p>\n<ul>\n<li>A beam is now created from these structures to their targets, making it easier to see what is being attacked at a glance.</li>\n<li>Allied Heroes of the structures who are being attacked by enemy Heroes will cause the structure to focus the offender until the offender is dead or leaves tower range.</li>\n<li>A bright beam indicates that the structure is defending an ally Hero and is focusing on the beam target.</li>\n<li>Structures reset targeting when the Call for Help target becomes invalid.</li>\n<li>Structures reset targeting logic when they recover from being disabled.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Cannon Towers, Forts and Keeps</strong></span></p>\n<ul>\n<li>Damage to Heroes increased by 10%.</li>\n<li>Attacks reduce Hero Armor by up to -40.</li>\n<li>Cannon Tower attacks reduce enemy Hero Armor by 5.</li>\n<li>Forts and Keeps attacks reduce enemy Hero Armor by 10.</li>\n<li>Forts and Keeps no longer slow enemy Heroes.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Core Abilities</strong></span></p>\n<ul>\n<li>We want fights around the Core to feel like exciting ends to cap off great games, and we feel like we can do more to deliver on that front. To that end, this Seasonal Nexus Anomaly will introduce themed abilities to non-ARAM Battleground Cores:\n\t<ul>\n<li><span class=\"pn-name\"><strong>Battlefield of Eternity</strong></span>\n<ul>\n<li>Every 8 seconds, the Core will spawn 2 volleys of Frozen Orbs that explode, dealing 5% maximum Health as damage and Rooting enemy Heroes hit for 1.5 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Blackheart’s Bay</strong></span>\n<ul>\n<li>Every 4 seconds, the Core will shoot a cannonball at 2 nearby enemy Heroes, dealing 5% maximum Health as damage, slowing them by 70% for 1.5 seconds, and knocking them back.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Braxis Holdout</strong></span>\n<ul>\n<li>Every 4 seconds, the Core will shoot 5 missiles at a nearby enemy Hero, dealing 5% maximum Health as damage per missile.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Cursed Hollow</strong></span>\n<ul>\n<li>Every 3 seconds, the Core will spawn a Curse under a nearby enemy Hero. If they are Cursed, they take 5% maximum Health as damage and their Armor is reduced by 75 for 4 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dragonshire</strong></span>\n<ul>\n<li>Every 6 seconds, the Core will throw 2 boulders at a nearby enemy Hero. Heroes hit are turned to stone, damaged for 5% of their maximum Health, and Stunned for 1.75 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Garden of Terror</strong></span>\n<ul>\n<li>Every 5 seconds, the Core shoots a seed under a nearby enemy Hero. When the seed explodes, Heroes inside are Polymorphed for 3 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Hanamura</strong></span>\n<ul>\n<li>Every 8 seconds, the Core fires 2 volleys of missiles around it, dealing 5% maximum Health to enemy Heroes and slowing them by 70% for 1.25 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Infernal Shrines</strong></span>\n<ul>\n<li>Every 8 seconds, the Core will spawn 2 volleys of Frozen Orbs that explode, dealing 5% maximum Health as damage and Rooting enemy Heroes hit for 1.5 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Sky Temple</strong></span>\n<ul>\n<li>Every 23 seconds, the Core will spawn 2 sets of 6 tornadoes which swirl around it, dealing 25 damage to enemy Heroes and knocking them back.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Tomb of the Spider Queen</strong></span>\n<ul>\n<li>Every 5 seconds, the Core will shoot a Death Wave, dealing 5% maximum Health as damage to enemy Heroes and slowing them by 70% for 1.25 seconds.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Volskaya</strong></span>\n<ul>\n<li>Every 6 seconds, the Core shoots 3 Rocket Fists at nearby enemy Heroes, dealing 150 damage and knocking them back.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Warhead Junction</strong></span>\n<ul>\n<li>Every 18 seconds, the Core launches a Nuke at a nearby enemy Hero, dealing 30% maximum health to enemy Heroes hit.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "items": [
+    {
+     "name": "Battlefield of Eternity",
+     "battleground": "battlefield_of_eternity",
+     "html": "<span class=\"pn-name\"><strong>Battlefield of Eternity</strong></span>\n<ul>\n<li>Every 8 seconds, the Core will spawn 2 volleys of Frozen Orbs that explode, dealing 5% maximum Health as damage and Rooting enemy Heroes hit for 1.5 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Braxis Holdout",
+     "battleground": "braxis_holdout",
+     "html": "<span class=\"pn-name\"><strong>Braxis Holdout</strong></span>\n<ul>\n<li>Every 4 seconds, the Core will shoot 5 missiles at a nearby enemy Hero, dealing 5% maximum Health as damage per missile.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Cursed Hollow",
+     "battleground": "cursed_hollow",
+     "html": "<span class=\"pn-name\"><strong>Cursed Hollow</strong></span>\n<ul>\n<li>Every 3 seconds, the Core will spawn a Curse under a nearby enemy Hero. If they are Cursed, they take 5% maximum Health as damage and their Armor is reduced by 75 for 4 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Garden of Terror",
+     "battleground": "garden_of_terror",
+     "html": "<span class=\"pn-name\"><strong>Garden of Terror</strong></span>\n<ul>\n<li>Every 5 seconds, the Core shoots a seed under a nearby enemy Hero. When the seed explodes, Heroes inside are Polymorphed for 3 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Hanamura",
+     "battleground": "hanamura_temple",
+     "html": "<span class=\"pn-name\"><strong>Hanamura</strong></span>\n<ul>\n<li>Every 8 seconds, the Core fires 2 volleys of missiles around it, dealing 5% maximum Health to enemy Heroes and slowing them by 70% for 1.25 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Infernal Shrines",
+     "battleground": "infernal_shrines",
+     "html": "<span class=\"pn-name\"><strong>Infernal Shrines</strong></span>\n<ul>\n<li>Every 8 seconds, the Core will spawn 2 volleys of Frozen Orbs that explode, dealing 5% maximum Health as damage and Rooting enemy Heroes hit for 1.5 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Sky Temple",
+     "battleground": "sky_temple",
+     "html": "<span class=\"pn-name\"><strong>Sky Temple</strong></span>\n<ul>\n<li>Every 23 seconds, the Core will spawn 2 sets of 6 tornadoes which swirl around it, dealing 25 damage to enemy Heroes and knocking them back.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Tomb of the Spider Queen",
+     "battleground": "tomb_of_the_spider_queen",
+     "html": "<span class=\"pn-name\"><strong>Tomb of the Spider Queen</strong></span>\n<ul>\n<li>Every 5 seconds, the Core will shoot a Death Wave, dealing 5% maximum Health as damage to enemy Heroes and slowing them by 70% for 1.25 seconds.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Volskaya",
+     "battleground": "volskaya_foundry",
+     "html": "<span class=\"pn-name\"><strong>Volskaya</strong></span>\n<ul>\n<li>Every 6 seconds, the Core shoots 3 Rocket Fists at nearby enemy Heroes, dealing 150 damage and knocking them back.</li>\n</ul>",
+     "under": null
+    },
+    {
+     "name": "Warhead Junction",
+     "battleground": "warhead_junction",
+     "html": "<span class=\"pn-name\"><strong>Warhead Junction</strong></span>\n<ul>\n<li>Every 18 seconds, the Core launches a Nuke at a nearby enemy Hero, dealing 30% maximum health to enemy Heroes hit.</li>\n</ul>",
+     "under": null
+    }
+   ],
+   "nameKo": ""
+  },
+  {
+   "name": "General",
+   "key": "general",
+   "html": "<p><span class=\"pn-h\"><strong>Mastery Rings - Tier 3</strong></span></p>\n<ul>\n<li>Get ready to show off your dedication to your favorite Heroes with the next level of Hero Mastery Rings! These new rings become purchasable once a Hero reaches level 50 and you already own the first and second rings for that Hero.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>A.I.</strong></span></p>\n<ul>\n<li>A.I. trees have been refactored in order to reduce conflicts between the tactical and goal systems.</li>\n<li>Agents will attempt to stage and wait for backup around objectives before attempting to contest.</li>\n<li>Disconnected players will have their A.I. return to base and remain there unless they are pinged to follow.\n\t<ul>\n<li>Follow behavior is the same for disconnected player A.I. and normal A.I.</li>\n<li>While following, the agent will attempt to fight while remaining close to their follow target, leashing back if they wander too far away.</li>\n<li>While following, the agent will mount or use their Hearthstone if their follow target uses their mount or Hearthstone.</li>\n</ul>\n</li>\n<li>Adjusting A.I. Healing Well goal health threshold from 75% to 60%.</li>\n<li>Bringing an A.I. who is on follow close enough to Doubloon turn-in on Blackheart's Bay, Soul Gem turn-in on Tomb of the Spider Queen, or a healing fountain will cause the A.I. to interact with them appropriately if they are able.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Favorite Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Create your favorite talent builds</strong></span>\n<ul>\n<li>Players can pick their favorite talents on the talent panel from Hero select or draft screen.</li>\n<li>In order to favorite a talent, simply click the talent. Once it's selected, you can click the talent again to unselect it.</li>\n<li>Players can create up to 3 builds per each Hero and can activate one build at a time.</li>\n<li>To switch to a different build, click the build buttons shown on the top of the talent panel.</li>\n<li>If any significant change happens to a talent tier due to a balance patch, the selection for the tier will be reset.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Share your favorite builds</strong></span>\n<ul>\n<li>You can generate a hyperlink for a talent build by clicking the cog menu next to talent build buttons on the Hero select screen.</li>\n<li>If you paste this link on the chat, it shows as a hyperlink in the chat history.</li>\n<li>If you left click the link, it shows the preview of the talent build.</li>\n<li>By right clicking the link, you can copy the link to your clipboard or directly save it to your Hero's corresponding build slots.</li>\n<li>The format of the talent hyperlink is as follows. [T1231231,Lucio]</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>In-Game &amp; End of the match screen</strong></span>\n<ul>\n<li>A favorited talent will display a favorite icon on top of it.</li>\n<li>You can switch the build in the middle of the game based on your strategy.</li>\n<li>For the future tiers, you can adjust your favorites by clicking the talent button in the same way you would do in the Hero select screen.</li>\n<li>All changes made in game are saved.</li>\n<li>After game ends, you can use the cog menu on the talent tab to copy other players' talent builds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Storm League</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Matchmaking Changes for GM &amp; Masters</strong></span>\n<ul>\n<li>Master and Grand Master players are no longer restricted to queuing with only one other player.</li>\n<li>Master and Grand Master players are no longer restricted to queuing with players who are within 5000 ranked points.</li>\n<li>Made some changes to matchmaking rules that should improve the quality of matches for Master and Grand Master players.</li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We have been actively monitoring matchmaking throughout the season and are going to be making some changes which will help the player experience. Firstly, we found that our party size restrictions for Masters players didn’t give the experience that we had envisioned, so we are reverting these changes. The limit for queueing as a party will require players to be within 2 leagues of each other, with Diamond players being able to queue up with Master and Grand Master players. Additionally, we have made some changes to all regions so that players who are Masters and above should find games being made with as many high level players as possible, which should result in better matches.</p>\n</blockquote>\n<p><span class=\"pn-h\"><strong>Experience</strong></span></p>\n<ul>\n<li>Floating Combat Text for experience earned from killing blows now has a unique purple color and displays at the position of the killed unit. Floating Combat Text from experience earned from Experience Globes remains unchanged.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Experience Globes</strong></span></p>\n<ul>\n<li>Pickup Radius increased from 1.5 to 1.75.</li>\n<li>Experience Globes that are actively travelling to a Hero will attempt to follow more closely.</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We're making some small improvements to Experience Globes to make them more readable and to improve how they feel to pick up by adding a unique purple text that displays where they are killed. With these changes, players should more clearly see when they gained experience via a killing blow. We also found that sometimes picking up experience globes while mounted could be a bit of a hassle due to the pickup radius of the globes as well as how quickly they travel to players, so we are slightly buffing both of these aspects to make them a little easier to collect in these instances.</p>\n</blockquote>\n<p><span class=\"pn-h\"><strong>US Region Selection</strong></span></p>\n<ul>\n<li>After looking at the causes for North American players' longer wait times and instances of not queuing together, we are bundling matchmaking for our US regions together. This will only happen for players if they have good pings to both sites, and our simulations have shown that we can create better games faster this way. If you don't experience this, please let us know!</li>\n</ul>",
+   "nameKo": "일반"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<p>Many seasonal items will be returning to the collection, and will be available for crafting and in Loot Chests for a limited time!</p>\n<p><span class=\"pn-h\"><strong>New Bundles (Limited Time Only!)</strong></span></p>\n<ul>\n<li>Fragments of the Dark Nexus Bundle</li>\n<li>Dark Nexus Harbingers Bundle</li>\n<li>Dark Nexus Deathwing Bundle</li>\n<li>Dark Nexus Fenix Bundle</li>\n<li>Dark Nexus Tassadar Bundle</li>\n<li>Dark Nexus Beast Pack</li>\n<li>Caldeum Complex Bundle</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Skins</strong></span></p>\n<ul>\n<li>The following skins will be available for a limited time:\n\t<ul>\n<li><strong><span class=\"pn-name\">Dark Nexus Deathwing</span></strong>\n<ul>\n<li>Shattered Dark Nexus Deathwing</li>\n<li>Forgotten Dark Nexus Deathwing</li>\n<li>Awakened Dark Nexus Deathwing</li>\n<li>Astral Dark Nexus Deathwing</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Dark Nexus Fenix</span></strong>\n<ul>\n<li>Imperial Dark Nexus Fenix</li>\n<li>Awakened Dark Nexus Fenix</li>\n<li>Eldritch Dark Nexus Fenix</li>\n<li>Astral Dark Nexus Fenix</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Dark Nexus Tassadar</span></strong>\n<ul>\n<li>Forgotten Dark Nexus Tassadar</li>\n<li>Awakened Dark Nexus Tassadar</li>\n<li>Eldritch Dark Nexus Tassadar</li>\n<li>Astral Dark Nexus Tassadar</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Dark Nexus Gul’dan</span></strong>\n<ul>\n<li>Entropic Dark Nexus Gul’dan</li>\n<li>Sadistic Dark Nexus Gul’dan</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Dark Nexus Alarak</span></strong>\n<ul>\n<li>Astral Dark Nexus Alarak</li>\n<li>Awakened Dark Nexus Alarak</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Mounts</strong></span></p>\n<ul>\n<li>The following mounts will be available for a limited time:\n\t<ul>\n<li><strong><span class=\"pn-name\">Dark Nexus Beast</span></strong>\n<ul>\n<li>Shattered Dark Nexus Beast</li>\n<li>Forgotten Dark Nexus Beast</li>\n<li>Wild Dark Nexus Beast</li>\n<li>Awakened Dark Nexus Beast</li>\n<li>Astral Dark Nexus Beast</li>\n</ul>\n</li>\n<li>Astral Dark Nexus Hound</li>\n<li>Awakened Dark Nexus Hound</li>\n<li>Astral Dark Nexus Manta</li>\n<li>Awakened Dark Nexus Manta</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Content</strong></span></p>\n<ul>\n<li>Several new portraits, sprays and other items have been added to the collection for a limited time!</li>\n</ul>",
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<h4>Tassadar Rework</h4>\n<p><img alt=\"\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Resonance Beam</strong>\n<ul>\n<li>Tassadar’s Basic Attack is a long range channeled beam that deals 14 damage every .25 seconds and Slows its target for 10%. While channeling, your Basic Attack damage and Mana Regeneration increase by 25% a second, to a maximum of 100% bonus. While fully charged, gain an additional 3 mana per second. This bonus is lost after 6 seconds of not channeling.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Shock Ray [Q]</strong>\n<ul>\n<li>After a .375 second cast, channel a fast moving electric beam that deals 280 damage and slows all enemies in a line by 25% for 2 seconds.</li>\n<li>Mana: 55 Mana.</li>\n<li>Cooldown: 7 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psionic Storm [W]</strong>\n<ul>\n<li>Create a storm of psionic energy at the targeted location, dealing 38 damage every .5 seconds to enemies within its area for 3 seconds. This damage increases by 10% for each consecutive hit, to a maximum of 50% increased damage.</li>\n<li>Mana: 60 Mana.</li>\n<li>Cooldown: 8 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Force Wall [E]</strong>\n<ul>\n<li>After a .5 second delay, create a wall that blocks all units from moving through it for 2 seconds.</li>\n<li>Mana: 70 Mana.</li>\n<li>Cooldown: 21 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Archon [R1]</strong>\n<ul>\n<li>Transform into a powerful Archon, gaining 40% of your maximum health as a shield and empowering Basic Attacks for 12 seconds. Empowered Basic Attacks deal more damage, splash in a small area, and reduce the Spell Armor of Heroes by 20 for 2 seconds. While in Archon form, Resonance Beam is fully charged.</li>\n<li>Mana: 100 Mana.</li>\n<li>Cooldown: 90 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Black Hole [R2]</strong>\n<ul>\n<li>After a .5 second cast, launch a Black Hole that travels in a long line. While travelling, the Black Hole quickly pulls enemy Heroes towards its center. Touching the center deals 310 damage and stuns for 1.25 seconds.</li>\n<li>Mana: 80 Mana.</li>\n<li>Cooldown: 70 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talent</strong></span></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Static Charge [Q]</strong>\n<ul>\n<li>Quest: Heroes hit by Shock Ray permanently increase its damage by 4 and grant 33% Resonance Beam charge.</li>\n<li>Maximum of 200 additional damage.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psi-Infusion [W]</strong>\n<ul>\n<li>Increase Psionic Storm’s range by 33%. Each non-structure enemy hit by Psionic Storm restores .5 mana, increased to 5 against Heroes.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Khaydarin Amulet [Trait]</strong>\n<ul>\n<li>Quest: Resonance Beam charges 50% faster.</li>\n<li>Reward: After remaining at full charge for 80 seconds, Resonance Beam bounces to hit 1 additional target for 50% damage.</li>\n<li>Reward: After remaining at full charge for 160 seconds, Resonance Beam bounces to hit 2 additional targets for 50% damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Induction [Q]</strong>\n<ul>\n<li>Casting Shock Ray increases Tassadar’s move speed by 15% for 3 seconds. If an enemy Hero is hit, increase this bonus by 10%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Electric Fence [E]</strong>\n<ul>\n<li>Enemies near Force Wall take 46 damage every .5 seconds and are slowed by 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Plasma Shield [Trait]</strong>\n<ul>\n<li>While Resonance Beam is fully charged, gain a shield equal to 3% of max health every second. Stacking up to 15% maximum health.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Beam Alignment [Q]</strong>\n<ul>\n<li>When Resonance Beam is fully charged, your Basic Attack range is increased by 1 and the cooldown of Shock Ray refreshes 100% faster.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psionic Echo [Q/E]</strong>\n<ul>\n<li>Casting Psionic Storm causes your next Shock Ray within 3 seconds to cost 30 mana and create a Psionic Storm on the first Hero it hits.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Arc Discharge [Trait]</strong>\n<ul>\n<li>After reaching full charge, the next instance of Resonance Beam damage creates a Psionic Storm at the target’s location. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is at full charge.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Feedback [W/Trait]</strong>\n<ul>\n<li>On targets afflicted with Psionic Storm, Resonance Beam’s slow is increased to 60% and it also reduces Physical Armor by 25.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Shadow Walk [Active]</strong>\n<ul>\n<li>Activate to gain unrevealable Stealth, 40% movement speed and 25 Armor for 1.5 seconds. 60 second cooldown. Can be cast while channeling Shock Ray or Black Hole.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Oracle [Active]</strong>\n<ul>\n<li>While stationary, gain 30 Spell Armor for .75 seconds and heal for 12 health each second. Activate to channel for up to 4 seconds, revealing a gradually increasing area anywhere on the map. 45 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Thermal Lance [Q]</strong>\n<ul>\n<li>The first enemy Hero hit by Shock Ray takes 8% of their maximum health as damage.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psychic Shock [W]</strong>\n<ul>\n<li>Psionic Storm deals damage 25% faster.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Executor’s Will [Active]</strong>\n<ul>\n<li>Activate to gain full Resonance Beam charge, 15 Spell Power, and cause Ability cooldowns to refresh 25% faster. This effect lasts as long as Resonance Beam is fully charged. 60 sec cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Twilight Archon [R1]</strong>\n<ul>\n<li>Basic Attacks while in Archon form increase its duration by 2 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Kugelblitz [R2]</strong>\n<ul>\n<li>Each Hero hit by Black Hole creates a Psionic Storm at their location.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Force Barrier [E]</strong>\n<ul>\n<li>Increases the range of Force Wall by 50%, its duration by .5 seconds, and reduces its cooldown by 10 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Khala’s Gift [Passive]</strong>\n<ul>\n<li>Gain 4 spell power for yourself and each nearby ally Hero, up to 20. Your total bonus is shared with all contributing allies.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We’ve been teasing the Tassadar rework for a long time and it’s finally here! Tassadar was previously considered a support Hero, but we felt there was a disconnect between his kit/playstyle and the core fantasy of a High Templar or the other Protoss magic users. Because of this, we’ve re-imagined Tassadar from the ground up as an ability based Ranged Assassin, similar to characters like Kael’thas and Gul’dan. He retains his Psionic Storm, Force Wall and Archon abilities and has gained two new abilities: Shock Ray and Black Hole. His talent tree has also been radically transformed, giving him a slew of powerful new ways to play. We’re very excited to finally get Tassadar into your hands and hope you all enjoy the rework as much as we have!</p>\n</blockquote>\n<h4>Xul</h4>\n<p><img alt=\"\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Base</strong></span></p>\n<ul>\n<li>Health reduced from 2200 to 2080.</li>\n<li>Health Regeneration reduced from 4.58 to 4.33.</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We’re happy with how Xul’s rework has gone overall in improving his gameplay and talent diversity. He is, however, overperforming, so while we wait for more data, we’re doing a reduction in the Health he gained to bring him more in line.</p>\n</blockquote>",
+   "heroes": [
+    {
+     "name": "Tassadar",
+     "heroId": "Tassadar",
+     "heroIds": [
+      "Tassadar"
+     ],
+     "changes": [
+      {
+       "name": "Resonance Beam",
+       "key": null,
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Tassadar’s Basic Attack is a long range channeled beam that deals 14 damage every .25 seconds and Slows its target for 10%. While channeling, your Basic Attack damage and Mana Regeneration increase by 25% a second, to a maximum of 100% bonus. While fully charged, gain an additional 3 mana per second. This bonus is lost after 6 seconds of not channeling.",
+         "html": "Tassadar’s Basic Attack is a long range channeled beam that deals 14 damage every .25 seconds and Slows its target for 10%. While channeling, your Basic Attack damage and Mana Regeneration increase by 25% a second, to a maximum of 100% bonus. While fully charged, gain an additional 3 mana per second. This bonus is lost after 6 seconds of not channeling.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shock Ray",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After a .375 second cast, channel a fast moving electric beam that deals 280 damage and slows all enemies in a line by 25% for 2 seconds.",
+         "html": "After a .375 second cast, channel a fast moving electric beam that deals 280 damage and slows all enemies in a line by 25% for 2 seconds.",
+         "added": false
+        },
+        {
+         "text": "Mana: 55 Mana.",
+         "html": "Mana: 55 Mana.",
+         "added": false
+        },
+        {
+         "text": "Cooldown: 7 seconds.",
+         "html": "Cooldown: 7 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Psionic Storm",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Create a storm of psionic energy at the targeted location, dealing 38 damage every .5 seconds to enemies within its area for 3 seconds. This damage increases by 10% for each consecutive hit, to a maximum of 50% increased damage.",
+         "html": "Create a storm of psionic energy at the targeted location, dealing 38 damage every .5 seconds to enemies within its area for 3 seconds. This damage increases by 10% for each consecutive hit, to a maximum of 50% increased damage.",
+         "added": false
+        },
+        {
+         "text": "Mana: 60 Mana.",
+         "html": "Mana: 60 Mana.",
+         "added": false
+        },
+        {
+         "text": "Cooldown: 8 seconds.",
+         "html": "Cooldown: 8 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Force Wall",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After a .5 second delay, create a wall that blocks all units from moving through it for 2 seconds.",
+         "html": "After a .5 second delay, create a wall that blocks all units from moving through it for 2 seconds.",
+         "added": false
+        },
+        {
+         "text": "Mana: 70 Mana.",
+         "html": "Mana: 70 Mana.",
+         "added": false
+        },
+        {
+         "text": "Cooldown: 21 seconds.",
+         "html": "Cooldown: 21 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Archon",
+       "key": "R1",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Transform into a powerful Archon, gaining 40% of your maximum health as a shield and empowering Basic Attacks for 12 seconds. Empowered Basic Attacks deal more damage, splash in a small area, and reduce the Spell Armor of Heroes by 20 for 2 seconds. While in Archon form, Resonance Beam is fully charged.",
+         "html": "Transform into a powerful Archon, gaining 40% of your maximum health as a shield and empowering Basic Attacks for 12 seconds. Empowered Basic Attacks deal more damage, splash in a small area, and reduce the Spell Armor of Heroes by 20 for 2 seconds. While in Archon form, Resonance Beam is fully charged.",
+         "added": false
+        },
+        {
+         "text": "Mana: 100 Mana.",
+         "html": "Mana: 100 Mana.",
+         "added": false
+        },
+        {
+         "text": "Cooldown: 90 seconds.",
+         "html": "Cooldown: 90 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Black Hole",
+       "key": "R2",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After a .5 second cast, launch a Black Hole that travels in a long line. While travelling, the Black Hole quickly pulls enemy Heroes towards its center. Touching the center deals 310 damage and stuns for 1.25 seconds.",
+         "html": "After a .5 second cast, launch a Black Hole that travels in a long line. While travelling, the Black Hole quickly pulls enemy Heroes towards its center. Touching the center deals 310 damage and stuns for 1.25 seconds.",
+         "added": false
+        },
+        {
+         "text": "Mana: 80 Mana.",
+         "html": "Mana: 80 Mana.",
+         "added": false
+        },
+        {
+         "text": "Cooldown: 70 seconds.",
+         "html": "Cooldown: 70 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Static Charge",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Quest: Heroes hit by Shock Ray permanently increase its damage by 4 and grant 33% Resonance Beam charge.",
+         "html": "Quest: Heroes hit by Shock Ray permanently increase its damage by 4 and grant 33% Resonance Beam charge.",
+         "added": false
+        },
+        {
+         "text": "Maximum of 200 additional damage.",
+         "html": "Maximum of 200 additional damage.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Psi-Infusion",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Increase Psionic Storm’s range by 33%. Each non-structure enemy hit by Psionic Storm restores .5 mana, increased to 5 against Heroes.",
+         "html": "Increase Psionic Storm’s range by 33%. Each non-structure enemy hit by Psionic Storm restores .5 mana, increased to 5 against Heroes.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Khaydarin Amulet",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Quest: Resonance Beam charges 50% faster.",
+         "html": "Quest: Resonance Beam charges 50% faster.",
+         "added": false
+        },
+        {
+         "text": "Reward: After remaining at full charge for 80 seconds, Resonance Beam bounces to hit 1 additional target for 50% damage.",
+         "html": "Reward: After remaining at full charge for 80 seconds, Resonance Beam bounces to hit 1 additional target for 50% damage.",
+         "added": false
+        },
+        {
+         "text": "Reward: After remaining at full charge for 160 seconds, Resonance Beam bounces to hit 2 additional targets for 50% damage.",
+         "html": "Reward: After remaining at full charge for 160 seconds, Resonance Beam bounces to hit 2 additional targets for 50% damage.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Induction",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Casting Shock Ray increases Tassadar’s move speed by 15% for 3 seconds. If an enemy Hero is hit, increase this bonus by 10%.",
+         "html": "Casting Shock Ray increases Tassadar’s move speed by 15% for 3 seconds. If an enemy Hero is hit, increase this bonus by 10%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Electric Fence",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Enemies near Force Wall take 46 damage every .5 seconds and are slowed by 35%.",
+         "html": "Enemies near Force Wall take 46 damage every .5 seconds and are slowed by 35%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Plasma Shield",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "While Resonance Beam is fully charged, gain a shield equal to 3% of max health every second. Stacking up to 15% maximum health.",
+         "html": "While Resonance Beam is fully charged, gain a shield equal to 3% of max health every second. Stacking up to 15% maximum health.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Beam Alignment",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "When Resonance Beam is fully charged, your Basic Attack range is increased by 1 and the cooldown of Shock Ray refreshes 100% faster.",
+         "html": "When Resonance Beam is fully charged, your Basic Attack range is increased by 1 and the cooldown of Shock Ray refreshes 100% faster.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Psionic Echo",
+       "key": "Q/E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Casting Psionic Storm causes your next Shock Ray within 3 seconds to cost 30 mana and create a Psionic Storm on the first Hero it hits.",
+         "html": "Casting Psionic Storm causes your next Shock Ray within 3 seconds to cost 30 mana and create a Psionic Storm on the first Hero it hits.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Arc Discharge",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "After reaching full charge, the next instance of Resonance Beam damage creates a Psionic Storm at the target’s location. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is at full charge.",
+         "html": "After reaching full charge, the next instance of Resonance Beam damage creates a Psionic Storm at the target’s location. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is at full charge.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Feedback",
+       "key": "W/Trait",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "On targets afflicted with Psionic Storm, Resonance Beam’s slow is increased to 60% and it also reduces Physical Armor by 25.",
+         "html": "On targets afflicted with Psionic Storm, Resonance Beam’s slow is increased to 60% and it also reduces Physical Armor by 25.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shadow Walk",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Activate to gain unrevealable Stealth, 40% movement speed and 25 Armor for 1.5 seconds. 60 second cooldown. Can be cast while channeling Shock Ray or Black Hole.",
+         "html": "Activate to gain unrevealable Stealth, 40% movement speed and 25 Armor for 1.5 seconds. 60 second cooldown. Can be cast while channeling Shock Ray or Black Hole.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Oracle",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "While stationary, gain 30 Spell Armor for .75 seconds and heal for 12 health each second. Activate to channel for up to 4 seconds, revealing a gradually increasing area anywhere on the map. 45 second cooldown.",
+         "html": "While stationary, gain 30 Spell Armor for .75 seconds and heal for 12 health each second. Activate to channel for up to 4 seconds, revealing a gradually increasing area anywhere on the map. 45 second cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Thermal Lance",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "The first enemy Hero hit by Shock Ray takes 8% of their maximum health as damage.",
+         "html": "The first enemy Hero hit by Shock Ray takes 8% of their maximum health as damage.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Psychic Shock",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Psionic Storm deals damage 25% faster.",
+         "html": "Psionic Storm deals damage 25% faster.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Executor’s Will",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Activate to gain full Resonance Beam charge, 15 Spell Power, and cause Ability cooldowns to refresh 25% faster. This effect lasts as long as Resonance Beam is fully charged. 60 sec cooldown.",
+         "html": "Activate to gain full Resonance Beam charge, 15 Spell Power, and cause Ability cooldowns to refresh 25% faster. This effect lasts as long as Resonance Beam is fully charged. 60 sec cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Twilight Archon",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Basic Attacks while in Archon form increase its duration by 2 seconds.",
+         "html": "Basic Attacks while in Archon form increase its duration by 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Kugelblitz",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Each Hero hit by Black Hole creates a Psionic Storm at their location.",
+         "html": "Each Hero hit by Black Hole creates a Psionic Storm at their location.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Force Barrier",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Increases the range of Force Wall by 50%, its duration by .5 seconds, and reduces its cooldown by 10 seconds.",
+         "html": "Increases the range of Force Wall by 50%, its duration by .5 seconds, and reduces its cooldown by 10 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Khala’s Gift",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Gain 4 spell power for yourself and each nearby ally Hero, up to 20. Your total bonus is shared with all contributing allies.",
+         "html": "Gain 4 spell power for yourself and each nearby ally Hero, up to 20. Your total bonus is shared with all contributing allies.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/gallery/C028L8NIGCG21552928297966.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Resonance Beam</strong>\n<ul>\n<li>Tassadar’s Basic Attack is a long range channeled beam that deals 14 damage every .25 seconds and Slows its target for 10%. While channeling, your Basic Attack damage and Mana Regeneration increase by 25% a second, to a maximum of 100% bonus. While fully charged, gain an additional 3 mana per second. This bonus is lost after 6 seconds of not channeling.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Shock Ray [Q]</strong>\n<ul>\n<li>After a .375 second cast, channel a fast moving electric beam that deals 280 damage and slows all enemies in a line by 25% for 2 seconds.</li>\n<li>Mana: 55 Mana.</li>\n<li>Cooldown: 7 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psionic Storm [W]</strong>\n<ul>\n<li>Create a storm of psionic energy at the targeted location, dealing 38 damage every .5 seconds to enemies within its area for 3 seconds. This damage increases by 10% for each consecutive hit, to a maximum of 50% increased damage.</li>\n<li>Mana: 60 Mana.</li>\n<li>Cooldown: 8 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Force Wall [E]</strong>\n<ul>\n<li>After a .5 second delay, create a wall that blocks all units from moving through it for 2 seconds.</li>\n<li>Mana: 70 Mana.</li>\n<li>Cooldown: 21 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Archon [R1]</strong>\n<ul>\n<li>Transform into a powerful Archon, gaining 40% of your maximum health as a shield and empowering Basic Attacks for 12 seconds. Empowered Basic Attacks deal more damage, splash in a small area, and reduce the Spell Armor of Heroes by 20 for 2 seconds. While in Archon form, Resonance Beam is fully charged.</li>\n<li>Mana: 100 Mana.</li>\n<li>Cooldown: 90 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Black Hole [R2]</strong>\n<ul>\n<li>After a .5 second cast, launch a Black Hole that travels in a long line. While travelling, the Black Hole quickly pulls enemy Heroes towards its center. Touching the center deals 310 damage and stuns for 1.25 seconds.</li>\n<li>Mana: 80 Mana.</li>\n<li>Cooldown: 70 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talent</strong></span></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Static Charge [Q]</strong>\n<ul>\n<li>Quest: Heroes hit by Shock Ray permanently increase its damage by 4 and grant 33% Resonance Beam charge.</li>\n<li>Maximum of 200 additional damage.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psi-Infusion [W]</strong>\n<ul>\n<li>Increase Psionic Storm’s range by 33%. Each non-structure enemy hit by Psionic Storm restores .5 mana, increased to 5 against Heroes.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Khaydarin Amulet [Trait]</strong>\n<ul>\n<li>Quest: Resonance Beam charges 50% faster.</li>\n<li>Reward: After remaining at full charge for 80 seconds, Resonance Beam bounces to hit 1 additional target for 50% damage.</li>\n<li>Reward: After remaining at full charge for 160 seconds, Resonance Beam bounces to hit 2 additional targets for 50% damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Induction [Q]</strong>\n<ul>\n<li>Casting Shock Ray increases Tassadar’s move speed by 15% for 3 seconds. If an enemy Hero is hit, increase this bonus by 10%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Electric Fence [E]</strong>\n<ul>\n<li>Enemies near Force Wall take 46 damage every .5 seconds and are slowed by 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Plasma Shield [Trait]</strong>\n<ul>\n<li>While Resonance Beam is fully charged, gain a shield equal to 3% of max health every second. Stacking up to 15% maximum health.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Beam Alignment [Q]</strong>\n<ul>\n<li>When Resonance Beam is fully charged, your Basic Attack range is increased by 1 and the cooldown of Shock Ray refreshes 100% faster.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psionic Echo [Q/E]</strong>\n<ul>\n<li>Casting Psionic Storm causes your next Shock Ray within 3 seconds to cost 30 mana and create a Psionic Storm on the first Hero it hits.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Arc Discharge [Trait]</strong>\n<ul>\n<li>After reaching full charge, the next instance of Resonance Beam damage creates a Psionic Storm at the target’s location. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is at full charge.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Feedback [W/Trait]</strong>\n<ul>\n<li>On targets afflicted with Psionic Storm, Resonance Beam’s slow is increased to 60% and it also reduces Physical Armor by 25.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Shadow Walk [Active]</strong>\n<ul>\n<li>Activate to gain unrevealable Stealth, 40% movement speed and 25 Armor for 1.5 seconds. 60 second cooldown. Can be cast while channeling Shock Ray or Black Hole.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Oracle [Active]</strong>\n<ul>\n<li>While stationary, gain 30 Spell Armor for .75 seconds and heal for 12 health each second. Activate to channel for up to 4 seconds, revealing a gradually increasing area anywhere on the map. 45 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Thermal Lance [Q]</strong>\n<ul>\n<li>The first enemy Hero hit by Shock Ray takes 8% of their maximum health as damage.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Psychic Shock [W]</strong>\n<ul>\n<li>Psionic Storm deals damage 25% faster.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Executor’s Will [Active]</strong>\n<ul>\n<li>Activate to gain full Resonance Beam charge, 15 Spell Power, and cause Ability cooldowns to refresh 25% faster. This effect lasts as long as Resonance Beam is fully charged. 60 sec cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Twilight Archon [R1]</strong>\n<ul>\n<li>Basic Attacks while in Archon form increase its duration by 2 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Kugelblitz [R2]</strong>\n<ul>\n<li>Each Hero hit by Black Hole creates a Psionic Storm at their location.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Force Barrier [E]</strong>\n<ul>\n<li>Increases the range of Force Wall by 50%, its duration by .5 seconds, and reduces its cooldown by 10 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Khala’s Gift [Passive]</strong>\n<ul>\n<li>Gain 4 spell power for yourself and each nearby ally Hero, up to 20. Your total bonus is shared with all contributing allies.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We’ve been teasing the Tassadar rework for a long time and it’s finally here! Tassadar was previously considered a support Hero, but we felt there was a disconnect between his kit/playstyle and the core fantasy of a High Templar or the other Protoss magic users. Because of this, we’ve re-imagined Tassadar from the ground up as an ability based Ranged Assassin, similar to characters like Kael’thas and Gul’dan. He retains his Psionic Storm, Force Wall and Archon abilities and has gained two new abilities: Shock Ray and Black Hole. His talent tree has also been radically transformed, giving him a slew of powerful new ways to play. We’re very excited to finally get Tassadar into your hands and hope you all enjoy the rework as much as we have!</p>\n</blockquote>"
+    },
+    {
+     "name": "Xul",
+     "heroId": "Necromancer",
+     "heroIds": [
+      "Necromancer"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health reduced from 2200 to 2080.",
+         "html": "Health reduced from 2200 to 2080.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regeneration reduced from 4.58 to 4.33.",
+         "html": "Health Regeneration reduced from 4.58 to 4.33.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/gallery/PKFYROO3VY891552928298409.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Base</strong></span></p>\n<ul>\n<li>Health reduced from 2200 to 2080.</li>\n<li>Health Regeneration reduced from 4.58 to 4.33.</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment:</strong> We’re happy with how Xul’s rework has gone overall in improving his gameplay and talent diversity. He is, however, overperforming, so while we wait for more data, we’re doing a reduction in the Health he gained to bring him more in line.</p>\n</blockquote>"
+    }
+   ],
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><span class=\"pn-h\"><strong>General</strong></span></p>\n<ul>\n<li><strong>Toy Train Mount</strong>\n<ul>\n<li>Worgen Greymane, Metamorphosis Illidan, Dragonqueen Alexstrasza, Odin Tychus, and Archon Tassadar can no longer mount as a caboose on the Toy Train.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroes</strong></span></p>\n<ul>\n<li>Fixed an issue where various Physical Armor buffs were not appropriately reducing damage from non-Heroic targets.</li>\n<li><strong><span class=\"pn-name\">Arthas</span></strong>\n<ul>\n<li>Army of the Dead Ghouls no longer stop following Arthas when affected by certain abilities.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Deathwing</span></strong>\n<ul>\n<li>Deathwing's Energy tooltip while in Dragonflight now is correctly called Energy instead of Mana.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Garrosh</span></strong>\n<ul>\n<li>Fixed an issue where Garrosh would fail to throw moving targets.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Imperius</span></strong>\n<ul>\n<li>Imperius' Flash of Anger will now properly trigger if it kills a target.</li>\n<li>Clarified Flash of Anger's tooltip to reflect that it deals damage to the target as well as all targets around them.</li>\n<li>Fixed an issue where players were unable to issue attack commands while using Celestial Charge, causing them to auto-acquire nearby targets.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Nazeebo</span></strong>\n<ul>\n<li>Crowd Control effects on Nazeebo's Zombie Wall with Dead Rush no longer causes Zombie Wall to become unresponsive.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Stukov</span></strong>\n<ul>\n<li>Fixed an issue where Weighted Pustule was removed by Unstoppable.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Tracer</span></strong>\n<ul>\n<li>Fixed an issue where Tracer's A.I. would sometimes stop using her weapons to auto-attack targets.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Xul</span></strong>\n<ul>\n<li>Fixed an issue where Corpse Explosion did not link to an ability in the Death Recap.</li>\n</ul>\n</li>\n<li><strong><span class=\"pn-name\">Zarya</span></strong>\n<ul>\n<li>Zarya's To The Limit no longer causes Zarya's weapon beam to appear shorter at certain energy levels.</li>\n</ul>\n</li>\n</ul>\n<p><strong><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums</a>.</strong></p>\n<p><strong><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></strong></p>",
+   "items": [
+    {
+     "name": "Arthas",
+     "heroId": "Arthas",
+     "heroIds": [
+      "Arthas"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Arthas</span></strong>\n<ul>\n<li>Army of the Dead Ghouls no longer stop following Arthas when affected by certain abilities.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Army of the Dead Ghouls no longer stop following Arthas when affected by certain abilities.",
+         "html": "Army of the Dead Ghouls no longer stop following Arthas when affected by certain abilities.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Deathwing",
+     "heroId": "Deathwing",
+     "heroIds": [
+      "Deathwing"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Deathwing</span></strong>\n<ul>\n<li>Deathwing's Energy tooltip while in Dragonflight now is correctly called Energy instead of Mana.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deathwing's Energy tooltip while in Dragonflight now is correctly called Energy instead of Mana.",
+         "html": "Deathwing's Energy tooltip while in Dragonflight now is correctly called Energy instead of Mana.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Garrosh",
+     "heroId": "Garrosh",
+     "heroIds": [
+      "Garrosh"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Garrosh</span></strong>\n<ul>\n<li>Fixed an issue where Garrosh would fail to throw moving targets.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Garrosh would fail to throw moving targets.",
+         "html": "Fixed an issue where Garrosh would fail to throw moving targets.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Imperius",
+     "heroId": "Imperius",
+     "heroIds": [
+      "Imperius"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Imperius</span></strong>\n<ul>\n<li>Imperius' Flash of Anger will now properly trigger if it kills a target.</li>\n<li>Clarified Flash of Anger's tooltip to reflect that it deals damage to the target as well as all targets around them.</li>\n<li>Fixed an issue where players were unable to issue attack commands while using Celestial Charge, causing them to auto-acquire nearby targets.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Imperius' Flash of Anger will now properly trigger if it kills a target.",
+         "html": "Imperius' Flash of Anger will now properly trigger if it kills a target.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Clarified Flash of Anger's tooltip to reflect that it deals damage to the target as well as all targets around them.",
+         "html": "Clarified Flash of Anger's tooltip to reflect that it deals damage to the target as well as all targets around them.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where players were unable to issue attack commands while using Celestial Charge, causing them to auto-acquire nearby targets.",
+         "html": "Fixed an issue where players were unable to issue attack commands while using Celestial Charge, causing them to auto-acquire nearby targets.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nazeebo",
+     "heroId": "WitchDoctor",
+     "heroIds": [
+      "WitchDoctor"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Nazeebo</span></strong>\n<ul>\n<li>Crowd Control effects on Nazeebo's Zombie Wall with Dead Rush no longer causes Zombie Wall to become unresponsive.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Crowd Control effects on Nazeebo's Zombie Wall with Dead Rush no longer causes Zombie Wall to become unresponsive.",
+         "html": "Crowd Control effects on Nazeebo's Zombie Wall with Dead Rush no longer causes Zombie Wall to become unresponsive.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Stukov</span></strong>\n<ul>\n<li>Fixed an issue where Weighted Pustule was removed by Unstoppable.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Weighted Pustule was removed by Unstoppable.",
+         "html": "Fixed an issue where Weighted Pustule was removed by Unstoppable.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tracer",
+     "heroId": "Tracer",
+     "heroIds": [
+      "Tracer"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Tracer</span></strong>\n<ul>\n<li>Fixed an issue where Tracer's A.I. would sometimes stop using her weapons to auto-attack targets.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Tracer's A.I. would sometimes stop using her weapons to auto-attack targets.",
+         "html": "Fixed an issue where Tracer's A.I. would sometimes stop using her weapons to auto-attack targets.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Xul",
+     "heroId": "Necromancer",
+     "heroIds": [
+      "Necromancer"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Xul</span></strong>\n<ul>\n<li>Fixed an issue where Corpse Explosion did not link to an ability in the Death Recap.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Corpse Explosion did not link to an ability in the Death Recap.",
+         "html": "Fixed an issue where Corpse Explosion did not link to an ability in the Death Recap.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zarya",
+     "heroId": "Zarya",
+     "heroIds": [
+      "Zarya"
+     ],
+     "under": null,
+     "html": "<strong><span class=\"pn-name\">Zarya</span></strong>\n<ul>\n<li>Zarya's To The Limit no longer causes Zarya's weapon beam to appear shorter at certain energy levels.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zarya's To The Limit no longer causes Zarya's weapon beam to appear shorter at certain energy levels.",
+         "html": "Zarya's To The Limit no longer causes Zarya's weapon beam to appear shorter at certain energy levels.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Arthas",
+  "Deathwing",
+  "Garrosh",
+  "Imperius",
+  "Necromancer",
+  "Stukov",
+  "Tassadar",
+  "Tracer",
+  "WitchDoctor",
+  "Zarya"
+ ],
+ "battlegrounds": [
+  "battlefield_of_eternity",
+  "braxis_holdout",
+  "cursed_hollow",
+  "garden_of_terror",
+  "hanamura_temple",
+  "infernal_shrines",
+  "sky_temple",
+  "tomb_of_the_spider_queen",
+  "volskaya_foundry",
+  "warhead_junction"
+ ],
+ "lang": "en",
+ "newsId": "23367312"
+}

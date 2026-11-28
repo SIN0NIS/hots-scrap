@@ -1,0 +1,516 @@
+{
+ "date": "2018-11-13",
+ "kind": "patch",
+ "title": "Heroes of the Storm Patch Notes – November 13, 2018",
+ "source": "https://news.blizzard.com/en-us/article/22647956/heroes-of-the-storm-patch-notes-november-13-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our newest patch, featuring Orphea, is now live! Read on for a detailed breakdown of what’s new in the Nexus. </p>\n<p><span class=\"pn-new\"><strong>NOTE: Orange text indicates a change between the PTR and Live notes.</strong></span></p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "General",
+   "key": "general",
+   "html": "<ul>\n<li><span class=\"pn-h\"><strong>Boost</strong></span>\n<ul>\n<li>What was once called a Stimpack is now a Boost, and in addition to buffing your own experience and Gold gains at the end of a match, all players will receive 5% bump in experience for each player in their match who had an active Boost. That mean players can receive up to a 45% XP bonus if all 10 players in game have a Boost active!</li>\n<li>In addition to stacking Boost XP buffs, you’ll now be able to retroactively Boost your Gold and XP gains at the end of a match by applying a Boost from the Score Screen.</li>\n</ul>\n</li>\n</ul>",
+   "nameKo": "일반"
+  },
+  {
+   "name": "Design",
+   "key": "design",
+   "html": "<ul>\n<li><span class=\"pn-h\"><strong>Channeled Healing Abilities</strong></span>\n<ul>\n<li>Alextrasza’s Lifebinder (R) and Rehgar’s Ancestral Healing (R) abilities are no longer cancelled under any conditions other than enemy abilities that remove the target from play (Devouring Maw, Gorge, Cocoon.)</li>\n</ul>\n</li>\n<li><span class=\"pn-h\"><strong>Spell Power Modifiers</strong></span>\n<ul>\n<li>The following abilities and talents have been updated to have any percentage-based spell power modifiers stack <u>additively</u> when calculating damage: (This is the default behavior for all other abilities and talents unless otherwise stated in the tooltip)\n<ul>\n<li>Zul’jin’s Buzzsaw (R) talent</li>\n<li>Hanzo’s Dragonstrike (R) center damage effect</li>\n<li>Gul’dan’s Rampant Hellfire (Q) talent</li>\n</ul>\n</li>\n<li>The following abilities have had their tooltips updated to reflect that percentage-based spell power modifiers will stack <u>multiplicatively</u> when calculating damage:\n<ul>\n<li>Kael’thas’ Phoenix (R) ability</li>\n<li>Nazeebo’s Vile Infection (Passive) talent</li>\n<li>Li Li’s Lightning Serpent (W) talent</li>\n<li>Li-Ming’s Arcane Orbit (W) talent</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "nameKo": "디자인"
+  },
+  {
+   "name": "Battlegrounds",
+   "key": "battlegrounds",
+   "html": "<ul>\n<li><span class=\"pn-new\">Experience gains from Mercenary Camp captures have been unified. All Mercenary Camps now grant all Experience on capture.</span></li>\n<li><span class=\"pn-h\"><strong>Dragon Shire:</strong></span>\n<ul>\n<li>Dragon Shire has received updated Battleground art (including an updated Dragon Knight)</li>\n</ul>\n</li>\n</ul>\n<ul>\n</ul>",
+   "items": [
+    {
+     "name": "Dragon Shire",
+     "battleground": "dragon_shire",
+     "html": "<span class=\"pn-h\"><strong>Dragon Shire:</strong></span>\n<ul>\n<li>Dragon Shire has received updated Battleground art (including an updated Dragon Knight)</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전장"
+  },
+  {
+   "name": "New Hero: Orphea",
+   "key": "new_hero",
+   "html": "<p>Rejecting the dark power her father had begun to consort with, Orphea tried to run away from the Raven Lord's influence. But after witnessing King's Crest fall to his machinations, she was convinced she needed to stand and fight. She now vows to protect the innocent – as a Hero of the Nexus.</p>\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Overflowing Chaos (Trait)</strong></span>\n<ul>\n<li>Hitting an enemy Hero with a Basic Ability grants 1 Chaos. Chaos can stack up to 3 times.</li>\n<li>While Orphea has Chaos, her Basic Attacks against Heroes consumes all Chaos, dealing 50% increased damage per stack, and healing for 100% of the damage dealt.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Waltz (Q)</strong></span>\n<ul>\n<li>After 0.5 seconds, deal 150 damage to enemies in a line.</li>\n<li>Hitting a Hero with Shadow Waltz sets its cooldown to 2 seconds and causes Orphea to dash a short distance upon moving.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Chomp (W)</strong></span>\n<ul>\n<li>After 0.6 seconds, deal 285 damage to nearby enemies in front of Orphea.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dread (E)</strong></span>\n<ul>\n<li>Release a wave of dread that deals 85 damage to enemies hit.</li>\n<li>Dread erupts 0.75 seconds after reaching the end of its path, dealing 175 damage and Slowing enemies in the area by 25% for 2 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Eternal Feast (R)</strong></span>\n<ul>\n<li>After 1.5 seconds, deal 210 damage in an area.</li>\n<li>Eternal Feast repeats every 1 second as long as it hits an enemy Hero.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Crushing Jaws (R)</strong></span>\n<ul>\n<li>After 1.25 seconds, pulls enemies in an area towards the center, dealing 275 damage and Stunning them for 0.75 seconds.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Orphea",
+     "heroId": "Orphea",
+     "heroIds": [
+      "Orphea"
+     ],
+     "changes": [
+      {
+       "name": "Overflowing Chaos",
+       "key": "Trait",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hitting an enemy Hero with a Basic Ability grants 1 Chaos. Chaos can stack up to 3 times.",
+         "html": "Hitting an enemy Hero with a Basic Ability grants 1 Chaos. Chaos can stack up to 3 times.",
+         "added": false
+        },
+        {
+         "text": "While Orphea has Chaos, her Basic Attacks against Heroes consumes all Chaos, dealing 50% increased damage per stack, and healing for 100% of the damage dealt.",
+         "html": "While Orphea has Chaos, her Basic Attacks against Heroes consumes all Chaos, dealing 50% increased damage per stack, and healing for 100% of the damage dealt.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shadow Waltz",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 0.5 seconds, deal 150 damage to enemies in a line.",
+         "html": "After 0.5 seconds, deal 150 damage to enemies in a line.",
+         "added": false
+        },
+        {
+         "text": "Hitting a Hero with Shadow Waltz sets its cooldown to 2 seconds and causes Orphea to dash a short distance upon moving.",
+         "html": "Hitting a Hero with Shadow Waltz sets its cooldown to 2 seconds and causes Orphea to dash a short distance upon moving.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Chomp",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 0.6 seconds, deal 285 damage to nearby enemies in front of Orphea.",
+         "html": "After 0.6 seconds, deal 285 damage to nearby enemies in front of Orphea.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dread",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Release a wave of dread that deals 85 damage to enemies hit.",
+         "html": "Release a wave of dread that deals 85 damage to enemies hit.",
+         "added": false
+        },
+        {
+         "text": "Dread erupts 0.75 seconds after reaching the end of its path, dealing 175 damage and Slowing enemies in the area by 25% for 2 seconds.",
+         "html": "Dread erupts 0.75 seconds after reaching the end of its path, dealing 175 damage and Slowing enemies in the area by 25% for 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Eternal Feast",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 1.5 seconds, deal 210 damage in an area.",
+         "html": "After 1.5 seconds, deal 210 damage in an area.",
+         "added": false
+        },
+        {
+         "text": "Eternal Feast repeats every 1 second as long as it hits an enemy Hero.",
+         "html": "Eternal Feast repeats every 1 second as long as it hits an enemy Hero.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Crushing Jaws",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 1.25 seconds, pulls enemies in an area towards the center, dealing 275 damage and Stunning them for 0.75 seconds.",
+         "html": "After 1.25 seconds, pulls enemies in an area towards the center, dealing 275 damage and Stunning them for 0.75 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>Rejecting the dark power her father had begun to consort with, Orphea tried to run away from the Raven Lord's influence. But after witnessing King's Crest fall to his machinations, she was convinced she needed to stand and fight. She now vows to protect the innocent – as a Hero of the Nexus.</p>\n<p><span class=\"pn-h\"><strong>Trait</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Overflowing Chaos (Trait)</strong></span>\n<ul>\n<li>Hitting an enemy Hero with a Basic Ability grants 1 Chaos. Chaos can stack up to 3 times.</li>\n<li>While Orphea has Chaos, her Basic Attacks against Heroes consumes all Chaos, dealing 50% increased damage per stack, and healing for 100% of the damage dealt.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Waltz (Q)</strong></span>\n<ul>\n<li>After 0.5 seconds, deal 150 damage to enemies in a line.</li>\n<li>Hitting a Hero with Shadow Waltz sets its cooldown to 2 seconds and causes Orphea to dash a short distance upon moving.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Chomp (W)</strong></span>\n<ul>\n<li>After 0.6 seconds, deal 285 damage to nearby enemies in front of Orphea.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Dread (E)</strong></span>\n<ul>\n<li>Release a wave of dread that deals 85 damage to enemies hit.</li>\n<li>Dread erupts 0.75 seconds after reaching the end of its path, dealing 175 damage and Slowing enemies in the area by 25% for 2 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Eternal Feast (R)</strong></span>\n<ul>\n<li>After 1.5 seconds, deal 210 damage in an area.</li>\n<li>Eternal Feast repeats every 1 second as long as it hits an enemy Hero.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Crushing Jaws (R)</strong></span>\n<ul>\n<li>After 1.25 seconds, pulls enemies in an area towards the center, dealing 275 damage and Stunning them for 0.75 seconds.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<ul>\n<li>Additional space for Heroes has been added to the Hero select screen.</li>\n<li>Battlegrounds with mechanics that add additional (default hotkey: F) buttons (Warhead Junction, Snow Brawl, etc.) have had the appearances of their panels unified.</li>\n<li>A new “Bundles” page has been added to the Collection tab.</li>\n</ul>\n<h3> </h3>",
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th>Assassin</th>\n</tr>\n<tr>\n<td></td>\n</tr>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Gul'dan</h4>\n<img alt=\"Divider_Hero_Guldan_crop.png\" data-id=\"20168481\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Rampant Hellfire (Q)\n<ul>\n<li>Damage bonus increased from 8 to 10%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<h4>Orphea</h4>\n<img alt=\"divider_hero_orphea.png\" data-id=\"22694889\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Stats</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">Maximum Base Health reduced from 1750 to 1662</span></li>\n<li><span class=\"pn-new\">Health Regen reduced from 4.09 to 3.46</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Waltz (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Base cooldown increased from 5 to 6 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost increased from 25 to 40</span></li>\n<li><span class=\"pn-new\">Mana refund on hit increased from 25 to 40</span></li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Ravenous Hunger (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage per Minion kill reduced from 3 to 2</span></li>\n<li><span class=\"pn-new\">Damage per Hero kill reduced from 60 to 40</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><span class=\"pn-new\">Eldritch Conduit (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Spell Power per stack reduced from 5 to 3%</span></li>\n<li><span class=\"pn-new\">Spell power max stack bonus reduced from 50 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Gul'dan",
+     "heroId": "Guldan",
+     "heroIds": [
+      "Guldan"
+     ],
+     "changes": [
+      {
+       "name": "Rampant Hellfire",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 8 to 10%",
+         "html": "Damage bonus increased from 8 to 10%",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Guldan_crop.png\" data-id=\"20168481\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/A4Q2KZP4GB7V1466787111002.png?imwidth=1200 1200w\"/>\n<strong class=\"pn-h\">Talents</strong>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Rampant Hellfire (Q)\n<ul>\n<li>Damage bonus increased from 8 to 10%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+     "name": "Orphea",
+     "heroId": "Orphea",
+     "heroIds": [
+      "Orphea"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Maximum Base Health reduced from 1750 to 1662",
+         "html": "<span class=\"pn-new\">Maximum Base Health reduced from 1750 to 1662</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regen reduced from 4.09 to 3.46",
+         "html": "<span class=\"pn-new\">Health Regen reduced from 4.09 to 3.46</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Shadow Waltz",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Base cooldown increased from 5 to 6 seconds",
+         "html": "<span class=\"pn-new\">Base cooldown increased from 5 to 6 seconds</span>",
+         "added": true
+        },
+        {
+         "text": "Mana cost increased from 25 to 40",
+         "html": "<span class=\"pn-new\">Mana cost increased from 25 to 40</span>",
+         "added": true
+        },
+        {
+         "text": "Mana refund on hit increased from 25 to 40",
+         "html": "<span class=\"pn-new\">Mana refund on hit increased from 25 to 40</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Ravenous Hunger",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage per Minion kill reduced from 3 to 2",
+         "html": "<span class=\"pn-new\">Damage per Minion kill reduced from 3 to 2</span>",
+         "added": true
+        },
+        {
+         "text": "Damage per Hero kill reduced from 60 to 40",
+         "html": "<span class=\"pn-new\">Damage per Hero kill reduced from 60 to 40</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Eldritch Conduit",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Spell Power per stack reduced from 5 to 3%",
+         "html": "<span class=\"pn-new\">Spell Power per stack reduced from 5 to 3%</span>",
+         "added": true
+        },
+        {
+         "text": "Spell power max stack bonus reduced from 50 to 30%",
+         "html": "<span class=\"pn-new\">Spell power max stack bonus reduced from 50 to 30%</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"divider_hero_orphea.png\" data-id=\"22694889\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7a/7AHB451BGASP1541714358946.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Stats</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">Maximum Base Health reduced from 1750 to 1662</span></li>\n<li><span class=\"pn-new\">Health Regen reduced from 4.09 to 3.46</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Shadow Waltz (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Base cooldown increased from 5 to 6 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost increased from 25 to 40</span></li>\n<li><span class=\"pn-new\">Mana refund on hit increased from 25 to 40</span></li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Ravenous Hunger (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage per Minion kill reduced from 3 to 2</span></li>\n<li><span class=\"pn-new\">Damage per Hero kill reduced from 60 to 40</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><span class=\"pn-new\">Eldritch Conduit (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Spell Power per stack reduced from 5 to 3%</span></li>\n<li><span class=\"pn-new\">Spell power max stack bonus reduced from 50 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<strong>NOTE: </strong>Many of the new items announced at BlizzCon 2018 will not be immediately available with this patch but will be added to the game in the coming weeks.\n<span class=\"pn-h\"><strong>New Bundles</strong></span>\n<ul>\n<li>The following new bundles are only available for a limited time!\n<ul>\n<li>Orphea Heroic Bundle</li>\n</ul>\n</li>\n<li>The following bundles have been added to the collection:\n<ul>\n<li>Welcome to the Nexus Bundle</li>\n<li>Heroic Reinforcement Bundle</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Announcers</strong></span>\n<ul>\n<li>Orphea</li>\n<li>Ka</li>\n<li>Neithis</li>\n</ul>\n<span class=\"pn-h\"><strong>New Mount</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Raven Runner</strong></span>\n<ul>\n<li>Haunted Raven Runner</li>\n<li>Bloodmoon Raven Runner</li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>New Skins</strong></span>\n<ul>\n<li><span class=\"pn-name\"><strong>Orphea</strong></span>\n<ul>\n<li>Hallowed Orphea</li>\n<li>Verdant Orphea</li>\n<li>Slacker Orphea</li>\n<li>RCHS Slacker Orphea</li>\n<li>Spoiled Slacker Orphea</li>\n</ul>\n</li>\n</ul>\n<strong class=\"pn-h\">New Portraits, Sprays, and Emojis</strong>\n<ul>\n<li>Several new emoji packs, sprays, and portraits have also been added to the game. </li>\n</ul>",
+   "items": [
+    {
+     "name": "Orphea",
+     "heroId": "Orphea",
+     "heroIds": [
+      "Orphea"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Orphea</strong></span>\n<ul>\n<li>Hallowed Orphea</li>\n<li>Verdant Orphea</li>\n<li>Slacker Orphea</li>\n<li>RCHS Slacker Orphea</li>\n<li>Spoiled Slacker Orphea</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hallowed Orphea",
+         "html": "Hallowed Orphea",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Verdant Orphea",
+         "html": "Verdant Orphea",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Slacker Orphea",
+         "html": "Slacker Orphea",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "RCHS Slacker Orphea",
+         "html": "RCHS Slacker Orphea",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Spoiled Slacker Orphea",
+         "html": "Spoiled Slacker Orphea",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<span class=\"pn-h\"><strong>General</strong></span>\n<ul>\n<li>Fixed an issue that caused some Shielding and Healing values to track improperly on the score/stats screen.</li>\n<li>Fixed an issue allowing some summoned units to grant vision of Heroes inside brush if placed at the edge of the brush.</li>\n<li><span class=\"pn-new\">Fixed an issue causing new item counts to appear over the wrong category.</span></li>\n</ul>\n<span class=\"pn-h\"><strong>Art</strong></span>\n<ul>\n<li>Fixed an issue causing some spell effects associated with taunt animations to appear after the animation was canceled.</li>\n<li><strong>Whitemane: </strong>Fixed an issue causing Witch Whitemane’s custom mount animation to cease playing after she died once in a match.</li>\n</ul>\n<strong class=\"pn-h\">User Interface</strong>\n<ul>\n<li>Fixed a number of tooltip issues and inaccuracies across the game.</li>\n<li><span class=\"pn-new\">Fixed an issue with the Boost button being one pixel lower than the adjacent end-of-match buttons.</span>\n<ul>\n<li><span class=\"pn-new\">We gathered the team, pooled resources, and after a lot of squinting at our monitors and a brief search for a magnifying glass, we’ve located the issue and boosted up the boost button to be in line with its neighbors. Thanks for paying such close attention!</span></li>\n</ul>\n</li>\n</ul>\n<span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span>\n<ul>\n<li><strong>Kerrigan:</strong> Fixed an issue that disabled Health and Mana regeneration during Chrysalis.</li>\n<li><strong>Stukov:</strong> Fixed an issue preventing Lurking Arm from revealing damaged targets if they were at the edge of its area of effect.</li>\n<li><strong>Tyrande:</strong> Fixed an issue preventing Elune’s Chosen from healing allies if damage was dealt to Shielded/Protected targets.</li>\n</ul>\n<ul>\n</ul>\n<p><strong><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums</a>.</strong></p>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Whitemane",
+     "heroId": "Whitemane",
+     "heroIds": [
+      "Whitemane"
+     ],
+     "under": null,
+     "html": "<strong>Whitemane: </strong>Fixed an issue causing Witch Whitemane’s custom mount animation to cease playing after she died once in a match.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Whitemane: Fixed an issue causing Witch Whitemane’s custom mount animation to cease playing after she died once in a match.",
+         "html": "<strong>Whitemane: </strong>Fixed an issue causing Witch Whitemane’s custom mount animation to cease playing after she died once in a match.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kerrigan",
+     "heroId": "Kerrigan",
+     "heroIds": [
+      "Kerrigan"
+     ],
+     "under": null,
+     "html": "<strong>Kerrigan:</strong> Fixed an issue that disabled Health and Mana regeneration during Chrysalis.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Kerrigan: Fixed an issue that disabled Health and Mana regeneration during Chrysalis.",
+         "html": "<strong>Kerrigan:</strong> Fixed an issue that disabled Health and Mana regeneration during Chrysalis.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<strong>Stukov:</strong> Fixed an issue preventing Lurking Arm from revealing damaged targets if they were at the edge of its area of effect.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Stukov: Fixed an issue preventing Lurking Arm from revealing damaged targets if they were at the edge of its area of effect.",
+         "html": "<strong>Stukov:</strong> Fixed an issue preventing Lurking Arm from revealing damaged targets if they were at the edge of its area of effect.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tyrande",
+     "heroId": "Tyrande",
+     "heroIds": [
+      "Tyrande"
+     ],
+     "under": null,
+     "html": "<strong>Tyrande:</strong> Fixed an issue preventing Elune’s Chosen from healing allies if damage was dealt to Shielded/Protected targets.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Tyrande: Fixed an issue preventing Elune’s Chosen from healing allies if damage was dealt to Shielded/Protected targets.",
+         "html": "<strong>Tyrande:</strong> Fixed an issue preventing Elune’s Chosen from healing allies if damage was dealt to Shielded/Protected targets.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Guldan",
+  "Kerrigan",
+  "Orphea",
+  "Stukov",
+  "Tyrande",
+  "Whitemane"
+ ],
+ "battlegrounds": [
+  "dragon_shire"
+ ],
+ "lang": "en",
+ "newsId": "22647956"
+}

@@ -1,0 +1,1451 @@
+{
+ "date": "2021-01-19",
+ "kind": "balance",
+ "title": "Heroes of the Storm Balance Patch Notes - January 19, 2021",
+ "source": "https://news.blizzard.com/en-us/article/23591147/heroes-of-the-storm-balance-patch-notes-january-19-2021",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Heroes of the Storm has just been updated with Hero balance changes! Read on for details.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n<th></th>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Tank",
+   "key": "role_tank",
+   "html": "<h4>Blaze</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Endurance Stimpack [Active]</strong>\n<ul>\n<li>Shield amount increased from 530 to 590.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Neural Stimpack [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 30 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Grill and Kill [W]</strong>\n<ul>\n<li>Damage bonus increased from 20% to 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Adhesive Petroleum [W]</strong>\n<ul>\n<li>Slow increased from 35% to 40%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Nanomachine Coating [W]</strong>\n<ul>\n<li>Duration increased from 2.5 to 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>While in a relatively good place, many of Blaze's talent tiers have one or two talents that are heavily picked over the third. We're trying to shore up the alternate picks to be more competitive, which should lead to more unique ways to play the Firebat.</blockquote>\n<h4>Mei</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Snow Blind [Q]</strong>\n<ul>\n<li>Slow and Blind duration increased from 1.5 to 1.75 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Heavy Pack [Q]</strong>\n<ul>\n<li>Cooldown reduction increased from .25 to .5 seconds.</li>\n<li>Additional functionality: Each time Blizzard damages an enemy Hero, gain 3 Mana.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Ice Storm [W]</strong>\n<ul>\n<li>Bonus final Stun damage increased from 125% to 150%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Slushball [Q]</strong>\n<ul>\n<li>Bonus damage increased from 50% to 75%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Cold Front [E]</strong>\n<ul>\n<li>Adjusted functionality: Reduce the cooldown of Icing by 4 seconds. If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 5 seconds and she gains 80 Mana.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Ice Wall [R2]</strong>\n<ul>\n<li>Cooldown reduced from 70 to 50 seconds.</li>\n<li>Mana cost reduced from 60 to 50.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Flurry [W]</strong>\n<ul>\n<li>Cooldown reduction increased from 100% to 125%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Mei has a few talent issues and hasn't been seen in the tank meta recently, so we're giving her some buffs, particularly to various talents that aren't seeing as much play as they should.</blockquote>",
+   "heroes": [
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "changes": [
+      {
+       "name": "Endurance Stimpack",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Shield amount increased from 530 to 590.",
+         "html": "Shield amount increased from 530 to 590.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Neural Stimpack",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 40 to 30 seconds.",
+         "html": "Cooldown reduced from 40 to 30 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Grill and Kill",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 20% to 35%.",
+         "html": "Damage bonus increased from 20% to 35%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adhesive Petroleum",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Slow increased from 35% to 40%.",
+         "html": "Slow increased from 35% to 40%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Nanomachine Coating",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Duration increased from 2.5 to 3 seconds.",
+         "html": "Duration increased from 2.5 to 3 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Endurance Stimpack [Active]</strong>\n<ul>\n<li>Shield amount increased from 530 to 590.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Neural Stimpack [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 30 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Grill and Kill [W]</strong>\n<ul>\n<li>Damage bonus increased from 20% to 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Adhesive Petroleum [W]</strong>\n<ul>\n<li>Slow increased from 35% to 40%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Nanomachine Coating [W]</strong>\n<ul>\n<li>Duration increased from 2.5 to 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>While in a relatively good place, many of Blaze's talent tiers have one or two talents that are heavily picked over the third. We're trying to shore up the alternate picks to be more competitive, which should lead to more unique ways to play the Firebat.</blockquote>"
+    },
+    {
+     "name": "Mei",
+     "heroId": "MeiOW",
+     "heroIds": [
+      "MeiOW"
+     ],
+     "changes": [
+      {
+       "name": "Snow Blind",
+       "key": "Q",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Slow and Blind duration increased from 1.5 to 1.75 seconds.",
+         "html": "Slow and Blind duration increased from 1.5 to 1.75 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Heavy Pack",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from .25 to .5 seconds.",
+         "html": "Cooldown reduction increased from .25 to .5 seconds.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: Each time Blizzard damages an enemy Hero, gain 3 Mana.",
+         "html": "Additional functionality: Each time Blizzard damages an enemy Hero, gain 3 Mana.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ice Storm",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Bonus final Stun damage increased from 125% to 150%.",
+         "html": "Bonus final Stun damage increased from 125% to 150%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Slushball",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Bonus damage increased from 50% to 75%.",
+         "html": "Bonus damage increased from 50% to 75%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Cold Front",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Adjusted functionality: Reduce the cooldown of Icing by 4 seconds. If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 5 seconds and she gains 80 Mana.",
+         "html": "Adjusted functionality: Reduce the cooldown of Icing by 4 seconds. If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 5 seconds and she gains 80 Mana.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ice Wall",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 70 to 50 seconds.",
+         "html": "Cooldown reduced from 70 to 50 seconds.",
+         "added": false
+        },
+        {
+         "text": "Mana cost reduced from 60 to 50.",
+         "html": "Mana cost reduced from 60 to 50.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Flurry",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from 100% to 125%.",
+         "html": "Cooldown reduction increased from 100% to 125%.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Snow Blind [Q]</strong>\n<ul>\n<li>Slow and Blind duration increased from 1.5 to 1.75 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Heavy Pack [Q]</strong>\n<ul>\n<li>Cooldown reduction increased from .25 to .5 seconds.</li>\n<li>Additional functionality: Each time Blizzard damages an enemy Hero, gain 3 Mana.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Ice Storm [W]</strong>\n<ul>\n<li>Bonus final Stun damage increased from 125% to 150%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Slushball [Q]</strong>\n<ul>\n<li>Bonus damage increased from 50% to 75%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Cold Front [E]</strong>\n<ul>\n<li>Adjusted functionality: Reduce the cooldown of Icing by 4 seconds. If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 5 seconds and she gains 80 Mana.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Ice Wall [R2]</strong>\n<ul>\n<li>Cooldown reduced from 70 to 50 seconds.</li>\n<li>Mana cost reduced from 60 to 50.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Flurry [W]</strong>\n<ul>\n<li>Cooldown reduction increased from 100% to 125%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Mei has a few talent issues and hasn't been seen in the tank meta recently, so we're giving her some buffs, particularly to various talents that aren't seeing as much play as they should.</blockquote>"
+    }
+   ],
+   "nameKo": "전사"
+  },
+  {
+   "name": "Bruiser",
+   "key": "role_bruiser",
+   "html": "<h4>D.Va</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Mech Health Reduced from 2250 to 2150.</li>\n<li>Mech Health Regeneration reduced from 4.69 to 4.48.</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Bunny Hop [R1]</strong>\n<ul>\n<li>Damage increased from 52 to 70.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>D.Va's a very unique Hero due to her ability to go in and out of her Mech to survive in situations where other Heroes would perish. When she's too tanky, she can be overly frustrating due to having to \"die\" twice in order for the enemy team to remove her from the map. We think she's a little too beefy in this regard right now, so we're lowering her Mech survivability. We're also buffing Bunny Hop's damage so that it better competes with Micro Missiles.</blockquote>\n<h4>Gazlowe</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Xplodium Charge [E]</strong>\n<ul>\n<li>Damage reduced from 155 to 142.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Grav-O-Bomb 3000 [R2]</strong>\n<ul>\n<li>Damage reduced from 235 to 220.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Superior Schematics [Q]</strong>\n<ul>\n<li>Bonus range reduced from 50% to 30%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Gazlowe is still a little too strong and is seeing an overly high participation rate. To tone down his power we're lowering his Xplodium Charge damage and reducing the power of some of his highest performing talents.</blockquote>\n<h4>Hogger</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Health reduced from 2320 to 2260.</li>\n<li>Health Regeneration reduced from 4.83 to 4.71.</li>\n<li><strong class=\"pn-name\">Loot Hoard [D]</strong>\n<ul>\n<li>Meat duration reduced from 5 to 4 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Journeyman Cooking [W]</strong>\n<ul>\n<li>Healing increased from 6% to 8% maximum Health.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">On The Prowl [Active]</strong>\n<ul>\n<li>Cooldown reduced from 45 to 40 seconds.</li>\n<li>Healing per second increased from 6 to 9.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Brute Force [Q/D]</strong>\n<ul>\n<li>Bonus for hitting enemy Heroes into terrain increased from 2 to 8.</li>\n<li>Maximum bonus damage increased from 100 to 125.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Aggro Range [E]</strong>\n<ul>\n<li>Bonus Rage against non-Heroic enemies reduced from 1 to .5.</li>\n<li>Bonus Rage against enemy Heroes reduced from 3 to 2.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Seeing Red [Q/E]</strong>\n<ul>\n<li>Attack Speed bonus increased from 25% to 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Garbage Fire [Trait]</strong>\n<ul>\n<li>Loot Hoard cooldown reduction reduced from 4 to 2 seconds.</li>\n<li>Damage reduced from 25 to 23.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Hoardapult [R1]</strong>\n<ul>\n<li>Cooldown increased from 50 to 60 seconds.</li>\n<li>Damage reduced from 140 to 100.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Shockwave [R2]</strong>\n<ul>\n<li>Primary Stun duration increased from 1.25 to 1.5 seconds.</li>\n<li>Primary damage increased from 306 to 335.</li>\n<li>Secondary damage increased from 210 to 230.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Dust Devil [E]</strong>\n<ul>\n<li>Armor bonus when below 50 Rage reduced from 30 to 20.</li>\n<li>Armor bonus when above 50 Rage reduced from 50 to 40.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Pummel [E]</strong>\n<ul>\n<li>Slow duration increased from 1.5 to 2 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Kablooie! [W]</strong>\n<ul>\n<li>Damage bonus increased from 40% to 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Hogger’s release has been incredibly interesting. He started low, but his win rate has climbed significantly while perception of his potential power also continues to improve. We’re looking to do a mix of buffs and nerfs to him to largely address looming talent issues while also keeping his overall power in check.</blockquote>\n<h4>Imperius</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Impaling Light [Q]</strong>\n<ul>\n<li>Damage bonus per Valorous Brand reduced from 125% to 75%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Sovereign Armor [E]</strong>\n<ul>\n<li>Armor amount reduced from 25 to 20.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Angelic Armaments [R1]</strong>\n<ul>\n<li>Shield amount reduced from 1000 to 850.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>The Angel of Valor was shrugging off enemy damage too easily while dishing out too much of his own, and the other Bruisers were getting jealous.</blockquote>\n<h4>Ragnaros</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Shifting Meteor [W]</strong>\n<ul>\n<li>Damage bonus per hit increased from 5% to 6%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Molten Power [Passive]</strong>\n<ul>\n<li>New functionality: If Living Meteor hits enemy Heroes at least 5 times, then reduce its cooldown by 7 seconds, and refund 30 Mana.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We didn't love how Molten Power's strength was offered in an upcoming cast after meeting its conditions. This version should give a more immediate reward, while also being more attractive for solo laners.</blockquote>",
+   "heroes": [
+    {
+     "name": "D.Va",
+     "heroId": "DVa",
+     "heroIds": [
+      "DVa"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mech Health Reduced from 2250 to 2150.",
+         "html": "Mech Health Reduced from 2250 to 2150.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mech Health Regeneration reduced from 4.69 to 4.48.",
+         "html": "Mech Health Regeneration reduced from 4.69 to 4.48.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Bunny Hop",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Damage increased from 52 to 70.",
+         "html": "Damage increased from 52 to 70.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Mech Health Reduced from 2250 to 2150.</li>\n<li>Mech Health Regeneration reduced from 4.69 to 4.48.</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Bunny Hop [R1]</strong>\n<ul>\n<li>Damage increased from 52 to 70.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>D.Va's a very unique Hero due to her ability to go in and out of her Mech to survive in situations where other Heroes would perish. When she's too tanky, she can be overly frustrating due to having to \"die\" twice in order for the enemy team to remove her from the map. We think she's a little too beefy in this regard right now, so we're lowering her Mech survivability. We're also buffing Bunny Hop's damage so that it better competes with Micro Missiles.</blockquote>"
+    },
+    {
+     "name": "Gazlowe",
+     "heroId": "Tinker",
+     "heroIds": [
+      "Tinker"
+     ],
+     "changes": [
+      {
+       "name": "Xplodium Charge",
+       "key": "E",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 155 to 142.",
+         "html": "Damage reduced from 155 to 142.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Grav-O-Bomb 3000",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Damage reduced from 235 to 220.",
+         "html": "Damage reduced from 235 to 220.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Superior Schematics",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Bonus range reduced from 50% to 30%.",
+         "html": "Bonus range reduced from 50% to 30%.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Xplodium Charge [E]</strong>\n<ul>\n<li>Damage reduced from 155 to 142.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Grav-O-Bomb 3000 [R2]</strong>\n<ul>\n<li>Damage reduced from 235 to 220.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Superior Schematics [Q]</strong>\n<ul>\n<li>Bonus range reduced from 50% to 30%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Gazlowe is still a little too strong and is seeing an overly high participation rate. To tone down his power we're lowering his Xplodium Charge damage and reducing the power of some of his highest performing talents.</blockquote>"
+    },
+    {
+     "name": "Hogger",
+     "heroId": "Hogger",
+     "heroIds": [
+      "Hogger"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health reduced from 2320 to 2260.",
+         "html": "Health reduced from 2320 to 2260.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regeneration reduced from 4.83 to 4.71.",
+         "html": "Health Regeneration reduced from 4.83 to 4.71.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Loot Hoard",
+       "key": "D",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Meat duration reduced from 5 to 4 seconds.",
+         "html": "Meat duration reduced from 5 to 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Journeyman Cooking",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Healing increased from 6% to 8% maximum Health.",
+         "html": "Healing increased from 6% to 8% maximum Health.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "On The Prowl",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 45 to 40 seconds.",
+         "html": "Cooldown reduced from 45 to 40 seconds.",
+         "added": false
+        },
+        {
+         "text": "Healing per second increased from 6 to 9.",
+         "html": "Healing per second increased from 6 to 9.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Brute Force",
+       "key": "Q/D",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Bonus for hitting enemy Heroes into terrain increased from 2 to 8.",
+         "html": "Bonus for hitting enemy Heroes into terrain increased from 2 to 8.",
+         "added": false
+        },
+        {
+         "text": "Maximum bonus damage increased from 100 to 125.",
+         "html": "Maximum bonus damage increased from 100 to 125.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Aggro Range",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Bonus Rage against non-Heroic enemies reduced from 1 to .5.",
+         "html": "Bonus Rage against non-Heroic enemies reduced from 1 to .5.",
+         "added": false
+        },
+        {
+         "text": "Bonus Rage against enemy Heroes reduced from 3 to 2.",
+         "html": "Bonus Rage against enemy Heroes reduced from 3 to 2.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Seeing Red",
+       "key": "Q/E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Attack Speed bonus increased from 25% to 35%.",
+         "html": "Attack Speed bonus increased from 25% to 35%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Garbage Fire",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Loot Hoard cooldown reduction reduced from 4 to 2 seconds.",
+         "html": "Loot Hoard cooldown reduction reduced from 4 to 2 seconds.",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 25 to 23.",
+         "html": "Damage reduced from 25 to 23.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Hoardapult",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Cooldown increased from 50 to 60 seconds.",
+         "html": "Cooldown increased from 50 to 60 seconds.",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 140 to 100.",
+         "html": "Damage reduced from 140 to 100.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shockwave",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Primary Stun duration increased from 1.25 to 1.5 seconds.",
+         "html": "Primary Stun duration increased from 1.25 to 1.5 seconds.",
+         "added": false
+        },
+        {
+         "text": "Primary damage increased from 306 to 335.",
+         "html": "Primary damage increased from 306 to 335.",
+         "added": false
+        },
+        {
+         "text": "Secondary damage increased from 210 to 230.",
+         "html": "Secondary damage increased from 210 to 230.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dust Devil",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Armor bonus when below 50 Rage reduced from 30 to 20.",
+         "html": "Armor bonus when below 50 Rage reduced from 30 to 20.",
+         "added": false
+        },
+        {
+         "text": "Armor bonus when above 50 Rage reduced from 50 to 40.",
+         "html": "Armor bonus when above 50 Rage reduced from 50 to 40.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Pummel",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Slow duration increased from 1.5 to 2 seconds.",
+         "html": "Slow duration increased from 1.5 to 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Kablooie!",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 40% to 50%.",
+         "html": "Damage bonus increased from 40% to 50%.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Health reduced from 2320 to 2260.</li>\n<li>Health Regeneration reduced from 4.83 to 4.71.</li>\n<li><strong class=\"pn-name\">Loot Hoard [D]</strong>\n<ul>\n<li>Meat duration reduced from 5 to 4 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Journeyman Cooking [W]</strong>\n<ul>\n<li>Healing increased from 6% to 8% maximum Health.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">On The Prowl [Active]</strong>\n<ul>\n<li>Cooldown reduced from 45 to 40 seconds.</li>\n<li>Healing per second increased from 6 to 9.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Brute Force [Q/D]</strong>\n<ul>\n<li>Bonus for hitting enemy Heroes into terrain increased from 2 to 8.</li>\n<li>Maximum bonus damage increased from 100 to 125.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Aggro Range [E]</strong>\n<ul>\n<li>Bonus Rage against non-Heroic enemies reduced from 1 to .5.</li>\n<li>Bonus Rage against enemy Heroes reduced from 3 to 2.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Seeing Red [Q/E]</strong>\n<ul>\n<li>Attack Speed bonus increased from 25% to 35%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Garbage Fire [Trait]</strong>\n<ul>\n<li>Loot Hoard cooldown reduction reduced from 4 to 2 seconds.</li>\n<li>Damage reduced from 25 to 23.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Hoardapult [R1]</strong>\n<ul>\n<li>Cooldown increased from 50 to 60 seconds.</li>\n<li>Damage reduced from 140 to 100.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Shockwave [R2]</strong>\n<ul>\n<li>Primary Stun duration increased from 1.25 to 1.5 seconds.</li>\n<li>Primary damage increased from 306 to 335.</li>\n<li>Secondary damage increased from 210 to 230.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Dust Devil [E]</strong>\n<ul>\n<li>Armor bonus when below 50 Rage reduced from 30 to 20.</li>\n<li>Armor bonus when above 50 Rage reduced from 50 to 40.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Pummel [E]</strong>\n<ul>\n<li>Slow duration increased from 1.5 to 2 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Kablooie! [W]</strong>\n<ul>\n<li>Damage bonus increased from 40% to 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Hogger’s release has been incredibly interesting. He started low, but his win rate has climbed significantly while perception of his potential power also continues to improve. We’re looking to do a mix of buffs and nerfs to him to largely address looming talent issues while also keeping his overall power in check.</blockquote>"
+    },
+    {
+     "name": "Imperius",
+     "heroId": "Imperius",
+     "heroIds": [
+      "Imperius"
+     ],
+     "changes": [
+      {
+       "name": "Impaling Light",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Damage bonus per Valorous Brand reduced from 125% to 75%.",
+         "html": "Damage bonus per Valorous Brand reduced from 125% to 75%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Sovereign Armor",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Armor amount reduced from 25 to 20.",
+         "html": "Armor amount reduced from 25 to 20.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Angelic Armaments",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Shield amount reduced from 1000 to 850.",
+         "html": "Shield amount reduced from 1000 to 850.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Impaling Light [Q]</strong>\n<ul>\n<li>Damage bonus per Valorous Brand reduced from 125% to 75%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Sovereign Armor [E]</strong>\n<ul>\n<li>Armor amount reduced from 25 to 20.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Angelic Armaments [R1]</strong>\n<ul>\n<li>Shield amount reduced from 1000 to 850.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>The Angel of Valor was shrugging off enemy damage too easily while dishing out too much of his own, and the other Bruisers were getting jealous.</blockquote>"
+    },
+    {
+     "name": "Ragnaros",
+     "heroId": "Ragnaros",
+     "heroIds": [
+      "Ragnaros"
+     ],
+     "changes": [
+      {
+       "name": "Shifting Meteor",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Damage bonus per hit increased from 5% to 6%.",
+         "html": "Damage bonus per hit increased from 5% to 6%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Molten Power",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "New functionality: If Living Meteor hits enemy Heroes at least 5 times, then reduce its cooldown by 7 seconds, and refund 30 Mana.",
+         "html": "New functionality: If Living Meteor hits enemy Heroes at least 5 times, then reduce its cooldown by 7 seconds, and refund 30 Mana.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Shifting Meteor [W]</strong>\n<ul>\n<li>Damage bonus per hit increased from 5% to 6%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Molten Power [Passive]</strong>\n<ul>\n<li>New functionality: If Living Meteor hits enemy Heroes at least 5 times, then reduce its cooldown by 7 seconds, and refund 30 Mana.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We didn't love how Molten Power's strength was offered in an upcoming cast after meeting its conditions. This version should give a more immediate reward, while also being more attractive for solo laners.</blockquote>"
+    }
+   ],
+   "nameKo": "투사"
+  },
+  {
+   "name": "Healer",
+   "key": "role_healer",
+   "html": "<h4>Anduin</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Light of Stormwind [R1]</strong>\n<ul>\n<li>Additional functionality: If Holy Word: Salvation lasts for its full duration, then reduce its cooldown by 60 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Desperate Prayer [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 30 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We're experimenting with a change to Light of Stormwind to allow for Anduin to have higher highs when using Holy Word: Salvation to its full potential. When he gets a full cast off he will now have a greatly reduced cooldown, allowing it to be used multiple times in a single fight.</blockquote>\n<h4>Auriel</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Heavy Burden [E]</strong>\n<ul>\n<li>Adjusted functionality: Detainment Strike Slows enemy Heroes for 20% for 2.5 seconds. Slow and duration doubled on enemies it Stuns.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Heavy Burden wasn’t keeping Auriel as safe as it should, especially when compared to Repeated Offense, and we want it to be a dependable option.</blockquote>\n<h4>Brightwing</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Safety Dust [E]</strong>\n<ul>\n<li>Adjusted functionality: Increase Pixie Dust duration by 1 second. Soothing Mist and Blink Heal heal allies with an active Pixie Dust for 75% more.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We liked how Safety Dust boosted all of Brightwing's healing tools. However, its healing was overflowing when paired with Phase Shift and Hyper Shift, and not in a way we consider exciting. We believe this change keeps the core of what makes Safety Dust fun.</blockquote>\n<h4>Deckard</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Morenados! [R2]</strong>\n<ul>\n<li>Additional functionality: Adds another charge.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Gimme more.</blockquote>\n<h4>Lucio</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Good Vibrations [Q]</strong>\n<ul>\n<li>Shield amount increased from 35 to 38.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Boombox [Active]</strong>\n<ul>\n<li>Boombox no longer has a duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">High Five [R2]</strong>\n<ul>\n<li>Cooldown increased from 15 to 20 seconds.</li>\n<li>Mana cost reduced from 35 to 30.</li>\n<li>Additional functionality: Heals Lucio for 125 and grants him Unstoppable for 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Up to Eleven [E]</strong>\n<ul>\n<li>No longer an activated ability.</li>\n<li>Adjusted functionality: Increase the duration of Amp It Up by 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Summer Anthem [Active]</strong>\n<ul>\n<li>Cooldown reduced from 75 to 60 seconds.</li>\n<li>Additional functionality: Now also affects Lucio.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Mixing Fire [R2]</strong>\n<ul>\n<li>No longer increases the duration of Amp It Up by 1 second.</li>\n<li>Additional functionality: Reduce the cost and cooldown of High Five by 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We did a pass on Lucio and found some places where we could make his talents more interesting and fun. We're particularly interested to see how our change to High Five working on Lucio helps with his ability to keep both himself and his teammates alive.</blockquote>\n<h4>Stukov</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Fetid Touch [W]</strong>\n<ul>\n<li>Number of enemy Heroes hit for final quest requirement reduced from 30 to 25.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Reactive Ballistospores [W]</strong>\n<ul>\n<li>Cooldown increased from 15 to 25 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Low Blow [E]</strong>\n<ul>\n<li>Health threshold for bonus damage increased from 30% to 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Biotic Armor [Q]</strong>\n<ul>\n<li>Armor amount reduced from 15 to 10.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">It Hungers [E]</strong>\n<ul>\n<li>Number of enemy Hero hits required reduced from 10 to 8.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Some of Stukov's talents have been too inconsistent to be considered viable, so we're making some small buffs to them in order to increase their competitiveness. We're also reducing the strength of some of his overperforming talents to keep his overall power in check.</blockquote>",
+   "heroes": [
+    {
+     "name": "Anduin",
+     "heroId": "Anduin",
+     "heroIds": [
+      "Anduin"
+     ],
+     "changes": [
+      {
+       "name": "Light of Stormwind",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Additional functionality: If Holy Word: Salvation lasts for its full duration, then reduce its cooldown by 60 seconds.",
+         "html": "Additional functionality: If Holy Word: Salvation lasts for its full duration, then reduce its cooldown by 60 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Desperate Prayer",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 40 to 30 seconds.",
+         "html": "Cooldown reduced from 40 to 30 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Light of Stormwind [R1]</strong>\n<ul>\n<li>Additional functionality: If Holy Word: Salvation lasts for its full duration, then reduce its cooldown by 60 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Desperate Prayer [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 30 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We're experimenting with a change to Light of Stormwind to allow for Anduin to have higher highs when using Holy Word: Salvation to its full potential. When he gets a full cast off he will now have a greatly reduced cooldown, allowing it to be used multiple times in a single fight.</blockquote>"
+    },
+    {
+     "name": "Auriel",
+     "heroId": "Auriel",
+     "heroIds": [
+      "Auriel"
+     ],
+     "changes": [
+      {
+       "name": "Heavy Burden",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Adjusted functionality: Detainment Strike Slows enemy Heroes for 20% for 2.5 seconds. Slow and duration doubled on enemies it Stuns.",
+         "html": "Adjusted functionality: Detainment Strike Slows enemy Heroes for 20% for 2.5 seconds. Slow and duration doubled on enemies it Stuns.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Heavy Burden [E]</strong>\n<ul>\n<li>Adjusted functionality: Detainment Strike Slows enemy Heroes for 20% for 2.5 seconds. Slow and duration doubled on enemies it Stuns.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Heavy Burden wasn’t keeping Auriel as safe as it should, especially when compared to Repeated Offense, and we want it to be a dependable option.</blockquote>"
+    },
+    {
+     "name": "Brightwing",
+     "heroId": "FaerieDragon",
+     "heroIds": [
+      "FaerieDragon"
+     ],
+     "changes": [
+      {
+       "name": "Safety Dust",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Adjusted functionality: Increase Pixie Dust duration by 1 second. Soothing Mist and Blink Heal heal allies with an active Pixie Dust for 75% more.",
+         "html": "Adjusted functionality: Increase Pixie Dust duration by 1 second. Soothing Mist and Blink Heal heal allies with an active Pixie Dust for 75% more.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Safety Dust [E]</strong>\n<ul>\n<li>Adjusted functionality: Increase Pixie Dust duration by 1 second. Soothing Mist and Blink Heal heal allies with an active Pixie Dust for 75% more.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We liked how Safety Dust boosted all of Brightwing's healing tools. However, its healing was overflowing when paired with Phase Shift and Hyper Shift, and not in a way we consider exciting. We believe this change keeps the core of what makes Safety Dust fun.</blockquote>"
+    },
+    {
+     "name": "Deckard",
+     "heroId": "Deckard",
+     "heroIds": [
+      "Deckard"
+     ],
+     "changes": [
+      {
+       "name": "Morenados!",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Additional functionality: Adds another charge.",
+         "html": "Additional functionality: Adds another charge.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Morenados! [R2]</strong>\n<ul>\n<li>Additional functionality: Adds another charge.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Gimme more.</blockquote>"
+    },
+    {
+     "name": "Lucio",
+     "heroId": "Lucio",
+     "heroIds": [
+      "Lucio"
+     ],
+     "changes": [
+      {
+       "name": "Good Vibrations",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Shield amount increased from 35 to 38.",
+         "html": "Shield amount increased from 35 to 38.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Boombox",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Boombox no longer has a duration.",
+         "html": "Boombox no longer has a duration.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "High Five",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Cooldown increased from 15 to 20 seconds.",
+         "html": "Cooldown increased from 15 to 20 seconds.",
+         "added": false
+        },
+        {
+         "text": "Mana cost reduced from 35 to 30.",
+         "html": "Mana cost reduced from 35 to 30.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: Heals Lucio for 125 and grants him Unstoppable for 1 second.",
+         "html": "Additional functionality: Heals Lucio for 125 and grants him Unstoppable for 1 second.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Up to Eleven",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "No longer an activated ability.",
+         "html": "No longer an activated ability.",
+         "added": false
+        },
+        {
+         "text": "Adjusted functionality: Increase the duration of Amp It Up by 1 second.",
+         "html": "Adjusted functionality: Increase the duration of Amp It Up by 1 second.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Summer Anthem",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 75 to 60 seconds.",
+         "html": "Cooldown reduced from 75 to 60 seconds.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: Now also affects Lucio.",
+         "html": "Additional functionality: Now also affects Lucio.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mixing Fire",
+       "key": "R2",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "No longer increases the duration of Amp It Up by 1 second.",
+         "html": "No longer increases the duration of Amp It Up by 1 second.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: Reduce the cost and cooldown of High Five by 50%.",
+         "html": "Additional functionality: Reduce the cost and cooldown of High Five by 50%.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Good Vibrations [Q]</strong>\n<ul>\n<li>Shield amount increased from 35 to 38.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Boombox [Active]</strong>\n<ul>\n<li>Boombox no longer has a duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">High Five [R2]</strong>\n<ul>\n<li>Cooldown increased from 15 to 20 seconds.</li>\n<li>Mana cost reduced from 35 to 30.</li>\n<li>Additional functionality: Heals Lucio for 125 and grants him Unstoppable for 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Up to Eleven [E]</strong>\n<ul>\n<li>No longer an activated ability.</li>\n<li>Adjusted functionality: Increase the duration of Amp It Up by 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 20</strong>\n<ul>\n<li><strong class=\"pn-name\">Summer Anthem [Active]</strong>\n<ul>\n<li>Cooldown reduced from 75 to 60 seconds.</li>\n<li>Additional functionality: Now also affects Lucio.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Mixing Fire [R2]</strong>\n<ul>\n<li>No longer increases the duration of Amp It Up by 1 second.</li>\n<li>Additional functionality: Reduce the cost and cooldown of High Five by 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We did a pass on Lucio and found some places where we could make his talents more interesting and fun. We're particularly interested to see how our change to High Five working on Lucio helps with his ability to keep both himself and his teammates alive.</blockquote>"
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "changes": [
+      {
+       "name": "Fetid Touch",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Number of enemy Heroes hit for final quest requirement reduced from 30 to 25.",
+         "html": "Number of enemy Heroes hit for final quest requirement reduced from 30 to 25.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Reactive Ballistospores",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown increased from 15 to 25 seconds.",
+         "html": "Cooldown increased from 15 to 25 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Low Blow",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Health threshold for bonus damage increased from 30% to 50%.",
+         "html": "Health threshold for bonus damage increased from 30% to 50%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Biotic Armor",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Armor amount reduced from 15 to 10.",
+         "html": "Armor amount reduced from 15 to 10.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "It Hungers",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Number of enemy Hero hits required reduced from 10 to 8.",
+         "html": "Number of enemy Hero hits required reduced from 10 to 8.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Fetid Touch [W]</strong>\n<ul>\n<li>Number of enemy Heroes hit for final quest requirement reduced from 30 to 25.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Reactive Ballistospores [W]</strong>\n<ul>\n<li>Cooldown increased from 15 to 25 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Low Blow [E]</strong>\n<ul>\n<li>Health threshold for bonus damage increased from 30% to 50%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Biotic Armor [Q]</strong>\n<ul>\n<li>Armor amount reduced from 15 to 10.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">It Hungers [E]</strong>\n<ul>\n<li>Number of enemy Hero hits required reduced from 10 to 8.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Some of Stukov's talents have been too inconsistent to be considered viable, so we're making some small buffs to them in order to increase their competitiveness. We're also reducing the strength of some of his overperforming talents to keep his overall power in check.</blockquote>"
+    }
+   ],
+   "nameKo": "치유사"
+  },
+  {
+   "name": "Melee Assassin",
+   "key": "role_melee",
+   "html": "<h4>Kerrigan</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Queen of Blades [Q]</strong>\n<ul>\n<li>Damage bonus increased from 50% to 100%.</li>\n<li>Ravage cooldown reduction increased from 2 to 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We were too scared of Queen of Blades being too powerful when we redesigned the talent, so we're tuning it up to better match our original vision. This should enable her to clear waves much more efficiently while also allowing her Ravage to be up much more often.</blockquote>\n<h4>Valeera</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Sinister Strike [Q]</strong>\n<ul>\n<li>Energy cost reduced from 30 to 25.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Relentless Strikes [Q]</strong>\n<ul>\n<li>Energy cost reduction reduced from 15 to 10.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Smoke Bomb [R1]</strong>\n<ul>\n<li>Smoke Bomb Armor increased from 30 to 60.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Thistle Tea [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 20 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Valeera feels too good to play with a low-cost Sinister Strike. We’re moving some of Relentless Strikes’ benefit baseline and also helping out some weaker talents.</blockquote>",
+   "heroes": [
+    {
+     "name": "Kerrigan",
+     "heroId": "Kerrigan",
+     "heroIds": [
+      "Kerrigan"
+     ],
+     "changes": [
+      {
+       "name": "Queen of Blades",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 50% to 100%.",
+         "html": "Damage bonus increased from 50% to 100%.",
+         "added": false
+        },
+        {
+         "text": "Ravage cooldown reduction increased from 2 to 3 seconds.",
+         "html": "Ravage cooldown reduction increased from 2 to 3 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Queen of Blades [Q]</strong>\n<ul>\n<li>Damage bonus increased from 50% to 100%.</li>\n<li>Ravage cooldown reduction increased from 2 to 3 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We were too scared of Queen of Blades being too powerful when we redesigned the talent, so we're tuning it up to better match our original vision. This should enable her to clear waves much more efficiently while also allowing her Ravage to be up much more often.</blockquote>"
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "changes": [
+      {
+       "name": "Sinister Strike",
+       "key": "Q",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Energy cost reduced from 30 to 25.",
+         "html": "Energy cost reduced from 30 to 25.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Relentless Strikes",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Energy cost reduction reduced from 15 to 10.",
+         "html": "Energy cost reduction reduced from 15 to 10.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Smoke Bomb",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Smoke Bomb Armor increased from 30 to 60.",
+         "html": "Smoke Bomb Armor increased from 30 to 60.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Thistle Tea",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 40 to 20 seconds.",
+         "html": "Cooldown reduced from 40 to 20 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Sinister Strike [Q]</strong>\n<ul>\n<li>Energy cost reduced from 30 to 25.</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Relentless Strikes [Q]</strong>\n<ul>\n<li>Energy cost reduction reduced from 15 to 10.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Smoke Bomb [R1]</strong>\n<ul>\n<li>Smoke Bomb Armor increased from 30 to 60.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Thistle Tea [Active]</strong>\n<ul>\n<li>Cooldown reduced from 40 to 20 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Valeera feels too good to play with a low-cost Sinister Strike. We’re moving some of Relentless Strikes’ benefit baseline and also helping out some weaker talents.</blockquote>"
+    }
+   ],
+   "nameKo": "근접 암살자"
+  },
+  {
+   "name": "Ranged Assassin",
+   "key": "role_ranged",
+   "html": "<h4>Cassia</h4>\n<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Basic Attack damage reduced from 125 to 120.</li>\n<li><strong class=\"pn-name\">Lightning Fury [Q]</strong>\n<ul>\n<li>Damage reduced from 165 to 158.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Fend [E]</strong>\n<ul>\n<li>Damage reduced from 34 to 32.</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Cassia is slightly overperforming at a 53% win rate and is seeing a high amount of participation. We're slightly reducing her baseline numbers to bring her more in line.</blockquote>\n<h4>Fenix</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Inhibiting Energy [W]</strong>\n<ul>\n<li>No longer requires the primary target to be a Hero to Slow enemies in an area.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Part of Phase Bomb’s charm is that it deals 100% Splash damage, opening up possibilities for who Fenix targets. This change realigns Inhibiting Energy to that philosophy.</blockquote>\n<h4>Gul'dan</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Horrify [R1]</strong>\n<ul>\n<li>Horrify can no longer be interrupted and put in a 10-second cooldown if Gul'dan is Stunned while it is being cast.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We're changing Horrify to no longer be able to be interrupted during its cast. It was never intended to have a long cast time, and due to its unique setup we've had a lot of bug reports over the years due to it being interrupted and being put in a 10-second cooldown, but its sound still going off. This change should fix the issue and get rid of the confusion.</blockquote>\n<h4>Kael'thas</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Twin Spheres [Trait]</strong>\n<ul>\n<li>Additional functionality: Gain all level 7 talents.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Empowering abilities is fun, but we feel Twin Spheres struggled to pack the punch it needed to compete as a Level 16 talent. We hope this provides the power it needs while retaining its flexibility in choosing which ability to empower.</blockquote>\n<h4>Nazeebo</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Guardian Toads [E]</strong>\n<ul>\n<li>Adjusted functionality: Hitting enemy Heroes with Plague of Toads grants 30 Armor for 1.5 seconds, stacking up to 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Guardian Toads wasn’t beating out Superstition in terms of continuous value, or Ice Block in terms of immediate value. We think this will help it compete while playing more into Plague of Toads gameplay.</blockquote>\n<h4>Tychus</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Quarterback [W]</strong>\n<ul>\n<li>Bonus damage reduced from 20% to 10%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>To get people to play W build, we overbuffed Quarterback, so we're scaling back on some of that buff.</blockquote>\n<h4>Zul'jin</h4>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Recklessness [D]</strong>\n<ul>\n<li>Basic Attack damage bonus reduced from 20% to 15%.</li>\n<li>Additional functionality: While below 50% Health, Basic Attacks against Heroes grant an additional stack of You Want Axe?.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Vicious Assault [Q]</strong>\n<ul>\n<li>Damage bonus increased from 35% to 45%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Lacerate [W]</strong>\n<ul>\n<li>Additional functionality: Slow duration is increased by .5 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Ensnare [Active]</strong>\n<ul>\n<li>Cooldown reduced from 45 to 40 seconds.</li>\n<li>Additional functionality: If no Heroes are hit, reduce the cooldown to 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">No Mercy! [Q]</strong>\n<ul>\n<li>Additional functionality: Basic Attacks against enemy Heroes marked with Grievous Throw deal an additional 2% of their maximum Health as damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Light tuning to level out Zul'jin talent tiers gave us an opportunity for some extra love. It's hard to feel Recklessness' benefits as Zul'jin's health lowers so extra quest credit might help it get noticed. The consistency of Eye of Zul'jin was hard to beat at Level 13, so we've targeted these changes to help Lacerate and Ensnare be more reliable. We're comfortable with No Mercy! being a more niche option in response to enemy Hero compositions, but it wasn't as strong as it should be even in those situations.</blockquote>",
+   "heroes": [
+    {
+     "name": "Cassia",
+     "heroId": "Amazon",
+     "heroIds": [
+      "Amazon"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack damage reduced from 125 to 120.",
+         "html": "Basic Attack damage reduced from 125 to 120.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lightning Fury",
+       "key": "Q",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 165 to 158.",
+         "html": "Damage reduced from 165 to 158.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Fend",
+       "key": "E",
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 34 to 32.",
+         "html": "Damage reduced from 34 to 32.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Base</strong></p>\n<ul>\n<li>Basic Attack damage reduced from 125 to 120.</li>\n<li><strong class=\"pn-name\">Lightning Fury [Q]</strong>\n<ul>\n<li>Damage reduced from 165 to 158.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Fend [E]</strong>\n<ul>\n<li>Damage reduced from 34 to 32.</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Cassia is slightly overperforming at a 53% win rate and is seeing a high amount of participation. We're slightly reducing her baseline numbers to bring her more in line.</blockquote>"
+    },
+    {
+     "name": "Fenix",
+     "heroId": "Fenix",
+     "heroIds": [
+      "Fenix"
+     ],
+     "changes": [
+      {
+       "name": "Inhibiting Energy",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "No longer requires the primary target to be a Hero to Slow enemies in an area.",
+         "html": "No longer requires the primary target to be a Hero to Slow enemies in an area.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 4</strong>\n<ul>\n<li><strong class=\"pn-name\">Inhibiting Energy [W]</strong>\n<ul>\n<li>No longer requires the primary target to be a Hero to Slow enemies in an area.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Part of Phase Bomb’s charm is that it deals 100% Splash damage, opening up possibilities for who Fenix targets. This change realigns Inhibiting Energy to that philosophy.</blockquote>"
+    },
+    {
+     "name": "Gul'dan",
+     "heroId": "Guldan",
+     "heroIds": [
+      "Guldan"
+     ],
+     "changes": [
+      {
+       "name": "Horrify",
+       "key": "R1",
+       "new": false,
+       "group": "talent",
+       "level": 10,
+       "lines": [
+        {
+         "text": "Horrify can no longer be interrupted and put in a 10-second cooldown if Gul'dan is Stunned while it is being cast.",
+         "html": "Horrify can no longer be interrupted and put in a 10-second cooldown if Gul'dan is Stunned while it is being cast.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 10</strong>\n<ul>\n<li><strong class=\"pn-name\">Horrify [R1]</strong>\n<ul>\n<li>Horrify can no longer be interrupted and put in a 10-second cooldown if Gul'dan is Stunned while it is being cast.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>We're changing Horrify to no longer be able to be interrupted during its cast. It was never intended to have a long cast time, and due to its unique setup we've had a lot of bug reports over the years due to it being interrupted and being put in a 10-second cooldown, but its sound still going off. This change should fix the issue and get rid of the confusion.</blockquote>"
+    },
+    {
+     "name": "Kael'thas",
+     "heroId": "Kaelthas",
+     "heroIds": [
+      "Kaelthas"
+     ],
+     "changes": [
+      {
+       "name": "Twin Spheres",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Additional functionality: Gain all level 7 talents.",
+         "html": "Additional functionality: Gain all level 7 talents.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">Twin Spheres [Trait]</strong>\n<ul>\n<li>Additional functionality: Gain all level 7 talents.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Empowering abilities is fun, but we feel Twin Spheres struggled to pack the punch it needed to compete as a Level 16 talent. We hope this provides the power it needs while retaining its flexibility in choosing which ability to empower.</blockquote>"
+    },
+    {
+     "name": "Nazeebo",
+     "heroId": "WitchDoctor",
+     "heroIds": [
+      "WitchDoctor"
+     ],
+     "changes": [
+      {
+       "name": "Guardian Toads",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Adjusted functionality: Hitting enemy Heroes with Plague of Toads grants 30 Armor for 1.5 seconds, stacking up to 4 seconds.",
+         "html": "Adjusted functionality: Hitting enemy Heroes with Plague of Toads grants 30 Armor for 1.5 seconds, stacking up to 4 seconds.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Guardian Toads [E]</strong>\n<ul>\n<li>Adjusted functionality: Hitting enemy Heroes with Plague of Toads grants 30 Armor for 1.5 seconds, stacking up to 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Guardian Toads wasn’t beating out Superstition in terms of continuous value, or Ice Block in terms of immediate value. We think this will help it compete while playing more into Plague of Toads gameplay.</blockquote>"
+    },
+    {
+     "name": "Tychus",
+     "heroId": "Tychus",
+     "heroIds": [
+      "Tychus"
+     ],
+     "changes": [
+      {
+       "name": "Quarterback",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Bonus damage reduced from 20% to 10%.",
+         "html": "Bonus damage reduced from 20% to 10%.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Quarterback [W]</strong>\n<ul>\n<li>Bonus damage reduced from 20% to 10%.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>To get people to play W build, we overbuffed Quarterback, so we're scaling back on some of that buff.</blockquote>"
+    },
+    {
+     "name": "Zul'jin",
+     "heroId": "Zuljin",
+     "heroIds": [
+      "Zuljin"
+     ],
+     "changes": [
+      {
+       "name": "Recklessness",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Basic Attack damage bonus reduced from 20% to 15%.",
+         "html": "Basic Attack damage bonus reduced from 20% to 15%.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: While below 50% Health, Basic Attacks against Heroes grant an additional stack of You Want Axe?.",
+         "html": "Additional functionality: While below 50% Health, Basic Attacks against Heroes grant an additional stack of You Want Axe?.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Vicious Assault",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 35% to 45%.",
+         "html": "Damage bonus increased from 35% to 45%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lacerate",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Additional functionality: Slow duration is increased by .5 seconds.",
+         "html": "Additional functionality: Slow duration is increased by .5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ensnare",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 45 to 40 seconds.",
+         "html": "Cooldown reduced from 45 to 40 seconds.",
+         "added": false
+        },
+        {
+         "text": "Additional functionality: If no Heroes are hit, reduce the cooldown to 10 seconds.",
+         "html": "Additional functionality: If no Heroes are hit, reduce the cooldown to 10 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "No Mercy!",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Additional functionality: Basic Attacks against enemy Heroes marked with Grievous Throw deal an additional 2% of their maximum Health as damage.",
+         "html": "Additional functionality: Basic Attacks against enemy Heroes marked with Grievous Throw deal an additional 2% of their maximum Health as damage.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><strong>Level 1</strong>\n<ul>\n<li><strong class=\"pn-name\">Recklessness [D]</strong>\n<ul>\n<li>Basic Attack damage bonus reduced from 20% to 15%.</li>\n<li>Additional functionality: While below 50% Health, Basic Attacks against Heroes grant an additional stack of You Want Axe?.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 7</strong>\n<ul>\n<li><strong class=\"pn-name\">Vicious Assault [Q]</strong>\n<ul>\n<li>Damage bonus increased from 35% to 45%.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 13</strong>\n<ul>\n<li><strong class=\"pn-name\">Lacerate [W]</strong>\n<ul>\n<li>Additional functionality: Slow duration is increased by .5 seconds.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Ensnare [Active]</strong>\n<ul>\n<li>Cooldown reduced from 45 to 40 seconds.</li>\n<li>Additional functionality: If no Heroes are hit, reduce the cooldown to 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>Level 16</strong>\n<ul>\n<li><strong class=\"pn-name\">No Mercy! [Q]</strong>\n<ul>\n<li>Additional functionality: Basic Attacks against enemy Heroes marked with Grievous Throw deal an additional 2% of their maximum Health as damage.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><strong>Developer Comment: </strong>Light tuning to level out Zul'jin talent tiers gave us an opportunity for some extra love. It's hard to feel Recklessness' benefits as Zul'jin's health lowers so extra quest credit might help it get noticed. The consistency of Eye of Zul'jin was hard to beat at Level 13, so we've targeted these changes to help Lacerate and Ensnare be more reliable. We're comfortable with No Mercy! being a more niche option in response to enemy Hero compositions, but it wasn't as strong as it should be even in those situations.</blockquote>"
+    }
+   ],
+   "nameKo": "원거리 암살자"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><strong class=\"pn-h\">Heroes</strong></p>\n<ul>\n<li><strong class=\"pn-name\">Murky</strong>\n<ul>\n<li>Wrath of Cod now properly follows DoT rules.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Tychus</strong>\n<ul>\n<li>Melting Point now properly follows DoT rules.</li>\n</ul>\n</li>\n</ul>\n<p><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums.</a></p>\n<p><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></strong></a></p>",
+   "items": [
+    {
+     "name": "Murky",
+     "heroId": "Murky",
+     "heroIds": [
+      "Murky"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Murky</strong>\n<ul>\n<li>Wrath of Cod now properly follows DoT rules.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Wrath of Cod now properly follows DoT rules.",
+         "html": "Wrath of Cod now properly follows DoT rules.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tychus",
+     "heroId": "Tychus",
+     "heroIds": [
+      "Tychus"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Tychus</strong>\n<ul>\n<li>Melting Point now properly follows DoT rules.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Melting Point now properly follows DoT rules.",
+         "html": "Melting Point now properly follows DoT rules.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Amazon",
+  "Anduin",
+  "Auriel",
+  "DVa",
+  "Deckard",
+  "FaerieDragon",
+  "Fenix",
+  "Firebat",
+  "Guldan",
+  "Hogger",
+  "Imperius",
+  "Kaelthas",
+  "Kerrigan",
+  "Lucio",
+  "MeiOW",
+  "Murky",
+  "Ragnaros",
+  "Stukov",
+  "Tinker",
+  "Tychus",
+  "Valeera",
+  "WitchDoctor",
+  "Zuljin"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "23591147"
+}

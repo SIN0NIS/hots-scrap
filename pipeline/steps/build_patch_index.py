@@ -181,6 +181,19 @@ def main():
     for f in sorted((PN / "official").glob("*.json")):
         officials.append({"file": f, "doc": json.loads(f.read_text(encoding="utf-8")), "dir": "official"})
     have_ko = {str(o["doc"].get("newsId")) for o in officials if o["doc"].get("newsId")}
+    # 블리자드 영어 원문(en/) — 같은 글은 언어가 달라도 newsId 가 같다. 공식 한글판 회차에도 영어 원문을 붙인다(영어판 화면용, 2026-11-28)
+    en_by_id, en_title = {}, {}
+    for f in sorted((PN / "en").glob("*.json")):
+        try:
+            nid = json.loads(f.read_text(encoding="utf-8")).get("newsId")
+        except ValueError:
+            continue
+        if nid:
+            en_by_id[str(nid)] = f"en/{f.name}"
+            try:
+                en_title[str(nid)] = json.loads(f.read_text(encoding="utf-8")).get("title")
+            except ValueError:
+                pass
     for f in sorted((PN / "translated").glob("*.json")):  # 한글 공식판이 없어 자체 번역한 노트
         doc = json.loads(f.read_text(encoding="utf-8"))
         if doc.get("newsId") and str(doc["newsId"]) in have_ko:
@@ -229,8 +242,14 @@ def main():
             if df:
                 dd = json.loads(df.read_text(encoding="utf-8"))
                 row["diff"] = f"diff/{df.name}"
+                if (PN / "diff_en" / df.name).exists():
+                    row["diffEn"] = f"diff_en/{df.name}"   # 영어 게임 글로 비교한 판(영어판 화면용)
                 row["summary"] = dd["summary"]
                 row["heroes"] = sorted(set(row["heroes"]) | set(dd["heroes"].keys()))
+        if not row.get("en") and row.get("newsId") and str(row["newsId"]) in en_by_id:
+            row["en"] = en_by_id[str(row["newsId"])]
+        if row.get("newsId") and en_title.get(str(row["newsId"])):
+            row["titleEn"] = en_title[str(row["newsId"])]   # 영어판 화면의 회차 제목
         rows.append(row)
 
     # 공식 노트와 짝이 없는 빌드(diff 있는 것만) → 데이터만 있는 항목

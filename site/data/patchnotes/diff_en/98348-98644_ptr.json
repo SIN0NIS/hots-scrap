@@ -1,0 +1,701 @@
+{
+ "from": "2.57.0.98348",
+ "to": "2.57.1.98644",
+ "fromBuild": 98348,
+ "toBuild": 98644,
+ "fromDate": "2026-10-05",
+ "toDate": "2026-11-10",
+ "toPtr": true,
+ "fromRepo": "heroes-data2",
+ "toRepo": "heroes-data2",
+ "heroes": {
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathDeepBreathing",
+     "name": "Deep Breathing",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 0.5%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40.",
+       "after": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 0.6%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40.",
+       "diff": "Quest: Every time Dragon's Breath hits a Hero increase its damage by [[-0.5%.-]]{{+0.6%.+}}\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimewalkersPursuit",
+     "name": "Timewalker's Pursuit",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 15% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds.",
+       "after": "Gain 12% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds.",
+       "diff": "Gain [[-15%-]]{{+12%+}} Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GreymaneGilneanCocktailIncendiaryElixir",
+     "name": "Incendiary Elixir",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by 25, up to 375.\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional 3 seconds.",
+       "after": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by 30, up to 450.\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional 3 seconds.",
+       "diff": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by [[-25,-]]{{+30,+}} up to [[-375.-]]{{+450.+}}\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LucioSoundBarrier|Heroic",
+     "name": "Sound Barrier",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, Lúcio and nearby allied Heroes gain a 1296(+4%) point Shield that rapidly decays over 6 seconds.",
+       "after": "After 1 second, Lúcio and nearby allied Heroes gain a 1488(+4%) point Shield that rapidly decays over 6 seconds.",
+       "diff": "After 1 second, Lúcio and nearby allied Heroes gain a [[-1296(+4%)-]]{{+1488(+4%)+}} point Shield that rapidly decays over 6 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioCrossfadePartyMixQuest",
+     "name": "Party Mix",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's radius by 20%.",
+       "after": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's radius by 30%.",
+       "diff": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's radius by [[-20%.-]]{{+30%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioItemSummerAnthem",
+     "name": "Summer Anthem",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate for allies affected by Crossfade to become Unkillable for 1.5 seconds.",
+       "after": "Activate for allies affected by Crossfade to become Unkillable for 2.5 seconds.",
+       "diff": "Activate for allies affected by Crossfade to become Unkillable for [[-1.5-]]{{+2.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioPassiveSmoothMoves",
+     "name": "Smooth Moves",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Wall Ride is active, Basic Attacks heal for 30% of the damage dealt and restore 0.5 Mana.\nPassive: Increase Wall Ride duration by 1 second.",
+       "after": "While Wall Ride is active, Basic Attacks heal for 30% of the damage dealt and restore 0.5 Mana.\nPassive: Increase Wall Ride duration by 1 seconds.",
+       "diff": "While Wall Ride is active, Basic Attacks heal for 30% of the damage dealt and restore 0.5 Mana.\nPassive: Increase Wall Ride duration by 1 [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioSoundBarrier",
+     "name": "Sound Barrier",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, Lúcio and nearby allied Heroes gain a 1296(+4%) point Shield that rapidly decays over 6 seconds.",
+       "after": "After 1 second, Lúcio and nearby allied Heroes gain a 1488(+4%) point Shield that rapidly decays over 6 seconds.",
+       "diff": "After 1 second, Lúcio and nearby allied Heroes gain a [[-1296(+4%)-]]{{+1488(+4%)+}} point Shield that rapidly decays over 6 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioWallRideSlip",
+     "name": "Slip",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to 40%, and grants 15 Armor, for 1 second.",
+       "after": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to 40%, and grants 15 Armor, for 2 second.",
+       "diff": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to 40%, and grants 15 Armor, for [[-1-]]{{+2+}} second."
+      }
+     ]
+    }
+   ]
+  },
+  "Medivh": {
+   "name": "Medivh",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MedivhArcaneRift|Q",
+     "name": "Arcane Rift",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a rift that deals 170(+4%) damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second.",
+       "after": "Launch a rift that deals 185(+4%) damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second.",
+       "diff": "Launch a rift that deals [[-170(+4%)-]]{{+185(+4%)+}} damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedivhForceOfWill|W",
+     "name": "Force of Will",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 9 seconds",
+       "after": "Cooldown: 8 seconds",
+       "diff": "Cooldown: [[-9-]]{{+8+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhDustOfAppearance",
+     "name": "Dust of Appearance",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to greatly increase sight range for 5 seconds and reveal enemy Heroes in the area for 8 seconds. Does not cancel Raven Form.\nPassive: Increase Medivh's sight range while in Raven Form by 25%.",
+       "after": "Activate to greatly increase sight range for 5 seconds and reveal enemy Heroes in the area for 8 seconds. Does not cancel Raven Form.\nPassive: Portal no longer forces Medivh to leave Raven form.",
+       "diff": "Activate to greatly increase sight range for 5 seconds and reveal enemy Heroes in the area for 8 seconds. Does not cancel Raven Form.\nPassive: [[-Increase-]]{{+Portal+}} [[-Medivh's-]]{{+no+}} [[-sight-]]{{+longer+}} [[-range-]]{{+forces+}} [[-while-]]{{+Medivh+}} [[-in-]]{{+to leave+}} Raven [[-Form by 25%.-]]{{+form.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-45-]]{{+40+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhPortalPortalMastery",
+     "name": "Portal Mastery",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Medivh can manually place both Portal locations and it no longer breaks Raven Form. \nActivate Medivh's Trait to cancel an unlinked Portal.",
+       "after": "Medivh can manually place both Portal locations. \nActivate Medivh's Trait to cancel an unlinked Portal.",
+       "diff": "Medivh can manually place both Portal [[-locations and it no longer breaks Raven Form.-]]{{+locations.+}} \nActivate Medivh's Trait to cancel an unlinked Portal."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 16 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-16-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhPortalStablePortal",
+     "name": "Stable Portal",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Decrease Portal cooldown by 25% and increase Portal duration by 50%.",
+       "after": "Decrease Portal cooldown by 20% and increase Portal duration by 50%.",
+       "diff": "Decrease Portal cooldown by [[-25%-]]{{+20%+}} and increase Portal duration by 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhTransformRavenRavensIntellect",
+     "name": "Raven’s Intellect",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Raven Form increases Medivh's Mana and Health Regeneration by 200%.",
+       "after": "Raven Form increases Medivh's Mana and Health Regeneration by 400%.",
+       "diff": "Raven Form increases Medivh's Mana and Health Regeneration by [[-200%.-]]{{+400%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhTransformRavenWindsOfCelerity",
+     "name": "Winds of Celerity",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Raven Form's Movement Speed bonus by 100%.",
+       "after": "Increases Raven Form's Movement Speed bonus by 100% and reduces the cast time by 0.25 seconds.",
+       "diff": "Increases Raven Form's Movement Speed bonus by [[-100%.-]]{{+100% and reduces the cast time by 0.25 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "MeiOW": {
+   "name": "Mei",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MeiOWAvalanche|Heroic",
+     "name": "Avalanche",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 80 seconds",
+       "diff": "Cooldown: [[-90-]]{{+80+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MeiOWBlizzard|W",
+     "name": "Blizzard",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Command Snowball to create a Blizzard at the target location for 2 seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the Blizzard ends, enemies within its area take an additional 75(+4%) damage and are Stunned for 1.25 seconds.",
+       "after": "Command Snowball to create a Blizzard at the target location for 1.88 seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the Blizzard ends, enemies within its area take an additional 80(+4%) damage and are Stunned for 1.25 seconds.",
+       "diff": "Command Snowball to create a Blizzard at the target location for [[-2-]]{{+1.88+}} seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the Blizzard ends, enemies within its area take an additional [[-75(+4%)-]]{{+80(+4%)+}} damage and are Stunned for 1.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MeiOWIceWall|Heroic",
+     "name": "Ice Wall",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "after": "Vector Targeting\nAfter a 0.69 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "diff": "Vector Targeting\nAfter a [[-0.75-]]{{+0.69+}} second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWAvalanche",
+     "name": "Avalanche",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 80 seconds",
+       "diff": "Cooldown: [[-90-]]{{+80+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWIceWall",
+     "name": "Ice Wall",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "after": "Vector Targeting\nAfter a 0.69 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "diff": "Vector Targeting\nAfter a [[-0.75-]]{{+0.69+}} second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MephistoLightningNovaStaticBarrier",
+     "name": "Static Barrier",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "At the end of its duration, Lightning Nova grants Mephisto a Shield equal to 40% of the damage it dealt to Heroes. Lasts 5 seconds.",
+       "after": "At the end of its duration, Lightning Nova grants Mephisto a Shield equal to 50% of the damage it dealt to Heroes. Lasts 5 seconds.",
+       "diff": "At the end of its duration, Lightning Nova grants Mephisto a Shield equal to [[-40%-]]{{+50%+}} of the damage it dealt to Heroes. Lasts 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoMaliciousIntent",
+     "name": "Malicious Intent",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 25% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 18 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "after": "Shade of Mephisto grants 30% Spell Power while active and for 3 seconds after ending.\nIf Mephisto hits enemy Heroes at least 18 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "diff": "Shade of Mephisto grants [[-25%-]]{{+30%+}} Spell Power while active and for [[-2.5-]]{{+3+}} seconds after ending.\nIf Mephisto hits enemy Heroes at least 18 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSkullMissileHatefulMending",
+     "name": "Hateful Mending",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Skull Missile grants 10 Mana and heals Mephisto for 70% of the damage it deals to Heroes.",
+       "after": "Skull Missile grants 15 Mana and heals Mephisto for 85% of the damage it deals to Heroes.",
+       "diff": "Skull Missile grants [[-10-]]{{+15+}} Mana and heals Mephisto for [[-70%-]]{{+85%+}} of the damage it deals to Heroes."
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "StukovFlailingSwipe|Heroic",
+     "name": "Flailing Swipe",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing 48(+4%) damage to enemies hit and knocking them away. Each swipe is larger than the previous.",
+       "after": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing 62(+4%) damage to enemies hit and knocking them away. Each swipe is larger than the previous.",
+       "diff": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing [[-48(+4%)-]]{{+62(+4%)+}} damage to enemies hit and knocking them away. Each swipe is larger than the previous."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovHeroicAbilityFlailingSwipe",
+     "name": "Flailing Swipe",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing 48(+4%) damage to enemies hit and knocking them away. Each swipe is larger than the previous.",
+       "after": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing 62(+4%) damage to enemies hit and knocking them away. Each swipe is larger than the previous.",
+       "diff": "Swipe 3 times in front of Stukov over 1.75 seconds, dealing [[-48(+4%)-]]{{+62(+4%)+}} damage to enemies hit and knocking them away. Each swipe is larger than the previous."
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2275,
+      "scale": 0.04,
+      "regenRate": 4.74,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2375,
+      "scale": 0.04,
+      "regenRate": 4.94,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.25,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.25,
+       "period": 0.8,
+       "damage": 105,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "GazloweDethLazor|W",
+     "name": "Deth Lazor",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.65 seconds, deal 175(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "after": "After 0.65 seconds, deal 175(+4%) damage to enemies in a line. Heal for 30% of the damage dealt, increased to 75% against enemy Heroes.",
+       "diff": "After 0.65 seconds, deal 175(+4%) damage to enemies in a line. Heal for [[-25%-]]{{+30%+}} of the damage dealt, increased to 75% against enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweXplodiumChargeBombToss",
+     "name": "Bomb Toss",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Xplodium Charge gains a 2nd charge with a 3 second cooldown between uses and launches 2 more bombs when it detonates.",
+       "after": "Xplodium Charge launches 2 more bombs when it detonates.",
+       "diff": "[[-Xplodium Charge gains a 2nd charge with a 3 second cooldown between uses and launches 2 more bombs when it detonates.-]]{{+Xplodium Charge launches 2 more bombs when it detonates.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Xalatath": {
+   "name": "Xal'atath",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1330,
+      "scale": 0.04,
+      "regenRate": 2.648,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1330,
+      "scale": 0.04,
+      "regenRate": 2.771,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "XalatathDarkHeartRitual|W",
+     "name": "Dark Heart Ritual",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon the Dark Heart, which pulses for 50(+4%) damage per second to nearby enemies and lasts 8 seconds.\nThe Dark Heart moves to Shadow Mark's impact location.\nThe Dark Heart will pursue targets afflicted by Shadow Mark and detonate on impact, dealing 245(+4%) damage to nearby enemies and 61(+4%) more damage to the Marked target.",
+       "after": "Summon the Dark Heart, which pulses for 50(+4%) damage per second to nearby enemies and lasts 8 seconds.\nThe Dark Heart moves to Shadow Mark's impact location.\nThe Dark Heart will pursue targets afflicted by Shadow Mark and detonate on impact, dealing 260(+4%) damage to nearby enemies and 65(+4%) more damage to the Marked target.",
+       "diff": "Summon the Dark Heart, which pulses for 50(+4%) damage per second to nearby enemies and lasts 8 seconds.\nThe Dark Heart moves to Shadow Mark's impact location.\nThe Dark Heart will pursue targets afflicted by Shadow Mark and detonate on impact, dealing [[-245(+4%)-]]{{+260(+4%)+}} damage to nearby enemies and [[-61(+4%)-]]{{+65(+4%)+}} more damage to the Marked target."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidEruption|Heroic",
+     "name": "Void Eruption",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 166(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "after": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 320(+4%) damage.\nCharging up this Ability increases its contact damage up to 90(+4%) and its explosion damage up to 320(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "diff": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing [[-400(+4%)-]]{{+320(+4%)+}} damage.\nCharging up this Ability increases its contact damage up to [[-166(+4%)-]]{{+90(+4%)+}} and its explosion damage up to [[-700(+4%).-]]{{+320(+4%).+}}\nContact damage is dealt every 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidVolley|Trait",
+     "name": "Void Volley",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every basic attack against heroes, and every 2 basic attacks against non-heroes generate charge. Once fully charged Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing 72(+4%) damage on impact.\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n +50% Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold.",
+       "after": "Every basic attack against heroes, and every 2 basic attacks against non-heroes generate charge. Once fully charged Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing 72(+4%) damage on impact.\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n +35% Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold.\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.",
+       "diff": "Every basic attack against heroes, and every 2 basic attacks against non-heroes generate charge. Once fully charged Xal'atath can activate Void Volley to unleash a barrage of 6 Void Orbs at a target location, each dealing 72(+4%) damage on impact.[[-\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.-]]\nQuest: Hit enemy Heroes with Void Volley to grant 1 stack per hit and increases Void Volley's damage by 1%. Lose all stacks upon dying.\nReward (20 Stacks):\n +2 Void Volley Range\n Stack loss on death lowered to 6.\nReward (60 Stacks):\n -1 Basic Attack required to charge Void Volley.\nMythic Reward (100 Stacks):\n [[-+50%-]]{{++35%+}} Basic Attack and Void Volley Damage.\n Void Volley projectiles Pierce all targets.\nStack loss will never cause the Hero to fall below a quest reward threshold.{{+\nCharge fully decays if Xal’atath does not hit an enemy with a Basic Attack after 6 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathAnchoredCore",
+     "name": "Anchored Core",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dark Heart Ritual:\n+25% Radius\n+25% Duration\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage.",
+       "after": "+25% Dark Heart Ritual Radius\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage.",
+       "diff": "{{++25% +}}Dark Heart [[-Ritual:\n+25%-]]{{+Ritual+}} Radius[[-\n+25% Duration-]]\nDark Heart's damage bounces 2 times from the primary target to nearby enemies, dealing 25(+4%) damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathCloakOfShadows",
+     "name": "Cloak of Shadows",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activating Void Step grants 50% Movement Speed and 25 Spell Armor for 2 seconds. This bonus refreshes each time Xal'atath teleports.",
+       "after": "Activating Void Step grants 25 Spell Armor while teleporting and 50% Movement Speed for 2 seconds afterwards.",
+       "diff": "[[-Activating Void Step grants 50% Movement Speed and 25 Spell Armor for 2 seconds. This bonus refreshes each time Xal'atath teleports.-]]{{+Activating Void Step grants 25 Spell Armor while teleporting and 50% Movement Speed for 2 seconds afterwards.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathFracturedReality",
+     "name": "Fractured Reality",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "+25% Void Volley Projectile Damage\nVoid Volley's projectiles leave behind a trail of fire for 3 seconds, constantly dealing 9(+4%) damage to enemies. Damage is increased the longer a target stands in the flames.\nDamage is dealt every 0.1875 seconds.\nDamage increases up to 300%.\nDamage increase from multiple fires stack.",
+       "after": "+15% Void Volley Projectile Damage\nVoid Volley's projectiles leave behind a trail of fire for 3 seconds, constantly dealing 9(+4%) damage to enemies. Damage is increased the longer a target stands in the flames.\nDamage is dealt every 0.1875 seconds.\nDamage increases up to 300%.\nDamage increase from multiple fires stack.",
+       "diff": "[[-+25%-]]{{++15%+}} Void Volley Projectile Damage\nVoid Volley's projectiles leave behind a trail of fire for 3 seconds, constantly dealing 9(+4%) damage to enemies. Damage is increased the longer a target stands in the flames.\nDamage is dealt every 0.1875 seconds.\nDamage increases up to 300%.\nDamage increase from multiple fires stack."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathFrozenMark",
+     "name": "Cold Feet",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "+1s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by 25%.",
+       "after": "+2s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by 25%.",
+       "diff": "[[-+1s-]]{{++2s+}} Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathHeroicAbilityVoidEruption",
+     "name": "Void Eruption",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 400(+4%) damage.\nCharging up this Ability increases its contact damage up to 166(+4%) and its explosion damage up to 700(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "after": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing 320(+4%) damage.\nCharging up this Ability increases its contact damage up to 90(+4%) and its explosion damage up to 320(+4%).\nContact damage is dealt every 0.25 seconds.",
+       "diff": "Channel a powerful Void Orb that grows over time until reaching maximum size after 2 seconds. Recast to launch the Orb early.\nEnemies that come into contact with the Orb take 90(+4%) damage and are Blinded for 1 second.\nWhen the Orb reaches the end of its path, it detonates in a large explosion, dealing [[-400(+4%)-]]{{+320(+4%)+}} damage.\nCharging up this Ability increases its contact damage up to [[-166(+4%)-]]{{+90(+4%)+}} and its explosion damage up to [[-700(+4%).-]]{{+320(+4%).+}}\nContact damage is dealt every 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathMarkedResilience",
+     "name": "Marked Resilience",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes afflicted by Shadow Mark grant a 160(+4%) point Shield that rapidly decays.\nShield starts decaying after 1 second, decays over 2 seconds.",
+       "after": "Basic Attacks against enemy Heroes afflicted by Shadow Mark grant a 200(+4%) point Shield that rapidly decays.\nShield starts decaying after 1 second, decays over 2 seconds.",
+       "diff": "Basic Attacks against enemy Heroes afflicted by Shadow Mark grant a [[-160(+4%)-]]{{+200(+4%)+}} point Shield that rapidly decays.\nShield starts decaying after 1 second, decays over 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathOrbitalEruption",
+     "name": "Harbinger's Consumption",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Void Eruption splits into 3 orbiting Void Orbs. Each enemy Hero hit by their explosions reduces Void Eruption's cooldown by 14 seconds.",
+       "after": "Void Eruption splits into 3 orbiting Void Orbs. Each enemy Hero hit by their explosions reduces Void Eruption's cooldown by 10 seconds.",
+       "diff": "Void Eruption splits into 3 orbiting Void Orbs. Each enemy Hero hit by their explosions reduces Void Eruption's cooldown by [[-14-]]{{+10+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathPummelingStep",
+     "name": "Relentless Whispers",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Void Step is active, Xal'atath's Basic Attack Speed is increased by 150%.",
+       "after": "Increases the Basic Attack damage bonus per teleport by 75%.",
+       "diff": "[[-While Void Step is active, Xal'atath's Basic Attack Speed is increased by 150%.-]]{{+Increases the Basic Attack damage bonus per teleport by 75%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathToxicMark",
+     "name": "Toxic Mark",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "+1s Shadow Mark Duration\nHeroes affliced with Shadow Mark have their Armor reduced by 10 and take damage equal to 1% of their maximum Health every second.",
+       "after": "Heroes affliced with Shadow Mark have their Armor reduced by 10 and take damage equal to 1% of their maximum Health every second.",
+       "diff": "[[-+1s Shadow Mark Duration\n-]]Heroes affliced with Shadow Mark have their Armor reduced by 10 and take damage equal to 1% of their maximum Health every second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathUnstableCore",
+     "name": "Unstable Core",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When the Dark Heart expires or detonates on a target afflicted by Shadow Mark, it leaves behind a pool of void flames for 5 seconds. Enemies in the flames take 45(+4%) damage over time.\nThe flames deal damage every 1 second.",
+       "after": "When the Dark Heart expires or detonates, it leaves behind a pool of void flames for 6 seconds, dealing up to 450(+4%) to enemies in the area.\nDeals 75(+4%) damage every 1 second.",
+       "diff": "When the Dark Heart expires or [[-detonates on a target afflicted by Shadow Mark,-]]{{+detonates,+}} it leaves behind a pool of void flames for [[-5-]]{{+6+}} [[-seconds.-]]{{+seconds,+}} [[-Enemies-]]{{+dealing up to 450(+4%) to enemies+}} in the [[-flames-]]{{+area.\nDeals+}} [[-take 45(+4%) damage over time.\nThe flames deal-]]{{+75(+4%)+}} damage every 1 second."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 9,
+  "changes": 44
+ },
+ "lang": "en"
+}

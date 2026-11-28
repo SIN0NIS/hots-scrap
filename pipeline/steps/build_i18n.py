@@ -166,6 +166,11 @@ def wiki_dicts():
             for k in ("갈래", "상태 요약", "요약", "한줄"):   # 시스템 목록·관련 문서에 보이는 칸
                 if kd.get(k) and ed.get(k) and kd[k] not in official:
                     names[kd[k]] = ed[k]
+    kp = rep / "system_cards_en" / "_keys.json"   # 카드마다 지은 칸 이름(조건 아래 등) — 손 번역
+    if kp.exists():
+        for k, v in json.loads(kp.read_text(encoding="utf-8")).items():
+            if not k.startswith("_") and k not in official:
+                names.setdefault(k, v)
     (sd / "_names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  시스템 문서 낱말 {cnt}개 · 문서 이름 {len(names)}개")
     old = dst / "_systems.json"

@@ -1,0 +1,2330 @@
+{
+ "date": "2018-12-03",
+ "kind": "ptr",
+ "title": "Heroes of the Storm PTR Patch Notes – December 3, 2018",
+ "source": "https://news.blizzard.com/en-us/article/22791355/heroes-of-the-storm-ptr-patch-notes-december-3-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our next Heroes of the Storm patch has just hit the Public Test Realm and will be available for playtesting until December 10. As always, if you encounter any bugs during your PTR play sessions, please stop by the <a href=\"https://us.forums.blizzard.com/en/heroes/c/ptr-bug-report\">PTR Bug Report forum</a> to let us know about your experiences.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "Art",
+   "key": "art",
+   "html": "<ul>\n<li>Stitches has received several updated effects and animations to match his gameplay updates.</li>\n<li>Sylvanas has received several updated effects and animations to match her gameplay updates.</li>\n</ul>",
+   "nameKo": "아트"
+  },
+  {
+   "name": "Design",
+   "key": "design",
+   "html": "<p><span class=\"pn-h\"><strong>Armor</strong></span></p>\n<ul>\n<li>Now, just like Movement Speed modifiers, the game will apply only the highest (or lowest) amount of Armor to a Hero at any given time. We've adjusted ability/talent Armor values on a per Hero basis to account for this change:\n<ul>\n<li><span class=\"pn-name\"><strong>Anub’arak</strong></span>\n<ul>\n<li>Nerubian Armor (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>Increase the Spell Armor granted from Harden Carapace by 20 (to 60)</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>The Butcher</strong></span>\n<ul>\n<li>Enraged (Passive)\n<ul>\n<li>Armor increased from 15 to 25</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Chen</strong></span>\n<ul>\n<li>Purifying Brew (Trait)\n<ul>\n<li>Spell Armor increased from 30 to 40</li>\n</ul>\n</li>\n<li>Untapped Potential (R)\n<ul>\n<li>Armor increased from 50 to 60</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Diablo</strong></span>\n<ul>\n<li>Sacrificial Soul (Q)\n<ul>\n<li>Armor increased from 20 to 25</li>\n<li>Armor at max Souls increased from 40 to 50</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>E.T.C.</strong></span>\n<ul>\n<li>Rockstar (Trait)\n<ul>\n<li>Armor increased from 20 to 25</li>\n</ul>\n</li>\n<li>Show Stopper (Q)\n<ul>\n<li>Armor increased from 15 to 35</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Gazlowe</strong></span>\n<ul>\n<li>Robo-Goblin (R)\n<ul>\n<li>Armor increased from 30 to 40</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Lt. Morales</strong></span>\n<ul>\n<li>Safeguard (W)\n<ul>\n<li>Armor increased from 25 to 30</li>\n</ul>\n</li>\n<li>Trauma Trigger (Passive)\n<ul>\n<li>Armor increased from 30 to 40</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Nova</strong></span>\n<ul>\n<li>Anti-Armor Shells (Passive)\n<ul>\n<li>Physical Armor shred increased from 10 to 15</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Raynor</strong></span>\n<ul>\n<li>Bounty Hunter (Trait)\n<ul>\n<li>Armor increased from 5 to 10</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Rexxar</strong></span>\n<ul>\n<li>Hunter-Gatherer (Passive)\n<ul>\n<li>Armor increased from 10 to 15</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Tassadar</strong></span>\n<ul>\n<li>Khala’s Light (Q)\n<ul>\n<li>Armor increased from 15 to 20</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Tyrael</strong></span>\n<ul>\n<li>Defense of the Angels (Active)\n<ul>\n<li>Armor increased from 40 to 50</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Uther</strong></span>\n<ul>\n<li>Devotion (Trait)\n<ul>\n<li>Armor increased from 15 to 25</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Valeera</strong></span>\n<ul>\n<li>Smoke Bomb (R)\n<ul>\n<li>Armor increased from 25 to 30</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Zul’jin</strong></span>\n<ul>\n<li>Amani Hide (Active)\n<ul>\n<li>Armor increased from 10 to 15</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Catapults</strong></span></p>\n<ul>\n<li>When a team destroys a Fort, they’ll now gain a Catapult in every 3rd Minion wave.\n<ul>\n<li><strong>NOTE</strong>: In order to keep early-game Catapults from being too devastating to defending teams, Catapult attack splash size, attack range, and damage/health will gradually increase as the game progresses.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Experience Changes</strong></span></p>\n<ul>\n<li>Removed all Experience earned from destroying a Fort or Keep</li>\n<li>Decreased Experience earned from destroying Towers by 50%</li>\n<li>Passive Experience gain increased by 15%</li>\n<li>Increased Experience gained by defeating defending Mercenaries by 100%</li>\n<li>Laning Mercenary Experience\n<ul>\n<li><s>Defeating Laning Mercenaries will now grant 100% of Defending Mercenaries Experience.</s></li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p><strong>Developer Comment: </strong>After listening to feedback, we have decided to pull back the laning Mercenary change outlined in our 2019 gameplay updates in order to give winning teams more opportunities to pull ahead.</p>\n</blockquote>\n<p><span class=\"pn-h\"><strong>Mercenaries</strong></span></p>\n<ul>\n<li>Boss Camps, Sentinel Camps (Hanamura Temple), and Support Camps (Volskaya Foundry) will now be flagged as Elite. \n<ul>\n<li>Elite Mercenary Camps are Unstoppable &amp; Unbribable</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Unit Radii</strong></span></p>\n<ul>\n<li>The unit radius values for most Heroes has been reduced by 5-15%</li>\n</ul>\n<ul>\n</ul>",
+   "items": [
+    {
+     "name": "Anub’arak",
+     "heroId": "Anubarak",
+     "heroIds": [
+      "Anubarak"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Anub’arak</strong></span>\n<ul>\n<li>Nerubian Armor (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>Increase the Spell Armor granted from Harden Carapace by 20 (to 60)</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Nerubian Armor",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Increase the Spell Armor granted from Harden Carapace by 20 (to 60)",
+         "html": "Increase the Spell Armor granted from Harden Carapace by 20 (to 60)",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Butcher",
+     "heroId": "Butcher",
+     "heroIds": [
+      "Butcher"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>The Butcher</strong></span>\n<ul>\n<li>Enraged (Passive)\n<ul>\n<li>Armor increased from 15 to 25</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Enraged",
+       "key": "Passive",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 15 to 25",
+         "html": "Armor increased from 15 to 25",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chen",
+     "heroId": "Chen",
+     "heroIds": [
+      "Chen"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Chen</strong></span>\n<ul>\n<li>Purifying Brew (Trait)\n<ul>\n<li>Spell Armor increased from 30 to 40</li>\n</ul>\n</li>\n<li>Untapped Potential (R)\n<ul>\n<li>Armor increased from 50 to 60</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Purifying Brew",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Spell Armor increased from 30 to 40",
+         "html": "Spell Armor increased from 30 to 40",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Untapped Potential",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 50 to 60",
+         "html": "Armor increased from 50 to 60",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Diablo",
+     "heroId": "Diablo",
+     "heroIds": [
+      "Diablo"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Diablo</strong></span>\n<ul>\n<li>Sacrificial Soul (Q)\n<ul>\n<li>Armor increased from 20 to 25</li>\n<li>Armor at max Souls increased from 40 to 50</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Sacrificial Soul",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 20 to 25",
+         "html": "Armor increased from 20 to 25",
+         "added": false
+        },
+        {
+         "text": "Armor at max Souls increased from 40 to 50",
+         "html": "Armor at max Souls increased from 40 to 50",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "E.T.C.",
+     "heroId": "L90ETC",
+     "heroIds": [
+      "L90ETC"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>E.T.C.</strong></span>\n<ul>\n<li>Rockstar (Trait)\n<ul>\n<li>Armor increased from 20 to 25</li>\n</ul>\n</li>\n<li>Show Stopper (Q)\n<ul>\n<li>Armor increased from 15 to 35</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Rockstar",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 20 to 25",
+         "html": "Armor increased from 20 to 25",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Show Stopper",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 15 to 35",
+         "html": "Armor increased from 15 to 35",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gazlowe",
+     "heroId": "Tinker",
+     "heroIds": [
+      "Tinker"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Gazlowe</strong></span>\n<ul>\n<li>Robo-Goblin (R)\n<ul>\n<li>Armor increased from 30 to 40</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Robo-Goblin",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 30 to 40",
+         "html": "Armor increased from 30 to 40",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lt. Morales",
+     "heroId": "Medic",
+     "heroIds": [
+      "Medic"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Lt. Morales</strong></span>\n<ul>\n<li>Safeguard (W)\n<ul>\n<li>Armor increased from 25 to 30</li>\n</ul>\n</li>\n<li>Trauma Trigger (Passive)\n<ul>\n<li>Armor increased from 30 to 40</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Safeguard",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 25 to 30",
+         "html": "Armor increased from 25 to 30",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Trauma Trigger",
+       "key": "Passive",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 30 to 40",
+         "html": "Armor increased from 30 to 40",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nova",
+     "heroId": "Nova",
+     "heroIds": [
+      "Nova"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Nova</strong></span>\n<ul>\n<li>Anti-Armor Shells (Passive)\n<ul>\n<li>Physical Armor shred increased from 10 to 15</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Anti-Armor Shells",
+       "key": "Passive",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Physical Armor shred increased from 10 to 15",
+         "html": "Physical Armor shred increased from 10 to 15",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Raynor",
+     "heroId": "Raynor",
+     "heroIds": [
+      "Raynor"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Raynor</strong></span>\n<ul>\n<li>Bounty Hunter (Trait)\n<ul>\n<li>Armor increased from 5 to 10</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Bounty Hunter",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 5 to 10",
+         "html": "Armor increased from 5 to 10",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rexxar",
+     "heroId": "Rexxar",
+     "heroIds": [
+      "Rexxar"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Rexxar</strong></span>\n<ul>\n<li>Hunter-Gatherer (Passive)\n<ul>\n<li>Armor increased from 10 to 15</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Hunter-Gatherer",
+       "key": "Passive",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 10 to 15",
+         "html": "Armor increased from 10 to 15",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tassadar",
+     "heroId": "Tassadar",
+     "heroIds": [
+      "Tassadar"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Tassadar</strong></span>\n<ul>\n<li>Khala’s Light (Q)\n<ul>\n<li>Armor increased from 15 to 20</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Khala’s Light",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 15 to 20",
+         "html": "Armor increased from 15 to 20",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tyrael",
+     "heroId": "Tyrael",
+     "heroIds": [
+      "Tyrael"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Tyrael</strong></span>\n<ul>\n<li>Defense of the Angels (Active)\n<ul>\n<li>Armor increased from 40 to 50</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Defense of the Angels",
+       "key": "Active",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 40 to 50",
+         "html": "Armor increased from 40 to 50",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Uther",
+     "heroId": "Uther",
+     "heroIds": [
+      "Uther"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Uther</strong></span>\n<ul>\n<li>Devotion (Trait)\n<ul>\n<li>Armor increased from 15 to 25</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Devotion",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 15 to 25",
+         "html": "Armor increased from 15 to 25",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Valeera</strong></span>\n<ul>\n<li>Smoke Bomb (R)\n<ul>\n<li>Armor increased from 25 to 30</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Smoke Bomb",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 25 to 30",
+         "html": "Armor increased from 25 to 30",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zul’jin",
+     "heroId": "Zuljin",
+     "heroIds": [
+      "Zuljin"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Zul’jin</strong></span>\n<ul>\n<li>Amani Hide (Active)\n<ul>\n<li>Armor increased from 10 to 15</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": "Amani Hide",
+       "key": "Active",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Armor increased from 10 to 15",
+         "html": "Armor increased from 10 to 15",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "디자인"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<ul>\n<li>Armor, increased Healing, and decreased Healing healthbar indicators have received a visual update.</li>\n</ul>\n<h3> </h3>",
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Fenix</h4>\n<img alt=\"divider_hero_Fenix.png\" data-id=\"21590352\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Purification Salvo (R)</strong></span>\n<ul>\n<li>Damage reduced from 86 to 79</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Inhibiting Energy (W)\n<ul>\n<li>Now applies to all slows (except itself), and not just Plasma Cutter’s slows</li>\n<li>Slow duration reduced from 4 to 3 seconds</li>\n<li>Slow amount reduced from 35 to 30%</li>\n</ul>\n</li>\n<li>Warp Conduit (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Warp Warfare (E)\n<ul>\n<li>Added functionality:\n<ul>\n<li>Now also resets the cooldown of Warp when Fenix gets a Hero takedown</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Divert Power: Weapons (Active)\n<ul>\n<li>New functionality:\n<ul>\n<li>Activate to gain 40% Basic Attack damage for 5 seconds. Basic Attacks against Heroes refresh this duration. When this damage bonus falls off, remove all of Fenix's Shields. 40 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Dampening Field (Trait)\n<ul>\n<li>Spell Armor increased from 20 to 25</li>\n</ul>\n</li>\n<li>Auxiliary Shields (Trait)\n<ul>\n<li>Shield amount increased from 20 to 40%</li>\n<li>Health loss increased from 10 to 30%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Fenix",
+     "heroId": "Fenix",
+     "heroIds": [
+      "Fenix"
+     ],
+     "changes": [
+      {
+       "name": "Purification Salvo",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 86 to 79",
+         "html": "Damage reduced from 86 to 79",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Inhibiting Energy",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Now applies to all slows (except itself), and not just Plasma Cutter’s slows",
+         "html": "Now applies to all slows (except itself), and not just Plasma Cutter’s slows",
+         "added": false
+        },
+        {
+         "text": "Slow duration reduced from 4 to 3 seconds",
+         "html": "Slow duration reduced from 4 to 3 seconds",
+         "added": false
+        },
+        {
+         "text": "Slow amount reduced from 35 to 30%",
+         "html": "Slow amount reduced from 35 to 30%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Warp Conduit",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Warp Warfare",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Now also resets the cooldown of Warp when Fenix gets a Hero takedown",
+         "html": "Now also resets the cooldown of Warp when Fenix gets a Hero takedown",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Divert Power: Weapons",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Activate to gain 40% Basic Attack damage for 5 seconds. Basic Attacks against Heroes refresh this duration. When this damage bonus falls off, remove all of Fenix's Shields. 40 second cooldown.",
+         "html": "Activate to gain 40% Basic Attack damage for 5 seconds. Basic Attacks against Heroes refresh this duration. When this damage bonus falls off, remove all of Fenix's Shields. 40 second cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dampening Field",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Spell Armor increased from 20 to 25",
+         "html": "Spell Armor increased from 20 to 25",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Auxiliary Shields",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Shield amount increased from 20 to 40%",
+         "html": "Shield amount increased from 20 to 40%",
+         "added": false
+        },
+        {
+         "text": "Health loss increased from 10 to 30%",
+         "html": "Health loss increased from 10 to 30%",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"divider_hero_Fenix.png\" data-id=\"21590352\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/FWX7K6MDUZO51519929019805.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Purification Salvo (R)</strong></span>\n<ul>\n<li>Damage reduced from 86 to 79</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Inhibiting Energy (W)\n<ul>\n<li>Now applies to all slows (except itself), and not just Plasma Cutter’s slows</li>\n<li>Slow duration reduced from 4 to 3 seconds</li>\n<li>Slow amount reduced from 35 to 30%</li>\n</ul>\n</li>\n<li>Warp Conduit (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Warp Warfare (E)\n<ul>\n<li>Added functionality:\n<ul>\n<li>Now also resets the cooldown of Warp when Fenix gets a Hero takedown</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Divert Power: Weapons (Active)\n<ul>\n<li>New functionality:\n<ul>\n<li>Activate to gain 40% Basic Attack damage for 5 seconds. Basic Attacks against Heroes refresh this duration. When this damage bonus falls off, remove all of Fenix's Shields. 40 second cooldown.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Dampening Field (Trait)\n<ul>\n<li>Spell Armor increased from 20 to 25</li>\n</ul>\n</li>\n<li>Auxiliary Shields (Trait)\n<ul>\n<li>Shield amount increased from 20 to 40%</li>\n<li>Health loss increased from 10 to 30%</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Specialist",
+   "key": "role_specialist",
+   "html": "<h4>Sylvanas</h4>\n<img alt=\"Divider_Heroes_Sylvanas_Cropped.png\" data-id=\"19828416\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Stats</strong></span></p>\n<ul>\n<li>Health increased from 1425 to 1550</li>\n<li>Health Regen increased from 2.969 to 3.23</li>\n<li>Basic Attack damage reduced from 90 to 81</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Withering Fire (Q)</strong></span>\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Pressing Q once fires 5 Withering Fire arrows at the closest enemy</li>\n</ul>\n</li>\n<li>Mana cost increased from 0 to 25</li>\n<li>Damage reduced from 48 to 39</li>\n<li>Range increased from 6.25 to 8</li>\n<li>Cooldown increased from 2 to 8 seconds</li>\n<li>Cooldown now restores all charges</li>\n<li>No longer gains charges on Minion kills</li>\n<li>Nearby Heroes takedowns now refresh the cooldown of this ability</li>\n<li>Fire rate reduced from .188 to .375 (50% slower)</li>\n<li>Withering Fire cannot be cast while a previous cast of Withering Fire is still firing</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shadow Dagger (W)</strong></span>\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Shadow Dagger no longer spreads to nearby targets each time it does damage. </li>\n<li>Damage dealt by Sylvanas to the primary target of Shadow Dagger spreads its effect to all nearby enemies.</li>\n</ul>\n</li>\n<li>Mana cost decreased from 75 to 50</li>\n<li>Duration increased from 2 to 2.5 seconds</li>\n<li>Damage reduced from 37 to 29</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Haunting Wave (E)</strong></span>\n<ul>\n<li>Banshee travel speed increased by ~6%</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Mind Control (R)</strong></span>\n<ul>\n<li>Cooldown reduced from 60 to 50 seconds</li>\n<li>New functionality:\n<ul>\n<li>After a .25 second cast, launch a missile that impacts the first enemy Hero in its path.  Impacted Heroes are Silenced, Slowed by 30%, and forced to walk towards Sylvanas for 1.75 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Black Arrows (Trait)</strong></span>\n<ul>\n<li>New functionality:\n<ul>\n<li>Activate to cause all Basic Attacks and Abilities to Stun Minions, Mercenaries, and Structures for 3 seconds over the next 10 seconds. 40 second cooldown</li>\n</ul>\n</li>\n<li>New Passive functionality – Banshee’s Curse:\n<ul>\n<li>Basic Attacks infect enemies with Banshee’s Curse for 3 seconds.  Sylvanas deals 25% bonus damage to enemies with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Overflowing Quiver (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Dreadful Wake (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Overwhelming Affliction (Trait)\n<ul>\n<li>Moved from Level 16</li>\n<li>Adjusted functionality:\n<ul>\n<li>Enemy Heroes with 3 stacks of Banshee’s Curse are slowed by 15%.  Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health in damage</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Unfurling Shadows (W)</strong>\n<ul>\n<li>Quest: Each time Shadow Dagger deals damage to enemy Heroes with 3 stacks of Banshee’s Curse, increase its damage by .5%</li>\n</ul>\n</li>\n<li><strong>New Talent: Banshee’s Curse (Q)</strong>\n<ul>\n<li>Hitting an enemy Hero with Withering Fire increases Sylvanas’ Attack Speed and Ability Power by 5% for 6 seconds, stacking up to 5 times</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>With the Wind (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Mercenary Queen (Trait)\n<ul>\n<li>Moved from Level 1</li>\n<li>Adjusted functionality:\n<ul>\n<li>Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage.  Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Possession (Active)\n<ul>\n<li>Moved from Level 7</li>\n<li>Now requires 3 charges to be used on Catapults</li>\n</ul>\n</li>\n<li>Unstable Poison (W)\n<ul>\n<li>Moved from Level 7</li>\n<li>Damage increased from 116 to 130</li>\n<li>Now triggers on enemy minions who are afflicted by Banshee’s Curse, Black Arrows, or Shadow Dagger</li>\n<li>Radius increased from 2 to 2.5</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Barbed Shot (Q)\n<ul>\n<li>New functionality:\n<ul>\n<li>Hitting the same enemy with 5 shots of Withering Fire causes the last shot to deal 350% bonus damage</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Lost Soul (W)\n<ul>\n<li>Moved from Level 4</li>\n<li>Adjusted functionality:\n<ul>\n<li>Reduce Shadow Dagger’s cooldown by 1.75 seconds each time Sylvanas uses a Basic Attack on an enemy Hero with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Festering Wounds (E)</strong>\n<ul>\n<li>Haunting Wave deals 25% more damage and applies 3 stacks of Banshee’s Curse. </li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Cold Embrace (W)\n<ul>\n<li>Moved from Level 16</li>\n<li>Duration increased from 2 to 2.5 seconds</li>\n<li>Now also reduces the Armor of targets that Shadow Dagger spreads to by 10</li>\n</ul>\n</li>\n<li>Spell Shield (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Remorseless (Trait)\n<ul>\n<li>Moved from Level 16</li>\n<li>New functionality:\n<ul>\n<li>Increase Sylvanas’ Basic Attack range by 1.  Basic Attacks against enemy Heroes with 3 stacks of Banshee’s Curse fire an untalented shot of Withering Fire.  This shot applies Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Windrunner (E)\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Teleporting with Haunting Wave resets the cooldown of Withering Fire.  Haunting Wave can be cast a second time for free within 5 seconds after teleporting</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Life Drain (W)\n<ul>\n<li>Moved from Level 13</li>\n<li>New functionality:\n<ul>\n<li>Dealing damage to enemies with 3 stacks of Banshee’s Curse heals Sylvanas for 15% of the damage dealt.  Doubled against Heroes</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Evasive Fire (Q)\n<ul>\n<li>Adjusted Functionality:\n<ul>\n<li>Hitting enemies with Withering Fire grants Sylvanas 6% bonus Movement Speed for 2 seconds, stacking up to 30%.  Basic Attacks refresh this duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Will of the Forsaken (Active)\n<ul>\n<li>Moved from Level 13</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Dark Lady’s Call (R)\n<ul>\n<li>New functionality:\n<ul>\n<li>Reduce the cooldown of Mind Control by 30 seconds.  Heroes hit by Mind Control have their vision greatly reduced for 5 seconds. </li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Withering Barrage (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>New functionality:\n<ul>\n<li>Hitting an enemy Hero with Withering Fire decreases its cooldown by .75 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Sylvanas",
+     "heroId": "Sylvanas",
+     "heroIds": [
+      "Sylvanas"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health increased from 1425 to 1550",
+         "html": "Health increased from 1425 to 1550",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regen increased from 2.969 to 3.23",
+         "html": "Health Regen increased from 2.969 to 3.23",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack damage reduced from 90 to 81",
+         "html": "Basic Attack damage reduced from 90 to 81",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Withering Fire",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost increased from 0 to 25",
+         "html": "Mana cost increased from 0 to 25",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 48 to 39",
+         "html": "Damage reduced from 48 to 39",
+         "added": false
+        },
+        {
+         "text": "Range increased from 6.25 to 8",
+         "html": "Range increased from 6.25 to 8",
+         "added": false
+        },
+        {
+         "text": "Cooldown increased from 2 to 8 seconds",
+         "html": "Cooldown increased from 2 to 8 seconds",
+         "added": false
+        },
+        {
+         "text": "Cooldown now restores all charges",
+         "html": "Cooldown now restores all charges",
+         "added": false
+        },
+        {
+         "text": "No longer gains charges on Minion kills",
+         "html": "No longer gains charges on Minion kills",
+         "added": false
+        },
+        {
+         "text": "Nearby Heroes takedowns now refresh the cooldown of this ability",
+         "html": "Nearby Heroes takedowns now refresh the cooldown of this ability",
+         "added": false
+        },
+        {
+         "text": "Fire rate reduced from .188 to .375 (50% slower)",
+         "html": "Fire rate reduced from .188 to .375 (50% slower)",
+         "added": false
+        },
+        {
+         "text": "Withering Fire cannot be cast while a previous cast of Withering Fire is still firing",
+         "html": "Withering Fire cannot be cast while a previous cast of Withering Fire is still firing",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Pressing Q once fires 5 Withering Fire arrows at the closest enemy",
+         "html": "Pressing Q once fires 5 Withering Fire arrows at the closest enemy",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shadow Dagger",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost decreased from 75 to 50",
+         "html": "Mana cost decreased from 75 to 50",
+         "added": false
+        },
+        {
+         "text": "Duration increased from 2 to 2.5 seconds",
+         "html": "Duration increased from 2 to 2.5 seconds",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 37 to 29",
+         "html": "Damage reduced from 37 to 29",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Shadow Dagger no longer spreads to nearby targets each time it does damage.",
+         "html": "Shadow Dagger no longer spreads to nearby targets each time it does damage.",
+         "added": false
+        },
+        {
+         "text": "Damage dealt by Sylvanas to the primary target of Shadow Dagger spreads its effect to all nearby enemies.",
+         "html": "Damage dealt by Sylvanas to the primary target of Shadow Dagger spreads its effect to all nearby enemies.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Haunting Wave",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Banshee travel speed increased by ~6%",
+         "html": "Banshee travel speed increased by ~6%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mind Control",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 60 to 50 seconds",
+         "html": "Cooldown reduced from 60 to 50 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "After a .25 second cast, launch a missile that impacts the first enemy Hero in its path. Impacted Heroes are Silenced, Slowed by 30%, and forced to walk towards Sylvanas for 1.75 seconds.",
+         "html": "After a .25 second cast, launch a missile that impacts the first enemy Hero in its path.  Impacted Heroes are Silenced, Slowed by 30%, and forced to walk towards Sylvanas for 1.75 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Black Arrows",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "New Passive functionality – Banshee’s Curse:",
+         "html": "New Passive functionality – Banshee’s Curse:",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Activate to cause all Basic Attacks and Abilities to Stun Minions, Mercenaries, and Structures for 3 seconds over the next 10 seconds. 40 second cooldown",
+         "html": "Activate to cause all Basic Attacks and Abilities to Stun Minions, Mercenaries, and Structures for 3 seconds over the next 10 seconds. 40 second cooldown",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Overflowing Quiver",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dreadful Wake",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Overwhelming Affliction",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Enemy Heroes with 3 stacks of Banshee’s Curse are slowed by 15%. Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health in damage",
+         "html": "Enemy Heroes with 3 stacks of Banshee’s Curse are slowed by 15%.  Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health in damage",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Unfurling Shadows",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Quest: Each time Shadow Dagger deals damage to enemy Heroes with 3 stacks of Banshee’s Curse, increase its damage by .5%",
+         "html": "Quest: Each time Shadow Dagger deals damage to enemy Heroes with 3 stacks of Banshee’s Curse, increase its damage by .5%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Banshee’s Curse",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Hitting an enemy Hero with Withering Fire increases Sylvanas’ Attack Speed and Ability Power by 5% for 6 seconds, stacking up to 5 times",
+         "html": "Hitting an enemy Hero with Withering Fire increases Sylvanas’ Attack Speed and Ability Power by 5% for 6 seconds, stacking up to 5 times",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "With the Wind",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mercenary Queen",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 1",
+         "html": "Moved from Level 1",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Banshee’s Curse.",
+         "html": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage.  Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Banshee’s Curse.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Possession",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        },
+        {
+         "text": "Now requires 3 charges to be used on Catapults",
+         "html": "Now requires 3 charges to be used on Catapults",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Unstable Poison",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        },
+        {
+         "text": "Damage increased from 116 to 130",
+         "html": "Damage increased from 116 to 130",
+         "added": false
+        },
+        {
+         "text": "Now triggers on enemy minions who are afflicted by Banshee’s Curse, Black Arrows, or Shadow Dagger",
+         "html": "Now triggers on enemy minions who are afflicted by Banshee’s Curse, Black Arrows, or Shadow Dagger",
+         "added": false
+        },
+        {
+         "text": "Radius increased from 2 to 2.5",
+         "html": "Radius increased from 2 to 2.5",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Barbed Shot",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Hitting the same enemy with 5 shots of Withering Fire causes the last shot to deal 350% bonus damage",
+         "html": "Hitting the same enemy with 5 shots of Withering Fire causes the last shot to deal 350% bonus damage",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lost Soul",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Reduce Shadow Dagger’s cooldown by 1.75 seconds each time Sylvanas uses a Basic Attack on an enemy Hero with 3 stacks of Banshee’s Curse.",
+         "html": "Reduce Shadow Dagger’s cooldown by 1.75 seconds each time Sylvanas uses a Basic Attack on an enemy Hero with 3 stacks of Banshee’s Curse.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Festering Wounds",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Haunting Wave deals 25% more damage and applies 3 stacks of Banshee’s Curse.",
+         "html": "Haunting Wave deals 25% more damage and applies 3 stacks of Banshee’s Curse.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Cold Embrace",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        },
+        {
+         "text": "Duration increased from 2 to 2.5 seconds",
+         "html": "Duration increased from 2 to 2.5 seconds",
+         "added": false
+        },
+        {
+         "text": "Now also reduces the Armor of targets that Shadow Dagger spreads to by 10",
+         "html": "Now also reduces the Armor of targets that Shadow Dagger spreads to by 10",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Spell Shield",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Remorseless",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Increase Sylvanas’ Basic Attack range by 1. Basic Attacks against enemy Heroes with 3 stacks of Banshee’s Curse fire an untalented shot of Withering Fire. This shot applies Banshee’s Curse.",
+         "html": "Increase Sylvanas’ Basic Attack range by 1.  Basic Attacks against enemy Heroes with 3 stacks of Banshee’s Curse fire an untalented shot of Withering Fire.  This shot applies Banshee’s Curse.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Windrunner",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": []
+      },
+      {
+       "name": "Adjusted functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Teleporting with Haunting Wave resets the cooldown of Withering Fire. Haunting Wave can be cast a second time for free within 5 seconds after teleporting",
+         "html": "Teleporting with Haunting Wave resets the cooldown of Withering Fire.  Haunting Wave can be cast a second time for free within 5 seconds after teleporting",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Life Drain",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Moved from Level 13",
+         "html": "Moved from Level 13",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Dealing damage to enemies with 3 stacks of Banshee’s Curse heals Sylvanas for 15% of the damage dealt. Doubled against Heroes",
+         "html": "Dealing damage to enemies with 3 stacks of Banshee’s Curse heals Sylvanas for 15% of the damage dealt.  Doubled against Heroes",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Evasive Fire",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": []
+      },
+      {
+       "name": "Adjusted Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Hitting enemies with Withering Fire grants Sylvanas 6% bonus Movement Speed for 2 seconds, stacking up to 30%. Basic Attacks refresh this duration.",
+         "html": "Hitting enemies with Withering Fire grants Sylvanas 6% bonus Movement Speed for 2 seconds, stacking up to 30%.  Basic Attacks refresh this duration.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Will of the Forsaken",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Moved from Level 13",
+         "html": "Moved from Level 13",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dark Lady’s Call",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Reduce the cooldown of Mind Control by 30 seconds. Heroes hit by Mind Control have their vision greatly reduced for 5 seconds.",
+         "html": "Reduce the cooldown of Mind Control by 30 seconds.  Heroes hit by Mind Control have their vision greatly reduced for 5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Withering Barrage",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Hitting an enemy Hero with Withering Fire decreases its cooldown by .75 seconds",
+         "html": "Hitting an enemy Hero with Withering Fire decreases its cooldown by .75 seconds",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Heroes_Sylvanas_Cropped.png\" data-id=\"19828416\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/I6HR01N9WF0Y1439221492511.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Stats</strong></span></p>\n<ul>\n<li>Health increased from 1425 to 1550</li>\n<li>Health Regen increased from 2.969 to 3.23</li>\n<li>Basic Attack damage reduced from 90 to 81</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Withering Fire (Q)</strong></span>\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Pressing Q once fires 5 Withering Fire arrows at the closest enemy</li>\n</ul>\n</li>\n<li>Mana cost increased from 0 to 25</li>\n<li>Damage reduced from 48 to 39</li>\n<li>Range increased from 6.25 to 8</li>\n<li>Cooldown increased from 2 to 8 seconds</li>\n<li>Cooldown now restores all charges</li>\n<li>No longer gains charges on Minion kills</li>\n<li>Nearby Heroes takedowns now refresh the cooldown of this ability</li>\n<li>Fire rate reduced from .188 to .375 (50% slower)</li>\n<li>Withering Fire cannot be cast while a previous cast of Withering Fire is still firing</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Shadow Dagger (W)</strong></span>\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Shadow Dagger no longer spreads to nearby targets each time it does damage. </li>\n<li>Damage dealt by Sylvanas to the primary target of Shadow Dagger spreads its effect to all nearby enemies.</li>\n</ul>\n</li>\n<li>Mana cost decreased from 75 to 50</li>\n<li>Duration increased from 2 to 2.5 seconds</li>\n<li>Damage reduced from 37 to 29</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Haunting Wave (E)</strong></span>\n<ul>\n<li>Banshee travel speed increased by ~6%</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Mind Control (R)</strong></span>\n<ul>\n<li>Cooldown reduced from 60 to 50 seconds</li>\n<li>New functionality:\n<ul>\n<li>After a .25 second cast, launch a missile that impacts the first enemy Hero in its path.  Impacted Heroes are Silenced, Slowed by 30%, and forced to walk towards Sylvanas for 1.75 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Black Arrows (Trait)</strong></span>\n<ul>\n<li>New functionality:\n<ul>\n<li>Activate to cause all Basic Attacks and Abilities to Stun Minions, Mercenaries, and Structures for 3 seconds over the next 10 seconds. 40 second cooldown</li>\n</ul>\n</li>\n<li>New Passive functionality – Banshee’s Curse:\n<ul>\n<li>Basic Attacks infect enemies with Banshee’s Curse for 3 seconds.  Sylvanas deals 25% bonus damage to enemies with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Overflowing Quiver (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Dreadful Wake (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Overwhelming Affliction (Trait)\n<ul>\n<li>Moved from Level 16</li>\n<li>Adjusted functionality:\n<ul>\n<li>Enemy Heroes with 3 stacks of Banshee’s Curse are slowed by 15%.  Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health in damage</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Unfurling Shadows (W)</strong>\n<ul>\n<li>Quest: Each time Shadow Dagger deals damage to enemy Heroes with 3 stacks of Banshee’s Curse, increase its damage by .5%</li>\n</ul>\n</li>\n<li><strong>New Talent: Banshee’s Curse (Q)</strong>\n<ul>\n<li>Hitting an enemy Hero with Withering Fire increases Sylvanas’ Attack Speed and Ability Power by 5% for 6 seconds, stacking up to 5 times</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>With the Wind (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Mercenary Queen (Trait)\n<ul>\n<li>Moved from Level 1</li>\n<li>Adjusted functionality:\n<ul>\n<li>Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage.  Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Possession (Active)\n<ul>\n<li>Moved from Level 7</li>\n<li>Now requires 3 charges to be used on Catapults</li>\n</ul>\n</li>\n<li>Unstable Poison (W)\n<ul>\n<li>Moved from Level 7</li>\n<li>Damage increased from 116 to 130</li>\n<li>Now triggers on enemy minions who are afflicted by Banshee’s Curse, Black Arrows, or Shadow Dagger</li>\n<li>Radius increased from 2 to 2.5</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Barbed Shot (Q)\n<ul>\n<li>New functionality:\n<ul>\n<li>Hitting the same enemy with 5 shots of Withering Fire causes the last shot to deal 350% bonus damage</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Lost Soul (W)\n<ul>\n<li>Moved from Level 4</li>\n<li>Adjusted functionality:\n<ul>\n<li>Reduce Shadow Dagger’s cooldown by 1.75 seconds each time Sylvanas uses a Basic Attack on an enemy Hero with 3 stacks of Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Festering Wounds (E)</strong>\n<ul>\n<li>Haunting Wave deals 25% more damage and applies 3 stacks of Banshee’s Curse. </li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Cold Embrace (W)\n<ul>\n<li>Moved from Level 16</li>\n<li>Duration increased from 2 to 2.5 seconds</li>\n<li>Now also reduces the Armor of targets that Shadow Dagger spreads to by 10</li>\n</ul>\n</li>\n<li>Spell Shield (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Remorseless (Trait)\n<ul>\n<li>Moved from Level 16</li>\n<li>New functionality:\n<ul>\n<li>Increase Sylvanas’ Basic Attack range by 1.  Basic Attacks against enemy Heroes with 3 stacks of Banshee’s Curse fire an untalented shot of Withering Fire.  This shot applies Banshee’s Curse.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Windrunner (E)\n<ul>\n<li>Adjusted functionality:\n<ul>\n<li>Teleporting with Haunting Wave resets the cooldown of Withering Fire.  Haunting Wave can be cast a second time for free within 5 seconds after teleporting</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Life Drain (W)\n<ul>\n<li>Moved from Level 13</li>\n<li>New functionality:\n<ul>\n<li>Dealing damage to enemies with 3 stacks of Banshee’s Curse heals Sylvanas for 15% of the damage dealt.  Doubled against Heroes</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Evasive Fire (Q)\n<ul>\n<li>Adjusted Functionality:\n<ul>\n<li>Hitting enemies with Withering Fire grants Sylvanas 6% bonus Movement Speed for 2 seconds, stacking up to 30%.  Basic Attacks refresh this duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Will of the Forsaken (Active)\n<ul>\n<li>Moved from Level 13</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Dark Lady’s Call (R)\n<ul>\n<li>New functionality:\n<ul>\n<li>Reduce the cooldown of Mind Control by 30 seconds.  Heroes hit by Mind Control have their vision greatly reduced for 5 seconds. </li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Withering Barrage (Q)\n<ul>\n<li>Moved from Level 4</li>\n<li>New functionality:\n<ul>\n<li>Hitting an enemy Hero with Withering Fire decreases its cooldown by .75 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전문가"
+  },
+  {
+   "name": "Warrior",
+   "key": "role_tank",
+   "html": "<h4>Stitches</h4>\n<img alt=\"Divider_Hero_Stitches_Crop.png\" data-id=\"17042298\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Hook (Q)</strong></span>\n<ul>\n<li>Range reduced from 12.5 to 11</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Slam (W)</strong></span>\n<ul>\n<li>Cast time increased from .25 to .313</li>\n<li>Cooldown reduced from 8 to 6 seconds</li>\n<li>Range increased from 8 to 9.5</li>\n<li>Mana cost reduced from 40 to 30</li>\n<li>Added functionality:\n<ul>\n<li>Now has an Inner area that deals 40% Bonus Damage and applies a 40% slow for 1.5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Devour (E)</strong></span>\n<ul>\n<li>Ability Effects now occur at the start of the ability's cast, rather than at the end</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Vile Cleaver (Passive)</strong></span>\n<ul>\n<li>New Functionality:\n<ul>\n<li>Basic Attacks apply Vile Gas to nearby enemies, poisoning for 45 damage over 3 seconds. Re-applying Vile Gas increases its duration rather than resetting it, up to 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Chew Your Food (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Dampen Magic (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Heavy Slam (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Hungry for More (Passive)\n<ul>\n<li>New functionality:\n<ul>\n<li>Quest: Regen Globes grant 30 permanent Health</li>\n<li>Every 15 Regen globes, Stitches gains 5% permanent Movement speed up to a maximum of 20%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Savor the Flavor (E)\n<ul>\n<li>Moved from level 7\n<ul>\n<li>New Functionality:\n<ul>\n<li>Casting Devour on a Hero restores an additional 10% of maximum Health and Mana over 5 seconds and permanently increases Stitches’ health regeneration by 1.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Patchwork Creation (Passive)</strong>\n<ul>\n<li>Increase all healing received by 15%.</li>\n<li>Nearby Minion and Hero kills Heal Stiches (Minions for 30, Heroes for 300)</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Amplified Healing (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Restorative Fumes (Trait)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Putrid Ground (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent – Playtime! (W)</strong>\n<ul>\n<li>Heroes hit by Slam reduce the cooldowns of Stitches's other Basic Abilities by .5 seconds. This cooldown reduction is increased to 2 seconds for Heroes that are hit by Slam's inner impact area.</li>\n</ul>\n</li>\n<li><strong>New Talent – Chop Chop (W)</strong>\n<ul>\n<li>Hitting a Hero with the inner area of Slam increases Stitches' Basic Attack Speed by 50% for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent: Serrated Edge (Q)</strong>\n<ul>\n<li>Hooking an enemy Hero deals 5% of their max life as damage and decreases Hook’s cooldown by 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Last bite (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent - Blight (Trait)</strong>\n<ul>\n<li>Vile Gas heals for 33% of the damage it deals. Activate to apply Vile Gas to all nearby enemies and reduce their healing taken by 20% for 5 seconds. 40 second CD</li>\n</ul>\n</li>\n<li>Cannibalize (Passive)\n<ul>\n<li>Moved from level 20</li>\n<li>New functionality:\n<ul>\n<li>Heroes hit by Basic Attacks and Slam’s inner area heal Stitches for 2% of his maximum health.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Tenderizer (Passive)\n<ul>\n<li>New functionality:\n<ul>\n<li>Basic Attacks slow the target by 25% for 2.5 seconds. If the target is afflicted with Slam’s Slow, refresh its duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Flea Bag (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Mega Smash (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Indigestion (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent – Lacerate (W)</strong>\n<ul>\n<li>Slam afflicts enemies with Vile Gas and reduces armor by 10 for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Digestive Juices (E)</strong>\n<ul>\n<li>Devouring an enemy Hero reduces their damage dealt by 40% for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Gas Flare (Passive)</strong>\n<ul>\n<li>Stitches deals 16 damage per second to enemies around you. This damage is increased by 150% for 4 seconds after successfully Hooking an enemy Hero</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Pulverize (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>Slam slows all enemies by 75% for 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Shish Kabob (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Toxic Gas (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Fishing Hook (Q)\n<ul>\n<li>Range bonus increased from 40 to 50%</li>\n</ul>\n</li>\n<li><strong>New Talent - Meat Hook (Q)</strong>\n<ul>\n<li>Hooking an enemy Hero restores 16% of maximum health over 4 seconds. For 4 seconds, Basic Attacks against the Hooked Hero will refresh the duration of this healing effect.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><strong>New Talent – Second Helping (E)</strong>\n<ul>\n<li>Gain an additional charge of Devour. Devouring an enemy Hero reduces the cooldown of your Heroic ability by 5 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Shambling Horror (Active)</strong>\n<ul>\n<li>Passive: Stitches is no longer affected by Slowing effects</li>\n<li>Activate to gain 50 Armor for 4 seconds. 60 second CD.  </li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Stitches",
+     "heroId": "Stitches",
+     "heroIds": [
+      "Stitches"
+     ],
+     "changes": [
+      {
+       "name": "Hook",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Range reduced from 12.5 to 11",
+         "html": "Range reduced from 12.5 to 11",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Slam",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cast time increased from .25 to .313",
+         "html": "Cast time increased from .25 to .313",
+         "added": false
+        },
+        {
+         "text": "Cooldown reduced from 8 to 6 seconds",
+         "html": "Cooldown reduced from 8 to 6 seconds",
+         "added": false
+        },
+        {
+         "text": "Range increased from 8 to 9.5",
+         "html": "Range increased from 8 to 9.5",
+         "added": false
+        },
+        {
+         "text": "Mana cost reduced from 40 to 30",
+         "html": "Mana cost reduced from 40 to 30",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Now has an Inner area that deals 40% Bonus Damage and applies a 40% slow for 1.5 seconds",
+         "html": "Now has an Inner area that deals 40% Bonus Damage and applies a 40% slow for 1.5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Devour",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Ability Effects now occur at the start of the ability's cast, rather than at the end",
+         "html": "Ability Effects now occur at the start of the ability's cast, rather than at the end",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Vile Cleaver",
+       "key": "Passive",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": []
+      },
+      {
+       "name": "New Functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attacks apply Vile Gas to nearby enemies, poisoning for 45 damage over 3 seconds. Re-applying Vile Gas increases its duration rather than resetting it, up to 10 seconds.",
+         "html": "Basic Attacks apply Vile Gas to nearby enemies, poisoning for 45 damage over 3 seconds. Re-applying Vile Gas increases its duration rather than resetting it, up to 10 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Chew Your Food",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dampen Magic",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Heavy Slam",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Hungry for More",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Quest: Regen Globes grant 30 permanent Health",
+         "html": "Quest: Regen Globes grant 30 permanent Health",
+         "added": false
+        },
+        {
+         "text": "Every 15 Regen globes, Stitches gains 5% permanent Movement speed up to a maximum of 20%",
+         "html": "Every 15 Regen globes, Stitches gains 5% permanent Movement speed up to a maximum of 20%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Savor the Flavor",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "Moved from level 7",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "New Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Casting Devour on a Hero restores an additional 10% of maximum Health and Mana over 5 seconds and permanently increases Stitches’ health regeneration by 1.",
+         "html": "Casting Devour on a Hero restores an additional 10% of maximum Health and Mana over 5 seconds and permanently increases Stitches’ health regeneration by 1.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Patchwork Creation",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Increase all healing received by 15%.",
+         "html": "Increase all healing received by 15%.",
+         "added": false
+        },
+        {
+         "text": "Nearby Minion and Hero kills Heal Stiches (Minions for 30, Heroes for 300)",
+         "html": "Nearby Minion and Hero kills Heal Stiches (Minions for 30, Heroes for 300)",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Amplified Healing",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Restorative Fumes",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Putrid Ground",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Playtime!",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Heroes hit by Slam reduce the cooldowns of Stitches's other Basic Abilities by .5 seconds. This cooldown reduction is increased to 2 seconds for Heroes that are hit by Slam's inner impact area.",
+         "html": "Heroes hit by Slam reduce the cooldowns of Stitches's other Basic Abilities by .5 seconds. This cooldown reduction is increased to 2 seconds for Heroes that are hit by Slam's inner impact area.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Chop Chop",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Hitting a Hero with the inner area of Slam increases Stitches' Basic Attack Speed by 50% for 4 seconds.",
+         "html": "Hitting a Hero with the inner area of Slam increases Stitches' Basic Attack Speed by 50% for 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent: Serrated Edge",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Hooking an enemy Hero deals 5% of their max life as damage and decreases Hook’s cooldown by 4 seconds.",
+         "html": "Hooking an enemy Hero deals 5% of their max life as damage and decreases Hook’s cooldown by 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Last bite",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent - Blight",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Vile Gas heals for 33% of the damage it deals. Activate to apply Vile Gas to all nearby enemies and reduce their healing taken by 20% for 5 seconds. 40 second CD",
+         "html": "Vile Gas heals for 33% of the damage it deals. Activate to apply Vile Gas to all nearby enemies and reduce their healing taken by 20% for 5 seconds. 40 second CD",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Cannibalize",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from level 20",
+         "html": "Moved from level 20",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Heroes hit by Basic Attacks and Slam’s inner area heal Stitches for 2% of his maximum health.",
+         "html": "Heroes hit by Basic Attacks and Slam’s inner area heal Stitches for 2% of his maximum health.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Tenderizer",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Basic Attacks slow the target by 25% for 2.5 seconds. If the target is afflicted with Slam’s Slow, refresh its duration.",
+         "html": "Basic Attacks slow the target by 25% for 2.5 seconds. If the target is afflicted with Slam’s Slow, refresh its duration.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Flea Bag",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Mega Smash",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Indigestion",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Lacerate",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Slam afflicts enemies with Vile Gas and reduces armor by 10 for 4 seconds.",
+         "html": "Slam afflicts enemies with Vile Gas and reduces armor by 10 for 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Digestive Juices",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Devouring an enemy Hero reduces their damage dealt by 40% for 4 seconds.",
+         "html": "Devouring an enemy Hero reduces their damage dealt by 40% for 4 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Gas Flare",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Stitches deals 16 damage per second to enemies around you. This damage is increased by 150% for 4 seconds after successfully Hooking an enemy Hero",
+         "html": "Stitches deals 16 damage per second to enemies around you. This damage is increased by 150% for 4 seconds after successfully Hooking an enemy Hero",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Pulverize",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Slam slows all enemies by 75% for 1 second.",
+         "html": "Slam slows all enemies by 75% for 1 second.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shish Kabob",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Toxic Gas",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Fishing Hook",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Range bonus increased from 40 to 50%",
+         "html": "Range bonus increased from 40 to 50%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent - Meat Hook",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Hooking an enemy Hero restores 16% of maximum health over 4 seconds. For 4 seconds, Basic Attacks against the Hooked Hero will refresh the duration of this healing effect.",
+         "html": "Hooking an enemy Hero restores 16% of maximum health over 4 seconds. For 4 seconds, Basic Attacks against the Hooked Hero will refresh the duration of this healing effect.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Second Helping",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Gain an additional charge of Devour. Devouring an enemy Hero reduces the cooldown of your Heroic ability by 5 seconds.",
+         "html": "Gain an additional charge of Devour. Devouring an enemy Hero reduces the cooldown of your Heroic ability by 5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Shambling Horror",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Passive: Stitches is no longer affected by Slowing effects",
+         "html": "Passive: Stitches is no longer affected by Slowing effects",
+         "added": false
+        },
+        {
+         "text": "Activate to gain 50 Armor for 4 seconds. 60 second CD.",
+         "html": "Activate to gain 50 Armor for 4 seconds. 60 second CD.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<img alt=\"Divider_Hero_Stitches_Crop.png\" data-id=\"17042298\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZEOLHHWJ9DIF1417483335223.png?imwidth=1200 1200w\"/>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Hook (Q)</strong></span>\n<ul>\n<li>Range reduced from 12.5 to 11</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Slam (W)</strong></span>\n<ul>\n<li>Cast time increased from .25 to .313</li>\n<li>Cooldown reduced from 8 to 6 seconds</li>\n<li>Range increased from 8 to 9.5</li>\n<li>Mana cost reduced from 40 to 30</li>\n<li>Added functionality:\n<ul>\n<li>Now has an Inner area that deals 40% Bonus Damage and applies a 40% slow for 1.5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Devour (E)</strong></span>\n<ul>\n<li>Ability Effects now occur at the start of the ability's cast, rather than at the end</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Vile Cleaver (Passive)</strong></span>\n<ul>\n<li>New Functionality:\n<ul>\n<li>Basic Attacks apply Vile Gas to nearby enemies, poisoning for 45 damage over 3 seconds. Re-applying Vile Gas increases its duration rather than resetting it, up to 10 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Chew Your Food (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Dampen Magic (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Heavy Slam (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Hungry for More (Passive)\n<ul>\n<li>New functionality:\n<ul>\n<li>Quest: Regen Globes grant 30 permanent Health</li>\n<li>Every 15 Regen globes, Stitches gains 5% permanent Movement speed up to a maximum of 20%</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Savor the Flavor (E)\n<ul>\n<li>Moved from level 7\n<ul>\n<li>New Functionality:\n<ul>\n<li>Casting Devour on a Hero restores an additional 10% of maximum Health and Mana over 5 seconds and permanently increases Stitches’ health regeneration by 1.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent: Patchwork Creation (Passive)</strong>\n<ul>\n<li>Increase all healing received by 15%.</li>\n<li>Nearby Minion and Hero kills Heal Stiches (Minions for 30, Heroes for 300)</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Amplified Healing (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Restorative Fumes (Trait)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Putrid Ground (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent – Playtime! (W)</strong>\n<ul>\n<li>Heroes hit by Slam reduce the cooldowns of Stitches's other Basic Abilities by .5 seconds. This cooldown reduction is increased to 2 seconds for Heroes that are hit by Slam's inner impact area.</li>\n</ul>\n</li>\n<li><strong>New Talent – Chop Chop (W)</strong>\n<ul>\n<li>Hitting a Hero with the inner area of Slam increases Stitches' Basic Attack Speed by 50% for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent: Serrated Edge (Q)</strong>\n<ul>\n<li>Hooking an enemy Hero deals 5% of their max life as damage and decreases Hook’s cooldown by 4 seconds.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Last bite (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent - Blight (Trait)</strong>\n<ul>\n<li>Vile Gas heals for 33% of the damage it deals. Activate to apply Vile Gas to all nearby enemies and reduce their healing taken by 20% for 5 seconds. 40 second CD</li>\n</ul>\n</li>\n<li>Cannibalize (Passive)\n<ul>\n<li>Moved from level 20</li>\n<li>New functionality:\n<ul>\n<li>Heroes hit by Basic Attacks and Slam’s inner area heal Stitches for 2% of his maximum health.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Tenderizer (Passive)\n<ul>\n<li>New functionality:\n<ul>\n<li>Basic Attacks slow the target by 25% for 2.5 seconds. If the target is afflicted with Slam’s Slow, refresh its duration.</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Flea Bag (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Mega Smash (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Indigestion (E)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li><strong>New Talent – Lacerate (W)</strong>\n<ul>\n<li>Slam afflicts enemies with Vile Gas and reduces armor by 10 for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Digestive Juices (E)</strong>\n<ul>\n<li>Devouring an enemy Hero reduces their damage dealt by 40% for 4 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Gas Flare (Passive)</strong>\n<ul>\n<li>Stitches deals 16 damage per second to enemies around you. This damage is increased by 150% for 4 seconds after successfully Hooking an enemy Hero</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Pulverize (W)\n<ul>\n<li>New functionality:\n<ul>\n<li>Slam slows all enemies by 75% for 1 second.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Shish Kabob (Q)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Toxic Gas (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Fishing Hook (Q)\n<ul>\n<li>Range bonus increased from 40 to 50%</li>\n</ul>\n</li>\n<li><strong>New Talent - Meat Hook (Q)</strong>\n<ul>\n<li>Hooking an enemy Hero restores 16% of maximum health over 4 seconds. For 4 seconds, Basic Attacks against the Hooked Hero will refresh the duration of this healing effect.</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li><strong>New Talent – Second Helping (E)</strong>\n<ul>\n<li>Gain an additional charge of Devour. Devouring an enemy Hero reduces the cooldown of your Heroic ability by 5 seconds.</li>\n</ul>\n</li>\n<li><strong>New Talent – Shambling Horror (Active)</strong>\n<ul>\n<li>Passive: Stitches is no longer affected by Slowing effects</li>\n<li>Activate to gain 50 Armor for 4 seconds. 60 second CD.  </li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전사"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<p><strong>Many seasonal items have made their way back into the collection and will be available for crafting and in Loot Chests for a limited time!</strong></p>\n<p><span class=\"pn-name\"><strong>New Bundles</strong></span></p>\n<ul>\n<li>The following new bundles are only available for a limited time!\n<ul>\n<li>Toy Heroes Bundle</li>\n<li>Cuddle Bear Stitches Skin Pack</li>\n<li>Cosmic Force Valeera Skin Pack</li>\n<li>Dehakasaurus Rex Skin Pack</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-name\"><strong>New Skins (Limited Time Only!)</strong></span></p>\n<ul>\n<li><strong>Stitches</strong>\n<ul>\n<li>Cuddle Bear Stitches</li>\n<li>Snuggle Bear Stitches</li>\n<li>Honey Bear Stitches</li>\n</ul>\n</li>\n<li><strong>Dehaka</strong>\n<ul>\n<li>Dehakasaurus Rex</li>\n<li>Dino-Metal Dehakasaurus Rex</li>\n<li>Playtime Dehakasaurus Rex</li>\n</ul>\n</li>\n<li><strong>Valeera</strong>\n<ul>\n<li>Cosmic Force Valeera</li>\n<li>Psionic Cosmic Force Valeera</li>\n<li>Nega Force Valeera</li>\n</ul>\n</li>\n<li><strong>Sylvanas</strong>\n<ul>\n<li>Mint Sugar Plum Sylvanas</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-name\"><strong>New Mounts (Limited Time Only!)</strong></span></p>\n<ul>\n<li><strong>Cosmic Lion</strong>\n<ul>\n<li>Psionic Lion</li>\n<li>Nega Lion</li>\n</ul>\n</li>\n<li><strong>Plush Unicorn</strong>\n<ul>\n<li>Plush Zombicorn</li>\n<li>Pretty Plush Unicorn</li>\n<li>Fuzzy Plush Unicorn</li>\n<li>Honey Plush Unicorn</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-name\"><strong>New Portraits, Sprays, and Emojis</strong></span></p>\n<ul>\n<li>Several new emoji packs and portraits have also been added to the game.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Stitches",
+     "heroId": "Stitches",
+     "heroIds": [
+      "Stitches"
+     ],
+     "under": null,
+     "html": "<strong>Stitches</strong>\n<ul>\n<li>Cuddle Bear Stitches</li>\n<li>Snuggle Bear Stitches</li>\n<li>Honey Bear Stitches</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cuddle Bear Stitches",
+         "html": "Cuddle Bear Stitches",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Snuggle Bear Stitches",
+         "html": "Snuggle Bear Stitches",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Honey Bear Stitches",
+         "html": "Honey Bear Stitches",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Dehaka",
+     "heroId": "Dehaka",
+     "heroIds": [
+      "Dehaka"
+     ],
+     "under": null,
+     "html": "<strong>Dehaka</strong>\n<ul>\n<li>Dehakasaurus Rex</li>\n<li>Dino-Metal Dehakasaurus Rex</li>\n<li>Playtime Dehakasaurus Rex</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Dehakasaurus Rex",
+         "html": "Dehakasaurus Rex",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Dino-Metal Dehakasaurus Rex",
+         "html": "Dino-Metal Dehakasaurus Rex",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Playtime Dehakasaurus Rex",
+         "html": "Playtime Dehakasaurus Rex",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "under": null,
+     "html": "<strong>Valeera</strong>\n<ul>\n<li>Cosmic Force Valeera</li>\n<li>Psionic Cosmic Force Valeera</li>\n<li>Nega Force Valeera</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cosmic Force Valeera",
+         "html": "Cosmic Force Valeera",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Psionic Cosmic Force Valeera",
+         "html": "Psionic Cosmic Force Valeera",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nega Force Valeera",
+         "html": "Nega Force Valeera",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sylvanas",
+     "heroId": "Sylvanas",
+     "heroIds": [
+      "Sylvanas"
+     ],
+     "under": null,
+     "html": "<strong>Sylvanas</strong>\n<ul>\n<li>Mint Sugar Plum Sylvanas</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mint Sugar Plum Sylvanas",
+         "html": "Mint Sugar Plum Sylvanas",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><span class=\"pn-name\"><strong>General</strong></span></p>\n<ul>\n<li>Fixed an issue causing camera jumps and cursor resets when using drag scroll.</li>\n<li>Made a number of improvements to AI behavior.</li>\n</ul>\n<p><span class=\"pn-name\"><strong>Heroes, Abilities, and Talents</strong></span></p>\n<ul>\n<li><strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Sticky Flare talent effect if it hit more than one target.</li>\n<li><strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Hush! talent effect if it hit more than one target.</li>\n<li><strong>Chromie:</strong> Dragon’s Breath’s warning splat will now display after the ability has been cast.</li>\n<li><strong>Deckard:</strong> Fixed an issue causing Deckard’s portal to be visible in Fog of War when using Hearthstone.</li>\n<li><strong>Leoric:</strong> Fixed an issue that allowed Drain Hope’s damage and healing to persist through time stop effects.</li>\n<li><strong>Lunara:</strong> Fixed an issue preventing Lunara from playing a voice line when she died.</li>\n<li><strong>Stukov:</strong> Fixed an issue causing Massive Shove to remove Weighted Pustule from its target.</li>\n</ul>\n<p><span class=\"pn-name\"><strong>User Interface</strong></span></p>\n<ul>\n<li>Fixed a number of tooltip issues and inaccuracies across the game.</li>\n<li>Fixed an issue causing Hero models to prevent players from pressing the Ready button in the queue screen.</li>\n<li>Fixed an issue causing grandmaster numbers of 3 digits to extend beyond portrait frames while in a party.</li>\n<li><strong>Kel’Thuzad: </strong>Added a quick-cast option for Glacial Spike.</li>\n<li><strong>Zul’jin: </strong>Added a quick-cast option for Amani Rage.</li>\n</ul>\n<ul>\n</ul>\n<p><strong><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players in the official Heroes of the Storm forums</a>.</strong></p>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Brightwing",
+     "heroId": "FaerieDragon",
+     "heroIds": [
+      "FaerieDragon"
+     ],
+     "under": null,
+     "html": "<strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Sticky Flare talent effect if it hit more than one target.<strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Hush! talent effect if it hit more than one target.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Brightwing: Fixed an issue preventing Brightwing from applying the Sticky Flare talent effect if it hit more than one target.",
+         "html": "<strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Sticky Flare talent effect if it hit more than one target.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Brightwing: Fixed an issue preventing Brightwing from applying the Hush! talent effect if it hit more than one target.",
+         "html": "<strong>Brightwing:</strong> Fixed an issue preventing Brightwing from applying the Hush! talent effect if it hit more than one target.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "under": null,
+     "html": "<strong>Chromie:</strong> Dragon’s Breath’s warning splat will now display after the ability has been cast.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Chromie: Dragon’s Breath’s warning splat will now display after the ability has been cast.",
+         "html": "<strong>Chromie:</strong> Dragon’s Breath’s warning splat will now display after the ability has been cast.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Deckard",
+     "heroId": "Deckard",
+     "heroIds": [
+      "Deckard"
+     ],
+     "under": null,
+     "html": "<strong>Deckard:</strong> Fixed an issue causing Deckard’s portal to be visible in Fog of War when using Hearthstone.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deckard: Fixed an issue causing Deckard’s portal to be visible in Fog of War when using Hearthstone.",
+         "html": "<strong>Deckard:</strong> Fixed an issue causing Deckard’s portal to be visible in Fog of War when using Hearthstone.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Leoric",
+     "heroId": "Leoric",
+     "heroIds": [
+      "Leoric"
+     ],
+     "under": null,
+     "html": "<strong>Leoric:</strong> Fixed an issue that allowed Drain Hope’s damage and healing to persist through time stop effects.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Leoric: Fixed an issue that allowed Drain Hope’s damage and healing to persist through time stop effects.",
+         "html": "<strong>Leoric:</strong> Fixed an issue that allowed Drain Hope’s damage and healing to persist through time stop effects.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lunara",
+     "heroId": "Dryad",
+     "heroIds": [
+      "Dryad"
+     ],
+     "under": null,
+     "html": "<strong>Lunara:</strong> Fixed an issue preventing Lunara from playing a voice line when she died.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Lunara: Fixed an issue preventing Lunara from playing a voice line when she died.",
+         "html": "<strong>Lunara:</strong> Fixed an issue preventing Lunara from playing a voice line when she died.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<strong>Stukov:</strong> Fixed an issue causing Massive Shove to remove Weighted Pustule from its target.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Stukov: Fixed an issue causing Massive Shove to remove Weighted Pustule from its target.",
+         "html": "<strong>Stukov:</strong> Fixed an issue causing Massive Shove to remove Weighted Pustule from its target.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kel’Thuzad",
+     "heroId": "KelThuzad",
+     "heroIds": [
+      "KelThuzad"
+     ],
+     "under": null,
+     "html": "<strong>Kel’Thuzad: </strong>Added a quick-cast option for Glacial Spike.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Kel’Thuzad: Added a quick-cast option for Glacial Spike.",
+         "html": "<strong>Kel’Thuzad: </strong>Added a quick-cast option for Glacial Spike.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zul’jin",
+     "heroId": "Zuljin",
+     "heroIds": [
+      "Zuljin"
+     ],
+     "under": null,
+     "html": "<strong>Zul’jin: </strong>Added a quick-cast option for Amani Rage.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin: Added a quick-cast option for Amani Rage.",
+         "html": "<strong>Zul’jin: </strong>Added a quick-cast option for Amani Rage.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Anubarak",
+  "Butcher",
+  "Chen",
+  "Chromie",
+  "Deckard",
+  "Dehaka",
+  "Diablo",
+  "Dryad",
+  "FaerieDragon",
+  "Fenix",
+  "KelThuzad",
+  "L90ETC",
+  "Leoric",
+  "Medic",
+  "Nova",
+  "Raynor",
+  "Rexxar",
+  "Stitches",
+  "Stukov",
+  "Sylvanas",
+  "Tassadar",
+  "Tinker",
+  "Tyrael",
+  "Uther",
+  "Valeera",
+  "Zuljin"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "22791355"
+}
