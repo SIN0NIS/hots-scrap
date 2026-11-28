@@ -65,9 +65,11 @@ def main():
         pass
     try:
         t = json.loads((wd / "terms.json").read_text(encoding="utf-8"))
+        # 위키 용어표의 영어는 게임 글의 근거 열쇠로 확인한 공식 영어다 — 다수결로 고른 게임 글 짝보다 앞선다
+        # (다수결은 '핵'→Nuke, '정화'→Purge 처럼 같은 한국어가 여러 영어로 쓰일 때 틀렸다). 'A (B)'·'A / B' 꼴은 앞 것만
         for x in t.get("용어", []):
             if x.get("공식") and x.get("영어"):
-                out.setdefault(x["공식"], x["영어"])
+                out[x["공식"]] = re.split(r"\s*(?:\(|/)\s*", x["영어"])[0].strip()
         for x in t.get("세부 칸", []):
             if x.get("칸") and x.get("영어"):
                 out.setdefault(x["칸"], x["영어"])
@@ -91,8 +93,14 @@ def main():
 def pair(k, e, out):
     """한국어판·영어판 JSON(같은 해석기가 만든 같은 짜임새)을 칸 차례대로 맞대어 한국어 글 → 영어 글."""
     if isinstance(k, dict) and isinstance(e, dict):
-        for a, b in zip(k.values(), e.values()):
-            pair(a, b, out)
+        # 열쇠 이름으로 맞댄다(위키가 카드에 칸을 더해도 어긋나지 않게). 열쇠가 언어마다 다르면(hots_json ko·en) 차례로
+        if len(set(k) & set(e)) >= 0.8 * max(len(k), len(e)):
+            for key in k:
+                if key in e:
+                    pair(k[key], e[key], out)
+        else:
+            for a, b in zip(k.values(), e.values()):
+                pair(a, b, out)
     elif isinstance(k, list) and isinstance(e, list) and len(k) == len(e):
         for a, b in zip(k, e):
             pair(a, b, out)
@@ -125,6 +133,44 @@ def wiki_dicts():
         if ef.exists():
             pair(json.loads(kf.read_text(encoding="utf-8")), json.loads(ef.read_text(encoding="utf-8")), out)
     (dst / "_maps.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 시스템 문서 — 번역한 영어판 report/system_cards_en/<id>.json 을 한국어판과 칸끼리 짝짓는다.
+    # 문서마다 wiki/s/<id>.json(그 문서를 열 때만 받음) + 모든 위키 화면이 받는 문서 이름표 wiki/s/_names.json
+    # 공식 이름표(common.json)에 있는 낱말은 빼서 덮어쓰지 않는다 — 번역이 문맥 따라 고른 말(레가르 '정화' = Purge)이
+    # 사이트 전체의 공식 용어(정화 = Cleanse)를 바꾸면 안 된다
+    rep = ROOT.parent / "HotS" / "report"
+    official = json.loads(OUT.read_text(encoding="utf-8"))
+    sd = dst / "s"
+    sd.mkdir(exist_ok=True)
+    names, cnt = {}, 0
+    # 한국어 쪽은 위키에 **실제로 실린** 글(site/wiki/data/systems.json — wiki_build 가 공식 용어로 다듬은 것)을 쓴다.
+    # report/system_cards 원본과 글자가 다르면('주문력' → '기술 위력') 화면 글과 안 맞는다
+    sysj = json.loads((SITE / "wiki" / "data" / "systems.json").read_text(encoding="utf-8"))
+    shown = {c.get("id"): c for c in sysj.get("카드", [])}
+    for ef in sorted((rep / "system_cards_en").glob("*.json")):
+        if ef.name == "_overview.json":
+            kd = sysj.get("한눈에")
+        elif ef.name.startswith("_"):
+            continue
+        else:
+            kd = shown.get(ef.stem)
+        if not kd:
+            continue
+        ed = json.loads(ef.read_text(encoding="utf-8"))
+        so = {}
+        pair(kd, ed, so)
+        so = {k: v for k, v in so.items() if k not in official}
+        (sd / ef.name).write_text(json.dumps(so, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        cnt += len(so)
+        if isinstance(kd, dict) and kd.get("이름") and isinstance(ed, dict) and ed.get("이름"):
+            names[kd["이름"]] = ed["이름"]
+            for k in ("갈래", "상태 요약", "요약", "한줄"):   # 시스템 목록·관련 문서에 보이는 칸
+                if kd.get(k) and ed.get(k) and kd[k] not in official:
+                    names[kd[k]] = ed[k]
+    (sd / "_names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"  시스템 문서 낱말 {cnt}개 · 문서 이름 {len(names)}개")
+    old = dst / "_systems.json"
+    if old.exists():
+        old.unlink()
     print(f"{dst} — 영웅 {n}명 · 평균 {tot // max(n, 1) // 1024}KB · 전장 낱말 {len(out)}개")
 
 
