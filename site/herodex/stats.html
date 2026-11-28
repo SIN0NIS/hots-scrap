@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>통계 보기 · 영웅 도감 · HotS Scrap</title>
+<title>통계 보기 · 위키 도구 · HotS Scrap</title>
 <meta name="description" content="히어로즈 오브 더 스톰 게임 원본에서 읽히는 모든 항목의 카탈로그 — 고른 항목을 줄 세우고 그래프로 보기">
 <link rel="icon" href="../shared/favicon.svg">
 <script src="../shared/scrap.js" defer></script>
@@ -223,14 +223,15 @@
 <body>
 <div class="wrap">
   <div class="top"><h1>통계 보기</h1>
-    <nav class="menu"><a class="scrap-tap" href="./">영웅별</a><a class="scrap-tap" href="shapes.html">범위 구경</a><a class="scrap-tap on" href="stats.html">통계 보기</a></nav></div>
+    <nav class="menu"><a class="scrap-tap" href="../wiki/#heroes">영웅 문서(위키)</a><a class="scrap-tap" href="shapes.html">범위 구경</a><a class="scrap-tap on" href="stats.html">통계 보기</a></nav></div>
   <p class="sub" id="sub">자료를 읽는 중…</p>
 
   <div class="tools">
     <div class="row">
       <button class="tab on" data-tab="칸">항목 고르기</button>
       <button class="tab" data-tab="순위">수치 순위</button>
-      <button class="tab" data-tab="영웅">영웅 수치표</button>
+      <!-- 영웅 능력치 순위표는 위키 '통계' 한 곳에(2026-11-28 점검 요청 12 — 같은 표를 두 화면이 따로 보였다). 이 화면은 칸 카탈로그·기술 수치 순위만 -->
+      <a class="tab" href="../wiki/#stats" title="영웅 능력치 순위·두 영웅 견주기는 위키 통계에 있습니다">영웅 수치표 → 위키 통계</a>
     </div>
     <div class="row" id="filters"><span class="lab">주제</span><span id="topics"></span></div>
     <div class="row" id="rolerow"><span class="lab">역할군</span><span id="roles"></span></div>
@@ -798,7 +799,7 @@ fetch('../data/herodex/stats.json').then(r => r.json()).then(d => {
 }).catch(e => { document.getElementById('sub').textContent = '자료를 못 읽었습니다: ' + e; });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('.tab');
+  const t = e.target.closest('.tab[data-tab]');   // 위키로 가는 a.tab 은 그냥 링크
   if (t) { TAB = t.dataset.tab; document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t)); draw(); return; }
   const gb = e.target.closest('#group');
   if (gb) { BYROLE = !BYROLE; gb.classList.toggle('on', BYROLE); drawHeroes(); return; }

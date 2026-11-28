@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
-    <title>특성 빌드 · HotS Scrap</title>
+    <title>특성 찍기 · HotS Scrap</title>
 <meta name="description" content="히어로즈 오브 더 스톰 특성 빌드 만들기 — 본 서버·테스트 서버 기준으로 짜고 인게임 코드와 그림으로 공유">
 <meta property="og:site_name" content="HotS Scrap">
-<meta property="og:title" content="특성 빌드 · HotS Scrap">
+<meta property="og:title" content="특성 찍기 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 특성 빌드 만들기 — 본 서버·테스트 서버 기준으로 짜고 인게임 코드와 그림으로 공유">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
     <script>
@@ -335,7 +335,7 @@
         <span class="tb-left" style="display:flex; align-items:center; gap:12px;">
           <!-- 글자는 안쪽 span 하나로 감싼다 — 손가락 기기에서 단추가 inline-flex 가 되면
                글 조각마다 따로 놓여 띄어쓰기가 사라진다('테스트서버') -->
-          <a href="./" class="tb-home" title="빌드 홈으로" style="font-weight:bold; color:var(--p); font-size:12px; text-decoration:none;"><span>⌂<span class="tb-xs"> 특성 빌드</span></span></a>
+          <a href="./" class="tb-home" title="빌드 홈으로" style="font-weight:bold; color:var(--p); font-size:12px; text-decoration:none;"><span>⌂<span class="tb-xs"> 특성 찍기</span></span></a>
         <button type="button" class="tb-list" onclick="openTierList()" style="margin-left:10px; background:#132b4d; border:1px solid #233a5c; color:#eaf1fa; border-radius:5px; padding:3px 10px; cursor:pointer; font-size:11px;"><span>⚖ <span class="tb-lg">특성 </span>나열</span></button>
         </span>
         <span class="tb-right" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
@@ -404,15 +404,17 @@
         </div>
         <div id="build-code-box" onclick="copyBuildCode()">특성을 선택하세요.</div>
         <div class="option-group">
-            <span style="font-size:12px; color:#aaa;">이름 <input type="color" id="name-color" value="#a333ff"></span>
-            <span style="font-size:12px; color:#aaa;">테두리 <input type="color" id="border-color" value="#a333ff"></span>
+            <!-- 이름·테두리 색은 미리보기 창에도 있어 겹쳤다(2026-11-28 점검 요청 20) — 바깥 것은 숨기고 값 그릇으로만 둔다(미리보기와 서로 맞춤) -->
+            <span style="display:none">이름 <input type="color" id="name-color" value="#a333ff"></span>
+            <span style="display:none">테두리 <input type="color" id="border-color" value="#a333ff"></span>
             <button type="button" onclick="openBuildPreview()" style="background:#132b4d; border:1px solid #233a5c; color:#eaf1fa; border-radius:5px; padding:4px 12px; cursor:pointer; font-size:12px;">👁 미리보기</button>
             <!-- 되돌리기는 초기화 **왼쪽**에 둔다 — 실수로 초기화를 눌렀을 때
                  손이 가장 가까운 자리가 되돌리기여야 한다. -->
             <button type="button" id="undo-btn" onclick="undoTalent()" title="되돌릴 것이 없습니다"
                     style="background:#132b4d; border:1px solid #233a5c; color:#cfe0f5; border-radius:5px; padding:4px 12px; cursor:default; font-size:12px; opacity:.4;">↶ 되돌리기</button>
             <button type="button" onclick="resetTalents()" title="선택한 특성을 모두 지운다" style="background:#3a1520; border:1px solid #6b2b3a; color:#e8a0a8; border-radius:5px; padding:4px 12px; cursor:pointer; font-size:12px;">🗑 초기화</button>
-            <input type="range" min="12" max="20" value="14" oninput="updateFontSize(this.value)">
+            <!-- 화면 글씨 크기 — 저장 그림이 아니라 이 화면 글씨다. 저장 단추 무리와 떨어뜨려 이름을 붙인다(점검 요청 20) -->
+            <label style="margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#8fa2bd;" title="이 화면의 글씨 크기(저장 그림과는 상관없음)">화면 글씨 <input type="range" min="12" max="20" value="14" oninput="updateFontSize(this.value)" aria-label="화면 글씨 크기"></label>
         </div>
         <div class="btn-group">
             <!-- **설명 빼기는 저장 단추 옆에 있어야 한다.** 미리보기 창 안에만 두면,
@@ -458,7 +460,8 @@
             }
             function autoMin() {
                 ft.classList.remove('min');
-                return ft.offsetHeight > innerHeight * 0.3;
+                // 높이 800 안팎의 PC 화면에서도 아래 칸이 3분의 1 을 먹었다(2026-11-28 점검 요청 27) — 25% 넘거나 창이 낮으면 접는다
+                return ft.offsetHeight > innerHeight * 0.25 || innerHeight <= 820;
             }
             window.footerToggle = function () {
                 var min = !ft.classList.contains('min');
@@ -729,10 +732,13 @@
             undoPaint();
             let h = ''; lvs.forEach((lv, i) => {
                 h += `<div class="tier-row"><button type="button" class="lv-list-btn" title="${currentLang==='ko'?'이 레벨 특성 모두 보기':'Show all talents of this tier'}" onclick="openTierAt('${lv}')">${lv.replace(/\D/g,"")}</button><div style="display:flex;gap:4px;">`;
-                hData.talents[lv].forEach((t, ti) => { h += `<img src="${iconUrl(t.icon)}" class="t-icon t-row-${i}" onclick="toggleTalent(${i}, ${ti+1}, this)">`; });
-                h += `</div><div class="t-info-display" id="desc-${i}" style="font-size:0.9em; color:#aaa;">${currentLang==='ko'?'클릭: 메인 → 보조(1개) · 재클릭: 해제':'Click: main → sub · Click again: clear'}</div></div>`;
+                /* 마우스를 올리면 이름·설명(점검 요청 22) · 키보드·화면 낭독기로도 고르게 단추로(점검 요청 29) */
+                hData.talents[lv].forEach((t, ti) => { const tip = (t.name + ' — ' + processTooltip(t.fullTooltip||t.description||'', currentLevel).replace(/<br>/g,' ').replace(/<[^>]*>/g,'')).replace(/"/g,'&quot;');
+                    h += `<img src="${iconUrl(t.icon)}" class="t-icon t-row-${i}" role="button" tabindex="0" alt="${t.name.replace(/"/g,'&quot;')}" title="${tip}" onclick="toggleTalent(${i}, ${ti+1}, this)">`; });
+                h += `</div><div class="t-info-display" id="desc-${i}" style="font-size:0.9em; color:#aaa;"></div></div>`;
             });
-            document.getElementById("main-content").innerHTML = h; 
+            // 줄마다 되풀이하던 안내는 맨 위 한 번만, '보조' 뜻을 풀어서(점검 요청 23)
+            document.getElementById("main-content").innerHTML = `<p class="tier-hint" style="font-size:0.85em; color:#8fa2bd; margin:0 0 6px;">${tierHint()}</p>` + h; 
             renderStats(); renderAbilities(); updateBuildUI();
         }
 
@@ -777,6 +783,17 @@
             undoPaint();
         }
 
+        function tierHint() {
+            return currentLang==='ko'
+                ? '아이콘을 누르면 <b>메인 특성</b>(금색 테). 메인을 찍은 줄에서 다른 아이콘을 누르면 <b>보조 특성</b>(점선 테) — 상황에 따라 바꿔 찍을 대안으로, 줄마다 하나. 다시 누르면 해제, 오른쪽 클릭(폰은 길게 누르기)은 지우기. 마우스를 올리면 설명이 보입니다.'
+                : 'Click an icon: <b>main</b> talent (gold). Click another icon in the same row: <b>sub</b> (dashed) — an alternative, one per row. Click again to clear; right-click (long-press) erases. Hover to read.';
+        }
+        /* 특성 아이콘·영웅 카드는 키보드로도 — Enter·Space 가 누르기(점검 요청 29) */
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const t = e.target;
+            if (t && t.matches && t.matches('.t-icon[role=button], .bh-card[role=button]')) { e.preventDefault(); t.click(); }
+        });
         function toggleTalent(ti, tn, el) {
             undoPush();
             if(selectedTalents[ti] == tn) selectedTalents[ti] = 0;
@@ -798,7 +815,7 @@
                 if(tn > 0) {
                     const t = hData.talents[lvs[ti]][tn-1];
                     box.innerHTML = `<b class="tname" style="font-size:1.1em;">${t.name}</b><div class="tdesc" style="margin-top:2px;">${processTooltip(t.fullTooltip, currentLevel)}</div>`;
-                } else { box.innerHTML = currentLang==='ko'?'클릭: 메인 → 보조(1개) · 재클릭: 해제':'Click: main → sub · Click again: clear'; }
+                } else { box.innerHTML = ''; }
             });
             updateBuildUI();
         }
@@ -937,7 +954,7 @@
       html += '<div class="bh-role">' + r + ' <span style="font-weight:normal;font-size:11px;color:#888;">' + list.length + '</span></div><div class="bh-grid">';
       list.forEach(function (h) {
         var img = portraitOf(h.id);
-        html += '<div class="bh-card" onclick="selectHero(\'' + h.id + '\')" title="' + h.name_ko + '">'
+        html += '<div class="bh-card" role="button" tabindex="0" onclick="selectHero(\'' + h.id + '\')" title="' + h.name_ko + '">'
           + (img ? '<img loading="lazy" src="' + portraitUrl(img) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
                  : '<div style="width:56px;height:56px;border-radius:50%;background:#222;"></div>')
           + '<div class="bh-name">' + h.name_ko + '</div></div>';

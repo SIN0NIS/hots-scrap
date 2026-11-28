@@ -390,6 +390,13 @@ html[data-site] #theme, html[data-site] #brand .lock { display:none; }
 .rel { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:6px 0 0; font-size:13.5px; color:var(--dim); }
 .anc { margin-left:6px; font-size:12px; color:var(--dim); text-decoration:none; opacity:.55; }
 .anc:hover { opacity:1; color:var(--blue); }
+/* 특성·기술 이름 옆 '#'·'공유' 는 마우스를 올리거나 눌러 들어갈 때만 보인다 — 모든 이름에 따라붙어 지저분했다(2026-11-28 점검 요청 21).
+   손가락 화면(마우스 없음)은 올릴 수가 없으니 그대로 둔다. */
+@media (hover:hover) {
+  .pick .nm .anc, .pick .nm .shr, .skill .nm .anc, .skill .nm .shr { opacity:0; transition:opacity .12s; }
+  .pick:hover .nm .anc, .pick:hover .nm .shr, .pick:focus-within .nm .anc, .pick:focus-within .nm .shr,
+  .skill:hover .nm .anc, .skill:hover .nm .shr, .skill:focus-within .nm .anc, .skill:focus-within .nm .shr { opacity:1; }
+}
 .flash { animation:flash 2.4s ease-out; border-radius:8px; }
 @keyframes flash { 0%, 35% { background:var(--blue-soft); box-shadow:0 0 0 2px var(--blue); } 100% { background:transparent; box-shadow:none; } }
 th.sortable { cursor:pointer; user-select:none; white-space:nowrap; }
@@ -749,7 +756,7 @@ details.more > summary .note { font-weight:400; margin-left:6px; }
   <button id="menu" aria-label="전체 문서 목록" title="전체 문서 목록">☰</button>
   <a id="brand" href="#home">HotS 자료 위키 <small id="bv"></small></a>
   <nav id="nav" aria-label="갈래">
-    <a href="#heroes" data-k="h">영웅</a><a href="#maps" data-k="m">전장</a><a href="#systems" data-k="s">시스템</a><a href="#stats" data-k="stats">통계</a><a href="#terms" data-k="terms">용어</a><a href="#patches" data-k="patches">패치</a>
+    <a href="#heroes" data-k="h">영웅</a><a href="#maps" data-k="m">전장</a><a href="#systems" data-k="s">시스템</a><a href="#stats" data-k="stats">통계</a><a href="#terms" data-k="terms">용어</a><a href="#patches" data-k="patches" data-site-href="../patchnotes/">패치</a>
   </nav>
   <div id="sbox" role="search">
     <input id="q" type="search" placeholder="문서 찾기 — 영웅·기술·특성·전장·시스템 ( / )" aria-label="문서 찾기" autocomplete="off">
@@ -804,6 +811,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
   // ── 밝기 ──
   /* HotS Scrap 사이트 안에서는 공통 막대(shared/scrap.js)가 밝기(scrap.theme)를 맡는다 — 자기 밝기 단추는 숨긴다 */
   const IN_SITE = document.documentElement.hasAttribute("data-site");
+  if (IN_SITE) document.querySelectorAll("[data-site-href]").forEach(x => x.setAttribute("href", x.dataset.siteHref));
   const th = IN_SITE ? null : store.get("wiki.theme");
   if (th === "dark" || th === "light") document.documentElement.dataset.theme = th;
   $("#theme").addEventListener("click", () => {
@@ -900,7 +908,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
         ${Object.keys(mg).map(g => `<div class="g">${esc(g)}</div>` + mg[g].map(m => `<a data-p="m.${esc(m.id)}" href="#m.${esc(m.id)}">${esc(m["이름"])}</a>`).join("")).join("")}
         <div class="g">공용</div><a data-p="m.__shared" href="#m.__shared">공용 규칙·돌격병·용병</a></details>
       <details data-k="s"${open === "s" ? " open" : ""}><summary>시스템 <span class="note">${S["카드"].length}</span></summary>
-        <a data-p="s.__overview" href="#s.__overview">한눈에 보기</a><a data-p="s.__todo" href="#s.__todo">확정 체크리스트</a>
+        <a data-p="s.__overview" href="#s.__overview">한눈에 보기</a>${DEV ? `<a data-p="s.__todo" href="#s.__todo">확정 체크리스트</a>` : ""}
         ${Object.keys(sg).sort((a, b) => ((SYS_ORDER.indexOf(a) + 1) || 99) - ((SYS_ORDER.indexOf(b) + 1) || 99)).map(g => `<div class="g">${esc(g)}</div>` + sg[g].map(c => `<a data-p="s.${esc(c.id)}" href="#s.${esc(c.id)}">${esc(c["이름"])}</a>`).join("")).join("")}</details>`;
     $("#tree").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) store.set("wiki.tree", d.dataset.k); }));
     $("#tree [data-close]").addEventListener("click", () => document.body.classList.remove("tree-open"));
@@ -916,6 +924,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
   // ── 문서 틀 ──
   /* 확실성 배지 — 문서 어디서나 같은 뜻. 대문 '읽는 법' 에 설명이 있다 */
   /* 레벨 기준 배지 — 게임 파일(XML) 값은 0레벨이고 패치노트도 이 값으로 적는다. 게임 속 1레벨은 성장이 한 번 붙어 대개 4% 크다 */
+  /* 제작자용 정보(내부 id · 얹는 모드 · 스크립트 상수 · 확정 체크리스트 메뉴)는 개발 화면이나 주소 끝 ?dev 에서만(2026-11-28 점검 요청 18) */
+  const DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]dev(=|&|$)/.test(location.search);
   const LV0 = `<span class="lv0" title="게임 파일에 적힌 값 — 패치노트와 같은 기준(0레벨). 게임 속 1레벨은 성장이 한 번 붙어 대개 4% 큽니다">0레벨 값 · 패치노트 기준</span>`;
   const LVN = n => `<span class="lvn" title="레벨 성장을 ${n}번 적용한 값 — 게임 속 ${n}레벨에서 보이는 값">${n}레벨 값</span>`;
   const BD = {
@@ -935,7 +945,9 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const en = hid && ENNAME[hid];
     const orig = en ? FANDOM + encodeURIComponent(en.replace(/ /g, "_")).replace(/%2F/g, "/") : FANDOM + "Heroes_of_the_Storm_Wiki";
     return `<div class="srcbar"><span>📚 원본 위키</span><a href="${esc(orig)}" target="_blank" rel="noopener">HotS Wiki${en ? " · " + esc(en) : ""} ↗</a>`
-      + (IN_SITE ? `<a href="../encyclopedia/${hid ? "?hero=" + encodeURIComponent(hid) : ""}">번역본(영웅 도감 위키 번역) →</a>` : "") + `</div>`;
+      + (IN_SITE ? `<a href="../encyclopedia/${hid ? "?hero=" + encodeURIComponent(hid) : ""}">번역 도감(팬덤 위키 번역) →</a>` : "")
+      // 같은 영웅의 다른 화면으로 바로(2026-11-28 점검 요청 32)
+      + (IN_SITE && hid ? `<a href="../builds/?hero=${encodeURIComponent(hid)}">특성 찍기 →</a><a href="../patchnotes/?hero=${encodeURIComponent(hid)}">패치 기록 →</a><a href="https://sin0nis.github.io/hots_hero_m3/">3D 모델 →</a>` : "") + `</div>`;
   }
   function page({ crumb, title, lede, about, info, sections, after, hid }) {
     // 번호는 제목 있는 절에만 붙인다(제목 없는 첫 덩어리가 끼면 목차와 본문 번호가 어긋났다)
@@ -1339,7 +1351,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     fieldRows(p, wk).forEach(r => { if (r[0] === "특성 전") r[3] = true; rows.push(r); });
     const raw = rawBlock(p);
     if (!fig && !rows.length && !raw) return "";
-    const lab = (fig ? "범위 그림" : "") + (fig && rows.length ? " · " : "") + (rows.length ? `세부 수치 ${rows.length}` : "") + " " + LV0;
+    const lab = (fig ? "범위 그림" : "") + (fig && rows.length ? " · " : "") + (rows.length ? `세부 수치 ${rows.length}` : "");   // 0레벨 딱지는 구역 머리에 한 번만(2026-11-28 점검 요청 21)
     return `<details class="more2" data-tf="${esc(p.id)}"${TOPEN.has(p.id) ? " open" : ""}><summary>${lab}</summary><div class="figrow">${fig ? `<div class="figbox">${fig}</div>` : ""}${splatBox(h.id, "t", p.id, wk)}</div>${kvGroups(rows)}${raw}</details>`;
   }
   document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.tf) { if (d.open) TOPEN.add(d.dataset.tf); else TOPEN.delete(d.dataset.tf); } }, true);
@@ -1575,7 +1587,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
         ["생명력", esc(mbLine(b => fmt((b["생명력"] || 0) * kL(rLife)))) + ` <small class="note">${LV}레벨</small>`],
         ["일반 공격 공격력", esc(mbLine(b => mbW(b)["공격력"] ? fmt(mbW(b)["공격력"] * kL(+rAtk)) : "—"))], ["공격 사거리", esc(mbLine(b => num(b["공격 사거리"])))]]
       : [["생명력", fmt((st["생명력"] || 0) * kL(rLife)) + ` <small class="note">${LV}레벨</small>`], ["일반 공격 공격력", w["공격력"] ? fmt(w["공격력"] * kL(+rAtk)) : ""], ["공격 사거리", num(st["공격 사거리"])]]),
-      ["이동 속도", num(st["이동 속도"])], ["내부 id", `<span style="font-family:var(--f-mono);font-size:12px">${esc(h.id)}</span>`]]);
+      ["이동 속도", num(st["이동 속도"])]].concat(DEV ? [["내부 id", `<span style="font-family:var(--f-mono);font-size:12px">${esc(h.id)}</span>`]] : []));
     return page({ hid: id, crumb: crumbs(`<a href="#heroes">영웅</a>`, esc(h["역할군"] || "")), title: h["이름"],
       lede: `영웅 · ${esc(h["역할군"] || "")} · ${esc(h["세계관"] || "")} · 지금 ${LV}레벨`,
       about: `${esc(h["이름"])}의 능력치·기술·특성을 게임 파일에서 읽어 보여 줍니다. <b>레벨</b>은 리모컨으로 바꾸고(수치가 성장률만큼 따라 오릅니다, ${cardLink("hero_level_scaling")}), <b>특성</b>은 기술 카드 아래 '이 기술을 바꾸는 특성' 에서 [적용] 하면 바뀐 값이 금색으로 나옵니다.`,
@@ -1745,7 +1757,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const cnt = {}; list(m["용병 캠프"]).forEach(c => cnt[c["캠프"]] = (cnt[c["캠프"]] || 0) + 1);
     const nums = list(m["기믹 수치(galaxy)"]).filter(x => typeof x["값"] === "number"), clocks = list(m["기믹 시계(galaxy)"]);
     const info = infobox(m["이름"], "", [["구분", esc(m["구분"])], ["영문", esc(m["영문"])], ["공격로", m["라인"]["수"] ? m["라인"]["수"] + "개" : "1개(칼바람)"],
-      ["용병 캠프", list(m["용병 캠프"]).length + "곳"], ["맵 고유 유닛", list(m["맵 고유 유닛"]).length + "종"], ["얹는 모드", esc(list(m["얹은 모드"]).join(", "))]]);
+      ["용병 캠프", list(m["용병 캠프"]).length + "곳"], ["맵 고유 유닛", list(m["맵 고유 유닛"]).length + "종"]].concat(DEV ? [["얹는 모드", esc(list(m["얹은 모드"]).join(", "))]] : []));
     const sections = [];
     if (list(m["기믹"]).length) sections.push({ title: "전장 목표", html: list(m["기믹"]).map(g => `<p><b>${esc(g["제목"])}</b> — ${linkify(g["설명"], ctx)}</p>`).join("") });
     sections.push({ title: "배치도", html: mapFig(m) });
@@ -1759,7 +1771,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     if (list(m["맵 고유 유닛"]).length) sections.push({ title: "맵 고유 유닛", badge: BD.sure, html: fold(`유닛 ${list(m["맵 고유 유닛"]).length}종 펼치기`, `<p class="note">이름과 수치가 같은 것은 한 줄로 묶었다(×n).</p>` + unitTable("유닛", m["맵 고유 유닛"])) });
     /* 빈 칸뿐인 열은 뺀다(대부분 '쓰임'·'식' 이 비어 표가 휑했다) */
     const hasU = nums.some(x => x["구실"]), hasF = clocks.some(x => x["식"]), hasR = clocks.some(x => x["되풀이"]);
-    if (nums.length) sections.push({ title: "전장 목표 수치", badge: BD.sure, html: fold(`스크립트 상수 ${nums.length}개 펼치기`, tbl(["이름", ["값"]].concat(hasU ? ["쓰임"] : [], ["자리"]), nums.map(x => `<tr><td class="src" style="color:var(--fg)">${esc(x["이름"])}</td><td class="n">${num(x["값"])}</td>${hasU ? `<td>${esc(x["구실"] || "")}</td>` : ""}<td class="src">${esc(x["파일"])}:${esc(x["줄"])}</td></tr>`))) });
+    if (nums.length && DEV) sections.push({ title: "전장 목표 수치", badge: BD.sure, html: fold(`스크립트 상수 ${nums.length}개 펼치기`, tbl(["이름", ["값"]].concat(hasU ? ["쓰임"] : [], ["자리"]), nums.map(x => `<tr><td class="src" style="color:var(--fg)">${esc(x["이름"])}</td><td class="n">${num(x["값"])}</td>${hasU ? `<td>${esc(x["구실"] || "")}</td>` : ""}<td class="src">${esc(x["파일"])}:${esc(x["줄"])}</td></tr>`))) });
     if (clocks.length) sections.push({ title: "전장 목표 시계", badge: BD.sure, html: fold(`시계 ${clocks.length}개 펼치기`, tbl(["시계", ["초"]].concat(hasF ? ["식"] : [], hasR ? ["되풀이"] : []), clocks.map(x => `<tr><td class="src" style="color:var(--fg)">${esc(x["시계"])}</td><td class="n">${num(x["초"])}</td>${hasF ? `<td>${esc(x["식"] || "")}</td>` : ""}${hasR ? `<td>${x["되풀이"] ? "예" : ""}</td>` : ""}</tr>`))) });
     return page({ crumb: crumbs(`<a href="#maps">전장</a>`, esc(m["구분"])), title: m["이름"], lede: `전장 · ${esc(m["구분"])} · ${esc(m["영문"])}`,
       about: `${esc(m["이름"])} 전장의 전장 목표·구조물·용병 캠프·돌격병을 게임 파일(맵 파일·스크립트)에서 읽어 정리했습니다. 배치도는 ⤢ 로 크게 볼 수 있고, 긴 표는 접어 두었습니다.${IN_SITE ? ` 목표가 회차마다 어떻게 흘러가는지는 <a href="../maps/">전장 도감</a>에서 따라가 볼 수 있습니다.` : ""}`, info, sections });
@@ -1783,7 +1795,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const sg = groupBy(sortedCards(), c => c["갈래"] || "기타");
     return page({ crumb: crumbs("시스템"), title: "시스템", lede: `시스템 ${S["카드"].length}문서 · 갈래 ${Object.keys(sg).length}`,
       about: `영웅 기술이나 전장 전장 목표에 속하지 않으면서 판 전체에 영향을 주는 규칙(경험치·구조물·전투 규칙 등)의 목록입니다. 문서를 누르면 규칙과 예외, 확실한 것과 아직 모르는 것을 나눠 볼 수 있습니다.`,
-      sections: [{ html: `<p><a href="#s.__overview">한눈에 보기</a> · <a href="#s.__todo">확정 체크리스트</a></p>` + (() => {
+      sections: [{ html: `<p><a href="#s.__overview">한눈에 보기</a>${DEV ? ` · <a href="#s.__todo">확정 체크리스트</a>` : ""}</p>` + (() => {
           const stale = S["카드"].filter(c => c["확인 판"] !== H0["판"]);
           return stale.length ? `<p class="stale">${BD.unk} <b>다시 확인 필요 ${stale.length}건</b> — 지금 히오스 ${esc(H0["판"] || "")} 자료와 아직 대조하지 않은 카드: ${stale.map(c => `<a href="#s.${esc(c.id)}">${esc(c["이름"])}</a>`).join(", ")}</p>`
             : `<p class="note">${BD.sure} 카드 ${S["카드"].length}장 모두 히오스 ${esc(H0["판"] || "")} 자료로 확인했습니다.</p>`; })() }].concat(
@@ -2462,11 +2474,12 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const roles = ROLES.filter(r => H.some(h => h["역할군"] === r));
     const bar = `<div class="sbar" role="group" aria-label="역할군 고르기">${[""].concat(roles).map(r => `<button type="button" data-role="${esc(r)}" class="${r === STROLE ? "on" : ""}">${r ? `<i class="rdot ${rcOf(r)}"></i>${esc(r)}` : "모든 영웅"}</button>`).join("")}</div>`;
     return page({ crumb: crumbs("통계"), title: "수치 통계",
-      lede: `통계 · 영웅 ${hs.length}명${STROLE ? " (" + esc(STROLE) + ")" : ""} · 능력치는 1레벨 값 · 기술 수치는 레벨과 무관`,
+      lede: `통계 · 영웅 ${hs.length}명${STROLE ? " (" + esc(STROLE) + ")" : ""}${splitBodies(hs).length !== hs.length ? ` (길 잃은 바이킹은 셋을 따로 세어 순위는 ${splitBodies(hs).length}줄)` : ""} · 능력치는 1레벨 값 · 기술 수치는 레벨과 무관`,
       about: `누가 가장 튼튼한지, 누가 가장 멀리 쏘는지 — 영웅끼리 수치를 견줍니다 ${BD.sure}. 1위 칸을 누르면 그 수치의 전체 순위로 갑니다.`,
       info: bar,
       sections: [
         { title: "한눈에 보는 1·2·3위", html: topTiles() },
+        { title: "두 영웅 견주기", html: cmpBlock() },
         { title: "영웅 순위표", badge: BD.sure, html: `<div id="sthead">${stHead()}</div><div id="stbox">${stBox()}</div>` },
         ...(all.length ? [{ title: "눈에 띄는 영웅", html: outliers(all) }] : []),
         ...(!STROLE ? [{ title: "역할군별 보통 값", html: roleTable(all) }] : []),
@@ -2482,6 +2495,28 @@ window.KS={score:score,mark:mark,esc:esc};})();
           <li>기술 피해량은 기술마다 뜻(한 번·틱·조건)이 달라 넣지 않았습니다.</li></ul>` },
       ] });
   }
+  /* 두 영웅 견주기(2026-11-28 점검 요청 33) — 순위표와 같은 1레벨 값을 둘만 나란히. 고른 둘은 wiki.cmp 에 남긴다 */
+  let CMP = (() => { try { return JSON.parse(store.get("wiki.cmp") || "null"); } catch (e) { return null; } })();
+  function cmpBlock() {
+    const bs = splitBodies(H), key = bodyKey;
+    if (!CMP || !bs.some(h => key(h) === CMP[0]) || !bs.some(h => key(h) === CMP[1])) CMP = [key(bs[0]), key(bs[1])];
+    const opt = sel => bs.map(h => `<option value="${esc(key(h))}"${key(h) === sel ? " selected" : ""}>${esc(h["이름"])}</option>`).join("");
+    const A = bs.find(h => key(h) === CMP[0]), B = bs.find(h => key(h) === CMP[1]);
+    const rows = statDefs().map(([n, f, , u]) => { const a = f(A), b = f(B); if (a == null && b == null) return "";
+      const win = (typeof a === "number" && typeof b === "number" && a !== b) ? (a > b ? 0 : 1) : -1;
+      const cell = (v, i) => `<td class="n"${i === win ? ' style="font-weight:800;color:var(--gold)"' : ""}>${v == null ? "—" : esc(typeof v === "number" ? num(v) : v)}${v != null && u ? esc(u) : ""}</td>`;
+      return `<tr><td>${esc(n)}</td>${cell(a, 0)}${cell(b, 1)}</tr>`; }).join("");
+    return `<div id="cmpbox"><div class="cmpbar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px">
+        <select data-cmp="0" aria-label="첫째 영웅">${opt(CMP[0])}</select><span class="note">와</span>
+        <select data-cmp="1" aria-label="둘째 영웅">${opt(CMP[1])}</select></div>
+      <div class="tbl"><table class="t"><thead><tr><th>수치 (1레벨)</th><th class="n"><a href="#h.${esc(A.id)}">${esc(A["이름"])}</a></th><th class="n"><a href="#h.${esc(B.id)}">${esc(B["이름"])}</a></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">큰 값을 금색으로 칠했습니다. 큰 값이 늘 좋은 것은 아닙니다(공격 주기·반지름 등).</p></div>`;
+  }
+  document.addEventListener("change", e => {
+    const s = e.target.closest && e.target.closest("[data-cmp]"); if (!s) return;
+    CMP[+s.dataset.cmp] = s.value; store.set("wiki.cmp", JSON.stringify(CMP));
+    const box = document.getElementById("cmpbox"); if (box) box.outerHTML = cmpBlock();
+  });
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-role]"); if (!b) return;
     STROLE = b.dataset.role; if (!BV.hidden) closeBV(); route(true);
@@ -2655,6 +2690,10 @@ window.KS={score:score,mark:mark,esc:esc};})();
     PKIND = PKINDS[kind] ? kind : "";
     const crumb = crumbs("패치");
     if (!PN) return pOnlySite(crumb, "패치 기록");
+    /* 사이트 안에서는 패치 목록을 '패치 기록' 앱 하나로(2026-11-28 점검 요청 13 — 같은 263건을 두 곳이 다른 필터로 보였다).
+       패치 한 건(#p.…)과 영웅 문서의 '패치 이력' 은 그대로 둔다 */
+    if (IN_SITE) return page({ crumb, title: "패치 기록", lede: "패치 목록은 패치 기록 화면에 있습니다",
+      sections: [{ html: `<p><a class="btn" href="../patchnotes/">패치 기록 열기 →</a></p><p class="note">공식 한글 패치 노트·번역·데이터 변경점을 달력·영웅별로 봅니다. 영웅마다의 패치 이력은 영웅 문서 안에 그대로 있습니다.</p>` }] });
     if (!PIDX) { pget("index.json"); PIDX = PRES["index.json"] || null; if (!PIDX) return pLoading(crumb, "패치 기록", "패치 목록을"); }
     const cnt = groupBy(PIDX, x => x.kind);
     const rows = PIDX.filter(x => !PKIND || x.kind === PKIND);
@@ -2911,6 +2950,27 @@ window.KS={score:score,mark:mark,esc:esc};})();
     if (!q.trim()) { box.hidden = true; return; }
     hits = IDX.map(x => ({ x, s: window.KS.score(q, [x.t].concat(x.alt)) })).filter(r => r.s > 0)
       .map(r => ({ x: r.x, s: r.s + (KW[r.x.k] || 0) })).sort((a, b) => b.s - a.s).slice(0, 14).map(r => r.x);
+    /* 제목에 없는 말도 찾게(2026-11-28 점검 요청 24 — '기절' 이 '맞는 문서가 없습니다' 였다):
+       ① 용어(공식 한글 · 예전 말 · 영어) ② 본문 — 기술·특성 설명, 전장·시스템 문서 글 안에 그 말이 든 곳 */
+    const qq = q.trim();
+    if (qq.length >= 2 && hits.length < 14) {
+      const seen = new Set(hits.map(x => x.href + "|" + x.t));
+      list(TERMS && TERMS["용어"]).forEach(t => {
+        if (hits.length >= 14) return;
+        const names = [t["공식"]].concat(list(t["예전 말"]), t["영어"] ? [t["영어"]] : []).filter(Boolean);
+        if (window.KS.score(qq, names) > 0 && !seen.has("#terms|" + t["공식"])) { seen.add("#terms|" + t["공식"]); hits.push({ k: "용어", t: t["공식"], href: "#terms", sub: t["뜻"] || "" }); }
+      });
+      const low = qq.toLowerCase();
+      for (const d of usageIndex()) {
+        if (hits.length >= 14) break;
+        const hit = d.texts.find(x => x.toLowerCase().includes(low));
+        if (!hit || seen.has(d.href + "|" + d.label)) continue;
+        seen.add(d.href + "|" + d.label);
+        const i = hit.toLowerCase().indexOf(low), cut = hit.replace(/<[^>]+>/g, "");
+        const j = cut.toLowerCase().indexOf(low), from = Math.max(0, j - 14);
+        hits.push({ k: "본문", t: d.label, href: d.href, sub: (from ? "…" : "") + cut.slice(from, from + 40) + (cut.length > from + 40 ? "…" : "") });
+      }
+    }
     sel = 0;
     box.innerHTML = hits.length ? hits.map((x, i) => `<a href="${x.href}" class="${i === 0 ? "sel" : ""}"><span class="k">${x.k}</span>${x.ic ? icon(x.ic, "ico sm") : ""}<span>${window.KS.mark(x.t, q)}</span><span class="sub">${esc(x.sub || "")}</span></a>`).join("")
       : `<a><span class="note">맞는 문서가 없습니다</span></a>`;

@@ -127,9 +127,12 @@
   /* '?'(사용법) 단추 몫을 만들려고 브랜드 글자도 접는다 — 로고만으로도 처음 화면으로 간다 */
   #scrap-brand .scrap-bt { display:none; }
   #scrap-bar .scrap-nav span { display:none; }
-  #scrap-bar .scrap-nav { padding:4px 7px; gap:0; }
+  /* 아이콘만이면 네 갈래가 무엇인지 모른다(2026-11-28 점검 요청 28) — 아이콘 아래 짧은 이름 */
+  #scrap-bar .scrap-nav { padding:2px 5px; gap:1px; flex-direction:column; }
+  #scrap-bar .scrap-nav .scrap-nl { display:block; font-size:9.5px; line-height:1.1; white-space:nowrap; }
   .scrap-ic { width:16px; height:16px; }
 }
+#scrap-bar .scrap-nl { display:none; }
 
 /* ── 한글 줄바꿈 ──────────────────────────────────────────────
    브라우저 기본값은 한글을 **글자마다** 끊어서 폰 폭에서 '그/대로', '있/습니다' 처럼

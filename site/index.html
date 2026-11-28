@@ -92,6 +92,17 @@
   .foot { margin-top:30px; color:var(--dim); font-size:11.5px; }
 
   /* 최근 소식 — 카드 아래 길게(2026-11-17 사용자 그림). 자리마다 가장 새 노트: 라이브·테스트 서버 패치 노트(공식/비공식 번역) · 데이터 변경점 */
+  .gsearch { position:relative; margin:6px 0 14px; }
+  .gsearch input { width:100%; box-sizing:border-box; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; font-size:15px; }
+  .gsearch ul { list-style:none; margin:6px 0 0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .gsearch li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:8px 12px; border-top:1px solid var(--line); }
+  .gsearch li:first-child { border-top:0; }
+  .gsearch li b { min-width:84px; }
+  .gsearch li span { display:flex; flex-wrap:wrap; gap:6px; }
+  .gsearch li a { font-size:13px; padding:3px 10px; border-radius:99px; border:1px solid var(--line); text-decoration:none; color:var(--fg); }
+  .gsearch li a:hover { border-color:var(--gold-line); color:var(--gold); }
+  .gsearch li.none { color:var(--dim); font-size:13px; }
+  @media (any-pointer:coarse) { .gsearch li a { min-height:36px; display:inline-flex; align-items:center; } }
   .news { margin:4px 0 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold-line);
           border-radius:14px; padding:12px 16px 8px; }
   .news-h { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
@@ -134,7 +145,8 @@
     <h1>HotS <em>Scrap</em></h1>
     <span class="tools">
       <!-- 건의함은 받는 서버가 있는 hotscrap.com 에서만 — 창은 전역 바(scrap.js)가 띄운다(?feedback=1) -->
-      <a class="btn" href="library/?feedback=1" id="feedbackBtn" hidden>✉ 건의</a>
+      <a class="btn" href="library/?feedback=1" id="feedbackBtn" hidden onclick="if (window.scrapFeedback) { event.preventDefault(); window.scrapFeedback(); }">✉ 건의</a>
+      <script src="shared/scrap.js" data-nobar defer></script>
       <script>if (/(^|\.)hotscrap\.(com|pages\.dev)$/.test(location.hostname) || location.port === '8788')
         document.getElementById('feedbackBtn').hidden = false;</script>
       <a class="btn" href="guide/" id="guideBtn">? 사용법</a>
@@ -143,6 +155,44 @@
   </div>
   <p class="lead">히어로즈 오브 더 스톰 게임 원본에서 직접 읽어 만든 도구 모음입니다.
     자료는 새 판이 나올 때마다 다시 뽑습니다.</p>
+
+  <!-- 사이트 전체 찾기 — 영웅 이름 하나로 위키·특성 찍기·패치 기록·번역 도감·3D 로(2026-11-28 점검 요청 31).
+       첫 화면은 hub.json 한 번만 받는다는 약속을 지키려고, 영웅 목록(9KB)과 한글 검색기는 **처음 칠 때** 받는다 -->
+  <div class="gsearch" role="search">
+    <input id="gq" type="search" placeholder="영웅 찾기 — 이름을 치면 위키·특성 찍기·패치 기록으로 바로" aria-label="영웅 찾기" autocomplete="off">
+    <ul id="gres" hidden></ul>
+  </div>
+  <script>
+  (function () {
+    var q = document.getElementById('gq'), box = document.getElementById('gres'), H = null, wait = null;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function load() {
+      if (wait) return wait;
+      wait = Promise.all([
+        fetch('data/builds/index.json').then(function (r) { return r.json(); }).then(function (d) { H = d.heroes || []; }),
+        new Promise(function (ok) { if (window.scrapSearch) return ok(); var sc = document.createElement('script'); sc.src = 'shared/search.js'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); })
+      ]);
+      return wait;
+    }
+    function draw() {
+      var t = q.value.trim();
+      if (!t || !H) { box.hidden = true; return; }
+      var hit = window.scrapSearch ? window.scrapSearch.filter(H, t, function (h) { return [h.name_ko, h.name_en, h.id]; })
+                                   : H.filter(function (h) { return (h.name_ko + h.name_en).toLowerCase().indexOf(t.toLowerCase()) > -1; });
+      hit = hit.slice(0, 6);
+      box.innerHTML = hit.length ? hit.map(function (h) { var id = encodeURIComponent(h.id);
+        return '<li><b>' + esc(h.name_ko) + '</b><span>'
+          + '<a href="wiki/#h.' + id + '">위키</a><a href="builds/?hero=' + id + '">특성 찍기</a>'
+          + '<a href="patchnotes/?hero=' + id + '">패치 기록</a><a href="encyclopedia/?hero=' + id + '">번역 도감</a>'
+          + '<a href="https://sin0nis.github.io/hots_hero_m3/">3D</a></span></li>'; }).join('')
+        : '<li class="none">맞는 영웅이 없습니다 — 기술·용어는 <a href="wiki/">위키</a> 찾기에서</li>';
+      box.hidden = false;
+    }
+    q.addEventListener('focus', load);
+    q.addEventListener('input', function () { load().then(draw); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = box.querySelector('a'); if (a) location.href = a.href; } if (e.key === 'Escape') { q.value = ''; box.hidden = true; } });
+  })();
+  </script>
 
   <!-- 최근 소식 — 카드 위로(2026-11-28 점검 요청 30: 카드 아래 한 줄은 지나치기 쉽다). data/notice.json 의 news 첫 줄(가장 최근 하나). 깃허브 6시간 작업 build_patch_index.write_notice 가 만든다 -->
   <section class="news" id="news" hidden aria-label="최근 소식">
@@ -220,7 +270,7 @@
         특성이 바꾸는 세부 효과까지, 전장마다 목표물 규칙과 흐름까지, 패치마다 바뀐 수치까지 풀어 놓았습니다.</p>
       <div class="legs">
         <span class="leg">영웅·전장·시스템·패치</span>
-        <span class="leg off" data-go="encyclopedia/">영웅 도감 (WIKI)</span>
+        <span class="leg off" data-go="encyclopedia/">번역 도감 (팬덤 위키)</span>
         <span class="leg off" data-go="maps/">전장 도감</span>
         <span class="leg off" data-go="patchnotes/">패치 노트 원문·검색</span>
         <span class="leg off" data-go="herodex/shapes.html">범위 구경</span>

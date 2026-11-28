@@ -5,11 +5,14 @@
   var KEY = 'scrap.theme';
   var sc = document.currentScript;
   var BASE = (sc && sc.src) ? sc.src.replace(/shared\/scrap\.js.*$/, '') : '../';
+  /* `data-nobar` 로 부르면 바·공통 CSS 없이 건의 창(window.scrapFeedback)만 빌려 준다 — 전역 바가 없는 첫 화면용
+     (2026-11-28 점검 요청 26: 첫 화면 건의 단추가 자료실로 넘어간 뒤 창을 띄웠다) */
+  var NOBAR = !!(sc && sc.hasAttribute('data-nobar'));
 
   /* 공통 CSS 도 여기서 같이 끌어온다 — 앱은 이 스크립트 한 줄만 부르면 된다.
      예전에는 scrap.css 를 <link> 로 부르는 앱이 패치 기록 하나뿐이라,
      공통 계층에 규칙을 넣어도 나머지 네 앱에는 닿지 않았다. */
-  if (!document.querySelector('link[data-scrap-css]')) {
+  if (!NOBAR && !document.querySelector('link[data-scrap-css]')) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = BASE + 'shared/scrap.css';
@@ -29,10 +32,10 @@
      메인의 큰 타일 넷과 **같은 이름·같은 차례**라 어디 있든 길이 같아 보인다.
      지금 보고 있는 갈래는 눌러도 제자리이므로 글자만 또렷하게 해 둔다. */
   var NAV = [
-    ['builds/?ch=live', '특성 찍기', ['builds'], 'talent'],
-    ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes', 'tier'], 'codex'],
-    ['replay/', '리플레이', ['replay'], 'replay'],
-    ['library/', '자료실', ['library'], 'viewer']
+    ['builds/?ch=live', '특성 찍기', ['builds'], 'talent', '특성'],
+    ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes', 'tier'], 'codex', '위키'],
+    ['replay/', '리플레이', ['replay'], 'replay', '리플레이'],
+    ['library/', '자료실', ['library'], 'viewer', '자료실']
   ];
 
   function navLinks() {
@@ -46,7 +49,7 @@
       out += '<a class="scrap-nav' + (on ? ' on' : '') + '" title="' + n[1] + '" href="'
            + (/^https?:/.test(n[0]) ? n[0] : BASE + n[0]) + '">'
            + '<i class="scrap-ic ic-' + n[3] + '" aria-hidden="true"></i>'
-           + '<span>' + n[1] + '</span></a>';
+           + '<span>' + n[1] + '</span><small class="scrap-nl">' + (n[4] || n[1]) + '</small></a>';
     }
     return '<span id="scrap-nav">' + out + '</span>';
   }
@@ -218,6 +221,12 @@
   }
 
   /* 하단에 띄우던 패치 노트 알림(shared/notice.js)은 2026-11-17 뺐다 — 허브 위쪽 '가장 최근 변경사항' 한 줄로 바꿈 */
+
+  window.scrapFeedback = FEEDBACK ? function () {
+    var light = cur() === 'light';
+    openFeedback(light ? 'background:#ffffff;border:1px solid #cdd9ea;color:#31405a;' : 'background:#132b4d;border:1px solid #233a5c;color:#eaf1fa;', light);
+  } : null;
+  if (NOBAR) return;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBar);
   else addBar();

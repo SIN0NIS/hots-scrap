@@ -55,7 +55,7 @@ function mapFile(m){ return (!hiRes && m.lite) ? m.lite : m.file; }
 function loadMapBySlug(slug, keepView){
   const m=MAP_DB.find(x=>x.slug===slug);
   if(!m) return;
-  curMapSlug=slug; mapSel.value=slug;
+  curMapSlug=slug; mapSel.value=slug; try{ syncHiResBtn(); }catch(e){}   // 처음 실릴 때는 단추가 아직 없을 수 있다
   loadPathing(slug, m.W, m.H);           // 이 전장의 통행 격자 (지형 충돌·길찾기용)
   const src=mapFile(m);
   const mb=(!hiRes && m.lite) ? m.liteMb : m.mb;
@@ -83,8 +83,12 @@ function loadMapBySlug(slug, keepView){
 
 /* --- 고화질 토글 --- */
 const hiResBtn=document.getElementById('hires');
+/* 자료실 고화질 지도(게임 그림 타일)가 있는 정식 전장 15곳 — 같은 전장으로 바로 가는 단추(2026-11-28 점검 요청 14) */
+const PHOTO_MAPS=new Set(['alterac_pass','battlefield_of_eternity','blackheart_s_bay','braxis_holdout','cursed_hollow','dragon_shire','garden_of_terror','hanamura_temple','haunted_mines','infernal_shrines','sky_temple','tomb_of_the_spider_queen','towers_of_doom','volskaya_foundry','warhead_junction']);
 function syncHiResBtn(){
   const m=MAP_DB.find(x=>x.slug===curMapSlug);
+  const pm=document.getElementById('photoMap');
+  if(pm){ pm.hidden=!PHOTO_MAPS.has(curMapSlug); if(!pm.hidden) pm.href='../library/maps.html?map='+encodeURIComponent(curMapSlug); }
   hiResBtn.classList.toggle('on',hiRes);
   hiResBtn.textContent=hiRes?'🔍 고화질':'🔍 고화질';
   hiResBtn.title=hiRes

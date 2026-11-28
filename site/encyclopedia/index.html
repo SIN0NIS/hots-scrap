@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
-<title>영웅 도감 (위키 번역) · HotS Scrap</title>
+<title>번역 도감 (팬덤 위키 번역) · HotS Scrap</title>
 <meta name="description" content="히어로즈 오브 더 스톰 영웅·기술·특성 도감 — HotS wiki 를 옮겨 정리">
 <meta property="og:site_name" content="HotS Scrap">
-<meta property="og:title" content="영웅 도감 (위키 번역) · HotS Scrap">
+<meta property="og:title" content="번역 도감 (팬덤 위키 번역) · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 영웅·기술·특성 도감 — HotS wiki 를 옮겨 정리">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
 <!-- 범위 그림은 도감·범위 구경과 **같은 파일**이 그린다(다이얼 셋이 따라온다) -->
@@ -488,7 +488,7 @@ details.xs[open] summary { color:var(--fg); opacity:.8; }
 </head>
 <body>
 <div id="top-bar">
-  <div><span class="title" id="home-btn" onclick="showHome()" style="cursor:pointer;">영웅 도감</span> <!--<<WIKI-FIELDS>>--><a class="gl-btn home-btn" href="index.html">⌂ 도감 홈</a> <button class="gl-btn" type="button" onclick="showGlossary()">📘 용어집</button> <!--<</WIKI-FIELDS>>--><span class="meta" title="팬덤 위키(heroesofthestorm.fandom.com)를 옮긴 글 — 수치는 게임 자료 위키가 기준">위키 번역 · 2026-07-26 기준 · 영웅 90명(잘아타스 아직 없음)</span></div>
+  <div><span class="title" id="home-btn" onclick="showHome()" style="cursor:pointer;">번역 도감</span> <!--<<WIKI-FIELDS>>--><a class="gl-btn home-btn" href="index.html">⌂ 도감 홈</a> <a class="gl-btn" href="../wiki/#terms" title="용어 설명은 위키 '용어' 한 곳에 모았습니다">📘 용어 (위키)</a> <!--<</WIKI-FIELDS>>--><span class="meta" title="팬덤 위키(heroesofthestorm.fandom.com)를 옮긴 글 — 수치는 게임 자료 위키가 기준">위키 번역 · 2026-07-26 기준 · 영웅 90명(잘아타스 아직 없음)</span></div>
   <div>
 <!--<<WIKI-FIELDS>>-->    <a class="set-btn" href="https://heroesofthestorm.fandom.com/wiki/Heroes_of_the_Storm_Wiki" target="_blank" rel="noopener">📚 위키</a>
 
@@ -622,7 +622,7 @@ function toggleLanguage() {
   if (currentHeroId) renderHeroPage(); else renderHomePage();
 }
 
-const ROLE_ORDER_KO = ['전사','투사','근접 암살자','원거리 암살자','지원가','치유사'];
+const ROLE_ORDER_KO = ['전사','투사','근접 암살자','원거리 암살자','치유사','지원가'];   // 위키·특성 찍기와 같은 차례(점검 요청 15)
 
 // 메인 화면: 역할군별로 초상화+이름을 쭉 나열. 사이드바 검색/필터와 별개로,
 // 처음 들어왔을 때나 상단 타이틀(🏠)을 눌렀을 때 보여주는 진입 화면.
