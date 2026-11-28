@@ -789,7 +789,8 @@ fetch('../data/herodex/stats.json').then(r => r.json()).then(d => {
   rs.sort((a, b) => d.영웅.filter(h => h.역할 === b).length
                   - d.영웅.filter(h => h.역할 === a).length);
   document.getElementById('roles').innerHTML =
-      `<button class="pill on" data-r="*">모든 영웅 ${d.영웅.length}</button> `
+      // 영웅 수는 91명 — 길 잃은 바이킹은 셋을 따로 조종하므로 몸마다 한 줄(그래서 줄은 93)
+      `<button class="pill on" data-r="*" title="길 잃은 바이킹 셋을 따로 세어 ${d.영웅.length}줄">모든 영웅 ${new Set(d.영웅.map(h => h.id)).size}명</button> `
     + rs.map(r => `<button class="pill" data-r="${esc(r)}" style="${rcv(r)}">${esc(r)} `
     + `${d.영웅.filter(h => h.역할 === r).length}</button>`).join(' ')
     + ` <button class="pill" id="group">역할군으로 묶기</button>`;

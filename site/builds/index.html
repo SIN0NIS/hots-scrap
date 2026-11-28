@@ -688,15 +688,29 @@
         }
         function updateFontSize(v) { document.documentElement.style.setProperty('--fs', v + 'px'); }
 
+        /* 한국어 조사는 게임이 골라 준다: <lang rule="jongsung">으로,로</lang> = 앞 글자에 받침이 있으면 앞엣것.
+           태그만 벗기면 "40으로,로" 처럼 둘 다 남는다. 위키(hots_xml engine/text.py pick_particle)와 같은 규칙 —
+           숫자는 읽는 소리 끝자리(0·1·3·6·7·8 받침), 모르면 받침 없는 쪽. */
+        function pickParticle(t) {
+            return t.replace(/<lang\s+rule="jongsung"\s*>([^<,]*),([^<]*)<\/lang>/g, (m, a, b, off, all) => {
+                // 숫자 뒤 성장 표시(~~0.04~~ · "(+4% per level)")는 읽지 않으니 빼고 본다
+                const tail = all.slice(0, off).replace(/<[^>]*>/g, "").replace(/~~[-\d.]+~~/g, "")
+                    .replace(/\s*\(\+-?[\d.]+%\s*per level\)/g, "").trimEnd(), ch = tail.slice(-1);
+                let j = null;
+                if (/[0-9]/.test(ch)) j = "013678".includes(ch);
+                else if (ch >= "가" && ch <= "힣") j = (ch.charCodeAt(0) - 0xAC00) % 28 !== 0;
+                return (j ? a : b).trim();
+            });
+        }
         function processTooltip(t, lv) {
-            if(!t) return ""; let p = t.replace(/<[^>]*>?/gm, "").replace(/\n/g, "<br>");
+            if(!t) return ""; let p = pickParticle(t).replace(/<[^>]*>?/gm, "").replace(/\n/g, "<br>");
             // 자료는 "153 (+4% per level)" 로 성장치를 접어 둔다. 현재 레벨 수치로 풀고, 길어서 "(+4%)" 로만 적는다.
             p = p.replace(/(\d+(?:\.\d+)?)\s*\(\+(-?\d+(?:\.\d+)?)%\s*per level\)/g, (m, b, r) => {
-                const v = parseFloat(b) * Math.pow(1 + parseFloat(r) / 100, lv - 1);
+                const v = parseFloat(b) * Math.pow(1 + parseFloat(r) / 100, lv);
                 return "<strong>" + (+v.toFixed(1)) + "</strong>(+" + r + "%)";
             });
             p = p.replace(/(\d+(?:\.\d+)?)\s*~~(0\.\d+)~~/g, (m, b, s) => {
-                const v = parseFloat(b) * Math.pow(1 + parseFloat(s), lv - 1);
+                const v = parseFloat(b) * Math.pow(1 + parseFloat(s), lv);
                 return "<strong>" + v.toFixed(1) + "</strong>(+" + (parseFloat(s)*100).toFixed(1) + "%)";
             }); return p.replace(/~~(0\.\d+)~~/g, (m, s) => "(+" + (parseFloat(s)*100).toFixed(1) + "%)");
         }
@@ -818,7 +832,8 @@
 
         function renderStats() {
             const h = getActiveData()[currentHeroId];
-            const calc = (b, s, lv) => (b * Math.pow(1 + (s || 0), lv - 1)).toFixed(0);
+            // 자료값은 0레벨 값이다 — 게임의 1레벨은 성장 한 번을 먹은 값(위키·도감과 같은 기준)
+            const calc = (b, s, lv) => (b * Math.pow(1 + (s || 0), lv)).toFixed(0);
             const getGT = (s) => s > 0 ? `(+${(s*100).toFixed(1)}%)` : "";
             const energyMap = { "Mana": "마나", "Energy": "기력", "Fury": "분노", "Rage": "광기", "Essence": "정수", "Soul": "영혼", "Focus": "집중", "Brew": "취기" };
 
@@ -831,7 +846,8 @@
                 sArr.push({l: eName, v: calc(h.energy.amount, eScale, currentLevel), g: getGT(eScale)});
             }
             const w = h.weapons?.[0] || {damage:0, period:1, damageScale:0.04, range:0};
-            const dmg = parseFloat(calc(w.damage, w.damageScale, currentLevel)), dps = (dmg / w.period).toFixed(1);
+            // 공격력은 소수 첫째 자리까지(위키와 같게 — 105 → 1레벨 109.2)
+            const dmg = Math.round(w.damage * Math.pow(1 + (w.damageScale || 0), currentLevel) * 10) / 10, dps = (dmg / w.period).toFixed(1);
             sArr.push({ l: currentLang==='ko'?'공격력':'Attack', v: dmg + `<span class="dps-tag">(DPS: ${dps})</span>`, g: getGT(w.damageScale) });
             sArr.push({l: currentLang==='ko'?'공격 주기':'Period', v: w.period.toFixed(2) + "s", g: ""});
             sArr.push({l: currentLang==='ko'?'사거리':'Range', v: w.range.toFixed(1), g: ""});

@@ -374,6 +374,23 @@ const CAT = e=>{
   if(e.e==='LevelUp'||e.e==='TalentChosen'||e.e==='TeamLevel')return'grow';
   return 'misc';
 };
+/* 리플레이 통계 사건 이름(게임이 영어 낱말로 남김) → 화면 이름. 2026-11-28 점검 요청 06.
+   모르는 이름은 낱말 사이를 띄어 보여 준다(GatesOpen → Gates Open). 원래 이름은 마우스를 올리면 보인다. */
+const EV_KO = {
+  GameStart:'게임 시작', GatesOpen:'문 열림', PlayerInit:'선수 입장', PlayerSpawned:'영웅 등장',
+  RegenGlobePickedUp:'재생의 구슬 획득', JungleCampInit:'용병 캠프 생성',
+  EndOfGameXPBreakdown:'경기 끝 · 경험치 정리', EndOfGameTimeSpentDead:'경기 끝 · 죽어 있던 시간',
+  EndOfGameTalentChoices:'경기 끝 · 특성 기록', EndOfGameRegenMasterStacks:'경기 끝 · 재생의 달인 중첩',
+  EndOfGameUpVotesCollected:'경기 끝 · 추천 수',
+  TributeCollected:'공물 획득', RavenCurseActivated:'까마귀 군주의 저주',
+  ImmortalDefeated:'불멸자 처치', AltarCaptured:'제단 점령', TownCaptured:'마을 점령',
+  SixTownEventStart:'요새 여섯 점령 시작', SixTownEventEnd:'요새 여섯 점령 끝',
+  DragonKnightActivated:'용기사 깨움', GardenTerrorActivated:'정원 공포 깨움',
+  SkyTempleActivated:'사원 깨어남', SkyTempleCaptured:'사원 점령', SkyTempleShotsFired:'사원 포격',
+  SpidersSpawned:'거미 등장', 'Infernal Shrine Captured':'불지옥 신단 점령', 'Punisher Killed':'응징자 처치',
+  LootSprayUsed:'스프레이 사용', LootVoiceLineUsed:'대사 사용', LootWheelUsed:'감정 표현 사용'
+};
+const evName = n => EV_KO[n] || String(n||'').replace(/([a-z])([A-Z])/g,'$1 $2');
 const fmtT = s=>String(Math.floor(s/60)).padStart(2,'0')+":"+String(Math.floor(s%60)).padStart(2,'0');
 function span(txt, team){ const c=team===0?'b':team===1?'r':'g'; return `<b class="${c}">${txt}</b>`; }
 /* "이름(영웅)" 라벨 -> 영웅 아이콘을 붙인 색 라벨 */
@@ -428,7 +445,7 @@ function evHTML(e, players){
               ? ` <span class="kf">`+e.killers.map(k=>heroIcHTML(k,players)).join('')+`</span>`
               : estB(EST_WHY.struct)); break; }
     case 'merc':{ ic='⚔️'; body=`${span((e.CampType||'용병'), tm(e.TeamID))} 점령 <span class="dim">(캠프 ${e.CampID??'?'} · ${tm(e.TeamID)===0?'1팀':'2팀'})</span>`; break; }
-    case 'obj':{ ic='🪶'; body=`<b class="g">${e.e}</b>` + (e.TeamID?` <span class="dim">${tm(e.TeamID)===0?'1팀':'2팀'}</span>`:''); break; }
+    case 'obj':{ ic='🪶'; body=`<b class="g" title="${e.e}">${evName(e.e)}</b>` + (e.TeamID?` <span class="dim">${tm(e.TeamID)===0?'1팀':'2팀'}</span>`:''); break; }
     case 'grow':{ ic='⬆';
       // 레벨은 팀 공통이고 특성도 같은 티어에서 갈리므로 «팀 한 줄» 로 묶어 둔다
       // (선수마다 찍으면 데모 한 판이 195줄이 된다 -> 46줄).
@@ -444,7 +461,7 @@ function evHTML(e, players){
              : `${nameHTML(e.player??'?',players)} <span class="dim">특성: ${e.PurchaseName??''}</span>`;
       }
       break; }
-    default:{ body=`<b class="g">${e.e}</b>`; }
+    default:{ body=`<b class="g" title="${e.e}">${evName(e.e)}</b>`; }
   }
   return `<span class="t">${fmtT(e.t)}</span><span class="ic">${ic}</span><span>${body}</span>`;
 }

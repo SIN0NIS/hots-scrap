@@ -488,7 +488,7 @@ details.xs[open] summary { color:var(--fg); opacity:.8; }
 </head>
 <body>
 <div id="top-bar">
-  <div><span class="title" id="home-btn" onclick="showHome()" style="cursor:pointer;">영웅 도감</span> <!--<<WIKI-FIELDS>>--><a class="gl-btn home-btn" href="index.html">⌂ 도감 홈</a> <button class="gl-btn" type="button" onclick="showGlossary()">📘 용어집</button> <!--<</WIKI-FIELDS>>--><span class="meta">Build 97650 · 생성일 2026-07-26 22:02</span></div>
+  <div><span class="title" id="home-btn" onclick="showHome()" style="cursor:pointer;">영웅 도감</span> <!--<<WIKI-FIELDS>>--><a class="gl-btn home-btn" href="index.html">⌂ 도감 홈</a> <button class="gl-btn" type="button" onclick="showGlossary()">📘 용어집</button> <!--<</WIKI-FIELDS>>--><span class="meta" title="팬덤 위키(heroesofthestorm.fandom.com)를 옮긴 글 — 수치는 게임 자료 위키가 기준">위키 번역 · 2026-07-26 기준 · 영웅 90명(잘아타스 아직 없음)</span></div>
   <div>
 <!--<<WIKI-FIELDS>>-->    <a class="set-btn" href="https://heroesofthestorm.fandom.com/wiki/Heroes_of_the_Storm_Wiki" target="_blank" rel="noopener">📚 위키</a>
 
@@ -501,7 +501,7 @@ details.xs[open] summary { color:var(--fg); opacity:.8; }
   <h4>표시할 항목 선택</h4>
   <label><input type="checkbox" data-sec="overview" checked onchange="onToggleChange()"> 개요 (초상화·기본정보·설명)</label>
   <label><input type="checkbox" data-sec="ratings" checked onchange="onToggleChange()"> 평점 지표 (복잡도·피해량 등)</label>
-  <label><input type="checkbox" data-sec="stats" checked onchange="onToggleChange()"> 능력치 (레벨별 계산)</label>
+  <label><input type="checkbox" data-sec="stats" checked onchange="onToggleChange()"> 능력치 (게임 자료 위키로 가는 안내)</label>
   <label><input type="checkbox" data-sec="abilities" checked onchange="onToggleChange()"> 기본 스킬 / 궁극기 / 특질</label>
   <label><input type="checkbox" data-sec="voicespray" onchange="onToggleChange()"> 스프레이·보이스 감정표현 (전 영웅 공통)</label>
   <label><input type="checkbox" data-sec="subunits" checked onchange="onToggleChange()"> 하위 유닛 (연계능력은 스킬 항목에 표시됨)</label>
@@ -1994,6 +1994,12 @@ function renderHeroPage(keepScroll) {
       <tr><td>units</td><td>${(h.units||[]).join(', ')}</td></tr>
       <tr><td>searchText</td><td style="color:#555;">${h.searchText||''}</td></tr>
     </table>`;
+
+  /* 2026-11-28 사이트 점검 요청 17: 능력치·레벨 계산은 위키(게임 자료)가 맡는다 — 여기서 따로 셈하면
+     값이 어긋난다(마나 520 ↔ 위키 500). 위키에 없는 설정·평점·스킨·대사·위키 번역 글만 여기 둔다. */
+  statsHtml = currentLang === 'ko'
+    ? `<p class="stats-moved">능력치·레벨별 수치는 <a href="../wiki/#h.${encodeURIComponent(currentHeroId)}">게임 자료 위키</a>에서 봅니다 — 같은 값을 두 곳에서 계산하면 어긋나서 한 곳으로 모았습니다.</p>`
+    : `<p class="stats-moved">Stats by level are on the <a href="../wiki/#h.${encodeURIComponent(currentHeroId)}">game-data wiki</a>.</p>`;
 
   const page = `
     <div class="section sec-overview">

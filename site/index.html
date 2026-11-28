@@ -92,7 +92,7 @@
   .foot { margin-top:30px; color:var(--dim); font-size:11.5px; }
 
   /* 최근 소식 — 카드 아래 길게(2026-11-17 사용자 그림). 자리마다 가장 새 노트: 라이브·테스트 서버 패치 노트(공식/비공식 번역) · 데이터 변경점 */
-  .news { margin-top:16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold-line);
+  .news { margin:4px 0 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold-line);
           border-radius:14px; padding:12px 16px 8px; }
   .news-h { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
   .news-h b { font-size:15px; color:var(--fg); }
@@ -143,6 +143,30 @@
   </div>
   <p class="lead">히어로즈 오브 더 스톰 게임 원본에서 직접 읽어 만든 도구 모음입니다.
     자료는 새 판이 나올 때마다 다시 뽑습니다.</p>
+
+  <!-- 최근 소식 — 카드 위로(2026-11-28 점검 요청 30: 카드 아래 한 줄은 지나치기 쉽다). data/notice.json 의 news 첫 줄(가장 최근 하나). 깃허브 6시간 작업 build_patch_index.write_notice 가 만든다 -->
+  <section class="news" id="news" hidden aria-label="최근 소식">
+    <div class="news-h"><b>최근 소식</b><span>히오스 업데이트 · 패치 노트 · 데이터 변경점</span>
+      <a href="patchnotes/">전체 패치 기록 →</a></div>
+    <ul id="newsList"></ul>
+  </section>
+  <script>
+  (function () {
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    fetch('data/notice.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      // 네 자리(라이브·테스트 서버 노트 · 데이터 변경점 둘) 가운데 **가장 최근 하나만** 띄운다(2026-11-17 사용자)
+      var xs = ((d && d.news) || []).slice(0, 1); if (!xs.length) return;
+      var now = Date.now();
+      document.getElementById('newsList').innerHTML = xs.map(function (x) {
+        var md = String(x.date).split('-'), fresh = (now - Date.parse(x.date)) < 14 * 864e5;   // 2주 안이면 '새'
+        return '<li><a href="' + esc(x.href) + '"><span class="nk' + (/^데이터/.test(x.tag) ? ' data' : '') + '">' + esc(x.tag) + '</span>'
+          + '<span class="nt">' + esc(x.title) + '</span>' + (fresh ? '<span class="nn">새</span>' : '')
+          + '<span class="nd">' + (+md[0]) + '년 ' + (+md[1]) + '월 ' + (+md[2]) + '일</span></a></li>';
+      }).join('');
+      document.getElementById('news').hidden = false;
+    }).catch(function () {});
+  })();
+  </script>
 
   <div class="tiles">
     <!-- ① 특성 찍기 — 서버(라이브/테스트)는 **들어가서** 고른다 -->
@@ -246,30 +270,6 @@
   </div>
 
 
-  <!-- 최근 소식 — data/notice.json 의 news 첫 줄(가장 최근 하나). 깃허브 6시간 작업 build_patch_index.write_notice 가 만든다 -->
-  <section class="news" id="news" hidden aria-label="최근 소식">
-    <div class="news-h"><b>최근 소식</b><span>히오스 업데이트 · 패치 노트 · 데이터 변경점</span>
-      <a href="patchnotes/">전체 패치 기록 →</a></div>
-    <ul id="newsList"></ul>
-  </section>
-  <script>
-  (function () {
-    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    fetch('data/notice.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      // 네 자리(라이브·테스트 서버 노트 · 데이터 변경점 둘) 가운데 **가장 최근 하나만** 띄운다(2026-11-17 사용자)
-      var xs = ((d && d.news) || []).slice(0, 1); if (!xs.length) return;
-      var now = Date.now();
-      document.getElementById('newsList').innerHTML = xs.map(function (x) {
-        var md = String(x.date).split('-'), fresh = (now - Date.parse(x.date)) < 14 * 864e5;   // 2주 안이면 '새'
-        return '<li><a href="' + esc(x.href) + '"><span class="nk' + (/^데이터/.test(x.tag) ? ' data' : '') + '">' + esc(x.tag) + '</span>'
-          + '<span class="nt">' + esc(x.title) + '</span>' + (fresh ? '<span class="nn">새</span>' : '')
-          + '<span class="nd">' + (+md[0]) + '년 ' + (+md[1]) + '월 ' + (+md[2]) + '일</span></a></li>';
-      }).join('');
-      document.getElementById('news').hidden = false;
-    }).catch(function () {});
-  })();
-  </script>
-
   <!-- 참고한 외부 사이트 — 자료 출처·구성 참고·연동한 곳(2026-11-18 사용자). 새 곳이 생기면 한 줄 더 -->
   <section class="refs" aria-label="참고한 외부 사이트">
     <div class="refs-h"><b>참고한 외부 사이트</b><span>자료를 가져오거나 구성을 참고한 곳 · 새 창으로 열립니다</span></div>
@@ -349,9 +349,9 @@ document.querySelectorAll('.leg[data-go]').forEach(function (el) {
         if (a.updatedAt) bits.push('<span>' + esc(a.updatedAt) + '</span>');
         el.innerHTML = bits.join(' · ');
       });
-      var n = apps.length;
+      // 숫자는 화면에 보이는 카드 수로(예전 '앱 9가지' 는 hub.json 앱 수라 카드 넷과 안 맞았다)
       document.getElementById('foot').textContent =
-        '앱 ' + n + '가지 · 자료는 게임 원본에서 직접 읽습니다.';
+        '자료는 모두 게임 원본에서 직접 읽습니다.';
     })
     .catch(function () {});
 })();

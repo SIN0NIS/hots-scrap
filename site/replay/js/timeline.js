@@ -190,7 +190,7 @@ function evText(e, players){
     case 'kill': return (e.player||'?')+' 처치'+(e.killers&&e.killers.length?' ← '+e.killers.join(', '):'');
     case 'struct': return structKind(e.UnitType||e.unit).ko+' 파괴';
     case 'merc': return (e.CampType||'용병')+' 점령';
-    default: return e.e;
+    default: return (typeof evName==="function") ? evName(e.e) : e.e;
   }
 }
 /* 트랙·눈금 아무 데나 누르면 그 시각으로 */
