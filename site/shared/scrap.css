@@ -141,3 +141,6 @@
    표·flex 칸의 최소 폭을 키우지 않는다). 입력칸·코드는 건드리지 않는다. */
 body { word-break:keep-all; overflow-wrap:break-word; }
 input, textarea, pre, code, kbd, samp { word-break:normal; }
+
+/* 영어판 KO/EN 단추가 들어갈 자리 — 아주 좁은 폰에서는 GitHub 단추를 접는다(2026-11-28) */
+@media (max-width:520px) { #scrap-gh { display:none !important; } #scrap-lang { padding:4px 7px !important; } }

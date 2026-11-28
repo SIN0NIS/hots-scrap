@@ -62,6 +62,7 @@
          border-radius:6px; padding:2px 4px; }
   #ttl:focus, #dt:focus { outline:2px solid var(--blue); outline-offset:0; }
   #ttl:empty::before { content:"제목 — 눌러서 고치기"; opacity:.45; }
+  html[lang=en] #ttl:empty::before { content:"Title — click to edit"; }
   #dt:empty::before  { content:"날짜"; opacity:.45; }
 
   /* 그림으로 찍는 동안에는 편집용 손잡이와 안내말을 감춘다 */
@@ -82,6 +83,7 @@
   .tlabel:empty::before { content:"이름"; opacity:.5; }
   .tbody { flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; align-content:flex-start;
            gap:4px; padding:8px; min-height:68px; }
+  html[lang=en] .tbody:empty::after { content:"Drop heroes here"; }
   .tbody:empty::after { content:"여기로 끌어다 놓기"; color:var(--dim); font-size:12px;
                         align-self:center; padding:4px 2px; }
   .tside { flex:0 0 auto; display:grid; grid-template-columns:repeat(2, auto); align-content:center;

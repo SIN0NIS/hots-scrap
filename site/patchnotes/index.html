@@ -816,7 +816,9 @@
     const build = p.get('b');
     const row = INDEX.find(r => r.date === date && (!build || String(r.build) === build)) || INDEX.find(r => r.date === date);
     if (!row) { app.innerHTML = headHTML('list') + `<div class="empty">${esc(date)} 패치를 찾을 수 없습니다.</div>` + creditsHTML(); return; }
-    let tab = p.get('tab') || (row.official ? 'official' : 'data');
+    // 영어판(scrap.lang=en)이면 블리자드 영어 원문이 있는 회차는 그것부터(2026-11-28)
+    let EN_UI = false; try { EN_UI = localStorage.getItem('scrap.lang') === 'en'; } catch (e) {}
+    let tab = p.get('tab') || (EN_UI && row.en ? 'en' : row.official ? 'official' : 'data');
     if (!['official', 'data', 'en'].includes(tab)
       || (tab === 'en' && !row.en) || (tab === 'official' && !row.official) || (tab === 'data' && !row.diff)) {
       tab = row.official ? 'official' : 'data';

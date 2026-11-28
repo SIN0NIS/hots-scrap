@@ -8,6 +8,13 @@
   /* `data-nobar` 로 부르면 바·공통 CSS 없이 건의 창(window.scrapFeedback)만 빌려 준다 — 전역 바가 없는 첫 화면용
      (2026-11-28 점검 요청 26: 첫 화면 건의 단추가 자료실로 넘어간 뒤 창을 띄웠다) */
   var NOBAR = !!(sc && sc.hasAttribute('data-nobar'));
+  /* 영어판(2026-11-28) — 말 설정·낱말표 장치는 shared/i18n.js. 모든 화면이 이 스크립트를 부르니 여기서 같이 싣는다 */
+  if (!window.scrapLang && !document.querySelector('script[data-scrap-i18n]')) {
+    var si = document.createElement('script');
+    si.src = BASE + 'shared/i18n.js'; si.setAttribute('data-scrap-i18n', '');
+    (document.head || document.documentElement).appendChild(si);
+  }
+  function langNow() { try { return localStorage.getItem('scrap.lang') === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
 
   /* 공통 CSS 도 여기서 같이 끌어온다 — 앱은 이 스크립트 한 줄만 부르면 된다.
      예전에는 scrap.css 를 <link> 로 부르는 앱이 패치 기록 하나뿐이라,
@@ -145,6 +152,7 @@
       + navLinks()
       + '<span id="scrap-tools">'
       + feedbackLink()
+      + '<button id="scrap-lang" type="button" title="한국어 / English — 모든 화면에 적용" style="border-radius:99px;padding:4px 9px;cursor:pointer;font-size:12px;line-height:1;font-weight:700;">' + (langNow() === 'en' ? 'KO' : 'EN') + '</button>'
       + helpLink()
       + '<button id="scrap-theme-btn" type="button" title="다크/라이트 전환 — 모든 화면에 적용" style="border-radius:99px;padding:4px 10px;cursor:pointer;font-size:12px;line-height:1;">◐</button>'
       + '<a id="scrap-gh" href="https://github.com/SIN0NIS/hots-scrap" target="_blank" rel="noopener" title="GitHub 저장소" style="text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 10px;">🔗</a>'
@@ -194,6 +202,11 @@
         // 허브(전역 바가 없는 첫 화면)의 건의 단추는 ?feedback=1 로 여기 와서 창을 연다
         // (한 번만 — paint 는 밝기를 바꿀 때마다 다시 돈다)
         if (FB_AUTO && /[?&]feedback=1/.test(location.search)) { FB_AUTO = false; openFeedback(ctl, light); }
+      }
+      var lb = document.getElementById('scrap-lang');
+      if (lb) {
+        lb.style.cssText = 'border-radius:99px;padding:4px 9px;cursor:pointer;font-size:12px;line-height:1;font-weight:700;' + ctl;
+        lb.onclick = function () { try { localStorage.setItem('scrap.lang', langNow() === 'en' ? 'ko' : 'en'); } catch (e) {} location.reload(); };
       }
       var hp = document.getElementById('scrap-help');
       if (hp) hp.style.cssText = 'text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;' + ctl;

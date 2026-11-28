@@ -149,6 +149,8 @@
       <script src="shared/scrap.js" data-nobar defer></script>
       <script>if (/(^|\.)hotscrap\.(com|pages\.dev)$/.test(location.hostname) || location.port === '8788')
         document.getElementById('feedbackBtn').hidden = false;</script>
+      <button class="btn" id="langBtn" type="button" title="한국어 / English — 모든 화면에 적용" onclick="try{localStorage.setItem('scrap.lang',localStorage.getItem('scrap.lang')==='en'?'ko':'en')}catch(e){}location.reload()">EN</button>
+      <script>try { if (localStorage.getItem('scrap.lang') === 'en') document.getElementById('langBtn').textContent = 'KO'; } catch (e) {}</script>
       <a class="btn" href="guide/" id="guideBtn">? 사용법</a>
       <button class="btn" id="themeBtn" type="button">☀ Light</button>
     </span>

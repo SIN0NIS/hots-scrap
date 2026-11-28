@@ -342,7 +342,7 @@
           <span id="ch-note" style="font-size:11px; color:#8fa2bd;"></span>
           <button type="button" class="lang-btn ch-btn" id="ch-live" onclick="setChannel('live')" hidden>본 서버</button>
           <button type="button" class="lang-btn ch-btn" id="ch-ptr" onclick="setChannel('ptr')" hidden><span>테스트<span class="tb-lg"> 서버</span></span></button>
-          <button class="lang-btn" onclick="toggleLanguage()">KO / EN</button>
+          <button class="lang-btn" onclick="if (window.scrapLang) scrapLang.toggle(); else toggleLanguage();" title="한국어 / English — 모든 화면에 적용">KO / EN</button>
         </span>
     </div>
 
@@ -1588,6 +1588,8 @@ async function tcCapture(mode) {
     currentChannel = BUILD_INDEX.channels[want] ? want : 'live';
     var _ch = BUILD_INDEX.channels[currentChannel];
     if (_ch && _ch.build) window.DATA_BUILD = _ch.build;   // 저장 파일 이름에 쓴다
+    // 사이트 전체 말 설정(scrap.lang)을 따른다 — 영어판(2026-11-28)
+    try { if (localStorage.getItem('scrap.lang') === 'en') currentLang = 'en'; } catch (e) {}
     applyHeroList();
     await ensureData(currentChannel, currentLang);
     markChannel();

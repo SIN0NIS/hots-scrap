@@ -1,0 +1,171 @@
+/* HotS Scrap 영어판 — 화면 글자를 낱말표로 바꿔 끼운다(2026-11-28 사용자 "가능한 것 위주로 다 영어 버전도").
+   - 말 설정은 사이트 전체 하나: localStorage `scrap.lang` ('ko' | 'en'). 전역 바의 KO/EN 단추가 바꾸고 새로 고친다.
+   - 영어일 때만 낱말표를 받는다: shared/i18n/common.json(사이트 공통 + 게임 이름 — 게임의 한국어·영어 글 파일을 짝지은 것)
+     + shared/i18n/<화면>.json(그 화면 글자). 화면 이름은 <html data-i18n="hub"> 또는 이 스크립트의 data-page.
+   - 글 조각(텍스트 노드)이 낱말표와 **통째로** 같을 때만 바꾼다. 숫자가 든 글은 "{n}" 자리표 규칙으로.
+     못 찾은 글은 한국어 그대로 둔다(틀린 영어보다 낫다). 화면이 나중에 그리는 글도 지켜보다가 바꾼다.
+   - 앱이 스스로 영어를 갖고 있으면(특성 찍기·번역 도감) `scrapLang.on(fn)` 으로 그 앱의 말 바꾸기를 부른다.
+   - 바꾸지 않을 곳: <script>·<style>·<textarea>·<code>, data-no-i18n 이 붙은 곳. */
+(function () {
+  if (window.scrapLang) return;
+  var KEY = 'scrap.lang';
+  var sc = document.currentScript;
+  var BASE = (sc && sc.src) ? sc.src.replace(/shared\/i18n\.js.*$/, '') : '../';
+  function get() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
+  var LANG = get();
+  var subs = [], READY = false;
+  window.scrapLang = {
+    get: function () { return LANG; },
+    set: function (l) { try { localStorage.setItem(KEY, l === 'en' ? 'en' : 'ko'); } catch (e) {} location.reload(); },
+    toggle: function () { this.set(LANG === 'en' ? 'ko' : 'en'); },
+    on: function (fn) { subs.push(fn); if (READY) try { fn(LANG); } catch (e) { console.warn(e); } },
+    t: function (s) { return (LANG === 'en' && DICT && DICT[s]) || s; }
+  };
+  if (LANG !== 'en') return;
+  document.documentElement.setAttribute('lang', 'en');
+
+  var DICT = null, PATS = [];
+  // 화면 이름 = 사이트 뿌리 다음 첫 폴더(builds/ → builds, 뿌리 → hub). <html data-i18n> 로 바꿀 수 있다
+  var rel = location.href.indexOf(BASE) === 0 ? location.href.slice(BASE.length) : location.pathname.replace(/^\//, '');
+  var seg = rel.split(/[?#]/)[0].split('/');
+  var page = document.documentElement.getAttribute('data-i18n') || (sc && sc.getAttribute('data-page'))
+    || (seg.length > 1 ? seg[0] : (/^(index\.html)?$/.test(seg[0]) ? 'hub' : seg[0].replace(/\.html$/, '')));
+  var files = ['common'].concat(page ? [page] : []);
+  var HANGUL = /[가-힣]/;
+  var NUM = '(-?[0-9][0-9,]*(?:\\.[0-9]+)?)';
+
+  function addDict(d) {
+    for (var k in d) {
+      if (k.charAt(0) === '_') continue;
+      if (/\{[ns]\}/.test(k)) {
+        // {n} = 숫자, {s} = 아무 글(그 조각도 낱말표로 한 번 더 옮긴다). 바꿀 글의 {n}·{s} 는 나온 차례대로 채운다
+        var kinds = [], rx = '^' + k.split(/(\{[ns]\})/).map(function (p) {
+          if (p === '{n}') { kinds.push('n'); return NUM; }
+          if (p === '{s}') { kinds.push('s'); return '(.+?)'; }
+          return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('') + '$';
+        PATS.push([new RegExp(rx), d[k], kinds, k.replace(/\{[ns]\}/g, '').length]);
+      } else DICT[k] = d[k];
+    }
+  }
+  var depth = 0;
+  function trIn(s, d) { var o = depth; depth = d; try { return tr(s); } finally { depth = o; } }
+  function tr(s) {
+    if (!s || !HANGUL.test(s)) return null;
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (DICT[t] != null) return s.replace(t.length === s.length ? s : s.trim(), DICT[t]);
+    for (var i = 0; i < PATS.length; i++) {
+      var m = PATS[i][0].exec(t);
+      if (m) {
+        var P = PATS[i];
+        var caps = m.slice(1).map(function (c, ci) {
+          if (P[2][ci] !== 's') return c;
+          var c2 = c.trim();
+          return DICT[c2] != null ? DICT[c2] : (depth < 2 ? (trIn(c2, depth + 1) || c2) : c2);
+        });
+        var nn = 0, out = P[1].replace(/\{[ns]\}/g, function () { return caps[nn++]; });
+        return s.replace(s.trim(), out);
+      }
+    }
+    // 끝의 쌍점·화살표·괄호 숫자처럼 흔한 꼬리는 떼고 한 번 더 본다
+    var m2 = /^(.*?)(\s*[:：→›▾▴…]+\s*)$/.exec(t);
+    if (m2 && DICT[m2[1]] != null) return s.replace(s.trim(), DICT[m2[1]] + m2[2]);
+    return null;
+  }
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/;
+  var ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { var v = tr(root.nodeValue); if (v != null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1 || SKIP.test(root.tagName) || (root.closest && root.closest('[data-no-i18n]'))) return;
+    for (var a = 0; a < ATTRS.length; a++) {
+      var av = root.getAttribute(ATTRS[a]);
+      if (av) { var w = tr(av); if (w != null) root.setAttribute(ATTRS[a], w); }
+    }
+    if (root.tagName === 'INPUT' && /^(button|submit)$/i.test(root.type)) { var bv = tr(root.value); if (bv != null) root.value = bv; }
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1) return (SKIP.test(n.tagName) || n.hasAttribute('data-no-i18n')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        return HANGUL.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      } });
+    var list = [], n;
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (t) { var v = tr(t.nodeValue); if (v != null) t.nodeValue = v; });
+    var els = root.querySelectorAll('[title],[placeholder],[aria-label],[alt],input[type=button],input[type=submit]');
+    for (var e = 0; e < els.length; e++) {
+      var el = els[e];
+      for (var b = 0; b < ATTRS.length; b++) {
+        var x = el.getAttribute(ATTRS[b]);
+        if (x && HANGUL.test(x)) { var y = tr(x); if (y != null) el.setAttribute(ATTRS[b], y); }
+      }
+      if (el.tagName === 'INPUT' && el.value && HANGUL.test(el.value) && /^(button|submit)$/i.test(el.type)) { var z = tr(el.value); if (z != null) el.value = z; }
+    }
+  }
+  var queue = [], timer = 0;
+  function flush() {
+    timer = 0;
+    var q = queue; queue = [];
+    for (var i = 0; i < q.length; i++) if (q[i].isConnected) walk(q[i]);
+    var t = document.title; var tt = tr(t); if (tt != null) document.title = tt;
+  }
+  function watch() {
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === 'characterData') queue.push(m.target);
+        else if (m.type === 'attributes') queue.push(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) queue.push(m.addedNodes[j]);
+      }
+      if (!timer) timer = setTimeout(flush, 30);
+    }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  Promise.all(files.map(function (f) {
+    return fetch(BASE + 'shared/i18n/' + f + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  })).then(function (ds) {
+    DICT = {};
+    ds.forEach(addDict);
+    PATS.sort(function (x, y) { return y[3] - x[3]; });   // 글자가 많은(구체적인) 규칙부터
+    var go = function () {
+      blocks(document.body); walk(document.body); flush();
+      watch();
+      READY = true;
+      subs.forEach(function (fn) { try { fn('en'); } catch (e) { console.warn(e); } });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    if (page === 'wiki') { wikiLoad(); window.addEventListener('hashchange', wikiLoad); }
+  });
+
+  /* 낱말표를 나중에 더 받는다 — 위키 영웅 문서는 그 영웅 것(평균 70KB)만 열 때 받는다 */
+  var LOADED = {};
+  function load(name) {
+    if (LOADED[name]) return LOADED[name];
+    return (LOADED[name] = fetch(BASE + 'shared/i18n/' + name + '.json').then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; }).then(function (d) {
+        addDict(d); PATS.sort(function (x, y) { return y[3] - x[3]; });
+        blocks(document.body); walk(document.body); flush();
+      }));
+  }
+  window.scrapLang.load = load;
+  function wikiLoad() {
+    var h = location.hash, m = /^#h\.([^.]+)/.exec(h);
+    if (m) load('wiki/' + decodeURIComponent(m[1]));
+    else if (/^#(m\.|maps)/.test(h)) load('wiki/_maps');
+  }
+  /* 굵은 숫자처럼 글 조각이 여럿으로 나뉜 문장 — 그 칸의 글 전체가 낱말표에 있으면 통째로 바꾼다(강조는 사라진다) */
+  var INLINE = /^(B|STRONG|EM|I|SPAN|SMALL|A|SUB|SUP|MARK|U|BR)$/;
+  function blocks(root) {
+    if (!root || !root.querySelectorAll) return;
+    var els = root.querySelectorAll('p,li,td,dd,div,span');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.firstElementChild || el.closest('[data-no-i18n]')) continue;
+      var ok = true;
+      for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (!INLINE.test(c.tagName) || c.firstElementChild) { ok = false; break; }
+      if (!ok) continue;
+      var t = el.textContent.replace(/\s+/g, ' ').trim();
+      if (t.length > 6 && HANGUL.test(t) && DICT[t] != null) el.textContent = DICT[t];
+    }
+  }
+  var _flush = flush;
+  flush = function () { for (var i = 0; i < queue.length; i++) if (queue[i].isConnected && queue[i].nodeType === 1) blocks(queue[i]); _flush(); };
+})();
