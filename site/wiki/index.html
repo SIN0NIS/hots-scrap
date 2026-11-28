@@ -1600,7 +1600,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
         { title: "특성", badge: BD.sure, html: `<p class="note">레벨마다 하나를 고른다(${cardLink("talent_system")}). 기술 카드의 '이 기술을 바꾸는 특성' 에서 [적용] 하면 그 효과가 기술에 겹쳐 보입니다. 특성 설명과 펼친 세부 수치의 숫자는 ${LV0} 입니다.</p>${tiers}` },
         { title: "버전별 바뀐 곳", html: heroVers(id) },
         ...(IN_SITE ? [{ title: "패치 이력", html: heroPatches(id) }] : []),
-        { title: "관련 문서", html: `<p>${["hero_level_scaling", "talent_system", "xp_level", "respawn", "mount_hearth", "basic_attack", "quest_tokens", "cc_rules", "damage_mitigation"].map(cardLink).filter(Boolean).join(" · ")}</p>` },
+        { title: "관련 문서", html: `<p>${["hero_level_scaling", "talent_system", "xp_level", "respawn", "mount_hearth", "basic_attack", "quest_tokens", "cc_rules", "damage_mitigation", "percent_damage"].map(cardLink).filter(Boolean).join(" · ")}</p>` },
       ] });
   }
   /* 리모컨 — 레벨만. 넓으면 문서 오른쪽 칸에 붙어 따라오고, 머리를 끌면 옮겨지며 '제자리' 로 돌아온다 */
