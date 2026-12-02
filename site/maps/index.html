@@ -532,13 +532,14 @@ details.lvt summary { cursor:pointer; color:var(--dim); width:max-content; max-w
 
 <style>/* 전역 바가 body 맨 위에 붙는다 — 앱은 그 아래를 채운다 */
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;-webkit-text-size-adjust:100%}
-.app{flex:1 1 auto;min-height:0;height:auto}</style>
+.app{flex:1 1 auto;min-height:0;height:auto}
+.bookln{display:inline-block;margin-left:8px;padding:2px 9px;font-size:12px;font-weight:600;letter-spacing:0;border:1px solid var(--line2);border-radius:999px;color:var(--gold);text-decoration:none;vertical-align:2px;white-space:nowrap}.bookln:hover{background:var(--gold-soft)}</style>
 </head>
 <body data-scrap-back-right="92px">
 <div class="app" id="app" data-side="open">
   <div class="bar">
     <div class="barrow">
-      <h1>전장 도감 <span>게임 원본 XML · 맵 스크립트 · 판 2.57.0.98348</span></h1>
+      <h1>전장 도감 <span>게임 원본 XML · 맵 스크립트 · 판 2.57.0.98348</span><a class="bookln" href="book/" title="자막마다 그림 한 장 — 15전장 길잡이">그림 길잡이 →</a></h1>
       <div class="views" role="group" aria-label="보기">
         <button class="vb" type="button" data-v="closed" aria-pressed="false" title="설명을 닫고 지도만">◧<span class="vt"> 지도만</span></button>
         <button class="vb" type="button" data-v="open" aria-pressed="true" title="지도 3 : 설명 1">▥<span class="vt"> 나란히</span></button>
