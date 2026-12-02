@@ -24,7 +24,8 @@
   if (LANG !== 'en') return;
   document.documentElement.setAttribute('lang', 'en');
 
-  var DICT = null, PATS = [];
+  var DICT = null, PATS = [], PATN = {};
+  var NUMG = /-?[0-9][0-9,]*(?:\.[0-9]+)?/g;   // 꼴 바로 찾기의 숫자(NUM 과 같은 모양)
   // 화면 이름 = 사이트 뿌리 다음 첫 폴더(builds/ → builds, 뿌리 → hub). <html data-i18n> 로 바꿀 수 있다
   var rel = location.href.indexOf(BASE) === 0 ? location.href.slice(BASE.length) : location.pathname.replace(/^\//, '');
   var seg = rel.split(/[?#]/)[0].split('/');
@@ -37,7 +38,10 @@
   function addDict(d) {
     for (var k in d) {
       if (k.charAt(0) === '_') continue;
-      if (/\{[ns]\}/.test(k)) {
+      if (/\{n\}/.test(k) && !/\{s\}/.test(k)) {
+        // 숫자 자리만 있는 꼴은 바로 찾기 표로(전장 도감처럼 꼴이 수천 개면 정규식을 하나씩 대 보면 느리다)
+        PATN[k] = d[k];
+      } else if (/\{[ns]\}/.test(k)) {
         // {n} = 숫자, {s} = 아무 글(그 조각도 낱말표로 한 번 더 옮긴다). 바꿀 글의 {n}·{s} 는 나온 차례대로 채운다
         var kinds = [], rx = '^' + k.split(/(\{[ns]\})/).map(function (p) {
           if (p === '{n}') { kinds.push('n'); return NUM; }
@@ -57,6 +61,9 @@
     var t = s.replace(/\s+/g, ' ').trim();
     if (DICT[t] != null) return s.replace(t.length === s.length ? s : s.trim(), DICT[t]);
     var tn = numNorm(t); if (tn !== t && DICT[tn] != null) return DICT[tn];
+    // 숫자 자리 꼴: 숫자를 {n} 으로 바꾼 모양이 표에 있으면 숫자를 차례대로 채운다
+    var nums = [], tpl = t.replace(NUMG, function (m) { nums.push(m); return '{n}'; });
+    if (nums.length && PATN[tpl] != null) { var ni = 0; return s.replace(s.trim(), PATN[tpl].replace(/\{n\}/g, function () { return nums[ni++]; })); }
     for (var i = 0; i < PATS.length; i++) {
       var m = PATS[i][0].exec(t);
       if (m) {
