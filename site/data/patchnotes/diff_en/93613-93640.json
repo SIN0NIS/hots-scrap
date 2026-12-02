@@ -1,0 +1,37 @@
+{
+ "from": "2.55.9.93613",
+ "to": "2.55.9.93640",
+ "fromBuild": 93613,
+ "toBuild": 93640,
+ "fromDate": "2025-01-28",
+ "toDate": "2025-02-03",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieSlowingSandsUnravelling",
+     "name": "Unravelling",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 10 up to 50. Slowing Sands persists for 5 seconds after it is cancelled.",
+       "after": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 10 up to 50.\nPassive: Increase Slowing Sands cast range by 50%, and Slowing Sands persists for 5 seconds after it is cancelled.",
+       "diff": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 10 up to 50.{{+\nPassive: Increase Slowing Sands cast range by 50%, and+}} Slowing Sands persists for 5 seconds after it is cancelled."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 1,
+  "changes": 1
+ },
+ "lang": "en"
+}

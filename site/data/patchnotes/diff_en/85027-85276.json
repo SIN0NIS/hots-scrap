@@ -1,0 +1,1276 @@
+{
+ "from": "2.54.0.85027",
+ "to": "2.54.1.85276",
+ "fromBuild": 85027,
+ "toBuild": 85276,
+ "fromDate": "2021-05-22",
+ "toDate": "2021-06-16",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Anduin": {
+   "name": "Anduin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnduinChastise|E",
+     "name": "Chastise",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 9 seconds",
+       "diff": "Cooldown: [[-10-]]{{+9+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AnduinFlashHeal|Q",
+     "name": "Flash Heal",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Cast for 0.75 seconds to heal an allied Hero for 270(+4%).",
+       "after": "Cast for 0.75 seconds to heal an allied Hero for 280(+4%).",
+       "diff": "Cast for 0.75 seconds to heal an allied Hero for [[-270(+4%).-]]{{+280(+4%).+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 25",
+       "after": "Mana: 20",
+       "diff": "Mana: [[-25-]]{{+20+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AnduinLeapOfFaithInstant|Trait",
+     "name": "Leap of Faith",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Faith instantly pulls an allied Hero to Anduin's location, granting them Unstoppable while they travel.\nPursued By Grace\nBasic Attacks against enemy Heroes heal the lowest Health allied Hero near Anduin for 26(+4%).",
+       "after": "Faith instantly pulls an allied Hero to Anduin's location, granting them Unstoppable while they travel.\nPursued By Grace\nBasic Attacks against enemy Heroes heal the lowest Health allied Hero near Anduin for 32(+4%).",
+       "diff": "Faith instantly pulls an allied Hero to Anduin's location, granting them Unstoppable while they travel.\nPursued By Grace\nBasic Attacks against enemy Heroes heal the lowest Health allied Hero near Anduin for [[-26(+4%).-]]{{+32(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealBindingHeal",
+     "name": "Binding Heal",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Flash Heal on an ally heals Anduin for 115(+4%).",
+       "after": "Casting Flash Heal on an ally heals Anduin for 135(+4%).",
+       "diff": "Casting Flash Heal on an ally heals Anduin for [[-115(+4%).-]]{{+135(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealDesperatePrayer",
+     "name": "Desperate Prayer",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly heal an allied Hero for 360(+4%), but kneel for 2 seconds, unable to act.",
+       "after": "Activate to instantly heal an allied Hero for 375(+4%), but kneel for 2 seconds, unable to act.",
+       "diff": "Activate to instantly heal an allied Hero for [[-360(+4%),-]]{{+375(+4%),+}} but kneel for 2 seconds, unable to act."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 35 seconds",
+       "diff": "Cooldown: [[-40-]]{{+35+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealEvenhandedBlessings",
+     "name": "Evenhanded Blessings",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Flash Heal is cast on a different target from its last, increase its healing by 10% and refund 40% of its cooldown.",
+       "after": "If Flash Heal is cast on a different target from its last, increase its healing by 15% and refund 40% of its cooldown.",
+       "diff": "If Flash Heal is cast on a different target from its last, increase its healing by [[-10%-]]{{+15%+}} and refund 40% of its cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealRenew",
+     "name": "Renew",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Flash Heal heals an additional 130(+4%) over 5 seconds. The duration of this heal is refreshed each time Anduin hits an enemy Hero with a Basic Attack.",
+       "after": "Flash Heal heals an additional 180(+4%) over 6 seconds. The duration of this heal is refreshed each time Anduin hits an enemy Hero with a Basic Attack.",
+       "diff": "Flash Heal heals an additional [[-130(+4%)-]]{{+180(+4%)+}} over [[-5-]]{{+6+}} seconds. The duration of this heal is refreshed each time Anduin hits an enemy Hero with a Basic Attack."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinLightwell",
+     "name": "Lightwell",
+     "level": 1,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-80-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinSurgeofLight",
+     "name": "Surge of Light",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Chastise by 0.5 seconds. Basic Attacks against Heroes Rooted by Chastise launch an additional Basic Attack and restore 25 Mana.",
+       "after": "Basic Attacks reduce the cooldown of Chastise by 0.75 seconds. Basic Attacks against Heroes Rooted by Chastise launch an additional Basic Attack and restore 25 Mana.",
+       "diff": "Basic Attacks reduce the cooldown of Chastise by [[-0.5-]]{{+0.75+}} seconds. Basic Attacks against Heroes Rooted by Chastise launch an additional Basic Attack and restore 25 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "AnduinFlashHealInnerFocus",
+     "name": "Inner Focus",
+     "level": 16,
+     "full": "Activate to reset the cooldown of Flash Heal and its next cast heals for 25% more.\nDamaging enemy Heroes reduces this cooldown by 1 second.",
+     "cooldown": "Cooldown: 20 seconds",
+     "icon": "storm_ui_icon_anduin_inner_focus.png"
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderFallingSword|Heroic",
+     "name": "Falling Sword",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take 150(+4%) damage and are Stunned for 0.25 seconds.",
+       "after": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take 225(+4%) damage and are Stunned for 0.25 seconds.",
+       "diff": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take [[-150(+4%)-]]{{+225(+4%)+}} damage and are Stunned for 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "CrusaderIronSkin|Trait",
+     "name": "Iron Skin",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to grant Johanna a Shield that absorbs 674(+4%) damage for 4 seconds. While this Shield is active, Johanna is Unstoppable.",
+       "after": "Activate to grant Johanna a Shield that absorbs 810(+4%) damage for 4 seconds. While this Shield is active, Johanna is Unstoppable.",
+       "diff": "Activate to grant Johanna a Shield that absorbs [[-674(+4%)-]]{{+810(+4%)+}} damage for 4 seconds. While this Shield is active, Johanna is Unstoppable."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderHeroicAbilityFallingSword",
+     "name": "Falling Sword",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take 150(+4%) damage and are Stunned for 0.25 seconds.",
+       "after": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take 225(+4%) damage and are Stunned for 0.25 seconds.",
+       "diff": "Johanna leaps into the air for 2 seconds and she can steer the landing location by moving. While in the air, allies below Johanna are Unstoppable. Upon landing enemies hit take [[-150(+4%)-]]{{+225(+4%)+}} damage and are Stunned for 0.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderHolyFury",
+     "name": "Holy Fury",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 12(+4%) damage per second to nearby enemies. Each Hero hit by Condemn increases this damage by 40% for 5 seconds.",
+       "after": "Deal 15(+4%) damage per second to nearby enemies. Each Hero hit by Condemn increases this damage by 40% for 5 seconds.",
+       "diff": "Deal [[-12(+4%)-]]{{+15(+4%)+}} damage per second to nearby enemies. Each Hero hit by Condemn increases this damage by 40% for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderIronSkinSteedCharge",
+     "name": "Steed Charge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-30-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryIronSkinHoldYourGround",
+     "name": "Hold Your Ground",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Iron Skin's Shield by 60% and its cooldown is reduced by 5 seconds.",
+       "after": "Increases Iron Skin's Shield by 40% and its cooldown is reduced by 5 seconds.",
+       "diff": "Increases Iron Skin's Shield by [[-60%-]]{{+40%+}} and its cooldown is reduced by 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryShieldGlareSinsExposed",
+     "name": "Sins Exposed",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Punish reduces healing received by 25% for 2 seconds. Basic Attacks against them refresh this duration.",
+       "after": "Punish reduces healing received by 35% for 2 seconds. Basic Attacks against them refresh this duration.",
+       "diff": "Punish reduces healing received by [[-25%-]]{{+35%+}} for 2 seconds. Basic Attacks against them refresh this duration."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderPassiveDivineFortress",
+     "name": "Divine Fortress",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Loan: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%.\nBasic Attacks against enemy Heroes grant 8 Physical Armor for 2.5 seconds, stacking up to 40.",
+       "after": "Basic Attacks against enemy Heroes grant 8 Physical Armor for 2.5 seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%",
+       "diff": "[[-Loan: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%.\nBasic Attacks against enemy Heroes grant 8 Physical Armor for 2.5 seconds, stacking up to 40.-]]{{+Basic Attacks against enemy Heroes grant 8 Physical Armor for 2.5 seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DemonHunterCreedoftheHunter",
+     "name": "Creed of the Hunter",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Loan: Gain 20% bonus Attack Speed. Every death reduces this bonus by 5%.\nQuest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 5%.",
+       "after": "Quest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 5%.\nGambit: Gain 20% bonus Attack Speed. Every death reduces this bonus by 5%.",
+       "diff": "[[-Loan: Gain 20% bonus Attack Speed. Every death reduces this bonus by 5%.\nQuest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 5%.-]]{{+Quest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 5%.\nGambit: Gain 20% bonus Attack Speed. Every death reduces this bonus by 5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMasteryPuncturingArrow",
+     "name": "Puncturing Arrow",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by 6.",
+       "after": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by 7.",
+       "diff": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by [[-6.-]]{{+7.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMultishotFireAtWill",
+     "name": "Fire At Will",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting a Hero with Multishot grants 2 Hatred and permanently increases its damage by 4.",
+       "after": "Quest: Hitting a Hero with Multishot grants 2 Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.",
+       "diff": "Quest: Hitting a Hero with Multishot grants 2 Hatred and permanently increases its damage by [[-4.-]]{{+2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "BrightwingSoothingMistCalmingMist|Trait",
+     "name": "Soothing Mist",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for 105(+4%) every 4 seconds",
+       "after": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for 115(+4%) every 4 seconds",
+       "diff": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for [[-105(+4%)-]]{{+115(+4%)+}} every 4 seconds"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-100-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingCriticalMistCalmingMist",
+     "name": "Critical Mist",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Soothing Mist heals allied Heroes for 165(+4%). Increase this healing by 100% if Soothing Mist removed a disabling effect from that ally.",
+       "after": "Soothing Mist heals allied Heroes for 165(+4%). Increase this healing by 140% if Soothing Mist removed a disabling effect from that ally.",
+       "diff": "Soothing Mist heals allied Heroes for 165(+4%). Increase this healing by [[-100%-]]{{+140%+}} if Soothing Mist removed a disabling effect from that ally."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingFaerieProtector",
+     "name": "Faerie Protector",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to apply Pixie Dust to all nearby Heroes.",
+       "after": "Activate to apply Pixie Dust to all nearby Heroes.\nPassive: Pixie Dust always bounces back and applies to Brightwing.",
+       "diff": "Activate to apply Pixie Dust to all nearby Heroes.{{+\nPassive: Pixie Dust always bounces back and applies to Brightwing.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingIntensiveWinds",
+     "name": "Intensive Winds",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Permanently reduce Emerald Wind's cooldown to 5 seconds and increase its Mana cost to 200.",
+       "after": "Permanently reduce Emerald Wind's cooldown to 5 seconds.",
+       "diff": "Permanently reduce Emerald Wind's cooldown to 5 [[-seconds and increase its Mana cost to 200.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingPhaseShiftHyperShift",
+     "name": "Hyper Shift",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Phase Shift's healing by an additional 8% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1.5 seconds.",
+       "after": "Increase Phase Shift's healing by an additional 8% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1 second.",
+       "diff": "Increase Phase Shift's healing by an additional 8% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by [[-1.5-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingPhaseShiftPeekaboo",
+     "name": "Peekaboo!",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Phase Shifting to an ally grants both Brightwing and her target a 335(+4%) point Shield and reveals a large area around them for 5 seconds.",
+       "after": "Phase Shifting to an ally grants both Brightwing and her target a 335(+4%) Shield for 4 seconds and reveals a large area around them for 5 seconds.",
+       "diff": "Phase Shifting to an ally grants both Brightwing and her target a 335(+4%) [[-point-]]{{+Shield+}} [[-Shield-]]{{+for 4 seconds+}} and reveals a large area around them for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingPixieBoostPixieDust",
+     "name": "Pixie Boost",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Pixie Dust gives 40% bonus Movement Speed, decaying to 20% over 3 seconds.",
+       "after": "Pixie Dust gives 50% bonus Movement Speed, decaying to 20% over 3 seconds.",
+       "diff": "Pixie Dust gives [[-40%-]]{{+50%+}} bonus Movement Speed, decaying to 20% over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingSpeedyDragon",
+     "name": "Speedy Dragon",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Permanently gain 20% Movement Speed.",
+       "after": "Permanently gain 20% Movement Speed. Reduce Phase Shift's cast time by 1 second.",
+       "diff": "[[-Permanently gain 20% Movement Speed.-]]{{+Permanently gain 20% Movement Speed. Reduce Phase Shift's cast time by 1 second.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FirebatFlameStream|Q",
+     "name": "Flame Stream",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fire two streams that deal 83(+4%) damage to enemies hit. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "after": "Fire two streams that deal 83(+4%) damage to enemies hit, and an additional 120(+4%) damage to enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "diff": "Fire two streams that deal 83(+4%) damage to enemies [[-hit.-]]{{+hit, and an additional 120(+4%) damage to enemies hit by both streams.+}} Flame Stream Ignites Oil Spills it comes in contact with."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatFlameStreamSuppressiveFire",
+     "name": "Suppressive Fire",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FirebatJetPropulsionFuelLeak",
+     "name": "Fuel Leak",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FirebatNewHabits",
+     "name": "New Habits",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Collecting Regeneration Globes reduces the cooldown of Pyromania by 8 seconds.\nQuest: Collect 15 Regeneration Globes.\nReward: Pyromania grants Unstoppable for 2 seconds.",
+       "after": "Collecting Regeneration Globes reduces the cooldown of Pyromania by 6 seconds.\nQuest: Collect 15 Regeneration Globes.\nReward: Pyromania grants Unstoppable for 2 seconds.",
+       "diff": "Collecting Regeneration Globes reduces the cooldown of Pyromania by [[-8-]]{{+6+}} seconds.\nQuest: Collect 15 Regeneration Globes.\nReward: Pyromania grants Unstoppable for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillAdhesivePetroleum",
+     "name": "Adhesive Petroleum",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Enemies standing in Oil Spill when it is Ignited are Slowed by 40% for 3 seconds. Additionally, Basic Attack splashes Ignite Oil Spills.",
+       "after": "Enemies standing in Oil Spill when it is Ignited are Slowed by 40% and take 35% more Basic Attack damage from Blaze for 3 seconds. Additionally, Basic Attack splashes Ignite Oil Spills.",
+       "diff": "Enemies standing in Oil Spill when it is Ignited are Slowed by 40% {{+and take 35% more Basic Attack damage from Blaze +}}for 3 seconds. Additionally, Basic Attack splashes Ignite Oil Spills."
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillGrillandKill",
+     "name": "Grill and Kill",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Quest: Damage enemy Heroes with Ignited Oil Spills 60 times.\nReward: Increase Oil Spill's Ignite duration by 2 seconds, and damage by 35%.",
+       "after": "Increase Ignited Oil Spill damage by 45%.\nQuest: Damage enemy Heroes with Ignited Oil Spills 30 times.\nReward: Increase Oil Spill's Ignite duration by 2.5 seconds.",
+       "diff": "{{+Increase Ignited Oil Spill damage by 45%.\n+}}Quest: Damage enemy Heroes with Ignited Oil Spills [[-60-]]{{+30+}} times.\nReward: Increase Oil Spill's Ignite duration by [[-2-]]{{+2.5+}} [[-seconds, and damage by 35%.-]]{{+seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillNanomachineCoating",
+     "name": "Nanomachine Coating",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent_removed",
+     "id": "FirebatFlameStreamCrossfire",
+     "name": "Crossfire",
+     "level": 7,
+     "full": "Hitting an enemy with both streams of Flame Stream deals 139(+4%) bonus damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_blaze_flame.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "FirebatJetPropulsionCollisionCourse",
+     "name": "Collision Course",
+     "level": 13,
+     "full": "Jet Propulsion's collision deals 325(+4%) damage to the first enemy Hero hit.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_blaze_jet.png"
+    }
+   ]
+  },
+  "Garrosh": {
+   "name": "Garrosh",
+   "changes": [
+    {
+     "type": "ability_added",
+     "id": "GarroshWreckingBallIntotheFray|Active",
+     "name": "Into the Fray",
+     "abilityType": "Active",
+     "full": "Activate to throw a nearby ally and grant them 20 Armor for 3 seconds. Deals 91(+4%) damage to nearby enemies upon impact and Slows them by 30% for 2.5 seconds.\nWhile in flight, allied Heroes are Unstoppable.",
+     "cooldown": "Cooldown: 45 seconds"
+    },
+    {
+     "type": "talent",
+     "id": "GarroshGroundbreakerIntimidation",
+     "name": "Intimidation",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Groundbreaker reduces the Attack Speed of Heroes hit by 40% for 4 seconds.",
+       "after": "Groundbreaker reduces the Attack Speed of Heroes hit by 30% for 4 seconds.",
+       "diff": "Groundbreaker reduces the Attack Speed of Heroes hit by [[-40%-]]{{+30%+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshOppressor",
+     "name": "Oppressor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes reduce the target's Spell Power by 40% for 2.5 seconds.",
+       "after": "Basic Attacks and Bloodthirst against Heroes reduce the target's Spell Power by 30% for 2.5 seconds.",
+       "diff": "Basic Attacks{{+ and Bloodthirst+}} against Heroes reduce the target's Spell Power by [[-40%-]]{{+30%+}} for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "GarroshWreckingBallIntotheFray",
+     "idTo": "GarroshIntotheFrayLoktarOgar",
+     "nameFrom": "Into the Fray",
+     "nameTo": "Lok-tar ogar!",
+     "fullBefore": "Activate to throw a nearby ally and grant them 25 Armor for 3 seconds. Deals 91(+4%) damage to nearby enemies upon impact and Slows them by 30% for 2.5 seconds.\nWhile in flight, allied Heroes are Unstoppable.",
+     "fullAfter": "Increase Into the Fray's Armor by 20. Hitting enemy Heroes with Into the Fray reduces its cooldown by 12 seconds.",
+     "cooldownBefore": "Cooldown: 45 seconds",
+     "cooldownAfter": "Cooldown: 45 seconds",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 1.2,
+       "damage": 122,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 1.2,
+       "damage": 126,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ImperiusSolarionsFire|W",
+     "name": "Solarion's Fire",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Release a fiery wave that deals 100(+4%) damage. Enemies hit by the center take 50% bonus damage and are Slowed by 40% for 3 seconds.",
+       "after": "Release a fiery wave that deals 110(+4%) damage. Enemies hit by the center take 50% bonus damage and are Slowed by 40% for 3 seconds.",
+       "diff": "Release a fiery wave that deals [[-100(+4%)-]]{{+110(+4%)+}} damage. Enemies hit by the center take 50% bonus damage and are Slowed by 40% for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusHolyFervor",
+     "name": "Holy Fervor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.",
+       "after": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.\nPassive: Casting Molten Armor grants Holy Fervor for 2 Basic Attacks.",
+       "diff": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.{{+\nPassive: Casting Molten Armor grants Holy Fervor for 2 Basic Attacks.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 150(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 185(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing [[-150(+4%)-]]{{+185(+4%)+}} damage. This explosion benefits from and consumes Valorous Brand marks."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusValorousBrandBattleHunger",
+     "name": "Battle Hunger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the healing of Valorous Brand by 70%.",
+       "after": "Increase the healing of Valorous Brand by 80%.",
+       "diff": "Increase the healing of Valorous Brand by [[-70%.-]]{{+80%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusWrathOfTheAngirisUnrelentingDescent",
+     "name": "Unrelenting Descent",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by 10 seconds.",
+       "after": "Descending from the Heavens restores 30% of Imperius' maximum Health and Mana. Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by 10 seconds.",
+       "diff": "{{+Descending from the Heavens restores 30% of Imperius' maximum Health and Mana. +}}Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by 10 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Malfurion": {
+   "name": "Malfurion",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalfurionMasterySerenity",
+     "name": "Serenity",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Moonfire reduces the cooldown of Tranquility by 3 seconds. Increase Tranquility's healing by 10% per ally affected by Regrowth.",
+       "after": "Each enemy Hero hit by Moonfire reduces the cooldown of Tranquility by 3 seconds. Increase Tranquility's healing by 25% and 10% per ally affected by Regrowth.",
+       "diff": "Each enemy Hero hit by Moonfire reduces the cooldown of Tranquility by 3 seconds. Increase Tranquility's healing by {{+25% and +}}10% per ally affected by Regrowth."
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinStormbolt|Q",
+     "name": "Storm Bolt",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\nQuest: Hit 25 Heroes with Storm Bolt. Heroes who die within 2.5 seconds of being hit by Storm Bolt count as hitting 3 additional Heroes.\nReward: Storm Bolt pierces to hit an additional target. Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 second and restore 3 Mana.",
+       "after": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\nAfter reaching level 10, Storm Bolt pierces to hit an additional target. Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 second and restore 3 Mana.",
+       "diff": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\n[[-Quest:-]]{{+After+}} [[-Hit-]]{{+reaching+}} [[-25-]]{{+level+}} [[-Heroes with Storm Bolt. Heroes who die within 2.5 seconds of being hit by Storm Bolt count as hitting 3 additional Heroes.\nReward:-]]{{+10,+}} Storm Bolt pierces to hit an additional target. Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 second and restore 3 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinStormboltPerfectStorm",
+     "name": "Perfect Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Storm Bolt hits a Hero, increase its damage by 4.",
+       "after": "Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by 0.5. If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase it's damage by an additional 10.",
+       "diff": "[[-Quest: Every time Storm Bolt hits a Hero, increase its damage by 4.-]]{{+Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by 0.5. If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase it's damage by an additional 10.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Orphea": {
+   "name": "Orphea",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "OrpheaEnPointe",
+     "name": "En Pointe",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shadow Waltz deals an increased 90% damage to enemies hit by its end.",
+       "after": "Shadow Waltz deals an increased 90% damage to enemies hit by its end and grants 1 additional Chaos.",
+       "diff": "Shadow Waltz deals an increased 90% damage to enemies hit by its [[-end.-]]{{+end and grants 1 additional Chaos.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaEngulfingOblivion",
+     "name": "Engulfing Oblivion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Crushing Jaws reduces the Armor of Heroes hit by 25 for 3 seconds. Takedowns set its cooldown to 5 seconds.",
+       "after": "Crushing Jaws reduces the Armor of Heroes hit by 50 for 3 seconds. Takedowns set its cooldown to 5 seconds.",
+       "diff": "Crushing Jaws reduces the Armor of Heroes hit by [[-25-]]{{+50+}} for 3 seconds. Takedowns set its cooldown to 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaFinalToccata",
+     "name": "Final Toccata",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly reset the cooldown of Shadow Waltz. For the next 6 seconds, dashing with Shadow Waltz resets its cooldown.",
+       "after": "Activate to instantly reset the cooldown of Shadow Waltz. For the next 5 seconds, dashing with Shadow Waltz resets its cooldown and increases the duration of Final Toccata by 1 second.",
+       "diff": "Activate to instantly reset the cooldown of Shadow Waltz. For the next [[-6-]]{{+5+}} seconds, dashing with Shadow Waltz resets its [[-cooldown.-]]{{+cooldown and increases the duration of Final Toccata by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaGrowingNightmare",
+     "name": "Growing Nightmare",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Dread's eruption damage by 40%. \nQuest: Hit 3 enemy Heroes with a single cast of Dread's eruption.\nReward: Permanently increase Dread's eruption damage by an additional 25% and increase the Slow amount of Dread's eruption by 15%.",
+       "after": "Increase Dread's damage by 50%. \nQuest: Hit 3 enemy Heroes with a single cast of Dread's eruption.\nReward: Permanently increase Dread's eruption damage by 50% and increase the Slow amount of Dread's eruption by 15%.",
+       "diff": "Increase Dread's[[- eruption-]] damage by [[-40%.-]]{{+50%.+}} \nQuest: Hit 3 enemy Heroes with a single cast of Dread's eruption.\nReward: Permanently increase Dread's eruption damage by [[-an additional 25%-]]{{+50%+}} and increase the Slow amount of Dread's eruption by 15%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaMonsterWithin",
+     "name": "Monster Within",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is active, Orphea's Basic Abilities recharge 150% faster.",
+       "after": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is active and for 5 seconds afterwards, Orphea's Basic Abilities recharge 150% faster.",
+       "diff": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is [[-active,-]]{{+active and for 5 seconds afterwards,+}} Orphea's Basic Abilities recharge 150% faster."
+      }
+     ]
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 6.5,
+       "period": 0.8,
+       "damage": 92,
+       "damageScale": 0.04
+      },
+      {
+       "range": 2,
+       "period": 0.8,
+       "damage": 92,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 6.5,
+       "period": 0.8,
+       "damage": 98,
+       "damageScale": 0.04
+      },
+      {
+       "range": 2,
+       "period": 0.8,
+       "damage": 98,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RaynorPenetratingRound|Q",
+     "name": "Penetrating Round",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 190(+4%) damage, knock back, and Slow enemies in a line by 20% for 2 seconds. Enemies close to Raynor are knocked back further.",
+       "after": "Deal 205(+4%) damage, knock back, and Slow enemies in a line by 20% for 2 seconds. Enemies close to Raynor are knocked back further.",
+       "diff": "Deal [[-190(+4%)-]]{{+205(+4%)+}} damage, knock back, and Slow enemies in a line by 20% for 2 seconds. Enemies close to Raynor are knocked back further."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorAceInTheHole",
+     "name": "Ace In The Hole",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds. Penetrating Round deals 25% more damage to Stunned or Slowed Heroes.",
+       "after": "Deal 10% more damage to Stunned or Slowed Heroes.\nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "diff": "[[-Enemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds. Penetrating Round deals 25% more damage to Stunned or Slowed Heroes.-]]{{+Deal 10% more damage to Stunned or Slowed Heroes.\nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorHyperionExecuteOrders",
+     "name": "Execute Orders",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Raynor's death timer to 30 seconds. Upon death, the Hyperion is cast towards the closest enemy Hero.",
+       "after": "Reduce Raynor's death timer by 35 seconds. Upon death, the Hyperion is cast towards the closest enemy Hero.",
+       "diff": "Reduce Raynor's death timer [[-to-]]{{+by+}} [[-30-]]{{+35+}} seconds. Upon death, the Hyperion is cast towards the closest enemy Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorVeteranMarksman",
+     "name": "Veteran Marksman",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Loan: Gain 60% bonus Give 'Em Some Pepper damage. Every death reduces this bonus by 15%. \nQuest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 0.75%.",
+       "after": "Quest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 0.75%.\nGambit: Gain 60% bonus Give 'Em Some Pepper damage. Every death reduces this bonus by 15%.",
+       "diff": "[[-Loan: Gain 60% bonus Give 'Em Some Pepper damage. Every death reduces this bonus by 15%. \nQuest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 0.75%.-]]{{+Quest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 0.75%.\nGambit: Gain 60% bonus Give 'Em Some Pepper damage. Every death reduces this bonus by 15%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "StitchesShamblingHorror|Trait",
+     "name": "Shambling Horror",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for 5 seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional 27(+4%) damage over 3 seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters.",
+       "after": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for 5 seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional 36(+4%) damage over 4 seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters.",
+       "diff": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for 5 seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional [[-27(+4%)-]]{{+36(+4%)+}} damage over [[-3-]]{{+4+}} seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesChopChop",
+     "name": "Chop Chop",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Hook or activating Shambling Horror grants 50% increased Attack Speed for 5 seconds.",
+       "after": "Hitting an enemy Hero with Hook or activating Shambling Horror grants 40% increased Attack Speed for 4 seconds. Basic Attacks refresh the duration of this effect.",
+       "diff": "Hitting an enemy Hero with Hook or activating Shambling Horror grants [[-50%-]]{{+40%+}} increased Attack Speed for [[-5-]]{{+4+}} seconds.{{+ Basic Attacks refresh the duration of this effect.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesDigestiveJuices",
+     "name": "Digestive Juices",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Devour deals an additional 140(+4%) damage over 5 seconds. When used on a Hero, its cooldown is reduced by 5 seconds and causes the Hero hit to deal 50% reduced damage for 5 seconds.",
+       "after": "Devour deals an additional 140(+4%) damage over 5 seconds. When used on a Hero, its cooldown is reduced by 4 seconds and causes the Hero hit to deal 50% reduced damage for 4 seconds.",
+       "diff": "Devour deals an additional 140(+4%) damage over 5 seconds. When used on a Hero, its cooldown is reduced by [[-5-]]{{+4+}} seconds and causes the Hero hit to deal 50% reduced damage for [[-5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesHookMasterHooker",
+     "name": "Master Hooker",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Hook by 5 seconds. Enemy Heroes hit by Hook have 100% reduced healing for 2 seconds. Allies hit by Helping Hand are Unkillable for 2 seconds.",
+       "after": "Reduce the cooldown of Hook by 4 seconds. Enemy Heroes hit by Hook have 75% reduced healing for 2 seconds. Allies hit by Helping Hand are Unkillable for 2 seconds.",
+       "diff": "Reduce the cooldown of Hook by [[-5-]]{{+4+}} seconds. Enemy Heroes hit by Hook have [[-100%-]]{{+75%+}} reduced healing for 2 seconds. Allies hit by Helping Hand are Unkillable for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesHungryHungryStitchesGorge",
+     "name": "Hungry Hungry Stitches",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For 4 seconds after using Gorge, Stitches can teleport a short distance to additional targets and Gorge them.",
+       "after": "For 4 seconds after using Gorge, Stitches can teleport a short distance to additional targets and Gorge them. Enemies are Slowed by 75% for 1 second after Gorge ends.",
+       "diff": "For 4 seconds after using Gorge, Stitches can teleport a short distance to additional targets and Gorge them.{{+ Enemies are Slowed by 75% for 1 second after Gorge ends.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesHungryforMore",
+     "name": "Hungry for More",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 5% Movement Speed.\nQuest: Gathering a Regeneration Globe increases Stitches's maximum Health by 30. \nReward: Every 20 Globes gathered permanently increases Stitches' Movement Speed by an additional 5%.",
+       "after": "Gain 5% Movement Speed.\nQuest: Gathering a Regeneration Globe increases Stitches's maximum Health by 25. \nReward: Every 20 Globes gathered permanently increases Stitches' Movement Speed by an additional 5%.",
+       "diff": "Gain 5% Movement Speed.\nQuest: Gathering a Regeneration Globe increases Stitches's maximum Health by [[-30.-]]{{+25.+}} \nReward: Every 20 Globes gathered permanently increases Stitches' Movement Speed by an additional 5%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesMeatHook",
+     "name": "Meat Hook",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over 4 seconds. While active, Basic Attacks against the Hero hit refresh the duration of this effect.",
+       "after": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over 5 seconds. While active, Basic Attacks against the Hero hit refresh the duration of this effect.",
+       "diff": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over [[-4-]]{{+5+}} seconds. While active, Basic Attacks against the Hero hit refresh the duration of this effect."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesPlaytime",
+     "name": "Playtime!",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Slam by 0.75 seconds and restores 5 Mana. Hitting Heroes with the inner area of Slam reduces its cooldown by 1 second.",
+       "after": "Basic Attacks reduce the cooldown of Slam by 0.75 seconds and restores 5 Mana. Hitting Heroes with the inner area of Slam reduces its cooldown by 1.5 seconds.",
+       "diff": "Basic Attacks reduce the cooldown of Slam by 0.75 seconds and restores 5 Mana. Hitting Heroes with the inner area of Slam reduces its cooldown by [[-1-]]{{+1.5+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesPutrefaction",
+     "name": "Putrefaction",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Shambling Horror is active, Vile Gas reduces healing received by 30%.\nPassive: Vile Gas heals Stitches for 60% of the damage dealt.",
+       "after": "While Shambling Horror is active, Vile Gas reduces healing received by 40%.\nPassive: Vile Gas heals Stitches for 75% of the damage dealt.",
+       "diff": "While Shambling Horror is active, Vile Gas reduces healing received by [[-30%.-]]{{+40%.+}}\nPassive: Vile Gas heals Stitches for [[-60%-]]{{+75%+}} of the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesSecondHelping",
+     "name": "Second Helping",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Devour gains 1 additional charge with a 6 second cooldown between uses. \nLoan: If Stitches is at max Health after using Devour, he gains a Shield equal to 15% of his maximum Health for 10 seconds. Every death, reduce this Shield by 3%.",
+       "after": "Devour gains 1 additional charge with a 6 second cooldown between uses. \nGambit: If Stitches is at max Health after using Devour, he gains a Shield equal to 15% of his maximum Health for 10 seconds. Every death, reduce this Shield by 3%.",
+       "diff": "Devour gains 1 additional charge with a 6 second cooldown between uses. \n[[-Loan:-]]{{+Gambit:+}} If Stitches is at max Health after using Devour, he gains a Shield equal to 15% of his maximum Health for 10 seconds. Every death, reduce this Shield by 3%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesSerratedEdge",
+     "name": "Serrated Edge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Hook deals bonus damage equal to 5% of their maximum Health, reduces Hook's cooldown by 5 seconds, and restores 35 Mana.",
+       "after": "Hitting an enemy Hero with Hook deals bonus damage equal to 5% of their maximum Health, reduces Hook's cooldown by 4 seconds, and restores 35 Mana.",
+       "diff": "Hitting an enemy Hero with Hook deals bonus damage equal to 5% of their maximum Health, reduces Hook's cooldown by [[-5-]]{{+4+}} seconds, and restores 35 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesTenderizer",
+     "name": "Tenderizer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes Slow by 25% for 2.5 seconds and restore 2% of Stitches' maximum Health.",
+       "after": "Basic Attacks against enemy Heroes Slow by 25% for 2.5 seconds and restore 1.75% of Stitches' maximum Health.",
+       "diff": "Basic Attacks against enemy Heroes Slow by 25% for 2.5 seconds and restore [[-2%-]]{{+1.75%+}} of Stitches' maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesVileCleaver",
+     "name": "Vile Cleaver",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemies with Vile Gas deal 35% more damage and spreads Vile Gas to nearby enemies.",
+       "after": "Basic Attacks against enemies with Vile Gas deal 35% more damage and spreads Vile Gas to nearby enemies. \nPassive: Slam applies Vile Gas to all targets hit.",
+       "diff": "Basic Attacks against enemies with Vile Gas deal 35% more damage and spreads Vile Gas to nearby enemies.{{+ \nPassive: Slam applies Vile Gas to all targets hit.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovBioticArmor",
+     "name": "Biotic Armor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Pathogen grants 10 Physical Armor to targets while active on them. Detonating Bio-Kill Switch increases this bonus to 75 for 2.5 seconds.",
+       "after": "Healing Pathogen grants 10 Physical Armor to targets while active on them. Detonating Bio-Kill Switch increases this bonus to 50 for 2.5 seconds.",
+       "diff": "Healing Pathogen grants 10 Physical Armor to targets while active on them. Detonating Bio-Kill Switch increases this bonus to [[-75-]]{{+50+}} for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovFetidTouch",
+     "name": "Fetid Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by 2.5 seconds and its Mana cost by 25.\nReward: After hitting 25 Heroes, reduce the cooldown of Weighted Pustule by an additional 2.5 seconds and remove its Mana cost.",
+       "after": "Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "diff": "[[-Quest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by 2.5 seconds and its Mana cost by 25.\nReward: After hitting 25 Heroes, reduce the cooldown of Weighted Pustule by an additional 2.5 seconds and remove its Mana cost.-]]{{+Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovLowBlow",
+     "name": "Low Blow",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lurking Arm deals 100% more damage to enemy Heroes below 50% Health.",
+       "after": "Lurking Arm deals 100% more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled.",
+       "diff": "Lurking Arm deals 100% more damage to enemy Heroes below 50% [[-Health.-]]{{+Health and persists for 1 second after it is canceled.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovTargetedExcision",
+     "name": "Targeted Excision",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to 5 seconds and other Basic Abilities by 1.5 seconds.",
+       "after": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to 8 seconds and other Basic Abilities by 1.5 seconds.",
+       "diff": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to [[-5-]]{{+8+}} seconds and other Basic Abilities by 1.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovVirulentReaction",
+     "name": "Virulent Reaction",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Detonating a Weighted Pustule on an enemy who is inside of Lurking Arm Roots them for 2 seconds.",
+       "after": "Detonating a Weighted Pustule on an enemy who is inside of Lurking Arm Roots them for 1.5 seconds.",
+       "diff": "Detonating a Weighted Pustule on an enemy who is inside of Lurking Arm Roots them for [[-2-]]{{+1.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovWeightedPustuleReactiveBallistospores",
+     "name": "Reactive Ballistospores",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When taking damage below 50% Health, instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a 25 second cooldown.",
+       "after": "While below 50% Health, the cooldown of Bio-Kill Switch refreshes 150% faster. \nActivate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a 60 second cooldown.",
+       "diff": "[[-When taking damage-]]{{+While+}} below 50% Health,{{+ the cooldown of Bio-Kill Switch refreshes 150% faster. \nActivate to+}} instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a [[-25-]]{{+60+}} second cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "StukovSpineLauncher",
+     "name": "Spine Launcher",
+     "level": 1,
+     "full": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 40% less damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_stukov_spinelauncher.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "StukovLingeringSpines",
+     "name": "Lingering Spines",
+     "level": 13,
+     "full": "Lurking Arm persists for 1.5 seconds after it is canceled.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_stukov_lurkingarm_a.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 13,
+  "changes": 82,
+  "replaced": 1,
+  "moved": 5
+ },
+ "lang": "en"
+}

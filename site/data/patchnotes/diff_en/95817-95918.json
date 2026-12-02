@@ -1,0 +1,175 @@
+{
+ "from": "2.55.14.95817",
+ "to": "2.55.14.95918",
+ "fromBuild": 95817,
+ "toBuild": 95918,
+ "fromDate": "2025-12-05",
+ "toDate": "2025-12-16",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FalstadLightningRod|W",
+     "name": "Lightning Rod",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage per second for 4 seconds while close to the target. Deals 100% increased damage to Minions and Mercenaries.",
+       "after": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage every 0.8 seconds for 4 seconds while close to the target. Deals 100% increased damage to Minions and Mercenaries.",
+       "diff": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage [[-per-]]{{+every+}} [[-second-]]{{+0.8 seconds+}} for 4 seconds while close to the target. Deals 100% increased damage to Minions and Mercenaries."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadTailwindFrequentFlyer",
+     "name": "Frequent Flyer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate Frequent Flyer to gain 25% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 1 stack. Hero Takedowns grant 5 stacks.\nReward: After 50 stacks, gain 20 Attack Damage.\nReward: After 125 stacks, gain 50 additional Attack Damage.\nPinnacle Reward: After 300 stacks, gain 125 additional Attack Damage.",
+       "after": "Activate Frequent Flyer to gain 25% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 1 stack. Hero Takedowns grant 5 stacks.\nReward: After 60 stacks, gain 20 Attack Damage.\nReward: After 150 stacks, gain 50 additional Attack Damage.\nPinnacle Reward: After 300 stacks, gain 125 additional Attack Damage.",
+       "diff": "Activate Frequent Flyer to gain 25% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 1 stack. Hero Takedowns grant 5 stacks.\nReward: After [[-50-]]{{+60+}} stacks, gain 20 Attack Damage.\nReward: After [[-125-]]{{+150+}} stacks, gain 50 additional Attack Damage.\nPinnacle Reward: After 300 stacks, gain 125 additional Attack Damage."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-45-]]{{+60+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionEchoedCorruption",
+     "name": "Echoed Corruption",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\nPinnacle Reward: After 100 hits, Corruption heals for 50% of the damage dealt.",
+       "after": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\nPinnacle Reward: After 85 hits, Corruption heals for 100% of the damage dealt.",
+       "diff": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\nPinnacle Reward: After [[-100-]]{{+85+}} hits, Corruption heals for [[-50%-]]{{+100%+}} of the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionRuinousAffliction",
+     "name": "Ruinous Affliction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Corruption deals an additional 78(+4%) damage on impact. If the enemy is hit by all three strikes, the third strike deals 268(+4%) damage.",
+       "after": "Corruption deals an additional 70(+4%) damage on impact. If the enemy is hit by all three strikes, the third strike deals 242(+4%) damage.",
+       "diff": "Corruption deals an additional [[-78(+4%)-]]{{+70(+4%)+}} damage on impact. If the enemy is hit by all three strikes, the third strike deals [[-268(+4%)-]]{{+242(+4%)+}} damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "Kerrigan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "KerriganRavage|Q",
+     "name": "Ravage",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within 1.5 seconds of being hit by Ravage. Minions grant 1 stack and Heroes grant 5 stacks. \nReward: After reaching 75 stacks, Ravage deals 125 additional damage.\nPinnacle Reward: After reaching a 125 stacks, Ravage deals a further 200 additional damage.",
+       "after": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within 1.5 seconds of being hit by Ravage. Minions grant 1 stack and Heroes grant 7 stacks. \nReward: After reaching 85 stacks, Ravage deals 125 additional damage.\nPinnacle Reward: After reaching a 150 stacks, Ravage deals a further 200 additional damage.",
+       "diff": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within 1.5 seconds of being hit by Ravage. Minions grant 1 stack and Heroes grant [[-5-]]{{+7+}} stacks. \nReward: After reaching [[-75-]]{{+85+}} stacks, Ravage deals 125 additional damage.\nPinnacle Reward: After reaching a [[-125-]]{{+150+}} stacks, Ravage deals a further 200 additional damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganBladedMomentum",
+     "name": "Bladed Momentum",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes reduce the cooldown of Kerrigan's Basic Abilities by 0.6 seconds.",
+       "after": "Basic Attacks against enemy Heroes reduce the cooldown of Kerrigan's Basic Abilities by 0.75 seconds.",
+       "diff": "Basic Attacks against enemy Heroes reduce the cooldown of Kerrigan's Basic Abilities by [[-0.6-]]{{+0.75+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SylvanasHauntingArrows",
+     "name": "Haunting Arrows",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Black Arrows can now be activated to cause all Basic Attacks and Abilities to Stun Minions, non-Elite Mercenaries, and Structures for 3 seconds. Lasts for 10 seconds. Basic Attacks against Structures reduce this cooldown by 3 seconds.",
+       "after": "Black Arrows can now be activated to cause all Basic Attacks and Abilities to Stun Minions and Structures for 3 seconds. Lasts for 10 seconds. Basic Attacks against Structures reduce this cooldown by 3 seconds.",
+       "diff": "Black Arrows can now be activated to cause all Basic Attacks and Abilities to Stun [[-Minions, non-Elite Mercenaries,-]]{{+Minions+}} and Structures for 3 seconds. Lasts for 10 seconds. Basic Attacks against Structures reduce this cooldown by 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentUnstablePoison",
+     "name": "Unstable Poison",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Minions that die under the effects of Shadow Dagger or Sylvanas's Traits explode, dealing 130(+4%) damage to nearby Minions, Mercenaries, and Summons.",
+       "after": "Minions that die under the effects of Shadow Dagger or Sylvanas's Traits explode, dealing 150(+4%) damage to nearby Minions, Mercenaries, and Summons.",
+       "diff": "Minions that die under the effects of Shadow Dagger or Sylvanas's Traits explode, dealing [[-130(+4%)-]]{{+150(+4%)+}} damage to nearby Minions, Mercenaries, and Summons."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallMaelstromWeapon",
+     "name": "Maelstrom Weapon",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Basic Attack Heroes while Windfury's Movement Speed bonus is active.\nReward: After hitting 20 Heroes, increase the Movement Speed bonus of Windfury to 40% and Thrall's Basic Attacks deal 40 additional damage.\nReward: After hitting 40 Heroes, Thrall permanently gains 15% increased Movement Speed and his Basic Attacks gain an additional 75 damage.\nPinnacle Reward: After hitting 100 Heroes, Frostwolf Resilience healing restores 200% more Health.",
+       "after": "Quest: Basic Attack Heroes while Windfury's Movement Speed bonus is active.\nReward: After hitting 25 Heroes, increase the Movement Speed bonus of Windfury to 40% and Thrall's Basic Attacks deal 40 additional damage.\nReward: After hitting 55 Heroes, Thrall permanently gains 15% increased Movement Speed and his Basic Attacks gain an additional 75 damage.\nPinnacle Reward: After hitting 100 Heroes, Frostwolf Resilience healing restores 200% more Health.",
+       "diff": "Quest: Basic Attack Heroes while Windfury's Movement Speed bonus is active.\nReward: After hitting [[-20-]]{{+25+}} Heroes, increase the Movement Speed bonus of Windfury to 40% and Thrall's Basic Attacks deal 40 additional damage.\nReward: After hitting [[-40-]]{{+55+}} Heroes, Thrall permanently gains 15% increased Movement Speed and his Basic Attacks gain an additional 75 damage.\nPinnacle Reward: After hitting 100 Heroes, Frostwolf Resilience healing restores 200% more Health."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 5,
+  "changes": 9
+ },
+ "lang": "en"
+}

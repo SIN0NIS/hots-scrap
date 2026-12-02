@@ -1,0 +1,794 @@
+{
+ "from": "2.48.1.76517",
+ "to": "2.48.2.76753",
+ "fromBuild": 76517,
+ "toBuild": 76753,
+ "fromDate": "2019-10-12",
+ "toDate": "2019-10-15",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnaAimDownSightsActivate|Trait",
+     "name": "Shrike",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks apply a Dose to enemies, dealing an additional 40(+4%) damage over 5 seconds, and stacking up to 5 times. Every 0.5 seconds, Ana is healed for 50% of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled.",
+       "after": "Basic Attacks apply a Dose to enemies, dealing an additional 40(+4%) damage over 5 seconds, and stacking up to 5 times. Every 0.5 seconds, Ana is healed for 60% of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled.",
+       "diff": "Basic Attacks apply a Dose to enemies, dealing an additional 40(+4%) damage over 5 seconds, and stacking up to 5 times. Every 0.5 seconds, Ana is healed for [[-50%-]]{{+60%+}} of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaShrikeVampiricRounds",
+     "name": "Vampiric Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Stack 5 Doses on an enemy Hero.\nReward: Increase Shrike's healing by an additional 1.5%.",
+       "after": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 0.75%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "diff": "[[-Quest: Stack 5 Doses on an enemy Hero.\nReward: Increase Shrike's healing by an additional 1.5%.-]]{{+Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 0.75%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaSleepDartNightTerrors",
+     "name": "Night Terrors",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon waking, enemy Heroes take 10% of their Maximum Health in damage. If a Hero is not woken up early, set the cooldown of Sleep Dart to 5 seconds.",
+       "after": "Gain 20% Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.",
+       "diff": "[[-Upon waking, enemy Heroes take 10% of their Maximum Health in damage. If a Hero is not woken up early, set the cooldown of Sleep Dart to 5 seconds.-]]{{+Gain 20% Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaSleepingDartSlumberShells",
+     "name": "Slumber Shells",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon waking, enemy Heroes are Slowed by 25% for 3 seconds.",
+       "after": "Reduce the cooldown of Sleep Dart by 4 seconds. Upon waking, enemy Heroes are Slowed by 25% for 3 seconds.",
+       "diff": "{{+Reduce the cooldown of Sleep Dart by 4 seconds. +}}Upon waking, enemy Heroes are Slowed by 25% for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Artanis": {
+   "name": "Artanis",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArtanisSpearofAdunPurifierBeamTargetPurified",
+     "name": "Target Purified",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the speed of Purifier Beam by 15%. If the target of Purifier Beam dies, it automatically recasts on the nearest visible enemy Hero.",
+       "after": "Increase the speed of Purifier Beam by 14%. If the target of Purifier Beam dies, it automatically recasts on the nearest visible enemy Hero.",
+       "diff": "Increase the speed of Purifier Beam by [[-15%.-]]{{+14%.+}} If the target of Purifier Beam dies, it automatically recasts on the nearest visible enemy Hero."
+      }
+     ]
+    }
+   ]
+  },
+  "Deckard": {
+   "name": "Deckard",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DeckardGemEmerald",
+     "name": "Emerald",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make the next Horadric Cube reduce the healing received of enemy Heroes by 75% for 4 seconds.\nOnly 1 Gem may be active at a time.",
+       "after": "Activate to increase the damage of the next Horadric Cube by 100% and have it reduce the healing received of enemy Heroes by 75% for 4 seconds.\nOnly 1 Gem may be active at a time.",
+       "diff": "Activate to [[-make-]]{{+increase the damage of+}} the next Horadric Cube{{+ by 100% and have it+}} reduce the healing received of enemy Heroes by 75% for 4 seconds.\nOnly 1 Gem may be active at a time."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardGemRuby",
+     "name": "Ruby",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make the next Horadric Cube spawn 3 Lesser Healing Potions from each enemy Hero hit, healing allied Heroes for 250(+4%) when picked up. Lesser Healing Potions last for 10 seconds.\nOnly 1 Gem may be active at a time.",
+       "after": "Activate to increase the damage of the next Horadric Cube by 100% and it spawns 3 Lesser Healing Potions from each enemy Hero hit, healing allied Heroes for 250(+4%) when picked up. Lesser Healing Potions last for 10 seconds.\nOnly 1 Gem may be active at a time.",
+       "diff": "Activate to [[-make-]]{{+increase the damage of+}} the next Horadric Cube [[-spawn-]]{{+by 100% and it spawns+}} 3 Lesser Healing Potions from each enemy Hero hit, healing allied Heroes for 250(+4%) when picked up. Lesser Healing Potions last for 10 seconds.\nOnly 1 Gem may be active at a time."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-30-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardGemSapphire",
+     "name": "Sapphire",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase the Slow of the next Horadric Cube by 30%.\nOnly 1 Gem may be active at a time.",
+       "after": "Activate to increase the damage of the next Horadric Cube by 100% and its slow by 30%.\nOnly 1 Gem may be active at a time.",
+       "diff": "Activate to increase the [[-Slow-]]{{+damage+}} of the next Horadric Cube{{+ by 100% and its slow+}} by 30%.\nOnly 1 Gem may be active at a time."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardPerfectGems",
+     "name": "Perfect Gems",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of all Gems by 25 seconds and the cooldown of Horadric Cube by 6 seconds.",
+       "after": "Reduce the cooldown of all Gems to 5 seconds and the cooldown of Horadric Cube by 6 seconds.",
+       "diff": "Reduce the cooldown of all Gems [[-by-]]{{+to+}} [[-25-]]{{+5+}} seconds and the cooldown of Horadric Cube by 6 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2670,
+      "scale": 0.04,
+      "regenRate": 5.562,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2825,
+      "scale": 0.04,
+      "regenRate": 5.887,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "DiabloApocalypse|Heroic",
+     "name": "Apocalypse",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-100-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DiabloBlackSoulstone|Trait",
+     "name": "Black Soulstone",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain 0.4% maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls.",
+       "after": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain 0.3% maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls.",
+       "diff": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain [[-0.4%-]]{{+0.3%+}} maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloHeroicAbilityApocalypse",
+     "name": "Apocalypse",
+     "level": 10,
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-100-]]{{+50+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1350,
+      "scale": 0.04,
+      "regenRate": 2.812,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1425,
+      "scale": 0.04,
+      "regenRate": 2.969,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "JunkratRocketRide|Heroic",
+     "name": "Rocket Ride",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 815(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "after": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 890(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "diff": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing [[-815(+4%)-]]{{+890(+4%)+}} damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratConcussionMineBOOMPOW",
+     "name": "BOOM POW",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by 8 seconds.",
+       "after": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by 9 seconds.",
+       "diff": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by [[-8-]]{{+9+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratRocketRide",
+     "name": "Rocket Ride",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 815(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "after": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 890(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "diff": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing [[-815(+4%)-]]{{+890(+4%)+}} damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapBigAs",
+     "name": "Big As",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Steel Trap's radius and damage by 50% and enemy Heroes who are hit have their Armor reduced by 10 for 3 seconds.",
+       "after": "Increase Steel Trap's radius and damage by 50% and enemy Heroes who are hit have their Armor reduced by 15 for 3 seconds.",
+       "diff": "Increase Steel Trap's radius and damage by 50% and enemy Heroes who are hit have their Armor reduced by [[-10-]]{{+15+}} for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LiLiHinderingWinds",
+     "name": "Hindering Winds",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Blinding Wind Slows enemy Hero Movement Speed by 25% for 1.5 seconds.",
+       "after": "Blinding Wind Slows enemy Hero Movement Speed by 25% for 2 seconds.",
+       "diff": "Blinding Wind Slows enemy Hero Movement Speed by 25% for [[-1.5-]]{{+2+}} seconds."
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 13,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryBlindingWindSurgingWinds",
+     "name": "Surging Winds",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "If Blinding Wind hits 2 Heroes, its cooldown is reduced by 3 seconds and Li Li gains 10% Spell Power for 10 seconds.",
+       "after": "If Blinding Wind hits 2 Heroes, its cooldown is reduced by 2 seconds and Li Li gains 10% Spell Power for 10 seconds.",
+       "diff": "If Blinding Wind hits 2 Heroes, its cooldown is reduced by [[-3-]]{{+2+}} seconds and Li Li gains 10% Spell Power for 10 seconds."
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "tweak"
+     }
+    }
+   ]
+  },
+  "Malfurion": {
+   "name": "Malfurion",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalfurionEntanglingRoots|E",
+     "name": "Entangling Roots",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 14 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-14-]]{{+12+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 65",
+       "diff": "Mana: [[-75-]]{{+65+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalfurionInnervate|Trait",
+     "name": "Innervate",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-30-]]{{+25+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedicVanadiumPlating",
+     "name": "Vanadium Plating",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 25 Armor and its duration is paused.",
+       "after": "Passive: Increase the duration of Safeguard by 1 second.\nWhile an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 20 Armor.",
+       "diff": "{{+Passive: Increase the duration of Safeguard by 1 second.\n+}}While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional [[-25-]]{{+20+}} [[-Armor and its duration is paused.-]]{{+Armor.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "MedicProlongedSafeguard",
+     "idTo": "MedicMediDrone",
+     "nameFrom": "Prolonged Safeguard",
+     "nameTo": "Medi-Drone",
+     "fullBefore": "Increase Safeguard's duration by 50%.",
+     "fullAfter": "Allies with Safeguard receive 50% of the healing done by Healing Beam on another ally.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "NexusHunterFinishingTouch",
+     "name": "Finishing Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Qhira Basic Attacks an enemy Hero below 50% Health it deals 30% additional damage, and she gains 35% Attack Speed for 3 seconds.",
+       "after": "Gain 15% Basic Attack damage. When Qhira Basic Attacks an enemy Hero below 50% Health it deals 15% additional damage, and she gains 35% Attack Speed for 3 seconds.",
+       "diff": "{{+Gain 15% Basic Attack damage. +}}When Qhira Basic Attacks an enemy Hero below 50% Health it deals [[-30%-]]{{+15%+}} additional damage, and she gains 35% Attack Speed for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Rexxar": {
+   "name": "Rexxar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RexxarMendPet|E",
+     "name": "Mend Pet",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 55",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-55-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RexxarHunterGatherer",
+     "name": "Hunter-Gatherer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Gathering a Regeneration Globe increases Rexxar's Health Regeneration by 1.25 per second, up to 25 per second. \nReward: After gathering 20 Globes, Rexxar and Misha gain 15 Armor.",
+       "after": "Quest: Gathering a Regeneration Globe increases Rexxar's Health Regeneration by 1 per second, up to 25 per second. \nReward: After gathering 25 Globes, Rexxar and Misha gain 15 Armor.",
+       "diff": "Quest: Gathering a Regeneration Globe increases Rexxar's Health Regeneration by [[-1.25-]]{{+1+}} per second, up to 25 per second. \nReward: After gathering [[-20-]]{{+25+}} Globes, Rexxar and Misha gain 15 Armor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RexxarSpiritBondEasyPrey",
+     "name": "Easy Prey",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Misha's basic attack damage to Minions and Mercenaries by 200%, and Misha gains 50 Armor against Minions and Mercenaries, reducing damage taken by 50%.",
+       "after": "Increases Misha's basic attack damage to Minions and Mercenaries by 150%, and Misha gains 50 Armor against Minions and Mercenaries, reducing damage taken by 50%.",
+       "diff": "Increases Misha's basic attack damage to Minions and Mercenaries by [[-200%,-]]{{+150%,+}} and Misha gains 50 Armor against Minions and Mercenaries, reducing damage taken by 50%."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "VarianTaunt|Heroic",
+     "name": "Taunt",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by 30%.",
+       "after": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by 40%.",
+       "diff": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by [[-30%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "VarianTwinBladesOfFury|Heroic",
+     "name": "Twin Blades of Fury",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 20%.",
+       "after": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "diff": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by [[-20%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianBannerOfDalaran",
+     "name": "Banner of Dalaran",
+     "level": 16,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-45-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianBannerOfStormwind",
+     "name": "Banner of Stormwind",
+     "level": 16,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-45-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianBannersGloryToTheAlliance",
+     "name": "Glory to the Alliance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by 20 seconds.",
+       "after": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by 50%.",
+       "diff": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by [[-20 seconds.-]]{{+50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianLionsFangLionheart",
+     "name": "Lionheart",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Lion's Fang's healing from Heroes by 50%.",
+       "after": "Increase Lion's Fang's healing from Heroes by 75%.",
+       "diff": "Increase Lion's Fang's healing from Heroes by [[-50%.-]]{{+75%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianParryOverpower",
+     "name": "Overpower",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Parry blocks a Hero's Basic Attack, Heroic Strike's cooldown is refreshed and the next one does 30% more damage.",
+       "after": "When Parry blocks a Hero's Basic Attack, Heroic Strike's cooldown is refreshed and the next one does 40% more damage.",
+       "diff": "When Parry blocks a Hero's Basic Attack, Heroic Strike's cooldown is refreshed and the next one does [[-30%-]]{{+40%+}} more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianTaunt",
+     "name": "Taunt",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by 30%.",
+       "after": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by 40%.",
+       "diff": "Silence a target Hero and force them to attack Varian for 1.25 seconds.\nPassive: Maximum Health and Health Regeneration increased by [[-30%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianTwinBladesOfFury",
+     "name": "Twin Blades of Fury",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 20%.",
+       "after": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "diff": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by [[-20%.-]]{{+25%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 55,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 62,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneInquisitionClemency|Active",
+     "name": "Clemency",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to cast Inquisition on an allied Hero, healing them for up to 329(+4%) over 3 seconds while Channeling.\nShares a cooldown with Inquisition.",
+       "after": "Activate to cast Inquisition on an allied Hero, healing them for up to 329(+4%) over 3 seconds while Channeling. Removes a stack of Desperation\nShares a cooldown with Inquisition.",
+       "diff": "Activate to cast Inquisition on an allied Hero, healing them for up to 329(+4%) over 3 seconds while Channeling.{{+ Removes a stack of Desperation+}}\nShares a cooldown with Inquisition."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "",
+       "diff": "[[-Mana: 75-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneInquisition|W",
+     "name": "Inquisition",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on an enemy Hero for up to 3 seconds, dealing 47(+4%) damage every 0.5 seconds and Slowing them by 30%.\nShares a cooldown with Clemency.",
+       "after": "Channel on an enemy Hero for up to 3 seconds, dealing 47(+4%) damage every 0.5 seconds and Slowing them by 30%. Removes a stack of Desperation.\nShares a cooldown with Clemency.",
+       "diff": "Channel on an enemy Hero for up to 3 seconds, dealing 47(+4%) damage every 0.5 seconds and Slowing them by 30%.{{+ Removes a stack of Desperation.+}}\nShares a cooldown with Clemency."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneTraitZeal|Trait",
+     "name": "Zeal",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whitemane's healing Abilities apply Zeal for 8 seconds.\nAllies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.",
+       "after": "Whitemane's healing Abilities apply Zeal for 8 seconds. Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.\nActivate to gain 25% Spell Power and lose 25 Armor for 5 seconds.",
+       "diff": "Whitemane's healing Abilities apply Zeal for 8 seconds.[[-\n-]]{{+ +}}Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.{{+\nActivate to gain 25% Spell Power and lose 25 Armor for 5 seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "",
+       "after": "Cooldown: 60 seconds",
+       "diff": "[[--]]{{+Cooldown: 60 seconds+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSaintlyGreatstaff",
+     "name": "Saintly Greatstaff",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Zeal healing from Basic Attacks is increased by 100%.",
+       "after": "Enemy Heroes hit by Searing Lash are marked for 3 seconds. Basic Attacks against them deal an additional 50(+4%) Spell damage and remove the mark.",
+       "diff": "[[-Zeal healing from Basic Attacks is increased by 100%.-]]{{+Enemy Heroes hit by Searing Lash are marked for 3 seconds. Basic Attacks against them deal an additional 50(+4%) Spell damage and remove the mark.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 20,
+     "idFrom": "WhitemaneFanaticalPower",
+     "idTo": "WhitemaneGuidingLight",
+     "nameFrom": "Fanatical Power",
+     "nameTo": "Guiding Light",
+     "fullBefore": "Activate to cast a permanent Desperate Plea on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.",
+     "fullAfter": "Activate to cast a permanent Zeal on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.",
+     "cooldownBefore": "Cooldown: 30 seconds",
+     "cooldownAfter": "Cooldown: 30 seconds",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Wizard": {
+   "name": "Li-Ming",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1232,
+      "scale": 0.04,
+      "regenRate": 2.566,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1270,
+      "scale": 0.04,
+      "regenRate": 2.648,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WizardArcaneOrbTriumvirate",
+     "name": "Triumvirate",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Arcane Orb hits an enemy Hero after traveling at least 50% of its base range, the cooldown is reduced by 5 seconds.",
+       "after": "If Arcane Orb hits an enemy Hero after traveling at least 50% of its base range, the cooldown is reduced by 5 seconds and 40 Mana is refunded.",
+       "diff": "If Arcane Orb hits an enemy Hero after traveling at least 50% of its base range, the cooldown is reduced by 5 [[-seconds.-]]{{+seconds and 40 Mana is refunded.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WizardForceArmor",
+     "name": "Force Armor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Magic Missiles damages an enemy Hero, gain 50 Spell Armor against the next enemy Ability, reducing the damage taken by 50%. Gain 1 charge per cast.\nStores up to 4 charges.",
+       "after": "When Magic Missiles damages an enemy Hero, gain 50 Spell Armor, reducing the damage taken by the next Ability by 50%. Gain 1 charge per cast and store up to 4 charges.\nPassive: Li-Ming's Mana regeneration is increased by 100% while below 35% Mana.",
+       "diff": "When Magic Missiles damages an enemy Hero, gain 50 Spell [[-Armor against the next enemy Ability,-]]{{+Armor,+}} reducing the damage taken{{+ by the next Ability+}} by 50%. Gain 1 charge per [[-cast.\nStores-]]{{+cast and store+}} up to 4 charges.{{+\nPassive: Li-Ming's Mana regeneration is increased by 100% while below 35% Mana.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "WizardAstralPresence",
+     "name": "Astral Presence",
+     "level": 1,
+     "full": "Li-Ming's Mana regeneration is increased by 100% while below 35% Mana.",
+     "cooldown": "",
+     "icon": "storm_btn_d3_traits_wizard_astralpresence.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 13,
+  "changes": 47,
+  "replaced": 2,
+  "moved": 2
+ },
+ "lang": "en"
+}

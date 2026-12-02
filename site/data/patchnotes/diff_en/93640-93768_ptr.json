@@ -1,0 +1,491 @@
+{
+ "from": "2.55.9.93640",
+ "to": "2.55.10.93768",
+ "fromBuild": 93640,
+ "toBuild": 93768,
+ "fromDate": "2025-02-03",
+ "toDate": "2025-02-27",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AurielBestowHope|Trait",
+     "name": "Bestow Hope",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: 80% of the damage Auriel deals to Heroes and 50% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "after": "Passive: 80% of the damage Auriel deals to Heroes and 40% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "diff": "Passive: 80% of the damage Auriel deals to Heroes and [[-50%-]]{{+40%+}} dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielEnergizedCordRayOfHeavenTalent",
+     "name": "Energized Cord",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the energy stored from Auriel's Basic Attacks to 140% of the damage against Heroes and 85% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1.",
+       "after": "Increases the energy stored from Auriel's Basic Attacks to 140% of the damage against Heroes and 75% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1.",
+       "diff": "Increases the energy stored from Auriel's Basic Attacks to 140% of the damage against Heroes and [[-85%-]]{{+75%+}} of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1."
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DehakaDarkSwarm|W",
+     "name": "Dark Swarm",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 52(+4%) damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow.",
+       "after": "Deal 48(+4%) damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow.",
+       "diff": "Deal [[-52(+4%)-]]{{+48(+4%)+}} damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBrushstalkerFerociousStalker",
+     "name": "Ferocious Stalker",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals 60% more damage while Brushstalker's Movement Speed bonus is active.",
+       "after": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals 50% more damage while Brushstalker's Movement Speed bonus is active.",
+       "diff": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals [[-60%-]]{{+50%+}} more damage while Brushstalker's Movement Speed bonus is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBurrowTalentLurkerStrain",
+     "name": "Lurker Strain",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by 3 seconds.",
+       "after": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by 2 seconds.",
+       "diff": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by [[-3-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentFeedingFrenzy",
+     "name": "Feeding Frenzy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Drag's cooldown by 1.5 seconds.\nPassive: Increase Drag's duration by 0.5 seconds.",
+       "after": "Increase Drag's duration by 0.5 seconds.\nGambit: Basic Attacks reduce Drag's cooldown by 1.5 seconds. Every death reduces this cooldown reduction by 0.25 seconds, up to 3 times.",
+       "diff": "[[-Basic Attacks reduce Drag's cooldown by 1.5 seconds.\nPassive: Increase Drag's duration by 0.5 seconds.-]]{{+Increase Drag's duration by 0.5 seconds.\nGambit: Basic Attacks reduce Drag's cooldown by 1.5 seconds. Every death reduces this cooldown reduction by 0.25 seconds, up to 3 times.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentParalyzingEnzymes",
+     "name": "Paralyzing Enzymes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Drag Slows enemies by 40% for 2 seconds after it ends.\nGambit: When Drag ends, deal an additional 280(+4%) damage to the target over 2 seconds. Every death reduces this damage by 40(+4%), up to 5 times.",
+       "after": "Drag Slows the target by 40% and reduces their healing received by 40% while active and for 2 seconds after ending.",
+       "diff": "[[-Drag Slows enemies by 40% for 2 seconds after it ends.\nGambit: When Drag ends, deal an additional 280(+4%) damage to the target over 2 seconds. Every death reduces this damage by 40(+4%), up to 5 times.-]]{{+Drag Slows the target by 40% and reduces their healing received by 40% while active and for 2 seconds after ending.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaEssenceCollectionTalentHeroStalker",
+     "name": "Hero Stalker",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Essence gained from Takedowns by 100%, and gain 1 Essence each time an enemy Hero is hit by Dark Swarm.",
+       "after": "Increases Essence gained from Takedowns by 100%, and gain 1 Essence for each enemy Hero hit by Dark Swarm, up to 3 at once.",
+       "diff": "Increases Essence gained from Takedowns by 100%, and gain 1 Essence {{+for +}}each[[- time an-]] enemy Hero[[- is-]] hit by Dark [[-Swarm.-]]{{+Swarm, up to 3 at once.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaIsolationTalentContagion",
+     "name": "Contagion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Isolation hits all Heroes near the first target.",
+       "after": "Isolation hits all Heroes near the first target, but it deals 60% less damage to all targets.",
+       "diff": "[[-Isolation hits all Heroes near the first target.-]]{{+Isolation hits all Heroes near the first target, but it deals 60% less damage to all targets.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaPackLeaderBrushstalkerTalent",
+     "name": "Pack Leader",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dehaka gains 20 Armor and 15% increased Attack Speed while in a bush and for 5 seconds after leaving.",
+       "after": "Dehaka gains 40 Armor and 15% increased Attack Speed while in a bush and for 5 seconds after leaving.",
+       "diff": "Dehaka gains [[-20-]]{{+40+}} Armor and 15% increased Attack Speed while in a bush and for 5 seconds after leaving."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaTunnelingClaws",
+     "name": "Tunneling Claws",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase movement speed while Burrowing to 125%.",
+       "after": "Increase movement speed while Burrowing to 120%.",
+       "diff": "Increase movement speed while Burrowing to [[-125%.-]]{{+120%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "speed",
+     "before": 5.5664,
+     "after": 5.5658,
+     "unit": "Erik"
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LucioHighFive|Heroic",
+     "name": "High Five",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 20 seconds per ally",
+       "after": "Cooldown: 25 seconds per ally",
+       "diff": "Cooldown: [[-20-]]{{+25+}} seconds per ally"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LucioSoundwave|Q",
+     "name": "Soundwave",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 7 seconds",
+       "after": "Cooldown: 8 seconds",
+       "diff": "Cooldown: [[-7-]]{{+8+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 30",
+       "after": "Mana: 45",
+       "diff": "Mana: [[-30-]]{{+45+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioAmpItUpUpTheFrequency",
+     "name": "Up the Frequency",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting enemy Heroes with Basic Attacks reduces the cooldown of Amp It Up by 0.4 seconds.\nPassive: Wall Ride increases Basic Attack range by 2.2.",
+       "after": "Hitting enemy Heroes with Basic Attacks reduces the cooldown of Amp It Up by 0.3 seconds.\nPassive: Wall Ride increases Basic Attack range by 2.2.",
+       "diff": "Hitting enemy Heroes with Basic Attacks reduces the cooldown of Amp It Up by [[-0.4-]]{{+0.3+}} seconds.\nPassive: Wall Ride increases Basic Attack range by 2.2."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioAmpItUpUpToEleven",
+     "name": "Up To Eleven",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Amp It Up by 1 second. While Amp It Up is active, enemy Heroes hit by Soundwave or Push-Off further increase its duration by 0.3 seconds.",
+       "after": "Hitting an enemy Hero with Soundwave or Push Off increases the duration of Amp It Up.\nSoundwave grants 0.25 seconds and Push Off grants 0.5 seconds. If Amp It Up is not active, these bonuses are granted to its next activation, up to 1.5 seconds.\nPassive: Increase the duration of Amp It Up by 1 second.",
+       "diff": "[[-Increase the duration of Amp It Up by 1 second. While Amp It Up is active, enemy Heroes hit by Soundwave or Push-Off further increase its duration by 0.3 seconds.-]]{{+Hitting an enemy Hero with Soundwave or Push Off increases the duration of Amp It Up.\nSoundwave grants 0.25 seconds and Push Off grants 0.5 seconds. If Amp It Up is not active, these bonuses are granted to its next activation, up to 1.5 seconds.\nPassive: Increase the duration of Amp It Up by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioHighFive",
+     "name": "High Five",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 20 seconds per ally",
+       "after": "Cooldown: 25 seconds per ally",
+       "diff": "Cooldown: [[-20-]]{{+25+}} seconds per ally"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioPushOffHeavyCasters",
+     "name": "Heavy Casters",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Push Off no longer Slows enemies, and instead Stuns them for 0.5 seconds.",
+       "after": "Push Off no longer Slows the first Hero hit, and instead Stuns them for 0.5 seconds.",
+       "diff": "Push Off no longer Slows [[-enemies,-]]{{+the first Hero hit,+}} and instead Stuns them for 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioSoundwaveGoodVibrations",
+     "name": "Good Vibrations",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy with Soundwave grants Lúcio a 38(+4%) Shield for 7 seconds. Hitting enemy Heroes grants 3 times this amount.",
+       "after": "Hitting an enemy with Soundwave grants Lúcio a 38(+4%) Shield for 8 seconds. Hitting enemy Heroes grants 3 times this amount.",
+       "diff": "Hitting an enemy with Soundwave grants Lúcio a 38(+4%) Shield for [[-7-]]{{+8+}} seconds. Hitting enemy Heroes grants 3 times this amount."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioSoundwaveOffTheWall",
+     "name": "Off the Wall",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy with Soundwave while Wall Ride is active reduces its cooldown by 3 seconds.",
+       "after": "Hitting an enemy with Soundwave while Wall Ride is active sets its cooldown to 5 seconds and refunds 15 Mana.",
+       "diff": "Hitting an enemy with Soundwave while Wall Ride is active [[-reduces-]]{{+sets+}} its cooldown [[-by-]]{{+to+}} [[-3-]]{{+5+}} [[-seconds.-]]{{+seconds and refunds 15 Mana.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioWallRideAccelerando",
+     "name": "Accelerando",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Wall Ride's Movement Speed bonus gradually increases to 40% over 4 seconds while Lúcio maintains its effect.",
+       "after": "Wall Ride's Movement Speed bonus gradually increases to 40% over 6 seconds while Lúcio maintains its effect.",
+       "diff": "Wall Ride's Movement Speed bonus gradually increases to 40% over [[-4-]]{{+6+}} seconds while Lúcio maintains its effect."
+      }
+     ]
+    }
+   ]
+  },
+  "Monk": {
+   "name": "Kharazim",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2027,
+      "scale": 0.04,
+      "regenRate": 4.223,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2080,
+      "scale": 0.04,
+      "regenRate": 4.333,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "MonkBreathOfHeaven|W",
+     "name": "Breath of Heaven",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal nearby Heroes for 285(+4%) and give them 15% Movement Speed for 3 seconds.",
+       "after": "Heal nearby Heroes for 295(+4%) and give them 15% Movement Speed for 3 seconds.",
+       "diff": "Heal nearby Heroes for [[-285(+4%)-]]{{+295(+4%)+}} and give them 15% Movement Speed for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MonkDivinePalm|Heroic",
+     "name": "Divine Palm",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next 3 seconds.",
+       "after": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next 4 seconds.",
+       "diff": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkAirAlly",
+     "name": "Air Ally",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Place an Air Ally that gives allied Heroes 15% Spell Power, grants vision, and reveals a large area around it. Has 200(+4%) Health and lasts 10 seconds. Kharazim can Radiant Dash to Air Allies.",
+       "after": "Place an Air Ally that gives allied Heroes 20% Spell Power, grants vision, and reveals a large area around it. Has 300(+4%) Health and lasts 10 seconds. Kharazim can Radiant Dash to Air Allies.",
+       "diff": "Place an Air Ally that gives allied Heroes [[-15%-]]{{+20%+}} Spell Power, grants vision, and reveals a large area around it. Has [[-200(+4%)-]]{{+300(+4%)+}} Health and lasts 10 seconds. Kharazim can Radiant Dash to Air Allies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkEpiphany",
+     "name": "Epiphany",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to restore 33% of Kharazim's maximum Mana and refill 2 charges of Radiant Dash.",
+       "after": "Activate to restore 70% of Kharazim's maximum Mana and refill 2 charges of Radiant Dash.",
+       "diff": "Activate to restore [[-33%-]]{{+70%+}} of Kharazim's maximum Mana and refill 2 charges of Radiant Dash."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-60-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkHeroicAbilityDivinePalm",
+     "name": "Divine Palm",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next 3 seconds.",
+       "after": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next 4 seconds.",
+       "diff": "Protect an allied Hero from death, causing them to be healed for 1200(+4%) if they take fatal damage in the next [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Tychus": {
+   "name": "Tychus",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TychusMasteryDrakkenLaserFocusingDiodes",
+     "name": "Focusing Diodes",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the range of the Drakken Laser Drill by 50%. Deals increasing damage the longer it remains on a single target, up to 100% extra damage.",
+       "after": "Increases the range of the Drakken Laser Drill by 50%. Deals increasing damage the longer it remains on a single target, up to 100% additional damage.",
+       "diff": "Increases the range of the Drakken Laser Drill by 50%. Deals increasing damage the longer it remains on a single target, up to 100% [[-extra-]]{{+additional+}} damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WhitemaneInquisitorsPrayer",
+     "name": "Inquisitor's Prayer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Searing Lash.\nReward: Each Hero hit grants 3 permanent Health and 2 permanent Mana. Heroes hit with the second strike count as 2 hits.",
+       "after": "Repeatable Quest: Hit Heroes with Searing Lash.\nRepeatable Quest: Hit 3 Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum Health by 3 and Mana by 2. Heroes hit with the second strike of Searing Lash count as 2 hits.",
+       "diff": "{{+Repeatable +}}Quest: Hit Heroes with Searing Lash.\n[[-Reward:-]]{{+Repeatable+}} [[-Each-]]{{+Quest:+}} [[-Hero hit grants-]]{{+Hit+}} 3 [[-permanent-]]{{+Heroes with Basic Attacks.\nReward: Permanently increase Whitemane's maximum+}} Health {{+by 3 +}}and [[-2-]]{{+Mana+}} [[-permanent-]]{{+by+}} [[-Mana.-]]{{+2.+}} Heroes hit with the second strike {{+of Searing Lash +}}count as 2 hits."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealScarletWrath",
+     "name": "Scarlet Wrath",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds and lower the cooldown of Zeals activation by 4 seconds.",
+       "after": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds, restore 0.5% Mana to all Zeal targets, and lower the cooldown of Zeals activation by 4 seconds.",
+       "diff": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 [[-seconds-]]{{+seconds, restore 0.5% Mana to all Zeal targets,+}} and lower the cooldown of Zeals activation by 4 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 30,
+  "units": 1
+ },
+ "lang": "en"
+}

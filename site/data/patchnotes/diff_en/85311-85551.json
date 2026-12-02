@@ -1,0 +1,1336 @@
+{
+ "from": "2.54.2.85311",
+ "to": "2.54.2.85551",
+ "fromBuild": 85311,
+ "toBuild": 85551,
+ "fromDate": "2021-06-21",
+ "toDate": "2021-07-24",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AmazonBlindingLight|W",
+     "name": "Blinding Light",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, deal 50(+4%) damage and Blind enemies in the target area for 2 seconds.\nPassive: Cassia deals 20% increased damage to Blinded targets.",
+       "after": "After 0.5 seconds, deal 50(+4%) damage and Blind enemies in the target area for 2 seconds.\nPassive: Cassia deals 15% increased damage to Blinded targets.",
+       "diff": "After 0.5 seconds, deal 50(+4%) damage and Blind enemies in the target area for 2 seconds.\nPassive: Cassia deals [[-20%-]]{{+15%+}} increased damage to Blinded targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonSeraphsHymn",
+     "name": "Seraph's Hymn",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by 1.5 seconds.\nPassive: Increase the passive damage bonus of Blinding Light from 20% to 30%.",
+       "after": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by 1.5 seconds.\nPassive: Increase the passive damage bonus of Blinding Light from 15% to 30%.",
+       "diff": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by 1.5 seconds.\nPassive: Increase the passive damage bonus of Blinding Light from [[-20%-]]{{+15%+}} to 30%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonSurgeOfLight",
+     "name": "Surge of Light",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After taking 650(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 240(+4%) damage to enemies around her.",
+       "after": "After taking 650(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 220(+4%) damage to enemies around her.",
+       "diff": "After taking 650(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal [[-240(+4%)-]]{{+220(+4%)+}} damage to enemies around her."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonThunderstroke",
+     "name": "Thunderstroke",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the damage of Lightning Fury by 25.\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero.",
+       "after": "Increase the damage of Lightning Fury by 15.\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero.",
+       "diff": "Increase the damage of Lightning Fury by [[-25.-]]{{+15.+}}\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero."
+      }
+     ]
+    }
+   ]
+  },
+  "Artanis": {
+   "name": "Artanis",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ArtanisPhasePrism|E",
+     "name": "Phase Prism",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fire a Phase Prism that deals 66(+4%) damage to the first Hero hit and swaps Artanis's position with theirs. Can be used during Blade Dash.",
+       "after": "Fire a Phase Prism that deals 66(+4%) damage to the first Hero hit and swaps Artanis's position with theirs. Hitting a Hero also grants Artanis Unstoppable for 1.5 seconds. Can be used during Blade Dash.",
+       "diff": "Fire a Phase Prism that deals 66(+4%) damage to the first Hero hit and swaps Artanis's position with theirs. {{+Hitting a Hero also grants Artanis Unstoppable for 1.5 seconds. +}}Can be used during Blade Dash."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArtanisSpearofAdunPurifierBeam|Heroic",
+     "name": "Purifier Beam",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-80-]]{{+70+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 65",
+       "diff": "Mana: [[-80-]]{{+65+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisHeroicAbilitySpearofAdunPurifierBeam",
+     "name": "Purifier Beam",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-80-]]{{+70+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 65",
+       "diff": "Mana: [[-80-]]{{+65+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisShieldOverloadShieldBattery",
+     "name": "Shield Battery",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shield Overload's cooldown recharges 125% faster while its Shield is active, and the Shield duration is increased by 1 second.",
+       "after": "Shield Overload's cooldown recharges 125% faster while its Shield is active. \nPassive: Reduce Shield Overload's cooldown by 4 seconds.",
+       "diff": "Shield Overload's cooldown recharges 125% faster while its Shield is [[-active,-]]{{+active. \nPassive:+}} [[-and the-]]{{+Reduce+}} Shield [[-duration-]]{{+Overload's+}} [[-is increased-]]{{+cooldown+}} by [[-1-]]{{+4+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisTwinBladesBladesofaTemplar",
+     "name": "Blades of a Templar",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Attack Speed by 30%. Basic Attacks Slow by 20% for 1.25 seconds.",
+       "after": "Increase Attack Speed by 20%. Basic Attacks Slow by 20% for 1.25 seconds.",
+       "diff": "Increase Attack Speed by [[-30%.-]]{{+20%.+}} Basic Attacks Slow by 20% for 1.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisTwinBladesReactiveParry",
+     "name": "Reactive Parry",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damaging enemies with the first slash of Twin Blades grants Artanis 75 Physical Armor against the next enemy Hero Basic Attack, reducing its damage by 75%. If the target is an enemy Hero, then the second slash grants Artanis an additional stack.\nStores up to 2 charges.",
+       "after": "Damaging enemy Heroes with Twin Blades or Blade Dash grants Artanis 50 Physical Armor against the next enemy Hero Basic Attack, reducing its damage by 50%.\nStores up to 2 charges.",
+       "diff": "Damaging [[-enemies-]]{{+enemy Heroes+}} with[[- the first slash of-]] Twin Blades {{+or Blade Dash +}}grants Artanis [[-75-]]{{+50+}} Physical Armor against the next enemy Hero Basic Attack, reducing its damage by [[-75%. If the target is an enemy Hero, then the second slash grants Artanis an additional stack.-]]{{+50%.+}}\nStores up to 2 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisTwinBladesZealotCharge",
+     "name": "Zealot Charge",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Twin Blades' charge distance by 100%.",
+       "after": "Increase Twin Blades' charge distance by 75%.",
+       "diff": "Increase Twin Blades' charge distance by [[-100%.-]]{{+75%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "GenericTalentFollowThrough",
+     "idTo": "ArtanisFinalCut",
+     "nameFrom": "Follow Through",
+     "nameTo": "Final Cut",
+     "fullBefore": "After using an Ability, your next Basic Attack within 6 seconds deals 40% additional damage.",
+     "fullAfter": "After using an Ability, your next Basic Attack within 6 seconds deals 40% additional damage. While under 25% Health, this damage bonus is increased to 60%.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AzmodanDemonicInvasion|Heroic",
+     "name": "Demonic Invasion",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 98(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "after": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 88(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "diff": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing [[-98(+4%)-]]{{+88(+4%)+}} damage to nearby enemies.\nUsable while Channeling All Shall Burn."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-90-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanHellforgedArmor",
+     "name": "Hellforged Armor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Demon Warriors and Lieutenants gain 25 Armor and last 4 seconds longer.",
+       "after": "Demon Warriors and Lieutenants gain 20 Armor and last 4 seconds longer.",
+       "diff": "Demon Warriors and Lieutenants gain [[-25-]]{{+20+}} Armor and last 4 seconds longer."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanHeroicAbilityDemonicInvasion",
+     "name": "Demonic Invasion",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 98(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "after": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 88(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "diff": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing [[-98(+4%)-]]{{+88(+4%)+}} damage to nearby enemies.\nUsable while Channeling All Shall Burn."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-90-]]{{+100+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderShieldGlare|E",
+     "name": "Shield Glare",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 59 damage to enemies and Blind them for 1.5 seconds.",
+       "after": "Deal 59(+4%) damage to enemies and Blind them for 1.5 seconds.",
+       "diff": "Deal [[-59-]]{{+59(+4%)+}} damage to enemies and Blind them for 1.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1,
+       "period": 0.9,
+       "damage": 100,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1,
+       "period": 0.9,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DehakaBurrow|E",
+     "name": "Burrow",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Burrow into the ground, entering Stasis and becoming Invulnerable for 2 seconds.",
+       "after": "Burrow into the ground, entering Stasis and becoming Invulnerable for 2 seconds. While Burrowed, Dehaka can move at 50% movement speed.",
+       "diff": "Burrow into the ground, entering Stasis and becoming Invulnerable for 2 seconds.{{+ While Burrowed, Dehaka can move at 50% movement speed.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBrushstalkerFerociousStalker",
+     "name": "Ferocious Stalker",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals 50% more damage while Brushstalker's Movement Speed bonus is active.",
+       "after": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals 60% more damage while Brushstalker's Movement Speed bonus is active.",
+       "diff": "Dark Swarm Slows enemy Heroes by 15% for 0.75 seconds and deals [[-50%-]]{{+60%+}} more damage while Brushstalker's Movement Speed bonus is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBurrowTalentLurkerStrain",
+     "name": "Lurker Strain",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Burrow by 6 seconds. Emerging from Burrow grants Dehaka Stealth for 3 seconds and also knocks nearby enemies back, Slowing them by 30% for 3 seconds.",
+       "after": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by 6 seconds.",
+       "diff": "[[-Reduce the cooldown of Burrow by 6 seconds. -]]Emerging from Burrow grants Dehaka Stealth for 3 seconds and [[-also -]]knocks nearby enemies back,{{+ dealing 125(+4%) damage and+}} Slowing them by 30% for 3 seconds.{{+\nPassive: Reduce the cooldown of Burrow by 6 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentFeedingFrenzy",
+     "name": "Feeding Frenzy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Drag's cooldown by 2 seconds.",
+       "after": "Basic Attacks reduce Drag's cooldown by 1.75 seconds.\nPassive: Increase Drag's duration by 0.5 seconds.",
+       "diff": "Basic Attacks reduce Drag's cooldown by [[-2-]]{{+1.75+}} seconds.{{+\nPassive: Increase Drag's duration by 0.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentParalyzingEnzymes",
+     "name": "Paralyzing Enzymes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Drag by 0.5 seconds. Drag Slows enemies by 35% for 2 seconds after it ends.",
+       "after": "Drag Slows enemies by 40% for 2 seconds after it ends.\nGambit: When Drag ends, deal an additional 280(+4%) damage to the target over 2 seconds. Every death reduces this damage by 40(+4%), up to 5 times.",
+       "diff": "[[-Increase the duration of Drag by 0.5 seconds. Drag Slows enemies by 35% for 2 seconds after it ends.-]]{{+Drag Slows enemies by 40% for 2 seconds after it ends.\nGambit: When Drag ends, deal an additional 280(+4%) damage to the target over 2 seconds. Every death reduces this damage by 40(+4%), up to 5 times.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaEssenceCollectionOneWhoCollectsTalent",
+     "name": "One-Who-Collects",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Essence collected from Minions by 50%.",
+       "after": "Increases Essence collected from Minions by 50%. Dark Swarm deals 40% more damage to Mercenaries.",
+       "diff": "Increases Essence collected from Minions by 50%.{{+ Dark Swarm deals 40% more damage to Mercenaries.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaPackLeaderBrushstalkerTalent",
+     "name": "Pack Leader",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dehaka gains 20 Armor while in a bush and for 5 seconds after leaving.",
+       "after": "Dehaka gains 20 Armor and 15% increased Attack Speed while in a bush and for 5 seconds after leaving.",
+       "diff": "Dehaka gains 20 Armor{{+ and 15% increased Attack Speed+}} while in a bush and for 5 seconds after leaving."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaTunnelingClaws",
+     "name": "Tunneling Claws",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dehaka can move while Burrowed.",
+       "after": "Increase movement speed while Burrowing to 125%.",
+       "diff": "[[-Dehaka can move while Burrowed.-]]{{+Increase movement speed while Burrowing to 125%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FalstadHammerangBOOMerang",
+     "name": "BOOMerang",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hammerang's explosion deals 75% additional damage, and hitting enemy Heroes reduces their Spell Armor by 15 for 3 seconds.",
+       "after": "Hammerang's explosion deals 100% additional damage, and hitting enemy Heroes reduces their Spell Armor by 15 for 3 seconds.",
+       "diff": "Hammerang's explosion deals [[-75%-]]{{+100%+}} additional damage, and hitting enemy Heroes reduces their Spell Armor by 15 for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHammerangGatheringStorm",
+     "name": "Gathering Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Hammerang hits a Hero increase its damage by 0.4% and refund 6 Mana.",
+       "after": "Quest: Every time Hammerang hits a Hero increase its damage by 0.5% and refund 6 Mana.\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 15%.",
+       "diff": "Quest: Every time Hammerang hits a Hero increase its damage by [[-0.4%-]]{{+0.5%+}} and refund 6 Mana.{{+\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 15%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadLightningRodDishonorableDischarge",
+     "name": "Dishonorable Discharge",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 0.75%, up to 75%.\nReward: Takedowns reset Lightning Rod's cooldown.",
+       "after": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 0.75%, up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward:After 100 subsequent strikes, Takedowns reset Lightning Rod's cooldown.",
+       "diff": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 0.75%, up to 75%.\nReward: {{+After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward:After 100 subsequent strikes, +}}Takedowns reset Lightning Rod's cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryHammerangSecretWeapon",
+     "name": "Secret Weapon",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Hammerang's range by 30% and Basic Attacks deal 90% bonus damage while Hammerang is in flight.",
+       "after": "Increases Hammerang's range by 30% and Basic Attacks deal 75% bonus damage while Hammerang is in flight.",
+       "diff": "Increases Hammerang's range by 30% and Basic Attacks deal [[-90%-]]{{+75%+}} bonus damage while Hammerang is in flight."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadTailwindFrequentFlyer",
+     "name": "Frequent Flyer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for 5 seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage.",
+       "after": "Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage.",
+       "diff": "Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for [[-5-]]{{+4+}} seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FirebatFlameStream|Q",
+     "name": "Flame Stream",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fire two streams that deal 83(+4%) damage to enemies hit, and an additional 120(+4%) damage to enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "after": "Fire two streams that deal 76(+4%) damage to enemies hit, and an additional 120(+4%) damage to enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "diff": "Fire two streams that deal [[-83(+4%)-]]{{+76(+4%)+}} damage to enemies hit, and an additional 120(+4%) damage to enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "FirebatIgnite|Trait",
+     "name": "Pyromania",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 40 Armor and deal 40(+4%) damage to nearby enemies every 0.5 seconds for 4 seconds.\nEach Hero hit by Flame Stream reduces Pyromania's cooldown by 5 seconds.",
+       "after": "Gain 40 Armor and deal 40(+4%) damage to nearby enemies every 0.5 seconds for 4 seconds.\nEach Hero hit by Flame Stream reduces Pyromania's cooldown by 4 seconds.",
+       "diff": "Gain 40 Armor and deal 40(+4%) damage to nearby enemies every 0.5 seconds for 4 seconds.\nEach Hero hit by Flame Stream reduces Pyromania's cooldown by [[-5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatJetPropulsionCollisionCourse",
+     "name": "Collision Course",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jet Propulsion's collision deals 325(+4%) damage to the first enemy Hero hit.",
+       "after": "Jet Propulsion's collision deals 275(+4%) damage to the first enemy Hero hit.",
+       "diff": "Jet Propulsion's collision deals [[-325(+4%)-]]{{+275(+4%)+}} damage to the first enemy Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillOilDispersal",
+     "name": "Oil Dispersal",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Oil Spill's area by 20%. Each enemy Hero hit by Flame Stream reduces the cooldown of Oil Spill by 1 second and refunds 5 Mana.",
+       "after": "Increase Oil Spill's area by 20%. Each enemy Hero hit by Flame Stream reduces the cooldown of Oil Spill by 0.75 seconds and refunds 5 Mana.",
+       "diff": "Increase Oil Spill's area by 20%. Each enemy Hero hit by Flame Stream reduces the cooldown of Oil Spill by [[-1-]]{{+0.75+}} [[-second-]]{{+seconds+}} and refunds 5 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "Jaina": {
+   "name": "Jaina",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "JainaRingOfFrost|Heroic",
+     "name": "Ring of Frost",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-80-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaConeOfColdIceFloes",
+     "name": "Ice Floes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the width of Cone of Cold by 100% and cause each chilled Hero hit to reduce its cooldown by 3.5 seconds, up to a maximum of 7 seconds per use.",
+       "after": "Increase the width of Cone of Cold by 100% and cause each Hero hit to reduce its cooldown by 2 seconds, doubled against chilled Heroes, up to a maximum of 8 seconds per use.",
+       "diff": "Increase the width of Cone of Cold by 100% and cause each [[-chilled -]]Hero hit to reduce its cooldown by [[-3.5-]]{{+2+}} seconds,{{+ doubled against chilled Heroes,+}} up to a maximum of [[-7-]]{{+8+}} seconds per use."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaConeOfColdNorthernExposure",
+     "name": "Northern Exposure",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies damaged by Cone of Cold have their Armor lowered by 20 for 2 seconds, increasing their damage taken by 20%.",
+       "after": "Enemies damaged by Cone of Cold have their Armor lowered by 25 for 2 seconds, increasing their damage taken by 25%.",
+       "diff": "Enemies damaged by Cone of Cold have their Armor lowered by [[-20-]]{{+25+}} for 2 seconds, increasing their damage taken by [[-20%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaFrostboltFrostShards",
+     "name": "Frost Shards",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Frostbolt will now pierce the first target to hit an additional target behind them.",
+       "after": "Frostbolt will now pierce the first two targets.",
+       "diff": "Frostbolt will now pierce the first [[-target-]]{{+two+}} [[-to hit an additional target behind them.-]]{{+targets.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaFrostboltIceLance",
+     "name": "Ice Lance",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Chilled target with Frostbolt reduces its cooldown by 1.25 seconds and restores 10 Mana.",
+       "after": "Hitting a Chilled target with Frostbolt reduces its cooldown by 1.5 seconds and restores 10 Mana.",
+       "diff": "Hitting a Chilled target with Frostbolt reduces its cooldown by [[-1.25-]]{{+1.5+}} seconds and restores 10 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaHeroicRingOfFrost",
+     "name": "Ring of Frost",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-80-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaRingOfFrostColdSnap",
+     "name": "Cold Snap",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The center area of Ring of Frost deals 310(+4%) damage and Roots enemies after the outer ring expires. Each enemy Hero hit reduces its cooldown by 10 seconds.",
+       "after": "The center area of Ring of Frost deals 310(+4%) damage and Roots enemies after the outer ring expires. Each enemy Hero hit reduces its cooldown by 15 seconds.",
+       "diff": "The center area of Ring of Frost deals 310(+4%) damage and Roots enemies after the outer ring expires. Each enemy Hero hit reduces its cooldown by [[-10-]]{{+15+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LucioHighFive|Heroic",
+     "name": "High Five",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quickly skate to an allied Hero. Upon arrival the ally is healed for 250(+4%), Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second.",
+       "after": "Quickly skate to an allied Hero. Upon arrival the ally is healed for 230(+4%), Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second.",
+       "diff": "Quickly skate to an allied Hero. Upon arrival the ally is healed for [[-250(+4%),-]]{{+230(+4%),+}} Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioHighFive",
+     "name": "High Five",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quickly skate to an allied Hero. Upon arrival the ally is healed for 250(+4%), Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second.",
+       "after": "Quickly skate to an allied Hero. Upon arrival the ally is healed for 230(+4%), Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second.",
+       "diff": "Quickly skate to an allied Hero. Upon arrival the ally is healed for [[-250(+4%),-]]{{+230(+4%),+}} Lúcio is healed for 80(+4%), and both gain Unstoppable for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioWallRideSlip",
+     "name": "Slip",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to 40% for 1 second.\nPassive: Wall Ride grants 15 Armor.",
+       "after": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to 40%, and grants 15 Armor, for 1 second.",
+       "diff": "While Wall Ride is active, passing near an enemy Hero increases its Movement Speed bonus to [[-40%-]]{{+40%, and grants 15 Armor,+}} for 1 second.[[-\nPassive: Wall Ride grants 15 Armor.-]]"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1545,
+      "scale": 0.04,
+      "regenRate": 3.219,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1515,
+      "scale": 0.04,
+      "regenRate": 3.156,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "MedicHealingBeam|Q",
+     "name": "Healing Beam",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate 6 Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling.",
+       "after": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate 5 Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling.",
+       "diff": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate [[-6-]]{{+5+}} Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedicMedivacDropship|Heroic",
+     "name": "Medivac Dropship",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedicSafeguard|W",
+     "name": "Safeguard",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant target ally Hero 35 Armor for 3 seconds.",
+       "after": "Grant target ally Hero 30 Armor for 3 seconds.",
+       "diff": "Grant target ally Hero [[-35-]]{{+30+}} Armor for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedicStimDrone|Heroic",
+     "name": "Stim Drone",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-90-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicBlastShield",
+     "name": "Blast Shield",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Displacement Grenade generate 2 Energy and grant Lt. Morales a Shield equal to 6% of her maximum Health, stacking up to 5 times.",
+       "after": "Enemy Heroes hit by Displacement Grenade are Slowed by 50% for 1 second after being knocked away and grant Lt. Morales a Shield equal to 6% of her maximum Health. This shield stacks up to 5 times.",
+       "diff": "{{+Enemy +}}Heroes hit by Displacement Grenade [[-generate-]]{{+are+}} [[-2-]]{{+Slowed+}} [[-Energy-]]{{+by 50% for 1 second after being knocked away+}} and grant Lt. Morales a Shield equal to 6% of her maximum [[-Health,-]]{{+Health.+}} [[-stacking-]]{{+This shield stacks+}} up to 5 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicCellularReactor",
+     "name": "Cellular Reactor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Consume 30 Energy to heal Lt. Morales for 40% of her maximum Health over 4 seconds. Caduceus Reactor is disabled while this is active.",
+       "after": "Consume 30 Energy to heal Lt. Morales for 30% of her maximum Health over 3 seconds. Caduceus Reactor is disabled while this is active.\nPassive: Generate 2 Energy each time Safeguard reduces damage, up to a maximum of 10 Energy per use.",
+       "diff": "Consume 30 Energy to heal Lt. Morales for [[-40%-]]{{+30%+}} of her maximum Health over [[-4-]]{{+3+}} seconds. Caduceus Reactor is disabled while this is active.{{+\nPassive: Generate 2 Energy each time Safeguard reduces damage, up to a maximum of 10 Energy per use.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-45-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicClear",
+     "name": "Clear!",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Displacement Grenade.\nReward: After hitting 15 Heroes, reduce the cooldown of Displacement Grenade from 12 seconds to 9 seconds.\nReward: After hitting 30 Heroes, increase the detonation area of Displacement Grenade by 25%.",
+       "after": "Quest: Each enemy Hero hit with Displacement Grenade restores 3 Energy.\nReward: After hitting 15 Heroes, reduce the cooldown of Displacement Grenade from 12 seconds to 9 seconds.\nReward: After hitting 30 Heroes, increase the detonation area of Displacement Grenade by 25%.",
+       "diff": "Quest: [[-Hit-]]{{+Each+}} [[-Heroes-]]{{+enemy Hero hit+}} with Displacement [[-Grenade.-]]{{+Grenade restores 3 Energy.+}}\nReward: After hitting 15 Heroes, reduce the cooldown of Displacement Grenade from 12 seconds to 9 seconds.\nReward: After hitting 30 Heroes, increase the detonation area of Displacement Grenade by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicExtendedCare",
+     "name": "Extended Care",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Healing Beam by 30%.",
+       "after": "Channeling Healing Beam on a Hero for at least 3 seconds causes them to be healed for 258(+4%) over 3 seconds when Healing Beam ends. \nPassive: Increase the range of Healing Beam by 30%.",
+       "diff": "[[-Increase the range of Healing Beam by 30%.-]]{{+Channeling Healing Beam on a Hero for at least 3 seconds causes them to be healed for 258(+4%) over 3 seconds when Healing Beam ends. \nPassive: Increase the range of Healing Beam by 30%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicFirstResponder",
+     "name": "First Responder",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While above 60 Energy, Healing Beam's healing is increased by 25%.",
+       "after": "While above 60 Energy, Healing Beam's healing is increased by 20% and both Lt. Morales and her Healing Beam target gain 15% Movement Speed.",
+       "diff": "[[-While above 60 Energy, Healing Beam's healing is increased by 25%.-]]{{+While above 60 Energy, Healing Beam's healing is increased by 20% and both Lt. Morales and her Healing Beam target gain 15% Movement Speed.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicHeroicAbilityMedivacDropship",
+     "name": "Medivac Dropships",
+     "level": 10,
+     "changes": [
+      {
+       "field": "name",
+       "before": "Medivac Dropship",
+       "after": "Medivac Dropships",
+       "diff": "Medivac [[-Dropship-]]{{+Dropships+}}"
+      },
+      {
+       "field": "full",
+       "before": "Target a location for a Medivac transport. For up to 10 seconds before takeoff, allies can right-click to enter the Medivac.",
+       "after": "Unlock the Medivac Dropship and Reinforcements abilities. These abilities share a cooldown.\nMedivac Dropship\nTarget a location for a Medivac transport. For up to 10 seconds before takeoff, allies can right-click to enter the Medivac.\nReinforcements\nCall down a Medivac Dropship at your Hall of Storms for your allies. After 10 seconds, or when the Ability is activated again, the Medivac will travel to the original cast location to unload its passengers.",
+       "diff": "[[-Target a location for a Medivac transport. For up to 10 seconds before takeoff, allies can right-click to enter the Medivac.-]]{{+Unlock the Medivac Dropship and Reinforcements abilities. These abilities share a cooldown.\nMedivac Dropship\nTarget a location for a Medivac transport. For up to 10 seconds before takeoff, allies can right-click to enter the Medivac.\nReinforcements\nCall down a Medivac Dropship at your Hall of Storms for your allies. After 10 seconds, or when the Ability is activated again, the Medivac will travel to the original cast location to unload its passengers.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicHeroicAbilityStimDrone",
+     "name": "Stim Drone",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-90-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicHyperactivity",
+     "name": "Hyperactivity",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Stim Drone from 90 seconds to 45 seconds, and increase the Movement Speed bonus from 25% to 50%.",
+       "after": "Reduce the cooldown of Stim Drone from 70 seconds to 35 seconds, and increase the Movement Speed bonus from 25% to 50%.",
+       "diff": "Reduce the cooldown of Stim Drone from [[-90-]]{{+70+}} seconds to [[-45-]]{{+35+}} seconds, and increase the Movement Speed bonus from 25% to 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicLifeSupport",
+     "name": "Life Support",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Generate 2 Energy each time Safeguard reduces damage, up to a maximum of 20 Energy per use.",
+       "after": "During the first 2 seconds of Energy regeneration, Healing Beam regenerates 100% more Energy.\nPassive: Increase your maximum Energy by 10.",
+       "diff": "[[-Generate 2 Energy each time Safeguard reduces damage, up to a maximum of 20 Energy per use.-]]{{+During the first 2 seconds of Energy regeneration, Healing Beam regenerates 100% more Energy.\nPassive: Increase your maximum Energy by 10.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicSafeZone",
+     "name": "Safe Zone",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After exiting the Medivac, allies are Protected from all damage for 2 seconds.",
+       "after": "After exiting the Medivac, allies are Protected from all damage for 3 seconds.\nPassive: Reduce the cooldown of Medivac Dropship abilities by 15 seconds.",
+       "diff": "After exiting the Medivac, allies are Protected from all damage for [[-2-]]{{+3+}} seconds.{{+\nPassive: Reduce the cooldown of Medivac Dropship abilities by 15 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicSecondOpinion",
+     "name": "Second Opinion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 20
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 20,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MedicShieldSequencer",
+     "name": "Shield Sequencer",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Safeguard gains a second charge.",
+       "after": "Safeguard gains a second charge and its range is increased by 60%.",
+       "diff": "[[-Safeguard gains a second charge.-]]{{+Safeguard gains a second charge and its range is increased by 60%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicSystemShock",
+     "name": "System Shock",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Displacement Grenade deal 30% less damage for 4 seconds.",
+       "after": "Heroes hit by Displacement Grenade deal 30% less damage for 3 seconds.",
+       "diff": "Heroes hit by Displacement Grenade deal 30% less damage for [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicTraumaTrigger",
+     "name": "Trauma Trigger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Taking damage while below 40% Health grants 40 Armor for 3 seconds.\nThis effect has a 20 second cooldown.",
+       "after": "Taking damage while below 40% Health grants 40 Armor for 3 seconds. This effect has a 40 second cooldown.\nPassive: Increase the healing provided by Caduceus Reactor from 2% to 4% of Lt. Morales's maximum Health per second.",
+       "diff": "Taking damage while below 40% Health grants 40 Armor for 3 seconds.[[-\n-]]{{+ +}}This effect has a [[-20-]]{{+40+}} second cooldown.{{+\nPassive: Increase the healing provided by Caduceus Reactor from 2% to 4% of Lt. Morales's maximum Health per second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicVanadiumPlating",
+     "name": "Vanadium Plating",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Increase the duration of Safeguard by 1 second.\nWhile an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 20 Armor.",
+       "after": "While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 25 Armor.\nPassive: Increase the duration of Safeguard by 1 second.",
+       "diff": "[[-Passive: Increase the duration of Safeguard by 1 second.\n-]]While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional [[-20-]]{{+25+}} Armor.{{+\nPassive: Increase the duration of Safeguard by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "MedicReinforcements",
+     "name": "Reinforcements",
+     "level": 20,
+     "full": "Activate to call down a Medivac Dropship at your Hall of Storms for your allies. After 10 seconds, or when the Ability is activated again, the Medivac will travel to the original cast location to unload its passengers. Cooldown is shared with Medivac Dropship.\nPassive: Reduce the cooldown of Medivac Dropship from 60 to 30 seconds.\nDoes not require the Medivac Dropship Talent.",
+     "cooldown": "Cooldown: 30 seconds",
+     "icon": "storm_ui_icon_medic_medivacdropship_b.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "MedicCaduceusReactor2dot0",
+     "name": "Caduceus Reactor 2.0",
+     "level": 20,
+     "full": "Increase the healing provided by Caduceus Reactor from 2% to 6% of Lt. Morales's maximum Health per second.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_medic_caduceusreactor.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "MedicBedsideManner",
+     "name": "Bedside Manner",
+     "level": 13,
+     "full": "Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. Morales' next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_medic_displacementgrenade_c.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "MedicHospiceCare",
+     "name": "Hospice Care",
+     "level": 20,
+     "full": "Safeguard grants its target Unkillable for 1 second. If the target is under 50% maximum Health when the Unkillable effect ends, they are healed for 8% of their maximum Health.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_medic_deployshield.png"
+    }
+   ]
+  },
+  "Monk": {
+   "name": "Kharazim",
+   "changes": [
+    {
+     "type": "talent_added",
+     "id": "MonkFistsofLegendTrait",
+     "name": "Fists of Legend",
+     "level": 20,
+     "full": "Gain 50% of the benefit from both level 1 talents that were not chosen.",
+     "cooldown": "",
+     "icon": "storm_ui_glues_draft_portrait_monk.png"
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MuradinMasteryStormhammerSledgehammer",
+     "name": "Sledgehammer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stormbolt deals 350% damage to non-Heroic enemies.",
+       "after": "Stormbolt deals 350% damage to non-Heroic enemies. Increase Storm Bolt's cooldown reduction from 1 second to 1.25 seconds per Basic Attack.",
+       "diff": "[[-Stormbolt deals 350% damage to non-Heroic enemies.-]]{{+Stormbolt deals 350% damage to non-Heroic enemies. Increase Storm Bolt's cooldown reduction from 1 second to 1.25 seconds per Basic Attack.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinStormboltPerfectStorm",
+     "name": "Perfect Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by 0.5. If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase it's damage by an additional 10.",
+       "after": "Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by 0.75. If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase its damage by an additional 10.",
+       "diff": "Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by [[-0.5.-]]{{+0.75.+}} If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase [[-it's-]]{{+its+}} damage by an additional 10."
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovFetidTouch",
+     "name": "Fetid Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "after": "Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "diff": "Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage.{{+ This effect can be toggled.+}}\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyrandeHuntersMark|Trait",
+     "name": "Hunter's Mark",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reveal a non-Structure enemy and reduce their Armor by 15 for 4 seconds.",
+       "after": "Reveal a non-Structure enemy and reduce their Armor by 15 for 4 seconds.\nPassive: Tyrande's Basic Attacks heal her for 1% of her maximum Health, doubled against targets with Hunter's Mark.",
+       "diff": "[[-Reveal a non-Structure enemy and reduce their Armor by 15 for 4 seconds.-]]{{+Reveal a non-Structure enemy and reduce their Armor by 15 for 4 seconds.\nPassive: Tyrande's Basic Attacks heal her for 1% of her maximum Health, doubled against targets with Hunter's Mark.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TyrandeSentinel|W",
+     "name": "Sentinel",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Send an Owl across the battleground revealing its path, dealing 120(+4%) damage to the first Hero hit, and revealing them for 5 seconds.",
+       "after": "Send an Owl across the battleground revealing its path, dealing 120(+4%) damage to the first Hero hit, and revealing them for 5 seconds. If a Hero revealed by Sentinel dies, refresh its cooldown.",
+       "diff": "Send an Owl across the battleground revealing its path, dealing 120(+4%) damage to the first Hero hit, and revealing them for 5 seconds.{{+ If a Hero revealed by Sentinel dies, refresh its cooldown.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeDarnassianArchery",
+     "name": "Darnassian Archery",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes grant a stacking 10% increased Attack Damage bonus for 4 seconds.",
+       "after": "Basic Attacks against enemy Heroes grant a stacking 12% increased Attack Damage bonus for 4 seconds.",
+       "diff": "Basic Attacks against enemy Heroes grant a stacking [[-10%-]]{{+12%+}} increased Attack Damage bonus for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMarkofMending",
+     "name": "Mark of Mending",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tyrande's Basic Attacks heal her for 2.5% of her maximum Health. Basic Attacks against targets with Hunter's Mark heal the attacker for 2% of their maximum Health.",
+       "after": "Basic Attacks against Marked targets Heal all nearby allied Heroes for 4% of their maximum Health.",
+       "diff": "[[-Tyrande's Basic Attacks heal her for 2.5% of her maximum Health. Basic Attacks against targets with Hunter's Mark heal the attacker for 2% of their maximum Health.-]]{{+Basic Attacks against Marked targets Heal all nearby allied Heroes for 4% of their maximum Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeRangersMark",
+     "name": "Ranger's Mark",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Hunter's Mark by 1 second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by 3 seconds.",
+       "after": "Basic Attacks reduce the cooldown of Hunter's Mark by 2 second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by 4 seconds.",
+       "diff": "Basic Attacks reduce the cooldown of Hunter's Mark by [[-1-]]{{+2+}} second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeTrueshotAura",
+     "name": "Trueshot Aura",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attack damage increased by 15%.\nActivate to reset the cooldown of Hunter's Mark, increase the bonus of Trueshot Aura to 25%, and apply it to other nearby allied Heroes for 5 seconds.",
+       "after": "Passive: Basic Attack damage increased by 30%.\nActivate to reset the cooldown of Hunter's Mark, increase the bonus of Trueshot Aura to 30%, and apply it to other nearby allied Heroes for 5 seconds.",
+       "diff": "Passive: Basic Attack damage increased by [[-15%.-]]{{+30%.+}}\nActivate to reset the cooldown of Hunter's Mark, increase the bonus of Trueshot Aura to [[-25%,-]]{{+30%,+}} and apply it to other nearby allied Heroes for 5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 85,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 6.6,
+       "period": 0.8,
+       "damage": 85,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZagaraBanelingBarrage|Q",
+     "name": "Baneling Barrage",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch 1 Baneling that deals 86(+4%) damage to enemies it hits.\nStores up to 4 charges.",
+       "after": "Launch 2 Banelings that deal 86(+4%) damage to enemies they hit.\nStores up to 2 charges.",
+       "diff": "Launch [[-1-]]{{+2+}} [[-Baneling-]]{{+Banelings+}} that [[-deals-]]{{+deal+}} 86(+4%) damage to enemies [[-it-]]{{+they+}} [[-hits.-]]{{+hit.+}}\nStores up to [[-4-]]{{+2+}} charges."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZagaraCreepTumor|Trait",
+     "name": "Creep Tumor",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lay a Creep Tumor that generates Creep. While on Creep, Zagara gains 20% additional attack range and both Zagara and her summons move 20% faster. Tumors last 240 seconds and reveal the surrounding area while active.\nStores up to 3 charges.",
+       "after": "Lay a Creep Tumor that generates Creep. While on Creep, Zagara moves 20% faster and her summons move 30% faster. Tumors last 240 seconds and reveal the surrounding area while active.\nStores up to 3 charges.",
+       "diff": "Lay a Creep Tumor that generates Creep. While on Creep, Zagara [[-gains-]]{{+moves+}} 20% [[-additional attack range and both Zagara-]]{{+faster+}} and her summons move [[-20%-]]{{+30%+}} faster. Tumors last 240 seconds and reveal the surrounding area while active.\nStores up to 3 charges."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZagaraInfestedDrop|E",
+     "name": "Infested Drop",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bombard target area with a Zerg Drop Pod for 140(+4%) damage. \nThe pod spawns 2 Roachlings that deal 27(+4%) damage per second and last for 8 seconds.",
+       "after": "Bombard target area with a Zerg Drop Pod for 140(+4%) damage. \nThe pod spawns 2 Roachlings that deal 30(+4%) damage per second and last for 8 seconds.",
+       "diff": "Bombard target area with a Zerg Drop Pod for 140(+4%) damage. \nThe pod spawns 2 Roachlings that deal [[-27(+4%)-]]{{+30(+4%)+}} damage per second and last for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraJaggedBarbsTalent",
+     "name": "Jagged Barbs",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While on Creep, Zagara gains 40% more Basic Attack damage and her attack range is increased by an additional 20%.",
+       "after": "While on Creep, Zagara gains 50% more Basic Attack damage and her attack range is increased by 1.1.",
+       "diff": "While on Creep, Zagara gains [[-40%-]]{{+50%+}} more Basic Attack damage and her attack range is increased by [[-an additional 20%.-]]{{+1.1.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentFuryoftheStorm",
+     "name": "Fury of the Storm",
+     "level": 20,
+     "full": "Every 5 seconds, your next Basic Attack will deal an additional 91(+4%) damage to the target, and 228(+4%) damage to all nearby Minions, Mercenaries, and Monsters.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_damage.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ZagaraBroodmother",
+     "name": "Broodmother",
+     "level": 20,
+     "full": "Every 3rd Basic Attack also launches a Baneling towards the target.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zagara_banelingbarrage.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ZagaraPackInstinct",
+     "name": "Pack Instinct",
+     "level": 20,
+     "full": "Zagara and her summons deal 25% more damage to enemies attacked by a Hunter Killer in the last 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zagara_hunterkiller.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 15,
+  "changes": 86,
+  "replaced": 1,
+  "moved": 1
+ },
+ "lang": "en"
+}

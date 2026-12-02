@@ -1,0 +1,407 @@
+{
+ "from": "2.55.4.91769",
+ "to": "2.55.5.92264",
+ "fromBuild": 91769,
+ "toBuild": 92264,
+ "fromDate": "2024-02-06",
+ "toDate": "2024-05-21",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2860,
+      "scale": 0.04,
+      "regenRate": 5.957,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2980,
+      "scale": 0.04,
+      "regenRate": 6.207,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "ArthasDeathCoil|Q",
+     "name": "Death Coil",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for 262(+4%) Health.",
+       "after": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for 290(+4%) Health.",
+       "diff": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for [[-262(+4%)-]]{{+290(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasFrozenTempest|E",
+     "name": "Frozen Tempest",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 13 per second",
+       "after": "Mana: 11 per second",
+       "diff": "Mana: [[-13-]]{{+11+}} per second"
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 90,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 90,
+       "damageScale": 0.04
+      },
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 90,
+       "damageScale": 0.04
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanChaoticEnergy",
+     "name": "Chaotic Energy",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the cast range of Drain Life by 25% and the healing provided by Regen Globes by 50%.\nQuest: Gather 15 Regen Globes.\nReward: Basic Ability Mana costs are permanently reduced by 20.",
+       "after": "Increases the cast range of Drain Life by 25%, and Regen Globes heal for 50% more.\nQuest: Gather 15 Regen Globes.\nReward: Basic Ability Mana costs are permanently reduced by 20.",
+       "diff": "Increases the cast range of Drain Life by [[-25%-]]{{+25%,+}} and[[- the healing provided by-]] Regen Globes [[-by-]]{{+heal+}} [[-50%.-]]{{+for 50% more.+}}\nQuest: Gather 15 Regen Globes.\nReward: Basic Ability Mana costs are permanently reduced by 20."
+      }
+     ]
+    }
+   ]
+  },
+  "Hogger": {
+   "name": "Hogger",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HoggerBruteForce",
+     "name": "Brute Force",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Loot Hoard by 20% and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional 8 damage.",
+       "after": "Increase the range of Loot Hoard by 20% and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional 6 damage.",
+       "diff": "Increase the range of Loot Hoard by 20% and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional [[-8-]]{{+6+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HoggerDustDevil",
+     "name": "Dust Devil",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 20 Armor while Hogg Wild is active and for 3 seconds after. When at or above 50 Rage, increase this Armor to 40.",
+       "after": "Gain 25 Armor while Hogg Wild is active and for 4 seconds after. When at or above 50 Rage, increase this Armor to 40.",
+       "diff": "Gain [[-20-]]{{+25+}} Armor while Hogg Wild is active and for [[-3-]]{{+4+}} seconds after. When at or above 50 Rage, increase this Armor to 40."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HoggerOnTheProwl",
+     "name": "On The Prowl",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 30 Rage over 8 seconds.\nPassive: You heal for 8(+4%) Health every second, increased by 2% per point of Rage.",
+       "after": "Activate to gain 30 Rage over 8 seconds.\nPassive: You heal for 7(+4%) Health every second, increased by 2% per point of Rage.",
+       "diff": "Activate to gain 30 Rage over 8 seconds.\nPassive: You heal for [[-8(+4%)-]]{{+7(+4%)+}} Health every second, increased by 2% per point of Rage."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-40-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HoggerPummel",
+     "name": "Pummel",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by Hogg Wild are Slowed by 10% for 2 seconds, stacking up to 5 times. \nHeroes hit have their Spell Power reduced by 50% for 2 seconds.",
+       "after": "Enemies hit by Hogg Wild are Slowed by 10% for 2 seconds, stacking up to 5 times. \nHeroes hit have their Spell Power reduced by 30% for 2 seconds.",
+       "diff": "Enemies hit by Hogg Wild are Slowed by 10% for 2 seconds, stacking up to 5 times. \nHeroes hit have their Spell Power reduced by [[-50%-]]{{+30%+}} for 2 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "JunkratSteelTrap|E",
+     "name": "Steel Trap",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 15 seconds",
+       "diff": "Cooldown: [[-12-]]{{+15+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherExtraWoundTimers",
+     "name": "Extra-Wound Timers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The final grenade launched from Frag Launcher deals 120% bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "after": "The final grenade launched from Frag Launcher deals 100% bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "diff": "The final grenade launched from Frag Launcher deals [[-120%-]]{{+100%+}} bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratTotalMayhemDirtyTricksterTalent",
+     "name": "Dirty Trickster",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the explosion radius of Total Mayhem by 20%. When Junkrat is Stunned, Rooted, or damaged by an enemy Hero while below 50% Health, he uses Total Mayhem, dropping 5 grenades at his feet that explode. \nThis effect has a 12 second cooldown.",
+       "after": "Increase the explosion radius of Total Mayhem by 20%. When Junkrat is Stunned, Rooted, or damaged by an enemy Hero while below 50% Health, he uses Total Mayhem, dropping 5 grenades at his feet that explode. \nThis effect has a 20 second cooldown.",
+       "diff": "Increase the explosion radius of Total Mayhem by 20%. When Junkrat is Stunned, Rooted, or damaged by an enemy Hero while below 50% Health, he uses Total Mayhem, dropping 5 grenades at his feet that explode. \nThis effect has a [[-12-]]{{+20+}} second cooldown."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 0.9,
+       "damage": 115,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 0.9,
+       "damage": 110,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RehgarLightningShield|W",
+     "name": "Lightning Shield",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. Each enemy hit restores 2 Mana to Rehgar. Lasts 5 seconds.",
+       "after": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. Each enemy hit restores 1 Mana to Rehgar. Lasts 5 seconds.",
+       "diff": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. Each enemy hit restores [[-2-]]{{+1+}} Mana to Rehgar. Lasts 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarBloodAndThunder",
+     "name": "Blood and Thunder",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ghost Wolf attacks reduce Basic Ability cooldowns by 1.5 seconds and restore 5% of Rehgar's maximum Mana.",
+       "after": "Ghost Wolf attacks reduce Basic Ability cooldowns by 1.5 seconds and restore 4% of Rehgar's maximum Mana.",
+       "diff": "Ghost Wolf attacks reduce Basic Ability cooldowns by 1.5 seconds and restore [[-5%-]]{{+4%+}} of Rehgar's maximum Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemEarthgraspTotem",
+     "name": "Earthgrasp Totem",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Earthbind Totem is first cast, it deals 115(+4%) damage and Slows nearby enemies by 90% for 1 second.",
+       "after": "When Earthbind Totem is first cast, it deals 90(+4%) damage and Slows nearby enemies by 90% for 1 second.",
+       "diff": "When Earthbind Totem is first cast, it deals [[-115(+4%)-]]{{+90(+4%)+}} damage and Slows nearby enemies by 90% for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemGroundedTotem",
+     "name": "Grounded Totem",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 25% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "after": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 15% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "diff": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by [[-25%-]]{{+15%+}} and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldStormcaller",
+     "name": "Stormcaller",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the radius of Lightning Shield by 25%. \nQuest: Each time Lightning Shield damages an enemy Hero, permanently increase Rehgar's Health by 2 and Mana by 1, stacking up to 300 times.",
+       "after": "Increase the radius of Lightning Shield by 25%. \nQuest: Each time Lightning Shield damages an enemy Hero, permanently increase Rehgar's Health by 2 and Mana by 1, stacking up to 200 times.",
+       "diff": "Increase the radius of Lightning Shield by 25%. \nQuest: Each time Lightning Shield damages an enemy Hero, permanently increase Rehgar's Health by 2 and Mana by 1, stacking up to [[-300-]]{{+200+}} times."
+      }
+     ]
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "YrelSacredGround|Heroic",
+     "name": "Sacred Ground",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-40-]]{{+25+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 40",
+       "after": "",
+       "diff": "[[-Mana: 40-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelAvengingWrathAegisOfLight",
+     "name": "Aegis of Light",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon landing, Avenging Wrath grants other nearby allied Heroes 30 Armor for 4 seconds.",
+       "after": "Upon landing, Avenging Wrath grants other nearby allied Heroes 40 Armor for 5 seconds.",
+       "diff": "Upon landing, Avenging Wrath grants other nearby allied Heroes [[-30-]]{{+40+}} Armor for [[-4-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelMaraadsInsight",
+     "name": "Maraad's Insight",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 140(+4%).",
+       "after": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 160(+4%).",
+       "diff": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for [[-140(+4%).-]]{{+160(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelRighteousHammerTemplarsVerdict",
+     "name": "Templar's Verdict",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Righteous Hammer reduces the Armor of enemy Heroes hit by 20 for 4 seconds and deals bonus damage equal to 7% of their maximum Health.",
+       "after": "Righteous Hammer reduces the Armor of enemy Heroes hit by 15 for 4 seconds and deals bonus damage equal to 6% of their maximum Health.",
+       "diff": "Righteous Hammer reduces the Armor of enemy Heroes hit by [[-20-]]{{+15+}} for 4 seconds and deals bonus damage equal to [[-7%-]]{{+6%+}} of their maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelSacredGround",
+     "name": "Sacred Ground",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-40-]]{{+25+}} seconds"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 23
+ },
+ "lang": "en"
+}

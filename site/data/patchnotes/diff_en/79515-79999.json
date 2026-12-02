@@ -1,0 +1,1497 @@
+{
+ "from": "2.50.1.79515",
+ "to": "2.50.2.79999",
+ "fromBuild": 79515,
+ "toBuild": 79999,
+ "fromDate": "2020-05-06",
+ "toDate": "2020-06-04",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1510,
+      "scale": 0.04,
+      "regenRate": 3.148,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1700,
+      "scale": 0.04,
+      "regenRate": 3.539,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 1,
+       "damage": 122,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 1,
+       "damage": 122,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 130,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 130,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AmazonAvoidance|Trait",
+     "name": "Avoidance",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "While moving unmounted, Cassia gradually gains up to 30 Armor over 3 seconds. Avoidance remains charged while Fending.",
+       "after": "While moving, Cassia gradually gains up to 30 Armor over 3 seconds. After being stationary for 0.75 seconds, the Armor is rapidly lost over .5 seconds. \nAvoidance remains charged while Fending.",
+       "diff": "While [[-moving unmounted,-]]{{+moving,+}} Cassia gradually gains up to 30 Armor over 3 seconds. {{+After being stationary for 0.75 seconds, the Armor is rapidly lost over .5 seconds. \n+}}Avoidance remains charged while Fending."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AmazonLightningFury|Q",
+     "name": "Lightning Fury",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hurl a lightning javelin that deals 150(+4%) damage to the first enemy hit and splits into two lightning bolts that deal 150(+4%) damage to enemies in their path.",
+       "after": "Hurl a lightning javelin that deals 165(+4%) damage to the first enemy hit and splits into two lightning bolts that deal 165(+4%) damage to enemies in their path.",
+       "diff": "Hurl a lightning javelin that deals [[-150(+4%)-]]{{+165(+4%)+}} damage to the first enemy hit and splits into two lightning bolts that deal [[-150(+4%)-]]{{+165(+4%)+}} damage to enemies in their path."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 25",
+       "after": "Mana: 20",
+       "diff": "Mana: [[-25-]]{{+20+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonImprisoningLight",
+     "name": "Imprisoning Light",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The impaled Hero is Blinded for 5 seconds. Upon impaling a Hero, Cassia's Valkyrie creates a wave of light that deals 200(+4%) damage to nearby enemies. The wave Silences and Roots them for 3 seconds.",
+       "after": "Upon impaling an enemy Hero, they are Blinded for 5 seconds and Cassia's Valkyrie creates a wave of light that deals 200(+4%) damage to nearby enemies. This wave Silences and Roots them for 3 seconds.",
+       "diff": "[[-The-]]{{+Upon+}} [[-impaled-]]{{+impaling+}} [[-Hero-]]{{+an+}} [[-is-]]{{+enemy Hero, they are+}} Blinded for 5 [[-seconds.-]]{{+seconds+}} [[-Upon impaling a Hero,-]]{{+and+}} Cassia's Valkyrie creates a wave of light that deals 200(+4%) damage to nearby enemies. [[-The-]]{{+This+}} wave Silences and Roots them for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonMartialLaw",
+     "name": "Martial Law",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes that are Stunned, Rooted or Slowed deal bonus damage equal to 3% of their maximum Health.",
+       "after": "Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Increase this to 3% if they are Stunned, Rooted or Slowed.",
+       "diff": "Basic Attacks against enemy Heroes[[- that are Stunned, Rooted or Slowed-]] deal bonus damage equal to [[-3%-]]{{+1%+}} of their maximum Health.{{+ Increase this to 3% if they are Stunned, Rooted or Slowed.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonPlateoftheWhale",
+     "name": "Plate of the Whale",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Avoidance works while Mounted. Regenerate 7(+4%) Health per second while Avoidance is active. If fully charged, gain an additional 14(+4%) Health per second.",
+       "after": "Regenerate 7(+4%) Health per second while Avoidance is active. If fully charged, gain an additional 14(+4%) Health per second.",
+       "diff": "[[-Avoidance works while Mounted. -]]Regenerate 7(+4%) Health per second while Avoidance is active. If fully charged, gain an additional 14(+4%) Health per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonThunderstroke",
+     "name": "Thunderstroke",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the damage of Lightning Fury by 25. Casting it instantly grants 5 Avoidance Armor.\nQuest: Lightning Fury's damage is increased by 1 every time it hits a Hero.",
+       "after": "Increase the damage of Lightning Fury by 25.\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero.",
+       "diff": "Increase the damage of Lightning Fury by 25.[[- Casting it instantly grants 5 Avoidance Armor.-]]\nQuest: Lightning Fury's damage is increased by [[-1-]]{{+1.5+}} every time it hits a Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "AmazonFendDebilitatingThrusts",
+     "idTo": "AmazonFendGroundingRod",
+     "nameFrom": "Debilitating Thrusts",
+     "nameTo": "Grounding Rod",
+     "fullBefore": "Enemies hit by Fend are Slowed by 30% for 3 seconds.",
+     "fullAfter": "Enemies hit by Lightning Fury or Fend are Slowed by 20% for 2 seconds.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnubarakHardenCarapace|W",
+     "name": "Harden Carapace",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain a Shield that grants 40 Spell Armor and absorbs 315(+4%) damage over 3 seconds.",
+       "after": "Gain a Shield that grants 40 Spell Armor and absorbs 340(+4%) damage over 3 seconds.",
+       "diff": "Gain a Shield that grants 40 Spell Armor and absorbs [[-315(+4%)-]]{{+340(+4%)+}} damage over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakMasteryLeechingScarabs",
+     "name": "Leeching Scarabs",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Beetles gain 20% bonus attack damage and they heal Anub'arak for 50% of their damage with each attack if he is nearby.",
+       "after": "Beetles gain 30% bonus attack damage and they heal Anub'arak for 50% of their damage with each attack if he is nearby.",
+       "diff": "Beetles gain [[-20%-]]{{+30%+}} bonus attack damage and they heal Anub'arak for 50% of their damage with each attack if he is nearby."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastBronzeTalons",
+     "name": "Bronze Talons",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Sand Blast grants 50% additional Basic Attack damage for 5 seconds.",
+       "after": "Hitting a Hero with Sand Blast from Chromie or her Echoes grants 50% additional Basic Attack damage for 5 seconds.",
+       "diff": "Hitting a Hero with Sand Blast{{+ from Chromie or her Echoes+}} grants 50% additional Basic Attack damage for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastFastForward",
+     "name": "Fast Forward",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Sand Blast travels at least 50% of its base distance and hits a Hero, its cooldown is reduced to 0.5 seconds and it refunds 10 Mana.",
+       "after": "If Chromie's primary Sand Blast travels at least 50% of its base distance and hits a Hero, its cooldown is reduced to 0.5 seconds and it refunds 10 Mana.",
+       "diff": "If{{+ Chromie's primary+}} Sand Blast travels at least 50% of its base distance and hits a Hero, its cooldown is reduced to 0.5 seconds and it refunds 10 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastOnceAgainTheFirstTime",
+     "name": "Once Again the First Time",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 40 Heroes with Sand Blast.\nReward: Increase the maximum number of active Echoes to 2.",
+       "after": "Quest: Hit 40 Heroes with Sand Blast from Chromie or her Echoes.\nReward: Increase the maximum number of active Echoes to 2.",
+       "diff": "Quest: Hit 40 Heroes with Sand [[-Blast.-]]{{+Blast from Chromie or her Echoes.+}}\nReward: Increase the maximum number of active Echoes to 2."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastPiercingSands",
+     "name": "Piercing Sands",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sand Blast now pierces all enemies hit.",
+       "after": "Sand Blasts cast from Chromie and her Echoes now pierce all enemies hit.",
+       "diff": "[[-Sand Blast now pierces all enemies hit.-]]{{+Sand Blasts cast from Chromie and her Echoes now pierce all enemies hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastShiftingSands",
+     "name": "Shifting Sands",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Sand Blast grants 5% Spell Power for 8 seconds, up to a maximum of 50%. The duration is refreshed whenever an enemy is damaged by the primary Sand Blast.",
+       "after": "Hitting an enemy Hero with Chromie's primary Sand Blast grants 5% Spell Power for 8 seconds, up to a maximum of 50%. The duration is refreshed whenever an enemy is damaged by the primary Sand Blast.",
+       "diff": "Hitting an enemy Hero with{{+ Chromie's primary+}} Sand Blast grants 5% Spell Power for 8 seconds, up to a maximum of 50%. The duration is refreshed whenever an enemy is damaged by the primary Sand Blast."
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DeathwingBellowingRoar",
+     "name": "Bellowing Roar",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, Deathwing unleashes a mighty roar, dealing 25(+4%) damage to nearby Heroes and causing them to run in Fear for 2 seconds.",
+       "after": "After 1 second, Deathwing unleashes a mighty roar, dealing 25(+4%) damage to nearby Heroes and causing them to run in Fear for 1.5 seconds.",
+       "diff": "After 1 second, Deathwing unleashes a mighty roar, dealing 25(+4%) damage to nearby Heroes and causing them to run in Fear for [[-2-]]{{+1.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1620,
+      "scale": 0.04,
+      "regenRate": 3.375,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1675,
+      "scale": 0.04,
+      "regenRate": 3.488,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "GenjiCyberAgility|Trait",
+     "name": "Cyber Agility",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 15 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-15-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "GenjiXStrike|Heroic",
+     "name": "X-Strike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 90",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-90-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityAgileDismount",
+     "name": "Agile Dismount",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While mounted, the range of Cyber Agility is increased by 70% and its cooldown is reduced by 10 seconds.",
+       "after": "While mounted, the range of Cyber Agility is increased by 70% and its cooldown is reduced by 14 seconds.",
+       "diff": "While mounted, the range of Cyber Agility is increased by 70% and its cooldown is reduced by [[-10-]]{{+14+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityCyberShield",
+     "name": "Cyber Shield",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Cyber Agility grants 50 Spell Armor for 2.5 seconds.",
+       "after": "Using Cyber Agility grants 50 Spell Armor for 4 seconds.",
+       "diff": "Using Cyber Agility grants 50 Spell Armor for [[-2.5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiDeflectAugmentedGuard",
+     "name": "Augmented Guard",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Deflect ends, Genji gains a Shield equal to 75% of the damage blocked for 4 seconds.",
+       "after": "When Deflect ends, Genji gains a Shield equal to 100% of the damage blocked for 4 seconds.",
+       "diff": "When Deflect ends, Genji gains a Shield equal to [[-75%-]]{{+100%+}} of the damage blocked for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiHeroicXStrike",
+     "name": "X-Strike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 90",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-90-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiXStrikeLivingWeapon",
+     "name": "Living Weapon",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by X-Strike reduces its cooldown by 12 seconds.",
+       "after": "Each enemy Hero hit by X-Strike reduces its cooldown by 10 seconds.",
+       "diff": "Each enemy Hero hit by X-Strike reduces its cooldown by [[-12-]]{{+10+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 13,
+     "idFrom": "GenjiCyberAgilityDoubleJump",
+     "idTo": "GenjiWayOfTheShimadaTalent",
+     "nameFrom": "Double Jump",
+     "nameTo": "Way Of The Shimada",
+     "fullBefore": "Cyber Agility stores 2 charges.",
+     "fullAfter": "Increase Genji's Basic Attack range by 1. Each time Genji hits an enemy Hero with a Basic Attack, increase his Basic Attack damage by 1% for 3 seconds, stacking up to 15%.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GuldanFelFlame|Q",
+     "name": "Fel Flame",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Release a wave of flame, dealing 200(+4.5%) damage to enemies.",
+       "after": "Release a wave of flame, dealing 210(+4.5%) damage to enemies.",
+       "diff": "Release a wave of flame, dealing [[-200(+4.5%)-]]{{+210(+4.5%)+}} damage to enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionCurseOfExhaustion",
+     "name": "Curse of Exhaustion",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Drain Life deals 50% more damage and Slows the target's Movement Speed by 50% if they are afflicted by Corruption.",
+       "after": "Drain Life deals 50% more damage and Slows the target's Movement Speed by 40%.",
+       "diff": "Drain Life deals 50% more damage and Slows the target's Movement Speed by [[-50% if they are afflicted by Corruption.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanDarkBargain",
+     "name": "Dark Bargain",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gul'dan's maximum Health is permanently increased by 30% but his respawn time is increased by 15 seconds.",
+       "after": "Gul'dan's maximum Health is permanently increased by 30% but his respawn time is increased by 10 seconds.",
+       "diff": "Gul'dan's maximum Health is permanently increased by 30% but his respawn time is increased by [[-15-]]{{+10+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Hanzo": {
+   "name": "Hanzo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "HanzoDragonstrike|Heroic",
+     "name": "Dragonstrike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 78(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "after": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "diff": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing [[-78(+4%)-]]{{+84(+4%)+}} damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoDragonstrike",
+     "name": "Dragonstrike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 78(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "after": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "diff": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing [[-78(+4%)-]]{{+84(+4%)+}} damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoFlawlessTechnique",
+     "name": "Flawless Technique",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting Heroes with Storm Bow increases the damage of Hanzo's next Basic Attack within 5 seconds by 30%. Basic Attacks against Heroes increase the damage of Hanzo's next Storm Bow within 5 seconds by 30%.",
+       "after": "Hitting Heroes with Storm Bow increases the damage of Hanzo's next Basic Attack within 5 seconds by 40%. Basic Attacks against Heroes increase the damage of Hanzo's next Storm Bow within 5 seconds by 40%.",
+       "diff": "Hitting Heroes with Storm Bow increases the damage of Hanzo's next Basic Attack within 5 seconds by [[-30%.-]]{{+40%.+}} Basic Attacks against Heroes increase the damage of Hanzo's next Storm Bow within 5 seconds by [[-30%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoMountedArchery",
+     "name": "Mounted Archery",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon mounting, gain 25% additional Movement Speed for 5 seconds. Using Natural Agility instantly mounts.",
+       "after": "Reduce the cooldown of Summon Mount by 2 seconds. Upon mounting, gain 25% additional Movement Speed for 5 seconds. Using Natural Agility instantly mounts.",
+       "diff": "{{+Reduce the cooldown of Summon Mount by 2 seconds. +}}Upon mounting, gain 25% additional Movement Speed for 5 seconds. Using Natural Agility instantly mounts."
+      }
+     ]
+    }
+   ]
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LostVikingsNordicAttackSquad|W",
+     "name": "Nordic Attack Squad",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to have all Viking Basic Attacks deal bonus damage equal to 1.25% of a Hero's maximum Health for 5 seconds.",
+       "after": "While Olaf, Baleog, and Erik are near each of the other two Vikings, their Basic Attacks deal bonus damage equal to 1.25% maximum Health to enemy Heroes.",
+       "diff": "[[-Activate to have all Viking Basic Attacks deal bonus damage equal to 1.25% of a Hero's maximum Health for 5 seconds.-]]{{+While Olaf, Baleog, and Erik are near each of the other two Vikings, their Basic Attacks deal bonus damage equal to 1.25% maximum Health to enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsNorseForce|Q",
+     "name": "Norse Force!",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 15 seconds",
+       "diff": "Cooldown: [[-30-]]{{+15+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsPlayAgain|Heroic",
+     "name": "Play Again!",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsSpinToWin|Q",
+     "name": "Spin To Win!",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to have each Viking deal 101(+4%) damage to nearby enemies.",
+       "after": "Activate to have each Viking deal 85(+4%) damage to nearby enemies. Deals 100% bonus damage to enemy Heroes.",
+       "diff": "Activate to have each Viking deal [[-101(+4%)-]]{{+85(+4%)+}} damage to nearby enemies.{{+ Deals 100% bonus damage to enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsVikingBribery|E",
+     "name": "Viking Bribery",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200. If a camp is defeated entirely with Bribe, the camp respawns 50% faster.\nCurrent number of Bribe stacks: 0",
+       "after": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.\nCurrent number of Bribe stacks: 0",
+       "diff": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.[[- If a camp is defeated entirely with Bribe, the camp respawns 50% faster.-]]\nCurrent number of Bribe stacks: 0"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsHeroicAbilityPlayAgain",
+     "name": "Play Again!",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryBaleogTheFierce",
+     "name": "Baleog the Fierce",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Baleog's Basic Attacks increase his Attack Speed by 8%, stacking up to 5 times. After 3 seconds of not attacking, these stacks will rapidly decay.",
+       "after": "Increase Baleog's attack range by 2.5. While near Olaf and Erik, he becomes inspired by the power of teamwork and his Attack Speed is increased by 50%.",
+       "diff": "[[-Baleog's Basic Attacks increase his Attack Speed by 8%, stacking up to 5 times. After 3 seconds of not attacking, these stacks will rapidly decay.-]]{{+Increase Baleog's attack range by 2.5. While near Olaf and Erik, he becomes inspired by the power of teamwork and his Attack Speed is increased by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryNordicAttackSquad",
+     "name": "Nordic Attack Squad",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to have all Viking Basic Attacks deal bonus damage equal to 1.25% of a Hero's maximum Health for 5 seconds.",
+       "after": "While Olaf, Baleog, and Erik are near each of the other two Vikings, their Basic Attacks deal bonus damage equal to 1.25% maximum Health to enemy Heroes.",
+       "diff": "[[-Activate to have all Viking Basic Attacks deal bonus damage equal to 1.25% of a Hero's maximum Health for 5 seconds.-]]{{+While Olaf, Baleog, and Erik are near each of the other two Vikings, their Basic Attacks deal bonus damage equal to 1.25% maximum Health to enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryNorseForce",
+     "name": "Norse Force!",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 15 seconds",
+       "diff": "Cooldown: [[-30-]]{{+15+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryOlafTheStout",
+     "name": "Olaf the Stout",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 5 seconds, Olaf gains 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%.\nStores up to 2 charges.",
+       "after": "Passive: Olaf gains 20% bonus maximum Health.\nEvery 5 seconds, Olaf gains 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%.\nStores up to 2 charges.",
+       "diff": "{{+Passive: Olaf gains 20% bonus maximum Health.\n+}}Every 5 seconds, Olaf gains 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%.\nStores up to 2 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasterySpinToWin",
+     "name": "Spin To Win!",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to have each Viking deal 101(+4%) damage to nearby enemies.",
+       "after": "Activate to have each Viking deal 85(+4%) damage to nearby enemies. Deals 100% bonus damage to enemy Heroes.",
+       "diff": "Activate to have each Viking deal [[-101(+4%)-]]{{+85(+4%)+}} damage to nearby enemies.{{+ Deals 100% bonus damage to enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasterySpyGames",
+     "name": "Spy Games",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After standing still for 3 seconds, Erik gains Stealth and his Sight Radius is increased by 75%. The Stealth persists for 3 seconds after moving.",
+       "after": "After standing still for 3 seconds, Erik gains Stealth and his Sight Radius is increased by 75%. The Stealth persists for 3 seconds after moving and once removed, Erik gains 75% bonus Basic Attack damage for 6 seconds.",
+       "diff": "After standing still for 3 seconds, Erik gains Stealth and his Sight Radius is increased by 75%. The Stealth persists for 3 seconds after [[-moving.-]]{{+moving and once removed, Erik gains 75% bonus Basic Attack damage for 6 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryVikingBribery",
+     "name": "Viking Bribery",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200. If a camp is defeated entirely with Bribe, the camp respawns 50% faster.\nCurrent number of Bribe stacks: 0",
+       "after": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.\nCurrent number of Bribe stacks: 0",
+       "diff": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.[[- If a camp is defeated entirely with Bribe, the camp respawns 50% faster.-]]\nCurrent number of Bribe stacks: 0"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedicFirstResponder",
+     "name": "First Responder",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While above 70 Energy, Healing Beam's healing is increased by 25%.",
+       "after": "While above 60 Energy, Healing Beam's healing is increased by 25%.",
+       "diff": "While above [[-70-]]{{+60+}} Energy, Healing Beam's healing is increased by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicMediDrone",
+     "name": "Medi-Drone",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies with Safeguard receive 50% of the healing done by Healing Beam on another ally.",
+       "after": "Allies with Safeguard receive 75% of the healing done by Healing Beam on another ally.",
+       "diff": "Allies with Safeguard receive [[-50%-]]{{+75%+}} of the healing done by Healing Beam on another ally."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicPhysicalTherapy",
+     "name": "Physical Therapy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Safeguard removes all Slows from its target and its cooldown is reduced by 2 seconds.",
+       "after": "Safeguard removes all Slows from its target and its cooldown is reduced by 3 seconds.",
+       "diff": "Safeguard removes all Slows from its target and its cooldown is reduced by [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicTraumaTrigger",
+     "name": "Trauma Trigger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Taking damage while below 40% Health grants 40 Armor for 3 seconds.\nThis effect has a 30 second cooldown.",
+       "after": "Taking damage while below 40% Health grants 40 Armor for 3 seconds.\nThis effect has a 20 second cooldown.",
+       "diff": "Taking damage while below 40% Health grants 40 Armor for 3 seconds.\nThis effect has a [[-30-]]{{+20+}} second cooldown."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1950,
+      "scale": 0.04,
+      "regenRate": 4.062,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "NexusHunterUnrelentingStrikes|Heroic",
+     "name": "Unrelenting Strikes",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for 1 second.",
+       "after": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for 1.5 seconds.",
+       "diff": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for [[-1-]]{{+1.5+}} [[-second.-]]{{+seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 75 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-75-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterEnsnaringSwing",
+     "name": "Ensnaring Swing",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The primary target of Revolving Sweep is Slowed by 30% while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds.",
+       "after": "The primary target of Revolving Sweep is Slowed by 40% while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds.",
+       "diff": "The primary target of Revolving Sweep is Slowed by [[-30%-]]{{+40%+}} while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFatalWounds",
+     "name": "Fatal Wounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While at maximum stacks, Blood Rage's bleed deals 40% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 200 times, Blood Rage's duration is increased by 2 seconds.",
+       "after": "While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 200 times, Blood Rage's duration is increased by 2 seconds.",
+       "diff": "While at maximum stacks, Blood Rage's bleed deals [[-40%-]]{{+30%+}} additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 200 times, Blood Rage's duration is increased by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFinishingTouch",
+     "name": "Finishing Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 15% Basic Attack damage. When Qhira Basic Attacks an enemy Hero below 50% Health it deals 15% additional damage, and she gains 35% Attack Speed for 3 seconds.",
+       "after": "Gain 20% Basic Attack damage. When Qhira Basic Attacks an enemy Hero below 50% Health it deals 20% additional damage, and she gains 35% Attack Speed for 3 seconds.",
+       "diff": "Gain [[-15%-]]{{+20%+}} Basic Attack damage. When Qhira Basic Attacks an enemy Hero below 50% Health it deals [[-15%-]]{{+20%+}} additional damage, and she gains 35% Attack Speed for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepSwingLifeAway",
+     "name": "Swing Life Away",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Revolving Sweep's cooldown recharges 150% faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2 seconds after the re-activation impact.",
+       "after": "Revolving Sweep's cooldown recharges 200% faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2.5 seconds after the re-activation impact.",
+       "diff": "Revolving Sweep's cooldown recharges [[-150%-]]{{+200%+}} faster while Qhira is swinging around her target. She also gains 50 Spell Armor for [[-2-]]{{+2.5+}} seconds after the re-activation impact."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterUnrelentingStrikes",
+     "name": "Unrelenting Strikes",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for 1 second.",
+       "after": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for 1.5 seconds.",
+       "diff": "Deal 44(+4%) damage to nearby enemies every 0.5 seconds for 2.5 seconds as your sword grows outward. Upon expiring, deal 160(+4%) damage to nearby enemy Heroes and Stun them for [[-1-]]{{+1.5+}} [[-second.-]]{{+seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 75 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-75-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterUnrelentingStrikesSilentKiller",
+     "name": "Silent Killer",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The initial cast of Unrelenting Strikes Silences enemies who are within the area for 2 seconds and its cooldown is reduced by 3 seconds when hitting enemy Heroes.",
+       "after": "Hitting enemy Heroes with Unrelenting Strikes Silences them for 0.5 seconds and reduces its cooldown by 3 seconds.",
+       "diff": "[[-The initial cast of Unrelenting Strikes Silences enemies who are within the area for 2 seconds and its cooldown is reduced by 3 seconds when hitting enemy Heroes.-]]{{+Hitting enemy Heroes with Unrelenting Strikes Silences them for 0.5 seconds and reduces its cooldown by 3 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Orphea": {
+   "name": "Orphea",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "OrpheaShadowWaltz|Q",
+     "name": "Shadow Waltz",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, deal 165(+4%) damage to enemies in a line. \nHitting a Hero with Shadow Waltz sets its cooldown to 2 seconds, refunds 40 Mana, and causes Orphea to dash a short distance upon moving.",
+       "after": "After 0.5 seconds, deal 165(+4%) damage to enemies in a line. \nHitting a Hero with Shadow Waltz sets its cooldown to 2 seconds, refunds 35 Mana, and causes Orphea to dash a short distance upon moving.",
+       "diff": "After 0.5 seconds, deal 165(+4%) damage to enemies in a line. \nHitting a Hero with Shadow Waltz sets its cooldown to 2 seconds, refunds [[-40-]]{{+35+}} Mana, and causes Orphea to dash a short distance upon moving."
+      }
+     ]
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RaynorGiveEmSomePepperExterminator",
+     "name": "Exterminator",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks deal 75% more damage to Minions, Mercenaries, and Monsters. This is increased to 125% while Inspire is active.",
+       "after": "Basic Attacks deal 50% more damage to Minions, Mercenaries, and Monsters. This is increased to 125% while Inspire is active.",
+       "diff": "Basic Attacks deal [[-75%-]]{{+50%+}} more damage to Minions, Mercenaries, and Monsters. This is increased to 125% while Inspire is active."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RehgarAncestralHealingFarseersBlessing",
+     "name": "Farseer's Blessing",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases healing amount by 75%. Allies near the target are healed for 75% of the amount of Health regained.",
+       "after": "After 1.5 seconds, Ancestral Healing is cast a second time on the same target. Allies near the target are healed for 590(+4%).",
+       "diff": "[[-Increases healing amount by 75%. Allies near the target are healed for 75% of the amount of Health regained.-]]{{+After 1.5 seconds, Ancestral Healing is cast a second time on the same target. Allies near the target are healed for 590(+4%).+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 3060,
+      "scale": 0.04,
+      "regenRate": 6.375,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 3150,
+      "scale": 0.04,
+      "regenRate": 6.562,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesChopChop",
+     "name": "Chop Chop",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with the inner impact area of Slam grants 50% increased Attack Speed for 6 seconds.",
+       "after": "Hitting an enemy Hero with Slam grants 25% increased Attack Speed for 3 seconds. Double the Attack Speed bonus and duration if they are hit by Slam's inner impact area.",
+       "diff": "[[-Hitting an enemy Hero with the inner impact area of Slam grants 50% increased Attack Speed for 6 seconds.-]]{{+Hitting an enemy Hero with Slam grants 25% increased Attack Speed for 3 seconds. Double the Attack Speed bonus and duration if they are hit by Slam's inner impact area.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TracerReload|Trait",
+     "name": "Reload",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tracer can Basic Attack while moving, and after attacking 10 times she needs to reload over 0.75 seconds. Tracer can manually reload early by activating Reload.\nBasic Attacks heal Tracer for 15% of the damage dealt.",
+       "after": "Tracer can Basic Attack while moving, and after attacking 10 times she needs to reload over 0.75 seconds. Tracer can manually reload early by activating Reload.\nBasic Attacks heal Tracer for 10% of the damage dealt.",
+       "diff": "Tracer can Basic Attack while moving, and after attacking 10 times she needs to reload over 0.75 seconds. Tracer can manually reload early by activating Reload.\nBasic Attacks heal Tracer for [[-15%-]]{{+10%+}} of the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerBulletSprayMelee",
+     "name": "Bullet Spray",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the radius of Melee by 32%, and causes it to damage all enemies in range.",
+       "after": "Increases the radius of Melee by 30%, and causes it to damage all enemies in range.",
+       "diff": "Increases the radius of Melee by [[-32%,-]]{{+30%,+}} and causes it to damage all enemies in range."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerTelefrag",
+     "name": "Telefrag",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by 0.1875 seconds.\nWhen Tracer arrives at her Recall location, nearby enemies are knocked back and take 160(+4%) damage.",
+       "after": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by 0.25 seconds.\nWhen Tracer arrives at her Recall location, nearby enemies are knocked back and take 160(+4%) damage.",
+       "diff": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by [[-0.1875-]]{{+0.25+}} seconds.\nWhen Tracer arrives at her Recall location, nearby enemies are knocked back and take 160(+4%) damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerTracerRounds",
+     "name": "Tracer Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Basic Attack Range by 10%. Basic Attacks against Heroes reveal a small area around them for 3 seconds.",
+       "after": "Increase Basic Attack range by 10%. Basic Attacks against Heroes reveal a small area around them for 3 seconds.",
+       "diff": "Increase Basic Attack [[-Range-]]{{+range+}} by 10%. Basic Attacks against Heroes reveal a small area around them for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerUntouchable",
+     "name": "Untouchable",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Blink's range is increased by 33%.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 30%. These bonuses are lost on death.",
+       "after": "Passive: After Blinking, gain 20% Movement Speed for 2 seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 30%. These bonuses are lost on death.",
+       "diff": "Passive: [[-Blink's-]]{{+After+}} [[-range-]]{{+Blinking,+}} [[-is-]]{{+gain+}} [[-increased-]]{{+20%+}} [[-by-]]{{+Movement+}} [[-33%.-]]{{+Speed for 2 seconds.+}}\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 30%. These bonuses are lost on death."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyraelDivineVigor",
+     "name": "Divine Vigor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for 60% of the damage dealt.",
+       "after": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for 75% of the damage dealt.",
+       "diff": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for [[-60%-]]{{+75%+}} of the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelMasteryLawAndOrder",
+     "name": "Law and Order",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Smite reduces the cooldown of Righteousness by 1 second. Each allied Hero Shielded by Righteousness increases the damage of the next Smite by 25%.",
+       "after": "Each enemy Hero hit by Smite reduces the cooldown of Righteousness by 1 second. Each allied Hero Shielded by Righteousness increases the damage of the next Smite by 35%.",
+       "diff": "Each enemy Hero hit by Smite reduces the cooldown of Righteousness by 1 second. Each allied Hero Shielded by Righteousness increases the damage of the next Smite by [[-25%.-]]{{+35%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelMasteryPurgeEvil",
+     "name": "Purge Evil",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Smite increases Tyrael's Basic Attack damage by 55% for 4 seconds.",
+       "after": "Each enemy Hero hit by Smite increases Tyrael's Basic Attack damage by 60% for 4 seconds.",
+       "diff": "Each enemy Hero hit by Smite increases Tyrael's Basic Attack damage by [[-55%-]]{{+60%+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelSalvation",
+     "name": "Salvation",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Shield amount Tyrael gains from Righteousness by 25% and heal Tyrael for 140(+4%) Health if his Shield is destroyed. Does not increase the Shield amount gained by allies.",
+       "after": "Increase the Shield amount Tyrael gains from Righteousness by 40% and heal Tyrael for 140(+4%) Health if his Shield is destroyed. Does not increase the Shield amount gained by allies.",
+       "diff": "Increase the Shield amount Tyrael gains from Righteousness by [[-25%-]]{{+40%+}} and heal Tyrael for 140(+4%) Health if his Shield is destroyed. Does not increase the Shield amount gained by allies."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyrandeDarnassianArchery",
+     "name": "Darnassian Archery",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes grant a stacking 10% increased Attack Damage bonus for 6 seconds. This bonus is lost when Basic Attacking non-Heroes.",
+       "after": "Basic Attacks against enemy Heroes grant a stacking 10% increased Attack Damage bonus for 4 seconds.",
+       "diff": "Basic Attacks against enemy Heroes grant a stacking 10% increased Attack Damage bonus for [[-6-]]{{+4+}} seconds.[[- This bonus is lost when Basic Attacking non-Heroes.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeElunesChosen",
+     "name": "Elune's Chosen",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeHuntressFury",
+     "name": "Huntress' Fury",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark splash to nearby enemies.",
+       "after": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark splash to nearby enemy Heroes.",
+       "diff": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark splash to nearby [[-enemies.-]]{{+enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeLightOfEluneEverlastingLight",
+     "name": "Everlasting Light",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "If Light of Elune's second charge is cast on a different target from the first, it heals for 60% more.",
+       "after": "If Light of Elune's second charge is cast on a different target from the first, it heals for 80% more.",
+       "diff": "If Light of Elune's second charge is cast on a different target from the first, it heals for [[-60%-]]{{+80%+}} more."
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMarkofMending",
+     "name": "Mark of Mending",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMasteryLunarBlaze",
+     "name": "Lunar Blaze",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeRanger",
+     "name": "Ranger",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Activate to make the next Sentinel pierce through all Heroes hit.\nPassive: Sentinel's width is increased by 25% and deals up to 250% more damage based on distance traveled.",
+       "after": "Sentinel pierces the first Hero hit. Its width is increased by 25% and deals up to 250% more damage based on distance traveled.",
+       "diff": "[[-Activate-]]{{+Sentinel+}} [[-to make-]]{{+pierces+}} the [[-next-]]{{+first+}} [[-Sentinel pierce through all Heroes-]]{{+Hero+}} hit.[[-\nPassive:-]] [[-Sentinel's-]]{{+Its+}} width is increased by 25% and deals up to 250% more damage based on distance traveled."
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeTrueshotAura",
+     "name": "Trueshot Aura",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "moved"
+     }
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "UtherEternalDevotionDivineProtection",
+     "name": "Divine Protection",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Devotion's Armor to 40 and its duration by 0.5 seconds.",
+       "after": "Increase Devotion's Armor to 50 and its duration by 0.5 seconds.",
+       "diff": "Increase Devotion's Armor to [[-40-]]{{+50+}} and its duration by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryBulwarkOfLightDivineShield",
+     "name": "Bulwark of Light",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Divine Shield is also applied to an allied Hero with the lowest Health near its initial target and lasts 1 second longer.",
+       "after": "Divine Shield is also applied to all nearby allied Heroes and lasts 1 second longer.",
+       "diff": "Divine Shield is also applied to [[-an-]]{{+all nearby+}} allied [[-Hero with the lowest Health near its initial target-]]{{+Heroes+}} and lasts 1 second longer."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaRadiance",
+     "name": "Radiance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%).",
+       "after": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases her Armor by 10 instead of reducing it.",
+       "diff": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%).{{+ Activating Zeal while at 3 stacks of Desperation now increases her Armor by 10 instead of reducing it.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSaintlyGreatstaff",
+     "name": "Saintly Greatstaff",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashRighteousFlame",
+     "name": "Righteous Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Searing Lash deals 25% more damage to enemies. This is increased to 50% against those who are Stunned, Rooted, Silenced or Slowed.",
+       "after": "Searing Lash deals 25% more damage to enemies. If the second strike hits an enemy Hero, they take an additional 25% damage and Whitemane gains 25% Attack Speed for 4 seconds.",
+       "diff": "[[-Searing Lash deals 25% more damage to enemies. This is increased to 50% against those who are Stunned, Rooted, Silenced or Slowed.-]]{{+Searing Lash deals 25% more damage to enemies. If the second strike hits an enemy Hero, they take an additional 25% damage and Whitemane gains 25% Attack Speed for 4 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealScarletWrath",
+     "name": "Scarlet Wrath",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes increase the duration of active Zeal by 0.5 seconds.",
+       "after": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.5 seconds and lower the cooldown of Zeals activation by 1 second.",
+       "diff": "Basic Attacks against Heroes increase the duration of {{+all +}}active [[-Zeal-]]{{+Zeals+}} by 0.5 [[-seconds.-]]{{+seconds and lower the cooldown of Zeals activation by 1 second.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "redesign"
+     }
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZagaraJaggedBarbsTalent",
+     "name": "Jagged Barbs",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While on Creep, Zagara gains 40% more Basic Attack damage and her attack range is increased by an additional 10%.",
+       "after": "While on Creep, Zagara gains 40% more Basic Attack damage and her attack range is increased by an additional 20%.",
+       "diff": "While on Creep, Zagara gains 40% more Basic Attack damage and her attack range is increased by an additional [[-10%.-]]{{+20%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zeratul": {
+   "name": "Zeratul",
+   "changes": [
+    {
+     "type": "talent_removed",
+     "id": "ZeratulGiftoftheXelNaga",
+     "name": "Gift of the Xel’Naga",
+     "level": 20,
+     "full": "Allies are no longer affected by Void Prison, and enemies are slowed by 50% for 3 seconds once Void Prison ends.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zeratul_voidprison.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentNexusBlades",
+     "name": "Nexus Blades",
+     "level": 20,
+     "full": "Basic Attacks deal 20% more damage and Slow enemy Movement Speed by 20% for 1 second.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_slow.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ZeratulUnwaveringPressure",
+     "name": "Unwavering Pressure",
+     "level": 20,
+     "full": "Basic Attacks against enemy Heroes who are marked or Slowed by Singularity Spike reduce its cooldown by 1.25 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zeratul_singularityspike.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ZeratulShadowStrideTalent",
+     "name": "Shadow Stride",
+     "level": 20,
+     "full": "Reduce the cooldown of Vorpal Blade by 10 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zeratul_vorpalblade.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 21,
+  "changes": 91,
+  "replaced": 2,
+  "moved": 8
+ },
+ "lang": "en"
+}

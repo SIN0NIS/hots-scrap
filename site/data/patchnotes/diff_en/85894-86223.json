@@ -1,0 +1,1080 @@
+{
+ "from": "2.54.3.85894",
+ "to": "2.54.4.86223",
+ "fromBuild": 85894,
+ "toBuild": 86223,
+ "fromDate": "2021-08-21",
+ "toDate": "2021-10-04",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnaBioticGrenadeBioticEnhancements",
+     "name": "Biotic Enhancements",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the bonus healing duration of Biotic Grenade by 50% and reduce its cooldown by 2 seconds.",
+       "after": "Increase the bonus healing duration of Biotic Grenade by 50% and reduce its cooldown by 3 seconds.",
+       "diff": "Increase the bonus healing duration of Biotic Grenade by 50% and reduce its cooldown by [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaBioticGrenadeContactHealing",
+     "name": "Contact Healing",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Biotic Grenade heals for 30% more per allied and enemy Hero hit.",
+       "after": "Hitting Heroes with Biotic Grenade increases its damage and healing by 30% per Hero hit.",
+       "diff": "[[-Biotic Grenade heals for 30% more per allied and enemy Hero hit.-]]{{+Hitting Heroes with Biotic Grenade increases its damage and healing by 30% per Hero hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaDebilitatingDart",
+     "name": "Debilitating Dart",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to fire a dart which Slows the Movement Speed and reduces the damage dealt by the first enemy Hero it hits by 50% for 4 seconds.",
+       "after": "Fire a dart which Slows the Movement Speed and reduces the damage dealt by the first enemy Hero it hits by 50% for 4 seconds. If no Heroes are hit, reduce this cooldown by 8 seconds.",
+       "diff": "[[-Activate to fire-]]{{+Fire+}} a dart which Slows the Movement Speed and reduces the damage dealt by the first enemy Hero it hits by 50% for 4 seconds.{{+ If no Heroes are hit, reduce this cooldown by 8 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaEyeOfHorusDeadeye",
+     "name": "Deadeye",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Eye Of Horus' healing and damage by 4% for every Hero hit. This bonus resets after all shots have been fired.",
+       "after": "Increase Eye Of Horus' healing and damage by 5% for every Hero hit. This bonus resets after all shots have been fired.",
+       "diff": "Increase Eye Of Horus' healing and damage by [[-4%-]]{{+5%+}} for every Hero hit. This bonus resets after all shots have been fired."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaHealingDartConcentratedDoses",
+     "name": "Concentrated Doses",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Healing Dart's healing by 10% for each Dose active on enemy Heroes.",
+       "after": "Increase Healing Dart's healing by 12% for each Dose active on enemy Heroes.",
+       "diff": "Increase Healing Dart's healing by [[-10%-]]{{+12%+}} for each Dose active on enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaHealingDartSharpshooter",
+     "name": "Sharpshooter",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Dart's healing is increased by 5% if it heals a Hero, up to 50%. This bonus is reset if Healing Dart fails to hit a Hero.",
+       "after": "Healing Dart's healing is increased by 5% if it heals a Hero, up to 50%. At maximum bonus, further increase its healing by 35%. This bonus is reset if Healing Dart fails to hit a Hero.",
+       "diff": "Healing Dart's healing is increased by 5% if it heals a Hero, up to 50%. {{+At maximum bonus, further increase its healing by 35%. +}}This bonus is reset if Healing Dart fails to hit a Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaShrikeVampiricRounds",
+     "name": "Vampiric Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 0.25%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "after": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 1%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "diff": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by [[-0.25%.-]]{{+1%.+}}\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%."
+      }
+     ]
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DemonHunterMultishot|W",
+     "name": "Multishot",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 165(+4%) damage to enemies within the target area.",
+       "after": "Deal 159(+4%) damage to enemies within the target area.",
+       "diff": "Deal [[-165(+4%)-]]{{+159(+4%)+}} damage to enemies within the target area."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 13 seconds",
+       "diff": "Cooldown: [[-12-]]{{+13+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterCreedoftheHunter",
+     "name": "Creed of the Hunter",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 5%.\nGambit: Gain 20% bonus Attack Speed. Every death reduces this bonus by 5%.",
+       "after": "Quest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to 6%.\nGambit: Gain 25% bonus Attack Speed. Every death reduces this bonus by 5%.",
+       "diff": "Quest: Every 50 Basic Attacks against Heroes increases Hatred's damage bonus per stack by 1%, up to [[-5%.-]]{{+6%.+}}\nGambit: Gain [[-20%-]]{{+25%+}} bonus Attack Speed. Every death reduces this bonus by 5%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMasteryPuncturingArrow",
+     "name": "Puncturing Arrow",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by 7.",
+       "after": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by 6.",
+       "diff": "Increase the number of Hungering Arrow bounces by 1.\nQuest: Hitting an enemy Hero with the initial impact of Hungering Arrow refunds 40 Mana and permanently increases the damage of its initial impact by [[-7.-]]{{+6.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1450,
+      "scale": 0.04,
+      "regenRate": 3.019,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1425,
+      "scale": 0.04,
+      "regenRate": 2.969,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "BrightwingSoothingMistCalmingMist|Trait",
+     "name": "Soothing Mist",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for 115(+4%) every 4 seconds",
+       "after": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for 110(+4%) every 4 seconds",
+       "diff": "Activate to remove all Stun, Root, Slow, and Silence effects from nearby allied Heroes.\nPassive: Brightwing heals nearby allied Heroes for [[-115(+4%)-]]{{+110(+4%)+}} every 4 seconds"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-90-]]{{+75+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Kaelthas": {
+   "name": "Kael'thas",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1520,
+      "scale": 0.04,
+      "regenRate": 3.168,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1595,
+      "scale": 0.04,
+      "regenRate": 3.316,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "KaelthasGravityLapse|E",
+     "name": "Gravity Lapse",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 14 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-14-]]{{+12+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KaelthasPhoenix|Heroic",
+     "name": "Phoenix",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a Phoenix to an area, dealing 78(+4%) damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for 78(+4%) damage and splashing for 39(+4%) damage.",
+       "after": "Launch a Phoenix to an area, dealing 84(+4%) damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for 84(+4%) damage and splashing for 42(+4%) damage.",
+       "diff": "Launch a Phoenix to an area, dealing [[-78(+4%)-]]{{+84(+4%)+}} damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for [[-78(+4%)-]]{{+84(+4%)+}} damage and splashing for [[-39(+4%)-]]{{+42(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KaelthasFlamestrikeManaTap",
+     "name": "Mana Tap",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activating Verdant Spheres restores 4% of Kael'thas's maximum Mana.",
+       "after": "Activating Verdant Spheres restores 5% of Kael'thas's maximum Mana.",
+       "diff": "Activating Verdant Spheres restores [[-4%-]]{{+5%+}} of Kael'thas's maximum Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KaelthasGravityLapseEnergyRoil",
+     "name": "Energy Roil",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Gravity Lapse by 70. If Gravity Lapse hits a Hero, reduce its cooldown by 9 seconds.",
+       "after": "Reduce the Mana cost of Gravity Lapse by 70. If Gravity Lapse hits a Hero, reduce its cooldown by 8 seconds.",
+       "diff": "Reduce the Mana cost of Gravity Lapse by 70. If Gravity Lapse hits a Hero, reduce its cooldown by [[-9-]]{{+8+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KaelthasHeroicAbilityPhoenix",
+     "name": "Phoenix",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a Phoenix to an area, dealing 78(+4%) damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for 78(+4%) damage and splashing for 39(+4%) damage.",
+       "after": "Launch a Phoenix to an area, dealing 84(+4%) damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for 84(+4%) damage and splashing for 42(+4%) damage.",
+       "diff": "Launch a Phoenix to an area, dealing [[-78(+4%)-]]{{+84(+4%)+}} damage to enemies along the way. The Phoenix persists for 7 seconds, attacking enemies for [[-78(+4%)-]]{{+84(+4%)+}} damage and splashing for [[-39(+4%)-]]{{+42(+4%)+}} damage."
+      }
+     ]
+    }
+   ]
+  },
+  "KelThuzad": {
+   "name": "Kel'Thuzad",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1445,
+      "scale": 0.04,
+      "regenRate": 3.012,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1490,
+      "scale": 0.04,
+      "regenRate": 3.098,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "KelThuzadIceCold",
+     "name": "Ice Cold",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Glacial Spike by 8 seconds and increase its damage by 400%.",
+       "after": "Reduce the cooldown of Glacial Spike by 10 seconds and increase its damage by 400%.",
+       "diff": "Reduce the cooldown of Glacial Spike by [[-8-]]{{+10+}} seconds and increase its damage by 400%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KelThuzadIcyGrasp",
+     "name": "Icy Grasp",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Frost Nova's Slow by 20%. Each time Kel'Thuzad damages enemies Slowed by Frost Nova, reduce the cooldown of Frost Nova by 0.5 seconds.",
+       "after": "Increase Frost Nova's Slow by 20%. Each time Kel'Thuzad damages enemies Slowed by Frost Nova, reduce the cooldown of Frost Nova by 0.75 seconds.",
+       "diff": "Increase Frost Nova's Slow by 20%. Each time Kel'Thuzad damages enemies Slowed by Frost Nova, reduce the cooldown of Frost Nova by [[-0.5-]]{{+0.75+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KelThuzadGlacialSpike|Active",
+     "name": "Glacial Spike",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to create a spike that detonates after 4 seconds, dealing 60(+2.5%) damage to nearby enemies. The spike can be affected by Chains of Kel'Thuzad.",
+       "after": "Activate to create a spike that detonates after 4 seconds, dealing 70(+2.5%) damage to nearby enemies. The spike can be affected by Chains of Kel'Thuzad.",
+       "diff": "Activate to create a spike that detonates after 4 seconds, dealing [[-60(+2.5%)-]]{{+70(+2.5%)+}} damage to nearby enemies. The spike can be affected by Chains of Kel'Thuzad."
+      }
+     ],
+     "parent": "Master of the Cold Dark"
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "L90ETCRockstar|Trait",
+     "name": "Rockstar",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After E.T.C. uses a Basic or Heroic ability, he gains 20 Armor for 2 seconds. This effect does not stack with itself.",
+       "after": "Using a Basic Ability grants 20 Armor for 2 seconds. Heroic Abilities grant 60 Armor.",
+       "diff": "[[-After E.T.C. uses a Basic or Heroic ability, he gains 20 Armor for 2 seconds. This effect does not stack with itself.-]]{{+Using a Basic Ability grants 20 Armor for 2 seconds. Heroic Abilities grant 60 Armor.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "L90ETCStageDive|Heroic",
+     "name": "Stage Dive",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for 3 seconds.",
+       "after": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for 4 seconds.",
+       "diff": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for [[-3-]]{{+4+}} seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-100-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCCombatStyleEchoPedal",
+     "name": "Echo Pedal",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using a Basic or Heroic Ability releases two pulses of 15(+4%) damage. This deals 250% bonus damage to Minions, Mercenaries, and Monsters. The first occurs instantly, the second occurs 2 seconds later.",
+       "after": "Using a Basic or Heroic Ability releases two pulses of 18(+4%) damage. This deals 200% bonus damage to Minions, Mercenaries, and Monsters. The first occurs instantly, the second occurs 2 seconds later.",
+       "diff": "Using a Basic or Heroic Ability releases two pulses of [[-15(+4%)-]]{{+18(+4%)+}} damage. This deals [[-250%-]]{{+200%+}} bonus damage to Minions, Mercenaries, and Monsters. The first occurs instantly, the second occurs 2 seconds later."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCCrowdSurfer",
+     "name": "Crowd Surfer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 5 seconds and refund the Mana cost.",
+       "after": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 7 seconds and refund the Mana cost.",
+       "diff": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by [[-5-]]{{+7+}} seconds and refund the Mana cost."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCHeroicAbilityStageDive",
+     "name": "Stage Dive",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for 3 seconds.",
+       "after": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for 4 seconds.",
+       "diff": "Leap to target location, landing after 2.75 seconds, dealing 330(+4%) damage to enemies in the area, and slowing them by 50% for [[-3-]]{{+4+}} seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-100-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryGuitarHero",
+     "name": "Guitar Hero",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Guitar Solo is active, E.T.C. heals for 50% of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by 0.5 seconds.",
+       "after": "While Guitar Solo is active, E.T.C. heals for 60% of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by 0.5 seconds.",
+       "diff": "While Guitar Solo is active, E.T.C. heals for [[-50%-]]{{+60%+}} of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryHammeron",
+     "name": "Hammer-on",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Guitar Solo is active your Basic Attacks deal 30% more damage.",
+       "after": "While Guitar Solo is active your Basic Attacks deal 35% more damage.",
+       "diff": "While Guitar Solo is active your Basic Attacks deal [[-30%-]]{{+35%+}} more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasterySpeedMetal",
+     "name": "Speed Metal",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using a Basic or Heroic ability also gives nearby allied Heroes 20% Movement Speed for 2 seconds.",
+       "after": "Using a Basic or Heroic ability also gives nearby allied Heroes 20% Movement Speed for 2.5 seconds.",
+       "diff": "Using a Basic or Heroic ability also gives nearby allied Heroes 20% Movement Speed for [[-2-]]{{+2.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MaievContainmentDisc|Heroic",
+     "name": "Containment Disc",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds.\nContainment Disc automatically activates 6 seconds after hitting a Hero.",
+       "after": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds. Leaving Containment Silences the enemy Hero for 1.5 seconds.\nContainment Disc automatically activates 6 seconds after hitting a Hero.",
+       "diff": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds.{{+ Leaving Containment Silences the enemy Hero for 1.5 seconds.+}}\nContainment Disc automatically activates 6 seconds after hitting a Hero."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MaievVaultOfTheWardens|Trait",
+     "name": "Vault of the Wardens",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap into the air, becoming Immune to all hostile effects for 0.75 seconds.",
+       "after": "Leap into the air, becoming Immune to all hostile effects for 0.75 seconds.\nAfter reaching Level 20, Vault of the Wardens gains an additional charge.",
+       "diff": "Leap into the air, becoming Immune to all hostile effects for 0.75 seconds.{{+\nAfter reaching Level 20, Vault of the Wardens gains an additional charge.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievArmoredAssault",
+     "name": "Armored Assault",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Maiev has positive Armor of any kind, all Physical Damage dealt is increased by 20%.",
+       "after": "While Maiev has positive Armor of any kind, all Physical Damage dealt is increased by 25%.",
+       "diff": "While Maiev has positive Armor of any kind, all Physical Damage dealt is increased by [[-20%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievContainmentDisc",
+     "name": "Containment Disc",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds.\nContainment Disc automatically activates 6 seconds after hitting a Hero.",
+       "after": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds. Leaving Containment Silences the enemy Hero for 1.5 seconds.\nContainment Disc automatically activates 6 seconds after hitting a Hero.",
+       "diff": "Throw a glaive in the target direction. If an enemy Hero is hit, Containment Disc can be reactivated to remove their vision and Time Stop them for 4 seconds.{{+ Leaving Containment Silences the enemy Hero for 1.5 seconds.+}}\nContainment Disc automatically activates 6 seconds after hitting a Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievFanOfKnivesPinDown",
+     "name": "Pin Down",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 3 enemy Heroes with a single Fan of Knives.\nReward: Increase Fan of Knives damage by 25%.\nReward: Each additional time 3 enemy Heroes are hit by a single Fan of Knives, gain an additional 5% damage, up to 40%.\nReward: Hit 4 enemy Heroes with a single Fan of Knives to instantly gain all Rewards.",
+       "after": "Quest: Hit 3 enemy Heroes with a single Fan of Knives.\nReward: Increase Fan of Knives damage by 35%.\nReward: Each additional time 3 enemy Heroes are hit by a single Fan of Knives, gain an additional 5% damage, up to 50%.\nReward: Hit 4 enemy Heroes with a single Fan of Knives to instantly gain all Rewards.",
+       "diff": "Quest: Hit 3 enemy Heroes with a single Fan of Knives.\nReward: Increase Fan of Knives damage by [[-25%.-]]{{+35%.+}}\nReward: Each additional time 3 enemy Heroes are hit by a single Fan of Knives, gain an additional 5% damage, up to [[-40%.-]]{{+50%.+}}\nReward: Hit 4 enemy Heroes with a single Fan of Knives to instantly gain all Rewards."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievUmbralBindBondsOfCorruption",
+     "name": "Bonds of Corruption",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by 10 and are Slowed by 20% for 4 seconds",
+       "after": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by 15 and are Slowed by 25% for 3 seconds",
+       "diff": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by [[-10-]]{{+15+}} and are Slowed by [[-20%-]]{{+25%+}} for [[-4-]]{{+3+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovFetidTouch",
+     "name": "Fetid Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks become ranged and Slow enemies by 15% for 1.5 seconds, but deal 50% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "after": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 40% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "diff": "Basic Attacks become ranged and Slow enemies by [[-15%-]]{{+20%+}} for 1.5 seconds, but deal [[-50%-]]{{+40%+}} less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovItHungers",
+     "name": "It Hungers",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Lurking Arm by 20%. If Lurking Arm damages enemy Heroes 8 times, its cooldown is reset and its Mana cost is refunded.",
+       "after": "Increase the range of Lurking Arm by 30%. If Lurking Arm damages enemy Heroes 6 times, its cooldown is reset and its Mana cost is refunded.",
+       "diff": "Increase the range of Lurking Arm by [[-20%.-]]{{+30%.+}} If Lurking Arm damages enemy Heroes [[-8-]]{{+6+}} times, its cooldown is reset and its Mana cost is refunded."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovLowBlow",
+     "name": "Low Blow",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lurking Arm deals 100% more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled.",
+       "after": "Lurking Arm deals 125% more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled.",
+       "diff": "Lurking Arm deals [[-100%-]]{{+125%+}} more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovSuperstrain",
+     "name": "Superstrain",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whenever an ally with Healing Pathogen is Stunned or Rooted, they are instantly healed for 250(+4%) Health.",
+       "after": "Whenever an ally with Healing Pathogen is Stunned or Rooted, they are instantly healed for 300(+4%) Health.",
+       "diff": "Whenever an ally with Healing Pathogen is Stunned or Rooted, they are instantly healed for [[-250(+4%)-]]{{+300(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovUniversalCarrier",
+     "name": "Universal Carrier",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Pathogen can continually spread through Stukov, but its healing is reduced by 40%.",
+       "after": "Healing Pathogen can continually spread through Stukov, but its healing is reduced by 25%.",
+       "diff": "Healing Pathogen can continually spread through Stukov, but its healing is reduced by [[-40%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovWeightedPustuleReactiveBallistospores",
+     "name": "Reactive Ballistospores",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While below 50% Health, the cooldown of Bio-Kill Switch refreshes 150% faster. \nActivate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a 60 second cooldown.",
+       "after": "While below 50% Health, the cooldown of Bio-Kill Switch refreshes 100% faster. \nActivate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a 75 second cooldown.",
+       "diff": "While below 50% Health, the cooldown of Bio-Kill Switch refreshes [[-150%-]]{{+100%+}} faster. \nActivate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a [[-60-]]{{+75+}} second cooldown."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ThrallFeralSpirit|W",
+     "name": "Feral Spirit",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 40",
+       "diff": "Mana: [[-60-]]{{+40+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallEchooftheElements",
+     "name": "Echo of the Elements",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 10 enemies, reduce the Mana cost of Chain Lightning from 40 to 25.\nReward: After killing 20 enemies, gain a second charge of Chain Lightning.",
+       "after": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 10 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing 20 enemies, gain a second charge of Chain Lightning.",
+       "diff": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 10 enemies, reduce the Mana cost of Chain Lightning from 40 to [[-25.-]]{{+20.+}}\nReward: After killing 20 enemies, gain a second charge of Chain Lightning."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallFeralResilience",
+     "name": "Feral Resilience",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes damaged by Feral Spirit grant 3 stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting 75 Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit.",
+       "after": "Heroes damaged by Feral Spirit grant 4 stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting 75 Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit.",
+       "diff": "Heroes damaged by Feral Spirit grant [[-3-]]{{+4+}} stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting 75 Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMasteryFrostwolfsGrace",
+     "name": "Frostwolf's Grace",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Frostwolf Resilience can be activated to instantly heal for 150% of its normal amount.",
+       "after": "Frostwolf Resilience can be activated to instantly heal. This healing is increased by up to 100% based on Thrall's missing health.",
+       "diff": "[[-Frostwolf Resilience can be activated to instantly heal for 150% of its normal amount.-]]{{+Frostwolf Resilience can be activated to instantly heal. This healing is increased by up to 100% based on Thrall's missing health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallSpiritShield",
+     "name": "Spirit Shield",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for 2.5 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "after": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for 4 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "diff": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for [[-2.5-]]{{+4+}} seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "ThrallElementalMomentum",
+     "name": "Elemental Momentum",
+     "level": 20,
+     "full": "Basic Attacks reduce Thrall's Basic and Heroic Ability cooldowns by 0.25 seconds, doubled against Heroes.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_cooldown.png"
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2375,
+      "scale": 0.04,
+      "regenRate": 4.95,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2275,
+      "scale": 0.04,
+      "regenRate": 4.74,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "GazloweDethLazor|W",
+     "name": "Deth Lazor",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.65 seconds, deal 180(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "after": "After 0.65 seconds, deal 175(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "diff": "After 0.65 seconds, deal [[-180(+4%)-]]{{+175(+4%)+}} damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerRockItTurret|Q",
+     "name": "Rock-It! Turret",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a turret that deals 38(+4%) damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created.",
+       "after": "Create a turret that deals 36(+4%) damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created.",
+       "diff": "Create a turret that deals [[-38(+4%)-]]{{+36(+4%)+}} damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created."
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorGargantuan|Heroic",
+     "name": "Gargantuan",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies.",
+       "after": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.",
+       "diff": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies.{{+ The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WitchDoctorPlagueOfToads|E",
+     "name": "Plague of Toads",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a wave of 3 Toads that explode on contact, dealing 119(+4%) damage over 6 seconds. This effect stacks.\nStores up to 2 charges.",
+       "after": "Create a wave of 3 Toads that explode on contact, dealing 126(+4%) damage over 6 seconds. This effect stacks.\nStores up to 2 charges.",
+       "diff": "Create a wave of 3 Toads that explode on contact, dealing [[-119(+4%)-]]{{+126(+4%)+}} damage over 6 seconds. This effect stacks.\nStores up to 2 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorBloodRitual",
+     "name": "Blood Ritual",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.\nPassive: Takedowns grant 5 stacks of Voodoo Ritual.",
+       "after": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.\nPassive: Takedowns grant 3 stacks of Voodoo Ritual.",
+       "diff": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.\nPassive: Takedowns grant [[-5-]]{{+3+}} stacks of Voodoo Ritual."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorGuardianToads",
+     "name": "Guardian Toads",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for 2 seconds, stacking up to 6 seconds.",
+       "after": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for 3 seconds, stacking up to 6 seconds.",
+       "diff": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for [[-2-]]{{+3+}} seconds, stacking up to 6 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorHeroicAbilityGargantuan",
+     "name": "Gargantuan",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies.",
+       "after": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.",
+       "diff": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies.{{+ The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorHumongoid",
+     "name": "Humongoid",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gargantuan Stomp's area is increased by 25% and its slow amount is increased to 50%.\nPassive: Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.",
+       "after": "Gargantuan Stomp's area is increased by 25% and its Slow amount is increased to 50%.\nPassive: Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.",
+       "diff": "Gargantuan Stomp's area is increased by 25% and its [[-slow-]]{{+Slow+}} amount is increased to 50%.\nPassive: Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorPandemic",
+     "name": "Pandemic",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Plague of Toads.\nReward: After hitting 40 Heroes with Plague of Toads, it spawns 2 additional toads.\nReward: After hitting 80 Heroes with Plague of Toads, it reduces the damage Heroes deal by 5%, stacking up to 25%.",
+       "after": "Quest: Hit Heroes with Plague of Toads.\nReward: After hitting 35 Heroes with Plague of Toads, it spawns 2 additional toads.\nReward: After hitting 70 Heroes with Plague of Toads, it reduces the damage Heroes deal by 5%, stacking up to 25%.",
+       "diff": "Quest: Hit Heroes with Plague of Toads.\nReward: After hitting [[-40-]]{{+35+}} Heroes with Plague of Toads, it spawns 2 additional toads.\nReward: After hitting [[-80-]]{{+70+}} Heroes with Plague of Toads, it reduces the damage Heroes deal by 5%, stacking up to 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorSpiderColony",
+     "name": "Spider Colony",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Corpse Spider Attacks against Heroes reduce the cooldowns of Zombie Wall and Plague of Toads by 0.25 seconds and the cooldown of Corpse Spiders by 0.125 seconds.",
+       "after": "Corpse Spider Attacks against Heroes reduce the cooldown of Nazeebo's Basic Abilities by 0.125 seconds.",
+       "diff": "Corpse Spider Attacks against Heroes reduce the [[-cooldowns of Zombie Wall and Plague of Toads by 0.25 seconds and the -]]cooldown of [[-Corpse-]]{{+Nazeebo's+}} [[-Spiders-]]{{+Basic Abilities+}} by 0.125 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorWidowmakers",
+     "name": "Widowmakers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by Corpse Spiders' jar are Slowed by 30% for 1.5 seconds.\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by 30% and their duration is increased by 1 second.",
+       "after": "Enemies hit by Corpse Spiders' jar are Slowed by 25% for 1 second.\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by 25% and their duration is increased by 1 second.",
+       "diff": "Enemies hit by Corpse Spiders' jar are Slowed by [[-30%-]]{{+25%+}} for [[-1.5-]]{{+1+}} [[-seconds.-]]{{+second.+}}\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by [[-30%-]]{{+25%+}} and their duration is increased by 1 second."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WitchDoctorGargantuanStomp|Heroic",
+     "name": "Gargantuan Stomp",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Order the Gargantuan to stomp, dealing 240(+4%) damage to nearby enemies and slowing them by 30% for 2 seconds.",
+       "after": "Order the Gargantuan to stomp, dealing 240(+4%) damage to nearby enemies and Slowing them by 30% for 2 seconds.",
+       "diff": "Order the Gargantuan to stomp, dealing 240(+4%) damage to nearby enemies and [[-slowing-]]{{+Slowing+}} them by 30% for 2 seconds."
+      }
+     ],
+     "parent": "Gargantuan"
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1500,
+      "scale": 0.04,
+      "regenRate": 3.125,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1550,
+      "scale": 0.04,
+      "regenRate": 3.23,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraBroodmother",
+     "name": "Broodmother",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack also launches a Baneling towards the target.",
+       "after": "Every 3rd Basic Attack also launches a Baneling towards the target.\nPassive: Gain 20% bonus Attack Speed.",
+       "diff": "Every 3rd Basic Attack also launches a Baneling towards the target.{{+\nPassive: Gain 20% bonus Attack Speed.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ZaryaGravitonSurge|Heroic",
+     "name": "Graviton Surge",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds.",
+       "after": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds. Affected Heroes take 30(+4%) damage a second.",
+       "diff": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds.{{+ Affected Heroes take 30(+4%) damage a second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaHeroicAbilityGravitonSurge",
+     "name": "Graviton Surge",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds.",
+       "after": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds. Affected Heroes take 30(+4%) damage a second.",
+       "diff": "Launch a gravity bomb that detonates after 1 second and draws enemy Heroes toward the center for 2.5 seconds.{{+ Affected Heroes take 30(+4%) damage a second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaPersonalBarrierIAmTheStrongest",
+     "name": "I Am the Strongest",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Personal Barrier absorbs an additional 140(+4%) damage.",
+       "after": "Personal Barrier absorbs an additional 140(+4%) damage. \nPassive: Damage absorbed by Zarya's Shields contributes 20% more Energy.",
+       "diff": "[[-Personal Barrier absorbs an additional 140(+4%) damage.-]]{{+Personal Barrier absorbs an additional 140(+4%) damage. \nPassive: Damage absorbed by Zarya's Shields contributes 20% more Energy.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaWeaponFeelTheHeat",
+     "name": "Feel the Heat",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Zarya's Basic Attack deals 50% additional damage to enemies in melee range.",
+       "after": "Zarya's Basic Attack deals 50% additional damage to enemies in melee range. While above 40 Energy, Zarya's Basic Attack size is increased by 35%.",
+       "diff": "Zarya's Basic Attack deals 50% additional damage to enemies in melee range.{{+ While above 40 Energy, Zarya's Basic Attack size is increased by 35%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "ZaryaWeaponToTheLimit",
+     "name": "To the Limit",
+     "level": 7,
+     "full": "While above 40 Energy, Zarya's Basic Attack size is increased by 35%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_base.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "ZaryaEnergyHitMe",
+     "name": "Hit Me",
+     "level": 7,
+     "full": "Damage absorbed by Zarya's Shields contributes 20% more Energy.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zarya_energy.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ZaryaDeepBurn",
+     "name": "Deep Burn",
+     "level": 7,
+     "full": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 1 Energy. Lasts 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zarya_particlegrenade_a.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 13,
+  "changes": 70,
+  "subs": 2
+ },
+ "lang": "en"
+}

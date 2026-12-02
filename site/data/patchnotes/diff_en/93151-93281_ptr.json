@@ -1,0 +1,613 @@
+{
+ "from": "2.55.7.93151",
+ "to": "2.55.8.93281",
+ "fromBuild": 93151,
+ "toBuild": 93281,
+ "fromDate": "2024-11-15",
+ "toDate": "2024-11-25",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostStrikeFrostmourneHungers",
+     "name": "Frost Strike",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Frostmourne Hungers' cooldown by 2 seconds. Frostmourne Hungers also Slows the enemy by 50% for 1.5 seconds.",
+       "after": "Frostmourne Hungers also Slows the target by 50% for 1.5 seconds. Hitting that target with Death Coil while they are Slowed also Silences them for 1 second.",
+       "diff": "[[-Reduces Frostmourne Hungers' cooldown by 2 seconds. Frostmourne Hungers also Slows the enemy by 50% for 1.5 seconds.-]]{{+Frostmourne Hungers also Slows the target by 50% for 1.5 seconds. Hitting that target with Death Coil while they are Slowed also Silences them for 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostmourneFeedsFrostmourneHungers",
+     "name": "Frostmourne Feeds",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the amount of Basic Attacks empowered by Frostmourne Hungers to 2.",
+       "after": "Hitting an enemy Hero with Frostmourne Hungers causes it be primed again without cooldown for 4 seconds. This cannot benefit from Frostmourne Feeds.",
+       "diff": "[[-Increases the amount of Basic Attacks empowered by Frostmourne Hungers to 2.-]]{{+Hitting an enemy Hero with Frostmourne Hungers causes it be primed again without cooldown for 4 seconds. This cannot benefit from Frostmourne Feeds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "DVa": {
+   "name": "D.Va",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2100,
+      "scale": 0.04,
+      "regenRate": 4.375,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2150,
+      "scale": 0.04,
+      "regenRate": 4.48,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "DVaBunnyHopOn|Heroic",
+     "name": "Bunny Hop",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 70(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "after": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 78(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 80% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "diff": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing [[-70(+4%)-]]{{+78(+4%)+}} damage in a large area. Every 4th consecutive hit on a Hero deals [[-100%-]]{{+80%+}} more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMechDefenseMatrix|W",
+     "name": "Defense Matrix",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Project a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by 50%.\nActivate again to change the angle of projection.\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge.",
+       "after": "Project a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by 60%.\nActivate again to change the angle of projection.\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge.",
+       "diff": "Project a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by [[-50%.-]]{{+60%.+}}\nActivate again to change the angle of projection.\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMicroMissiles|Heroic",
+     "name": "Micro Missiles",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a 5 second cooldown between each use.\nRequires Mech Mode.",
+       "after": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a 3 second cooldown between each use.\nRequires Mech Mode.",
+       "diff": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a [[-5-]]{{+3+}} second cooldown between each use.\nRequires Mech Mode."
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 20 seconds",
+       "after": "Charge Cooldown: 19 seconds",
+       "diff": "Charge Cooldown: [[-20-]]{{+19+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaBunnyHop",
+     "name": "Bunny Hop",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 70(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "after": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 78(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 80% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "diff": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing [[-70(+4%)-]]{{+78(+4%)+}} damage in a large area. Every 4th consecutive hit on a Hero deals [[-100%-]]{{+80%+}} more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaDefenseMatrixDivertingPower",
+     "name": "Diverting Power",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Defense Matrix's area grows drastically in size and each time it reduces damage dealt to Heroes D.Va's Mech is healed for 35(+4%) Health.",
+       "after": "Defense Matrix's area grows drastically in size and each time it reduces damage dealt to Heroes D.Va's Mech is healed for 31(+4%) Health.",
+       "diff": "Defense Matrix's area grows drastically in size and each time it reduces damage dealt to Heroes D.Va's Mech is healed for [[-35(+4%)-]]{{+31(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaLiquidCooling",
+     "name": "Liquid Cooling",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain the effects of Healing Fountain. Requires Mech Mode.\nPassive: While in Mech Mode, Healing Fountain's cooldown is reduced to 50 seconds and its effects last 35% longer.",
+       "after": "Activate to gain the effects of Healing Fountain. Requires Mech Mode.\nPassive: While in Mech Mode, Healing Fountain's cooldown is reduced to 50 seconds and its effects last 50% longer.",
+       "diff": "Activate to gain the effects of Healing Fountain. Requires Mech Mode.\nPassive: While in Mech Mode, Healing Fountain's cooldown is reduced to 50 seconds and its effects last [[-35%-]]{{+50%+}} longer."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaMechEmergencyShielding",
+     "name": "Emergency Shielding",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs 280(+4%) damage over 4 seconds.\nThis effect has a 30 second cooldown.",
+       "after": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs 290(+4%) damage over 8 seconds.\nThis effect has a 30 second cooldown.",
+       "diff": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs [[-280(+4%)-]]{{+290(+4%)+}} damage over [[-4-]]{{+8+}} seconds.\nThis effect has a 30 second cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaMicroMissiles",
+     "name": "Micro Missiles",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a 5 second cooldown between each use.\nRequires Mech Mode.",
+       "after": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a 3 second cooldown between each use.\nRequires Mech Mode.",
+       "diff": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 40(+4%) damage in a small area and Slowing by 30% for 2 seconds.\nStores 2 charges with a [[-5-]]{{+3+}} second cooldown between each use.\nRequires Mech Mode."
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 20 seconds",
+       "after": "Charge Cooldown: 19 seconds",
+       "diff": "Charge Cooldown: [[-20-]]{{+19+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaTargetLocked",
+     "name": "Target Locked",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes that remain in your Defense Matrix for 1 seconds have their Armor reduced by 15 and their Movement Speed reduced by 25% for 3 seconds.",
+       "after": "Enemy Heroes that remain in your Defense Matrix for 0.75 seconds have their Armor reduced by 15 and their Movement Speed reduced by 25% for 3 seconds.",
+       "diff": "Enemy Heroes that remain in your Defense Matrix for [[-1-]]{{+0.75+}} seconds have their Armor reduced by 15 and their Movement Speed reduced by 25% for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DvaGetOnThePoint",
+     "name": "Get On The Point!",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Boosters grants nearby allies 20% Movement Speed for 2 seconds. \nPassive: If D.Va has not taken damage in the last 3 seconds, Boosters' cooldown refreshes 100% faster.",
+       "after": "Casting Boosters grants nearby allies 20% Movement Speed for 3 seconds. \nPassive: If D.Va has not taken damage in the last 2 seconds, Boosters' cooldown refreshes 100% faster.",
+       "diff": "Casting Boosters grants nearby allies 20% Movement Speed for [[-2-]]{{+3+}} seconds. \nPassive: If D.Va has not taken damage in the last [[-3-]]{{+2+}} seconds, Boosters' cooldown refreshes 100% faster."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2825,
+      "scale": 0.04,
+      "regenRate": 5.887,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2825,
+      "scale": 0.04,
+      "regenRate": 5.885,
+      "regenScale": 0.04
+     }
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "talent_replaced",
+     "level": 16,
+     "idFrom": "HeroGenericExecutionerPassive",
+     "idTo": "GreymaneLordofHisPack",
+     "nameFrom": "Executioner",
+     "nameTo": "Lord of His Pack",
+     "fullBefore": "Attacking a Hero that is Slowed, Rooted, or Stunned increases your Basic Attack damage by 30% for 3 seconds.",
+     "fullAfter": "Attacking a Hero that is Slowed, Rooted, or Stunned increases Greymane's Basic Attack damage by 25% for 3 seconds, increased to 50% while in Worgen Form.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ImperiusWrathOfTheAngiris|Heroic",
+     "name": "Wrath of the Angiris",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing 375(+4%) damage and Stunning them for 1 second.",
+       "after": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing 250(+4%) damage to them, increased by 20% for each Valorous Brand on the target when landing, and Stunning them for 1 second.",
+       "diff": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing [[-375(+4%)-]]{{+250(+4%)+}} damage{{+ to them, increased by 20% for each Valorous Brand on the target when landing,+}} and Stunning them for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusWrathOfTheAngiris",
+     "name": "Wrath of the Angiris",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing 375(+4%) damage and Stunning them for 1 second.",
+       "after": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing 250(+4%) damage to them, increased by 20% for each Valorous Brand on the target when landing, and Stunning them for 1 second.",
+       "diff": "After 0.75 seconds, charge in the target direction, lifting the first enemy Hero hit into the Heavens. While in the air, Imperius can steer the landing location by moving.\nAfter 2 seconds, slam the target into the ground, dealing [[-375(+4%)-]]{{+250(+4%)+}} damage{{+ to them, increased by 20% for each Valorous Brand on the target when landing,+}} and Stunning them for 1 second."
+      }
+     ]
+    }
+   ]
+  },
+  "Leoric": {
+   "name": "Leoric",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LeoricMasteryFealtyUntoDeathUndying",
+     "name": "Fealty Unto Death",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When a nearby friendly or enemy Minion dies, Leoric restores 1.25% of his maximum Health and 6 Mana.",
+       "after": "When a nearby friendly or enemy Minion dies, Leoric restores 32(+4%) Health and 6 Mana.",
+       "diff": "When a nearby friendly or enemy Minion dies, Leoric restores [[-1.25% of his maximum-]]{{+32(+4%)+}} Health and 6 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LiLiFreeDrinks",
+     "name": "Free Drinks",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Brew's cooldown is reduced by 1 second and its Mana cost is refunded if it heals a Hero under 50% Health.",
+       "after": "When Healing Brew heals a Hero under 50% Health, its cooldown is reduced by 1 second, and its Mana cost is refunded.",
+       "diff": "[[-Healing Brew's cooldown is reduced by 1 second and its Mana cost is refunded if it heals a Hero under 50% Health.-]]{{+When Healing Brew heals a Hero under 50% Health, its cooldown is reduced by 1 second, and its Mana cost is refunded.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiPickMeUp",
+     "name": "Pick Me Up",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Brew's healing for Heroes is increased by 33% if they are under 50% Health.",
+       "after": "Healing Brew heals for 33% more when the target is under 50% Health.",
+       "diff": "[[-Healing Brew's healing for Heroes is increased by 33% if they are under 50% Health.-]]{{+Healing Brew heals for 33% more when the target is under 50% Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiShakeItOff",
+     "name": "Shake It Off",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 35 Armor while Stunned, Silenced, or Rooted.\nPassive: Increase Fast Feet's cooldown refresh rate to 75%",
+       "after": "While Stunned, Silenced, or Rooted and for 2 seconds afterwards, Li Li gains 35 Armor.\nPassive: Increase Fast Feet's cooldown refresh rate to 75%.",
+       "diff": "[[-Gain 35 Armor while-]]{{+While+}} Stunned, Silenced, or [[-Rooted.-]]{{+Rooted and for 2 seconds afterwards, Li Li gains 35 Armor.+}}\nPassive: Increase Fast Feet's cooldown refresh rate to [[-75%-]]{{+75%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Medivh": {
+   "name": "Medivh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedivhPolyBombGlyphOfPolyBomb",
+     "name": "Glyph Of Poly Bomb",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Poly Bomb explodes 1 second sooner and the spread radius is increased by 25%.",
+       "after": "Poly Bomb now hits an area, instantly Polymorphing enemy Heroes, hitting the same area again 1 second later.\nPoly Bomb's duration is reduced to 1 second, and the spread radius is increased by 25%.",
+       "diff": "[[-Poly Bomb explodes 1 second sooner and the spread radius is increased by 25%.-]]{{+Poly Bomb now hits an area, instantly Polymorphing enemy Heroes, hitting the same area again 1 second later.\nPoly Bomb's duration is reduced to 1 second, and the spread radius is increased by 25%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Murky": {
+   "name": "Murky",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MurkyEggShell",
+     "name": "Egg Shell",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawning from his Egg grants Murky a Shield equal to 100% of his maximum Health. The shield lasts indefinitely.",
+       "after": "Spawning from his Egg grants Murky a Shield equal to 100% of his maximum Health. Casting Spawn Egg refreshes this Shield for an amount equal to 35% of Murky's current Health.",
+       "diff": "Spawning from his Egg grants Murky a Shield equal to 100% of his maximum Health. [[-The-]]{{+Casting+}} [[-shield-]]{{+Spawn+}} [[-lasts-]]{{+Egg+}} [[-indefinitely.-]]{{+refreshes this Shield for an amount equal to 35% of Murky's current Health.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Samuro": {
+   "name": "Samuro",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SamuroAdvancingStrikes|Trait",
+     "name": "Image Transmission",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to switch places with a target Mirror Image, removing most negative effects from Samuro and the Mirror Image.\nAdvancing Strikes\nBasic Attacks against enemy Heroes increase Samuro's Movement Speed by 25% for 2 seconds.",
+       "after": "Activate to switch places with a target Mirror Image, removing most negative effects from Samuro and all Mirror Images.\nAdvancing Strikes\nBasic Attacks against enemy Heroes increase Samuro's Movement Speed by 25% for 2 seconds.",
+       "diff": "Activate to switch places with a target Mirror Image, removing most negative effects from Samuro and [[-the-]]{{+all+}} Mirror [[-Image.-]]{{+Images.+}}\nAdvancing Strikes\nBasic Attacks against enemy Heroes increase Samuro's Movement Speed by 25% for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "SamuroCriticalStrike|W",
+     "name": "Critical Strike",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Samuro's next Basic Attack within 8 seconds will be a Critical Strike, dealing 50% increased damage. This also applies to Images, and does not break Wind Walk.\nPassive: Samuro and his Images deal a Critical Strike on every 4th Basic Attack.",
+       "after": "Activate to cause Samuro and his Mirror Images next Basic Attack within 8 seconds to be a Critical Strike, dealing 50% additional damage. Stealth is not broken when activated.\nPassive: Samuro and his Images also deal a Critical Strike every 4th Basic Attack.",
+       "diff": "[[-Samuro's-]]{{+Activate to cause Samuro and his Mirror Images+}} next Basic Attack within 8 seconds [[-will-]]{{+to+}} be a Critical Strike, dealing 50% [[-increased-]]{{+additional+}} damage. [[-This-]]{{+Stealth+}} [[-also applies to Images, and does-]]{{+is+}} not [[-break-]]{{+broken+}} [[-Wind-]]{{+when+}} [[-Walk.-]]{{+activated.+}}\nPassive: Samuro and his Images {{+also +}}deal a Critical Strike [[-on -]]every 4th Basic Attack."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "SamuroMirrorImage|Q",
+     "name": "Mirror Image",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Teleport a short distance in the direction of the mouse cursor, creating 2 Mirror Images for 8 seconds with 100% of Samuro's current Health that Basic Attack enemies for 11(+4%) damage. Images have their duration increased by 1 second each time they or Samuro use a Basic Attack against an enemy Hero. Whenever an Image takes damage, it deals that amount of damage to itself, effectively doubling the damage it takes.\nMaximum 2 Mirror Images can be active at at time. Using Mirror Image removes most negative effects from Samuro.",
+       "after": "Teleport a short distance in the direction of the mouse cursor, creating 2 Mirror Image in the opposite direction with as much Health as Samuro, each dealing 11(+4%) damage with their Basic Attacks. Whenever an Image takes damage, it deals that amount of damage to itself, effectively doubling the damage it takes.\nMirror Images last for 8 seconds, and up to 2 Mirror Images can be active at a time. Each time they or Samuro hit an enemy Hero with their Basic Attack, their duration is extended by 1 second. Using Mirror Image removes most negative effects from Samuro.",
+       "diff": "Teleport a short distance in the direction of the mouse cursor, creating 2 Mirror [[-Images-]]{{+Image+}} [[-for-]]{{+in+}} [[-8-]]{{+the+}} [[-seconds-]]{{+opposite direction+}} with [[-100%-]]{{+as+}} [[-of Samuro's current-]]{{+much+}} Health [[-that-]]{{+as Samuro, each dealing 11(+4%) damage with their+}} Basic [[-Attack enemies for 11(+4%) damage. Images have their duration increased by 1 second each time they or Samuro use a Basic Attack against an enemy Hero.-]]{{+Attacks.+}} Whenever an Image takes damage, it deals that amount of damage to itself, effectively doubling the damage it takes.\n[[-Maximum-]]{{+Mirror Images last for 8 seconds, and up to+}} 2 Mirror Images can be active at [[-at-]]{{+a+}} time.{{+ Each time they or Samuro hit an enemy Hero with their Basic Attack, their duration is extended by 1 second.+}} Using Mirror Image removes most negative effects from Samuro."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroBurningBlade",
+     "name": "Burning Blade",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Critical Strikes from Samuro and Mirror Images deal an additional 50% of their Basic Attack damage as Spell Damage to the target and nearby enemies.",
+       "after": "Critical Strikes from Samuro or his Mirror Images deal bonus Spell Damage equal to 50% of their Basic Attack damage to the target and other nearby enemies.",
+       "diff": "Critical Strikes from Samuro [[-and-]]{{+or his+}} Mirror Images deal [[-an-]]{{+bonus+}} [[-additional-]]{{+Spell Damage equal to+}} 50% of their Basic Attack damage [[-as Spell Damage -]]to the target and {{+other +}}nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroCrushingBlow",
+     "name": "Crushing Blows",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Samuro's Basic Attacks against Heroes reduce the cooldown of Critical Strike by 2 seconds. \nCritical Strikes against enemy Heroes increase Samuro's Basic Attack damage by 10% for 4 seconds, stacking up to 3 times.",
+       "after": "Samuro's Basic Attacks against enemy Heroes reduce Critical Strike's cooldown by 2 seconds.\nCritical Strikes against enemy Heroes increase Samuro's Basic Attack damage by 10% for 4 seconds, up to 30%.",
+       "diff": "Samuro's Basic Attacks against {{+enemy +}}Heroes reduce [[-the-]]{{+Critical Strike's+}} cooldown[[- of Critical Strike-]] by 2 seconds.[[- \n-]]{{+\n+}}Critical Strikes against enemy Heroes increase Samuro's Basic Attack damage by 10% for 4 seconds, [[-stacking -]]up to [[-3 times.-]]{{+30%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroHarshWinds",
+     "name": "Harsh Winds",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero during Wind Walk causes them to take 30% increased damage from Samuro for 3 seconds.",
+       "after": "If Wind Walk is broken by Samuro attacking an enemy Hero, he deals 30% additional damage to that target for 3 seconds.",
+       "diff": "[[-Attacking a Hero during Wind Walk causes them to take 30% increased damage from Samuro for 3 seconds.-]]{{+If Wind Walk is broken by Samuro attacking an enemy Hero, he deals 30% additional damage to that target for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroMirrorImageWayOfTheBlade",
+     "name": "Way of the Blade",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Critical Strike now happens for Samuro and his Mirror Images every 3rd Basic Attack. \nSamuro and his Mirror Images' Critical Strikes against enemy Heroes reduce their Physical Armor by 5 for 2.25 seconds, stacking up to 3 times.",
+       "after": "Critical Strike now happens for Samuro and his Mirror Images every 3rd Basic Attack. \nCritical Strikes against enemy Heroes from Samuro or his Mirror Images reduces their Physical Armor by 5 for 2.25 seconds, up to a maximum reduction of 15 Physical Armor.",
+       "diff": "Critical Strike now happens for Samuro and his Mirror Images every 3rd Basic Attack. \n[[-Samuro and his Mirror Images' -]]Critical Strikes against enemy Heroes [[-reduce-]]{{+from Samuro or his Mirror Images reduces+}} their Physical Armor by 5 for 2.25 seconds, [[-stacking -]]up to [[-3-]]{{+a+}} [[-times.-]]{{+maximum reduction of 15 Physical Armor.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroPhantomPain",
+     "name": "Phantom Pain",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Samuro's Critical Strikes against enemy Heroes deal an additional 35% of his Basic Attack damage for each Mirror Image that is active and reduce the cooldown of Image Transmission by 1 second.",
+       "after": "Samuro's Critical Strikes against enemy Heroes reduce Image Transmission's cooldown by 1 second, and deal 35% more damage for each active Mirror Image.",
+       "diff": "[[-Samuro's Critical Strikes against enemy Heroes deal an additional 35% of his Basic Attack damage for each Mirror Image that is active and reduce the cooldown of Image Transmission by 1 second.-]]{{+Samuro's Critical Strikes against enemy Heroes reduce Image Transmission's cooldown by 1 second, and deal 35% more damage for each active Mirror Image.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroPressTheAttack",
+     "name": "Press the Attack",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Advancing Strikes is active, Samuro and his Mirror Images gain 10% Attack Speed every time they Basic Attack, up to 40%.",
+       "after": "Basic Attacks from Samuro or his Mirror Images against enemy Heroes or while Advancing Strikes is active increases their Attack Speed by 10%, up to 40%.\nThese bonuses are lost when losing Advancing Strikes.",
+       "diff": "[[-While Advancing Strikes is active, Samuro and his Mirror Images gain 10% Attack Speed every time they Basic Attack, up to 40%.-]]{{+Basic Attacks from Samuro or his Mirror Images against enemy Heroes or while Advancing Strikes is active increases their Attack Speed by 10%, up to 40%.\nThese bonuses are lost when losing Advancing Strikes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroThreeBladeStyle",
+     "name": "Three Blade Style",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Samuro's Mirror Images only deal half of the damage they take to themselves, effectively increasing their Health by 25% and their duration is increased to 16 seconds.",
+       "after": "Samuro's Mirror Images only deal half of the damage they take to themselves, effectively increasing their Health by 25%, and their duration is increased to 16 seconds.",
+       "diff": "Samuro's Mirror Images only deal half of the damage they take to themselves, effectively increasing their Health by [[-25%-]]{{+25%,+}} and their duration is increased to 16 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWayOfTheWind",
+     "name": "Way of the Wind",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for 3% of his maximum Health.",
+       "after": "After activating or exiting Wind Walk, Samuro gains 40% Movement Speed for 3 seconds.\nActivating Wind Walk instantly heals Samuro for 3% of his maximum Health.",
+       "diff": "[[-Gain-]]{{+After activating or exiting Wind Walk, Samuro gains+}} 40% Movement Speed for 3 [[-seconds after entering or exiting Wind Walk. Casting-]]{{+seconds.\nActivating+}} Wind Walk{{+ instantly+}} heals Samuro for 3% of his maximum Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "VarianDemoralizingShout",
+     "name": "Demoralizing Shout",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.",
+       "after": "Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.\nEach time an enemy Hero affected by Demoralizing Shout deals damage to a Hero, reduce its cooldown and Parry's cooldown by 2.5%.",
+       "diff": "[[-Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.-]]{{+Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.\nEach time an enemy Hero affected by Demoralizing Shout deals damage to a Hero, reduce its cooldown and Parry's cooldown by 2.5%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorGargantuan|Heroic",
+     "name": "Gargantuan",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.",
+       "after": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 240(+4%) damage and Slows by 30% for 2 seconds.",
+       "diff": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals [[-140(+4%)-]]{{+240(+4%)+}} damage and Slows by 30% for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorHeroicAbilityGargantuan",
+     "name": "Gargantuan",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 140(+4%) damage and Slows by 30% for 2 seconds.",
+       "after": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals 240(+4%) damage and Slows by 30% for 2 seconds.",
+       "diff": "Summon a Gargantuan to guard an area for 20 seconds. Deals 100(+4%) damage when summoned, attacks for 140(+4%) damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals [[-140(+4%)-]]{{+240(+4%)+}} damage and Slows by 30% for 2 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 12,
+  "changes": 37,
+  "replaced": 1
+ },
+ "lang": "en"
+}

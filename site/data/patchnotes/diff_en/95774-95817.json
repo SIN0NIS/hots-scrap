@@ -1,0 +1,56 @@
+{
+ "from": "2.55.14.95774",
+ "to": "2.55.14.95817",
+ "fromBuild": 95774,
+ "toBuild": 95817,
+ "fromDate": "2025-12-01",
+ "toDate": "2025-12-05",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanFelFlamePursuitOfFlame",
+     "name": "Pursuit of Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 30 enemy Heroes with Fel Flame without dying.\nReward:Permanently increase Fel Flame's area by 33%.",
+       "after": "Quest: Hit 30 enemy Heroes with Fel Flame without dying.\nReward: Permanently increase Fel Flame's area by 33%.",
+       "diff": "Quest: Hit 30 enemy Heroes with Fel Flame without dying.\n[[-Reward:Permanently-]]{{+Reward: Permanently+}} increase Fel Flame's area by 33%."
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SylvanasPossession|Active",
+     "name": "Possession",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to force an enemy Minion to fight for Sylvanas's team. Catapults require 4 charges. Stores up to 4 charges.",
+       "after": "Activate to force an enemy Minion to fight for Sylvanas's team. Catapults require 3 charges. Stores up to 4 charges.",
+       "diff": "Activate to force an enemy Minion to fight for Sylvanas's team. Catapults require [[-4-]]{{+3+}} charges. Stores up to 4 charges."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 2,
+  "changes": 2
+ },
+ "lang": "en"
+}

@@ -1,0 +1,37 @@
+{
+ "from": "2.54.1.85276",
+ "to": "2.54.2.85311",
+ "fromBuild": 85276,
+ "toBuild": 85311,
+ "fromDate": "2021-06-16",
+ "toDate": "2021-06-21",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MuradinMasteryStormhammerSledgehammer",
+     "name": "Sledgehammer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stormbolt deals 350% damage to non-Heroic enemies. Hitting a Hero grants an additional stack of his baseline quest.",
+       "after": "Stormbolt deals 350% damage to non-Heroic enemies.",
+       "diff": "[[-Stormbolt deals 350% damage to non-Heroic enemies. Hitting a Hero grants an additional stack of his baseline quest.-]]{{+Stormbolt deals 350% damage to non-Heroic enemies.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 1,
+  "changes": 1
+ },
+ "lang": "en"
+}

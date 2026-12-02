@@ -1,0 +1,1461 @@
+{
+ "from": "2.51.0.80333",
+ "to": "2.51.1.80702",
+ "fromBuild": 80333,
+ "toBuild": 80702,
+ "fromDate": "2020-06-23",
+ "toDate": "2020-07-16",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1700,
+      "scale": 0.04,
+      "regenRate": 3.539,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1660,
+      "scale": 0.04,
+      "regenRate": 3.457,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 130,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 130,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 125,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 125,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonChargedStrikes",
+     "name": "Charged Strikes",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 20% Attack Speed. Every 3rd Basic Attack deals 20% bonus damage and bounces to nearby enemy Heroes.",
+       "after": "Gain 15% Attack Speed. Every 3rd Basic Attack deals 15% bonus damage and bounces to nearby enemy Heroes.",
+       "diff": "Gain [[-20%-]]{{+15%+}} Attack Speed. Every 3rd Basic Attack deals [[-20%-]]{{+15%+}} bonus damage and bounces to nearby enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonPlateoftheWhale",
+     "name": "Plate of the Whale",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Regenerate 7(+4%) Health per second while Avoidance is active. If fully charged, gain an additional 14(+4%) Health per second.",
+       "after": "Regenerate 6(+4%) Health per second while Avoidance is active. If fully charged, gain an additional 12(+4%) Health per second.",
+       "diff": "Regenerate [[-7(+4%)-]]{{+6(+4%)+}} Health per second while Avoidance is active. If fully charged, gain an additional [[-14(+4%)-]]{{+12(+4%)+}} Health per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonSurgeOfLight",
+     "name": "Surge of Light",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 300(+4%) damage to enemies around her.",
+       "after": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 285(+4%) damage to enemies around her.",
+       "diff": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal [[-300(+4%)-]]{{+285(+4%)+}} damage to enemies around her."
+      }
+     ]
+    }
+   ]
+  },
+  "Cho": {
+   "name": "Cho",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChoFuelForTheFlame",
+     "name": "Fuel for the Flame",
+     "level": 20,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 20
+      },
+      {
+       "field": "full",
+       "before": "Quest: Every Minion killed near Cho increases the amount healed by Consuming Blaze by 0.3%.\nQuest: Every Hero Takedown increases the amount healed by Consuming Blaze by 3%.",
+       "after": "Basic Attacks against enemies cause them to explode, dealing 21(+4%) damage to them and 45(+4%) damage to nearby enemies. This damage is doubled against enemy Heroes.",
+       "diff": "[[-Quest: Every Minion killed near Cho increases the amount healed by Consuming Blaze by 0.3%.\nQuest: Every Hero Takedown increases the amount healed by Consuming Blaze by 3%.-]]{{+Basic Attacks against enemies cause them to explode, dealing 21(+4%) damage to them and 45(+4%) damage to nearby enemies. This damage is doubled against enemy Heroes.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 20,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ChoPowerSurge",
+     "name": "Power Surge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each Hero hit by Surging Fist reduces its cooldown by 5 seconds.",
+       "after": "Enemy Heroes who are hit by Surging Fist are Slowed by 30% for 2.5 seconds. Gain 15% Movement Speed while charging Surging Fist and for 2.5 seconds after casting the Ability.",
+       "diff": "[[-Each Hero hit by Surging Fist reduces its cooldown by 5 seconds.-]]{{+Enemy Heroes who are hit by Surging Fist are Slowed by 30% for 2.5 seconds. Gain 15% Movement Speed while charging Surging Fist and for 2.5 seconds after casting the Ability.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoRunedGauntlet",
+     "name": "Runed Gauntlet",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Cho and Gall's Heroic Abilities by 5%.",
+       "after": "Basic Attacks reduce the cooldown of Cho and Gall's Heroic Abilities by 6%.",
+       "diff": "Basic Attacks reduce the cooldown of Cho and Gall's Heroic Abilities by [[-5%.-]]{{+6%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoSearedFlesh",
+     "name": "Seared Flesh",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each consecutive Basic Attack to an enemy Hero deals 20% more damage, to a maximum of 60% damage. This bonus lasts 5 seconds or until a different enemy is attacked.",
+       "after": "Each consecutive Basic Attack to enemy Heroes deals 20% more damage, to a maximum of 60% damage. This bonus lasts 5 seconds or until a non-Heroic enemy is attacked.",
+       "diff": "Each consecutive Basic Attack to [[-an -]]enemy [[-Hero-]]{{+Heroes+}} deals 20% more damage, to a maximum of 60% damage. This bonus lasts 5 seconds or until a [[-different-]]{{+non-Heroic+}} enemy is attacked."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoTheWillofCho",
+     "name": "The Will of Cho",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Takedowns permanently increase the Armor granted by Ogre Hide by 2, to a max of 50 extra Armor.",
+       "after": "Quest: Killing enemy Minions grants 1 stack of The Will of Cho, and Hero takedowns grant 10 stacks. Gain 1 Armor for every 30 stacks of The Will of Cho, up to a maximum of 10 Armor.\nThis Armor bonus stacks with Ogre Hide.",
+       "diff": "[[-Takedowns permanently increase the Armor granted by Ogre Hide by 2, to a max of 50 extra Armor.-]]{{+Quest: Killing enemy Minions grants 1 stack of The Will of Cho, and Hero takedowns grant 10 stacks. Gain 1 Armor for every 30 stacks of The Will of Cho, up to a maximum of 10 Armor.\nThis Armor bonus stacks with Ogre Hide.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ChoUppercut",
+     "name": "Uppercut",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Surging Fist deals additional damage to Heroes equal to 7% of their max Health.",
+       "after": "Hitting an enemy Hero with Surging Fist deals additional damage to Heroes equal to 5% of their max Health and reduces the cooldown of Surging Fist by 5 seconds.",
+       "diff": "[[-Surging Fist deals additional damage to Heroes equal to 7% of their max Health.-]]{{+Hitting an enemy Hero with Surging Fist deals additional damage to Heroes equal to 5% of their max Health and reduces the cooldown of Surging Fist by 5 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderIronSkin|Trait",
+     "name": "Iron Skin",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 20 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-20-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryBlessedShieldRadiatingFaith",
+     "name": "Radiating Faith",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the number of enemies hit by Blessed Shield by 2. Its Stun duration is increased to 2 seconds and all targets hit are Stunned for the maximum duration.",
+       "after": "Increase the number of enemies hit by Blessed Shield by 2. Its Stun duration is increased to 1.75 seconds and all targets hit are Stunned for the maximum duration.",
+       "diff": "Increase the number of enemies hit by Blessed Shield by 2. Its Stun duration is increased to [[-2-]]{{+1.75+}} seconds and all targets hit are Stunned for the maximum duration."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DiabloOverpower|E",
+     "name": "Overpower",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 13 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-13-]]{{+12+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 40",
+       "after": "Mana: 35",
+       "diff": "Mana: [[-40-]]{{+35+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DiabloShadowCharge|Q",
+     "name": "Shadow Charge",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 13 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-13-]]{{+12+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 65",
+       "diff": "Mana: [[-70-]]{{+65+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloHellfire",
+     "name": "Hellfire",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Fire Stomp grants 2% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 15(+4%) damage per second to nearby enemies.",
+       "after": "Each enemy Hero hit by Fire Stomp grants 2% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 17(+4%) damage per second to nearby enemies.",
+       "diff": "Each enemy Hero hit by Fire Stomp grants 2% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals [[-15(+4%)-]]{{+17(+4%)+}} damage per second to nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloLifeLeech",
+     "name": "Life Leech",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Diablo gains 1 Soul and heals for 1.5% of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to 3% of his maximum Health.",
+       "after": "Diablo gains 1 Soul and heals for 2% of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to 4% of his maximum Health.",
+       "diff": "Diablo gains 1 Soul and heals for [[-1.5%-]]{{+2%+}} of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to [[-3%-]]{{+4%+}} of his maximum Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FirebatAdrenalineStimpack",
+     "name": "Adrenaline Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "after": "Passive: While over 80% Health, gain 25% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "diff": "{{+Passive: While over 80% Health, gain 25% bonus Attack Speed and 10% bonus Movement Speed.\n+}}Activate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatEnduranceStimpack",
+     "name": "Endurance Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain a Shield that absorbs 480(+4%) damage over 5 seconds.",
+       "after": "Activate to gain a Shield that absorbs 480(+4%) damage over 5 seconds.\nWhen taking damage while below 30% maximum Health, Endurance Stimpack will automatically be cast if it is not on cooldown.",
+       "diff": "[[-Activate to gain a Shield that absorbs 480(+4%) damage over 5 seconds.-]]{{+Activate to gain a Shield that absorbs 480(+4%) damage over 5 seconds.\nWhen taking damage while below 30% maximum Health, Endurance Stimpack will automatically be cast if it is not on cooldown.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-40-]]{{+30+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatIgniteMeltdown",
+     "name": "Meltdown",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Pyromania reduces their damage dealt by 7% for 2.5 seconds, up to 35%.",
+       "after": "Hitting an enemy Hero with Pyromania reduces their damage dealt by 8% for 2.5 seconds, up to 40%.",
+       "diff": "Hitting an enemy Hero with Pyromania reduces their damage dealt by [[-7%-]]{{+8%+}} for 2.5 seconds, up to [[-35%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatNeuralStimpack",
+     "name": "Neural Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 30 Mana and cause Basic Ability cooldowns to recharge 100% faster for 5 seconds.",
+       "after": "Activate to gain 40 Mana and cause Basic Ability cooldowns to recharge 100% faster for 5 seconds.",
+       "diff": "Activate to gain [[-30-]]{{+40+}} Mana and cause Basic Ability cooldowns to recharge 100% faster for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillAdhesivePetroleum",
+     "name": "Adhesive Petroleum",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Enemies standing in Oil Spill when it is Ignited are Slowed by 30% for 2.5 seconds.",
+       "after": "Enemies standing in Oil Spill when it is Ignited are Slowed by 35% for 3 seconds. Additionally, Basic Attack splashes Ignite Oil Spills.",
+       "diff": "Enemies standing in Oil Spill when it is Ignited are Slowed by [[-30%-]]{{+35%+}} for [[-2.5-]]{{+3+}} seconds.{{+ Additionally, Basic Attack splashes Ignite Oil Spills.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FirebatWeaponIncineratorGauntlets",
+     "name": "Incinerator Gauntlets",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 70%. Additionally, Basic Attack splashes Ignite Oil Spills.",
+       "after": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 70%.",
+       "diff": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 70%.[[- Additionally, Basic Attack splashes Ignite Oil Spills.-]]"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "redesign"
+     }
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallPsychoticBreak",
+     "name": "Psychotic Break",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Upon dying, Gall gains Ogre Rage and can use Abilities for 10 seconds.",
+       "after": "Increase Gall's damage to enemy Heroes by 10%. Upon dying, Gall gains Ogre Rage and can use Abilities for 10 seconds.",
+       "diff": "{{+Increase Gall's damage to enemy Heroes by 10%. +}}Upon dying, Gall gains Ogre Rage and can use Abilities for 10 seconds."
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "GallRisingDread",
+     "name": "Rising Dread",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Each bounce of Dread Orb increases its radius by 25% and damage by 25%.",
+       "after": "Each bounce of Dread Orb increases its radius by 25% and damage by 25%. Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce.",
+       "diff": "Each bounce of Dread Orb increases its radius by 25% and damage by 25%.{{+ Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce.+}}"
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent_removed",
+     "id": "GallDoubleBack",
+     "name": "Double Back",
+     "level": 4,
+     "full": "Activate Dread Orb before the second bounce ends to reverse the direction of the third bounce.\nPassive: The third bounce of Dread Orb deals 50% more damage to Heroic targets, and 200% more damage to Non-Heroic targets.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gall_chaoscollision.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GallTwilightFrenzy",
+     "name": "Twilight Frenzy",
+     "level": 20,
+     "full": "Activate to reduce the cooldowns of Shadowflame and Dread Orb to 2 seconds for the next 6 seconds.",
+     "cooldown": "Cooldown: 30 seconds",
+     "icon": "storm_ui_icon_gall_psychoticbreak.png"
+    }
+   ]
+  },
+  "Garrosh": {
+   "name": "Garrosh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GarroshArmorUpBodyCheck",
+     "name": "Body Check",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to deal 111(+4%) damage to a target enemy and Slow them by 35% for 2 seconds. Enemy Heroes hit receive 30% reduced healing for 3 seconds.",
+       "after": "Activate to deal 111(+4%) damage to a target enemy and Slow them by 35% for 3 seconds. Enemy Heroes hit receive 30% reduced healing for 3 seconds.",
+       "diff": "Activate to deal 111(+4%) damage to a target enemy and Slow them by 35% for [[-2-]]{{+3+}} seconds. Enemy Heroes hit receive 30% reduced healing for 3 seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 16 Seconds",
+       "after": "Cooldown: 15 Seconds",
+       "diff": "Cooldown: [[-16-]]{{+15+}} Seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshArmorUpInnerRage",
+     "name": "Inner Rage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Body Check gains an additional charge, and its cooldown recharges 100% faster while Armor Up's bonus is at or above 25.",
+       "after": "Body Check gains an additional charge and its healing reduction is increased by an additional 45%.",
+       "diff": "Body Check gains an additional [[-charge,-]]{{+charge+}} and its [[-cooldown-]]{{+healing+}} [[-recharges 100% faster while Armor Up's bonus-]]{{+reduction+}} is [[-at-]]{{+increased+}} [[-or-]]{{+by+}} [[-above-]]{{+an+}} [[-25.-]]{{+additional 45%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshDecimateDeadlyCalm",
+     "name": "Deadly Calm",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Decimate deal 25% less damage for 3 seconds.",
+       "after": "Heroes hit by Decimate deal 40% less damage for 3 seconds.",
+       "diff": "Heroes hit by Decimate deal [[-25%-]]{{+40%+}} less damage for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GarroshWarlordsChallengeDeathWish",
+     "name": "Death Wish",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If an enemy Hero is killed while Taunted by Warlord's Challenge, its cooldown is reduced by 45 seconds.",
+       "after": "Increase the duration of Warlord's Challenge by 0.5 seconds. If an enemy Hero is killed while Taunted by Warlord's Challenge, its cooldown is reduced by 45 seconds.",
+       "diff": "{{+Increase the duration of Warlord's Challenge by 0.5 seconds. +}}If an enemy Hero is killed while Taunted by Warlord's Challenge, its cooldown is reduced by 45 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 16,
+     "idFrom": "GarroshGroundbreakerRoughLanding",
+     "idTo": "GarroshArmorUpSeasonedSoldier",
+     "nameFrom": "Rough Landing",
+     "nameTo": "Seasoned Soldier",
+     "fullBefore": "Increase Groundbreaker's Slow amount by 10% and duration by 1 second.",
+     "fullAfter": "Gain 5% maximum Health, increase Groundbreaker's Slow duration by 1 second, and Bloodthirst gains an additional charge.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GreymaneCursedBullet|Heroic",
+     "name": "Cursed Bullet",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing 40% of their current Health in damage.\nDoes not affect Vehicles.",
+       "after": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing 35% of their current Health in damage.\nDoes not affect Vehicles.",
+       "diff": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing [[-40%-]]{{+35%+}} of their current Health in damage.\nDoes not affect Vehicles."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GreymaneHeroicAbilityCursedBullet",
+     "name": "Cursed Bullet",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing 40% of their current Health in damage.\nDoes not affect Vehicles.",
+       "after": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing 35% of their current Health in damage.\nDoes not affect Vehicles.",
+       "diff": "Greymane shapeshifts into a Human and fires a bullet that hits the first enemy Hero in its path, dealing [[-40%-]]{{+35%+}} of their current Health in damage.\nDoes not affect Vehicles."
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "L90ETCFaceMelt|W",
+     "name": "Face Melt",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-10-]]{{+12+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 55",
+       "diff": "Mana: [[-50-]]{{+55+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MaievContainmentDisc|Heroic",
+     "name": "Containment Disc",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-50-]]{{+40+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievContainmentDisc",
+     "name": "Containment Disc",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-50-]]{{+40+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievSpiritOfVengeanceVengefulKnives",
+     "name": "Vengeful Knives",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For 5 seconds after teleporting with Spirit of Vengeance, Fan of Knives will deal 1% maximum Health as bonus damage to enemy Heroes. Increase this damage bonus by an additional 1% for each enemy Hero hit by Spirit of Vengeance.",
+       "after": "Dealing damage to enemy Heores causes the next cast of Fan of Knives that hits enemy Heroes to deal 1% maximum Health as bonus damage, up to 5%.",
+       "diff": "[[-For 5 seconds after teleporting with Spirit of Vengeance, Fan of Knives will deal 1% maximum Health as bonus damage to enemy Heroes. Increase this damage bonus by an additional 1% for each enemy Hero hit by Spirit of Vengeance.-]]{{+Dealing damage to enemy Heores causes the next cast of Fan of Knives that hits enemy Heroes to deal 1% maximum Health as bonus damage, up to 5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievUmbralBindBondsOfCorruption",
+     "name": "Bonds of Corruption",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by 10 for 4 seconds.",
+       "after": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by 10 and are Slowed by 20% for 4 seconds",
+       "diff": "Enemy Heroes pulled by Umbral Bind have their Armor reduced by 10 {{+and are Slowed by 20% +}}for 4 [[-seconds.-]]{{+seconds+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievUmbralBindPursuitOfVengeance",
+     "name": "Pursuit of Vengeance",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each Hero tethered by Umbral Bind reduces the cooldown of Spirit of Vengeance by 2.5 seconds.",
+       "after": "Each Hero tethered by Umbral Bind reduces the cooldown of Spirit of Vengeance by 2.5 seconds and each Hero hit by Spirit of Vengeance reduces the cooldown of Umbral Bind by 1 second.",
+       "diff": "Each Hero tethered by Umbral Bind reduces the cooldown of Spirit of Vengeance by 2.5 [[-seconds.-]]{{+seconds and each Hero hit by Spirit of Vengeance reduces the cooldown of Umbral Bind by 1 second.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalGanisDarkConversion|Heroic",
+     "name": "Dark Conversion",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-70-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisDarkConversion",
+     "name": "Dark Conversion",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-70-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceEchoOfDoom",
+     "name": "Echo of Doom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Necrotic Embrace expires, it explodes again for 54(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "after": "When Necrotic Embrace expires, it explodes again for 60(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "diff": "When Necrotic Embrace expires, it explodes again for [[-54(+4%)-]]{{+60(+4%)+}} damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNightRushTheNightBeckons",
+     "name": "The Night Beckons",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks deal 200% bonus damage to Sleeping enemies. After Night Rush's Sleep ends, targets are Slowed by 30% for 2.5 seconds.",
+       "after": "Basic Attacks deal 200% bonus damage to Sleeping enemies. After Night Rush's Sleep ends, targets are Slowed by 30% for 3 seconds.",
+       "diff": "Basic Attacks deal 200% bonus damage to Sleeping enemies. After Night Rush's Sleep ends, targets are Slowed by 30% for [[-2.5-]]{{+3+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MedicSafeguard|W",
+     "name": "Safeguard",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant target ally Hero 30 Armor for 3 seconds.",
+       "after": "Grant target ally Hero 35 Armor for 3 seconds.",
+       "diff": "Grant target ally Hero [[-30-]]{{+35+}} Armor for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "MeiOW": {
+   "name": "Mei",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MeiOWAvalanche|Heroic",
+     "name": "Avalanche",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 65 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-65-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MeiOWIceWall|Heroic",
+     "name": "Ice Wall",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-90-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWAvalanche",
+     "name": "Avalanche",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 65 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-65-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWCascade",
+     "name": "Cascade",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While traveling, Avalanche constantly launches a volley of untalened Snow Blind snowballs ahead of itself.\nPassive: Reduce the cooldown of Avalanche by 25 seconds.",
+       "after": "While traveling, Avalanche constantly launches a volley of untalented Snow Blind snowballs ahead of itself.\nPassive: Reduce the cooldown of Avalanche by 30 seconds.",
+       "diff": "While traveling, Avalanche constantly launches a volley of [[-untalened-]]{{+untalented+}} Snow Blind snowballs ahead of itself.\nPassive: Reduce the cooldown of Avalanche by [[-25-]]{{+30+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWCrystallize",
+     "name": "Crystallize",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Cryo-Freeze by 15 seconds. Mei gains 50 Spell Armor while Cryo-Freeze is active and for 2 seconds after.",
+       "after": "Reduce the cooldown of Cryo-Freeze by 10 seconds. Mei gains 50 Spell Armor while Cryo-Freeze is active and for 1 second after.",
+       "diff": "Reduce the cooldown of Cryo-Freeze by [[-15-]]{{+10+}} seconds. Mei gains 50 Spell Armor while Cryo-Freeze is active and for [[-2-]]{{+1+}} [[-seconds-]]{{+second+}} after."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWHeavyPack",
+     "name": "Heavy Pack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the duration of Snow Blind's Slow by 1.5 seconds. Each time Blizzard damages an enemy Hero, reduce the cooldown of Snow Blind by 0.125 seconds.",
+       "after": "Increases the duration of Snow Blind's Slow by 1.5 seconds. Each time Blizzard damages an enemy Hero, reduce the cooldown of Snow Blind by 0.25 seconds.",
+       "diff": "Increases the duration of Snow Blind's Slow by 1.5 seconds. Each time Blizzard damages an enemy Hero, reduce the cooldown of Snow Blind by [[-0.125-]]{{+0.25+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWIceWall",
+     "name": "Ice Wall",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-90-]]{{+70+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MephistoLightningNova|W",
+     "name": "Lightning Nova",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 45(+4%) damage every 0.25 seconds.\nEach time a cast of Lightning Nova hits a Hero, its damage is increased by 3%, up to 30%.",
+       "after": "A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take 43(+4%) damage every 0.25 seconds.\nEach time a cast of Lightning Nova hits a Hero, its damage is increased by 3%, up to 30%.",
+       "diff": "A ring of lightning appears around Mephisto for 2.5 seconds. Enemies within the ring take [[-45(+4%)-]]{{+43(+4%)+}} damage every 0.25 seconds.\nEach time a cast of Lightning Nova hits a Hero, its damage is increased by 3%, up to 30%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoLightningNovaFuriousSpark",
+     "name": "Furious Spark",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd hit from Lightning Nova against the same target deals 72(+4%) bonus damage and grants Mephisto 2 Mana.",
+       "after": "Every 3rd hit from Lightning Nova against the same target deals 65(+4%) bonus damage and grants Mephisto 2 Mana.",
+       "diff": "Every 3rd hit from Lightning Nova against the same target deals [[-72(+4%)-]]{{+65(+4%)+}} bonus damage and grants Mephisto 2 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSkullMissileAbhorredSkull",
+     "name": "Abhorred Skull",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Skull Missile grants 20% Spell Power for 6 seconds.",
+       "after": "Hitting a Hero with Skull Missile grants 25% Spell Power for 6 seconds.",
+       "diff": "Hitting a Hero with Skull Missile grants [[-20%-]]{{+25%+}} Spell Power for 6 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Monk": {
+   "name": "Kharazim",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MonkBreathOfHeaven|W",
+     "name": "Breath of Heaven",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal nearby Heroes for 276(+4%) and give them 15% Movement Speed for 3 seconds.",
+       "after": "Heal nearby Heroes for 285(+4%) and give them 15% Movement Speed for 3 seconds.",
+       "diff": "Heal nearby Heroes for [[-276(+4%)-]]{{+285(+4%)+}} and give them 15% Movement Speed for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkPeacefulReposeDivinePalm",
+     "name": "Peaceful Repose",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Divine Palm's healing amount is increased by75% and its cooldown is set to 5 seconds if the Hero does not die.",
+       "after": "Divine Palm's healing amount is increased by 75% and its cooldown is set to 5 seconds if the Hero does not die.",
+       "diff": "Divine Palm's healing amount is increased [[-by75%-]]{{+by 75%+}} and its cooldown is set to 5 seconds if the Hero does not die."
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinThunderclap|W",
+     "name": "Thunder Clap",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Blast nearby enemies for 96(+4%) damage and Slow them by 25% for 2.5 seconds. Heroes hit also have their Attack Speed reduced by 25% for the duration.",
+       "after": "Blast nearby enemies for 96(+4%) damage and Slow them by 30% for 2.5 seconds. Heroes hit also have their Attack Speed reduced by 30% for the duration.",
+       "diff": "Blast nearby enemies for 96(+4%) damage and Slow them by [[-25%-]]{{+30%+}} for 2.5 seconds. Heroes hit also have their Attack Speed reduced by [[-25%-]]{{+30%+}} for the duration."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryThunderclapReverberation",
+     "name": "Reverberation",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the Attack Speed Slow of Thunder Clap from 25% to 50% and the duration from 2.5 seconds to 3.5 seconds. Each enemy Hero hit reduces your Heroic Ability cooldown by 5%.",
+       "after": "Increases the Attack Speed Slow of Thunder Clap from 30% to 50% and the duration from 2.5 seconds to 3.5 seconds. Each enemy Hero hit reduces your Heroic Ability cooldown by 5%.",
+       "diff": "Increases the Attack Speed Slow of Thunder Clap from [[-25%-]]{{+30%+}} to 50% and the duration from 2.5 seconds to 3.5 seconds. Each enemy Hero hit reduces your Heroic Ability cooldown by 5%."
+      }
+     ]
+    }
+   ]
+  },
+  "Necromancer": {
+   "name": "Xul",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NecromancerRaiseSkeleton|Trait",
+     "name": "Raise Skeleton",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with 240(+4%) Health that attacks for 21(+4%) damage and lasts up to 12 seconds. Upon death, Skeletal Warriors deal 46(+4%) damage to nearby enemies. Up to 3 Skeletal Warriors can be active at once when spawned in this way.",
+       "after": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with 240(+4%) Health that attacks for 21(+4%) damage and lasts up to 12 seconds. Upon death, Skeletal Warriors deal 40(+4%) damage to nearby enemies. Up to 3 Skeletal Warriors can be active at once when spawned in this way.",
+       "diff": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with 240(+4%) Health that attacks for 21(+4%) damage and lasts up to 12 seconds. Upon death, Skeletal Warriors deal [[-46(+4%)-]]{{+40(+4%)+}} damage to nearby enemies. Up to 3 Skeletal Warriors can be active at once when spawned in this way."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NecromancerSpectralScythe|Q",
+     "name": "Spectral Scythe",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a scythe that travels to Xul after 1 second, dealing 200(+4%) damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes. These do not count towards Xul's Raise Skeleton maximum.",
+       "after": "Summon a scythe that travels to Xul after 1 second, dealing 190(+4%) damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes. These do not count towards Xul's Raise Skeleton maximum.",
+       "diff": "Summon a scythe that travels to Xul after 1 second, dealing [[-200(+4%)-]]{{+190(+4%)+}} damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes. These do not count towards Xul's Raise Skeleton maximum."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentJailors",
+     "name": "Jailors",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bone Prison spawns 2 Skeletal Warriors. These do not count towards Xul's Raise Skeleton maximum.\nQuest: Spawn 80 Skeletal Warriors.\nReward: While fixating on an enemy, Skeletal Warriors gain 30% Movement and Attack Speed.",
+       "after": "Bone Prison spawns 2 Skeletal Warriors. These do not count towards Xul's Raise Skeleton maximum.\nQuest: Spawn 80 Skeletal Warriors.\nReward: While fixating on an enemy, Skeletal Warriors gain 25% Movement and Attack Speed.",
+       "diff": "Bone Prison spawns 2 Skeletal Warriors. These do not count towards Xul's Raise Skeleton maximum.\nQuest: Spawn 80 Skeletal Warriors.\nReward: While fixating on an enemy, Skeletal Warriors gain [[-30%-]]{{+25%+}} Movement and Attack Speed."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentWeaken",
+     "name": "Weaken",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes who are damaged by Cursed Strikes or Skeletal Warriors deal 40% less damage for 3 seconds.",
+       "after": "Enemy Heroes who are damaged by Cursed Strikes or Skeletal Warriors deal 35% less damage for 3 seconds.",
+       "diff": "Enemy Heroes who are damaged by Cursed Strikes or Skeletal Warriors deal [[-40%-]]{{+35%+}} less damage for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RehgarBloodlust|Heroic",
+     "name": "Bloodlust",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 40% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "after": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 30% of the Basic Attack damage to their primary target. Lasts for 6 seconds.",
+       "diff": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for [[-40%-]]{{+30%+}} of the Basic Attack damage to their primary target. Lasts for [[-8-]]{{+6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarBloodlust",
+     "name": "Bloodlust",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 40% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "after": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 30% of the Basic Attack damage to their primary target. Lasts for 6 seconds.",
+       "diff": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for [[-40%-]]{{+30%+}} of the Basic Attack damage to their primary target. Lasts for [[-8-]]{{+6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarMasteryTidalWaves",
+     "name": "Tidal Waves",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Chain Heal's cooldown by 0.75 seconds for each Hero healed, and reduces its Mana cost from 55 to 40.",
+       "after": "Reduces Chain Heal's cooldown by .75 seconds for each Hero healed, and reduces its Mana cost from 55 to 40.",
+       "diff": "Reduces Chain Heal's cooldown by [[-0.75-]]{{+.75+}} seconds for each Hero healed, and reduces its Mana cost from 55 to 40."
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 3150,
+      "scale": 0.04,
+      "regenRate": 6.562,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 3060,
+      "scale": 0.04,
+      "regenRate": 6.379,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "StitchesSlam|W",
+     "name": "Slam",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds.",
+       "after": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds. Deals 50% bonus damage to Minions and Mercenaries.",
+       "diff": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds.{{+ Deals 50% bonus damage to Minions and Mercenaries.+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 40",
+       "after": "Mana: 35",
+       "diff": "Mana: [[-40-]]{{+35+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesFishingHook",
+     "name": "Fishing Hook",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hook has an additional 50% range.",
+       "after": "Hook has an additional 40% range.",
+       "diff": "Hook has an additional [[-50%-]]{{+40%+}} range."
+      }
+     ]
+    }
+   ]
+  },
+  "Tassadar": {
+   "name": "Tassadar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TassadarArchon|Heroic",
+     "name": "Archon",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 30% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "Tassadar transforms into an Archon, gaining a Shield equal to [[-40%-]]{{+30%+}} of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarArcDischarge",
+     "name": "Arc Discharge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Resonance Beam is fully charged, its next instance of damage also creates a Psionic Storm on the target. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is fully charged.",
+       "after": "When Resonance Beam is fully charged, Tassadar's Basic Attack range is increased by 1 and its next instance of damage also creates a Psionic Storm on the target.\nThis effect has a 20 second cooldown that decays twice as fast while Resonance Beam is fully charged.",
+       "diff": "When Resonance Beam is fully charged,{{+ Tassadar's Basic Attack range is increased by 1 and+}} its next instance of damage also creates a Psionic Storm on the target.[[- -]]{{+\n+}}This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is fully charged."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarBeamAlignment",
+     "name": "Beam Alignment",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Resonance Beam is fully charged, Tassadar's Basic Attack range is increased by 1 and Shock Ray's cooldown refreshes 100% faster.",
+       "after": "Reduce the Mana cost of Shock Ray from 55 to 45. While Resonance Beam is fully charged, Shock Ray's cooldown refreshes 100% faster.",
+       "diff": "[[-While Resonance Beam is fully charged, Tassadar's Basic Attack range is increased by 1 and Shock Ray's cooldown refreshes 100% faster.-]]{{+Reduce the Mana cost of Shock Ray from 55 to 45. While Resonance Beam is fully charged, Shock Ray's cooldown refreshes 100% faster.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarHeroicAbilityArchon",
+     "name": "Archon",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 30% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "Tassadar transforms into an Archon, gaining a Shield equal to [[-40%-]]{{+30%+}} of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active."
+      }
+     ]
+    }
+   ]
+  },
+  "Tychus": {
+   "name": "Tychus",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TychusMasteryFragGrenadeTitanGrenade",
+     "name": "Titan Grenade",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Frag Grenade deals bonus damage to Heroes equal to 5% of their maximum Health.",
+       "after": "Frag Grenade deals bonus damage to Heroes equal to 5% of their maximum Health. Each enemy Hero hit by Frag Grenade reduces its cooldown by 1 second.",
+       "diff": "Frag Grenade deals bonus damage to Heroes equal to 5% of their maximum Health.{{+ Each enemy Hero hit by Frag Grenade reduces its cooldown by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TychusMasteryOverkillArmorPiercingRounds",
+     "name": "Armor Piercing Rounds",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Overkill's damage to the primary target by 50%.",
+       "after": "Each time Overkill hits an enemy, its damage against them is increased by 15%, stacking up to 60% bonus damage.",
+       "diff": "[[-Increases Overkill's damage to the primary target by 50%.-]]{{+Each time Overkill hits an enemy, its damage against them is increased by 15%, stacking up to 60% bonus damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TychusMasterySprayNPray",
+     "name": "Spray 'n' Pray",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Overkill's range by 25%.",
+       "after": "Overkill Slows enemy Movement Speed by 25% and its range is increased by 25%.",
+       "diff": "[[-Increases Overkill's range by 25%.-]]{{+Overkill Slows enemy Movement Speed by 25% and its range is increased by 25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TychusNeosteelCoating",
+     "name": "Neosteel Coating",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 75 Spell Armor for 3 seconds, reducing Ability Damage taken by 75%.",
+       "after": "Activate to gain 75 Spell Armor for 4 seconds, reducing Ability Damage taken by 75%.",
+       "diff": "Activate to gain 75 Spell Armor for [[-3-]]{{+4+}} seconds, reducing Ability Damage taken by 75%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TychusRelentlessSoldier",
+     "name": "Relentless Soldier",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Being Stunned or Rooted grants 25 Armor for 3 seconds, reducing damage taken by 25%.",
+       "after": "Being Stunned or Rooted grants 30 Armor for 3 seconds, reducing damage taken by 30%.",
+       "diff": "Being Stunned or Rooted grants [[-25-]]{{+30+}} Armor for 3 seconds, reducing damage taken by [[-25%.-]]{{+30%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TychusSizzlinAttacks",
+     "name": "Sizzlin' Attacks",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent_removed",
+     "id": "TychusMasteryLeadRain",
+     "name": "Lead Rain",
+     "level": 16,
+     "full": "Overkill also Slows enemy Movement Speed by 30%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tychus_overkill.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TychusCanDoThisAllDayOverkillTalent",
+     "name": "Can Do This All Day",
+     "level": 20,
+     "full": "Reduce Overkill's cooldown by 4 seconds. While Channeling Overkill, Tychus gains 40 Armor.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tychus_overkill.png"
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaRadiance",
+     "name": "Radiance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases her Armor by 10 instead of reducing it.",
+       "after": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by 10 instead of reducing it.",
+       "diff": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases [[-her -]]Armor by 10 instead of reducing it."
+      }
+     ]
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "YrelDauntless",
+     "name": "Dauntless",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting a Basic Ability grants Yrel 50 Physical Armor for 2.5 seconds.",
+       "after": "Casting a Basic Ability grants Yrel 40 Physical Armor for 2.5 seconds.",
+       "diff": "Casting a Basic Ability grants Yrel [[-50-]]{{+40+}} Physical Armor for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelMaraadsInsight",
+     "name": "Maraad's Insight",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 128(+4%).",
+       "after": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 135(+4%).",
+       "diff": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for [[-128(+4%).-]]{{+135(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelVindicationLightOfKarabor",
+     "name": "Light of Karabor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by 40%. If more than one Hero is hit, the bonus is increased to 80%.",
+       "after": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by 45%. If more than one Hero is hit, the bonus is increased to 90%.",
+       "diff": "Increase Vindication's radius by 15%. Hitting an enemy Hero increases Vindication's healing by [[-40%.-]]{{+45%.+}} If more than one Hero is hit, the bonus is increased to [[-80%.-]]{{+90%.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 23,
+  "changes": 85,
+  "replaced": 1,
+  "moved": 7
+ },
+ "lang": "en"
+}

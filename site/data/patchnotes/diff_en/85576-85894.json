@@ -1,0 +1,971 @@
+{
+ "from": "2.54.2.85576",
+ "to": "2.54.3.85894",
+ "fromBuild": 85576,
+ "toBuild": 85894,
+ "fromDate": "2021-07-24",
+ "toDate": "2021-08-21",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Deckard": {
+   "name": "Deckard",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DeckardHealingPotion|Q",
+     "name": "Healing Potion",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 270(+4%).\nLimit 5 active Potions.",
+       "after": "Throw a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for 285(+4%).\nLimit 5 active Potions.",
+       "diff": "Throw a Healing Potion on the ground that heals the first allied Hero that comes in contact with it for [[-270(+4%).-]]{{+285(+4%).+}}\nLimit 5 active Potions."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeckardHoradricCubeCharging|W",
+     "name": "Horadric Cube",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Release the Horadric Cube. After 0.5 seconds it explodes, dealing 80(+4%) damage to all enemies in the area and Slowing them by 35% for 1.75 seconds.",
+       "after": "Release the Horadric Cube. After 0.5 seconds it explodes, dealing 80(+4%) damage to all enemies in the area and Slowing them by 35% for 2 seconds.",
+       "diff": "Release the Horadric Cube. After 0.5 seconds it explodes, dealing 80(+4%) damage to all enemies in the area and Slowing them by 35% for [[-1.75-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeckardLorenado|Heroic",
+     "name": "Lorenado",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it.",
+       "after": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it. Deals 20(+4%) damage to Heroes hit.",
+       "diff": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it.{{+ Deals 20(+4%) damage to Heroes hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardAncientBlessings",
+     "name": "Ancient Blessings",
+     "level": 13,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardLorenado",
+     "name": "Lorenado",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it.",
+       "after": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it. Deals 20(+4%) damage to Heroes hit.",
+       "diff": "Vector Targeting\nAfter 1 second, create a twirling tome tornado that travels towards the targeted direction, continually knocking away enemies that come into contact with it.{{+ Deals 20(+4%) damage to Heroes hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardPotionOfRevival",
+     "name": "Potion of Revival",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When a Healing Potion is picked up, it also heals all nearby allied Heroes for 50% of the healing amount.",
+       "after": "When a Healing Potion is picked up, it also heals all nearby allied Heroes for 75% of the healing amount.",
+       "diff": "When a Healing Potion is picked up, it also heals all nearby allied Heroes for [[-50%-]]{{+75%+}} of the healing amount."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardPotionOfShielding",
+     "name": "Potion of Shielding",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whenever an ally is healed by a Healing Potion, they gain a 122(+4%) Shield for 6 seconds.",
+       "after": "Whenever an ally is healed by a Healing Potion, they gain a 140(+4%) Shield for 6 seconds.",
+       "diff": "Whenever an ally is healed by a Healing Potion, they gain a [[-122(+4%)-]]{{+140(+4%)+}} Shield for 6 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardRejuvenationPotion",
+     "name": "Rejuvenation Potion",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing Potions restore 10 Mana and heal for an additional 108(+4%) over 4 seconds.",
+       "after": "Healing Potions restore 15 Mana and heal for an additional 114(+4%) over 3 seconds.",
+       "diff": "Healing Potions restore [[-10-]]{{+15+}} Mana and heal for an additional [[-108(+4%)-]]{{+114(+4%)+}} over [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardScrollOfIdentify",
+     "name": "Scroll of Identify",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting an enemy Hero with Scroll of Sealing reveals them for 8 seconds.\nReward: After hitting 14 Heroes, Scroll of Sealing also reduces Armor of Heroes hit by 15 for 4 seconds and the reveal duration is doubled.",
+       "after": "Quest: Hitting an enemy Hero with Scroll of Sealing permanently increases its damage by 2.\nReward: After hitting 15 Heroes, Scroll of Sealing reveals and reduces the Armor of Heroes hit by 10 for 4 seconds.\nReward: After hitting 30 Heroes, this talent's Armor reduction effect is increased to 15 and its duration to 6 seconds.",
+       "diff": "Quest: Hitting an enemy Hero with Scroll of Sealing [[-reveals-]]{{+permanently+}} [[-them-]]{{+increases+}} [[-for-]]{{+its+}} [[-8-]]{{+damage+}} [[-seconds.-]]{{+by 2.+}}\nReward: After hitting [[-14-]]{{+15+}} Heroes, Scroll of Sealing [[-also-]]{{+reveals and+}} reduces{{+ the+}} Armor of Heroes hit by [[-15-]]{{+10+}} for 4 [[-seconds-]]{{+seconds.\nReward: After hitting 30 Heroes, this talent's Armor reduction effect is increased to 15+}} and [[-the reveal-]]{{+its+}} duration [[-is-]]{{+to+}} [[-doubled.-]]{{+6 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeckardSuperHealingPotion",
+     "name": "Super Healing Potion",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If a Healing Potion isn't picked up for at least 2 seconds, it heals for 120% more.",
+       "after": "If a Healing Potion isn't picked up for at least 2 seconds, it heals for 100% more.\nPassive: Healing Potion heals for 25% more when the target is under 50% health.",
+       "diff": "If a Healing Potion isn't picked up for at least 2 seconds, it heals for [[-120%-]]{{+100%+}} more.{{+\nPassive: Healing Potion heals for 25% more when the target is under 50% health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeckardFortitudeOfTheFaithfulAncientBlessings|Trait",
+     "name": "Fortitude of the Faithful",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ],
+     "parent": "Ancient Blessings"
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DemonHunterCombatStyleHotPursuit",
+     "name": "Hot Pursuit",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Movement Speed bonus of each stack of Hatred to 2.5%.",
+       "after": "Increase the Movement Speed bonus of each stack of Hatred to 2%.",
+       "diff": "Increase the Movement Speed bonus of each stack of Hatred to [[-2.5%.-]]{{+2%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterGloom",
+     "name": "Gloom",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to consume all Hatred, granting 3 Spell Armor per Hatred consumed for 5 seconds.\nPassive: Gain 20 Spell Armor, and each stack of Hatred heals for 2.5 Health per second.",
+       "after": "Activate to consume all Hatred, granting 3 Spell Armor per Hatred consumed for 5 seconds.\nPassive: Gain 15 Spell Armor, and each stack of Hatred heals for 1.2(+4%) Health per second.",
+       "diff": "Activate to consume all Hatred, granting 3 Spell Armor per Hatred consumed for 5 seconds.\nPassive: Gain [[-20-]]{{+15+}} Spell Armor, and each stack of Hatred heals for [[-2.5-]]{{+1.2(+4%)+}} Health per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMasteryArsenal",
+     "name": "Arsenal",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Multishot by 20%. Multishot also fires 3 grenades that deal 120(+4%) damage and refund 25 Mana after hitting enemy Heroes.",
+       "after": "Increase the range of Multishot by 20%. Multishot also fires 3 grenades that deal 100(+4%) damage and refund 25 Mana after hitting enemy Heroes.",
+       "diff": "Increase the range of Multishot by 20%. Multishot also fires 3 grenades that deal [[-120(+4%)-]]{{+100(+4%)+}} damage and refund 25 Mana after hitting enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMasteryDeathSiphon",
+     "name": "Death Siphon",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Strafe increases its duration by 0.125 seconds. Strafe also fires penetrating bolts in a line for 34(+4%) damage every 0.25 seconds that heal for 25% of their damage dealt.",
+       "after": "Hitting an enemy Hero with Strafe increases its duration by 0.125 seconds. Strafe also fires penetrating bolts in a line for 34(+4%) damage every 0.25 seconds.",
+       "diff": "Hitting an enemy Hero with Strafe increases its duration by 0.125 seconds. Strafe also fires penetrating bolts in a line for 34(+4%) damage every 0.25 [[-seconds that heal for 25% of their damage dealt.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DryadThornwoodVine|Heroic",
+     "name": "Thornwood Vine",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Send forth vines that deal 176(+4%) damage to all enemies in a line.\nStores up to 3 charges.",
+       "after": "Send forth vines that deal 184(+4%) damage to all enemies in a line.\nStores up to 3 charges.",
+       "diff": "Send forth vines that deal [[-176(+4%)-]]{{+184(+4%)+}} damage to all enemies in a line.\nStores up to 3 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadAbolishMagic",
+     "name": "Abolish Magic",
+     "level": 13,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-30-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadChokingPollen",
+     "name": "Choking Pollen",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to 150% against enemies with 3 stacks.",
+       "after": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to 200% against enemies with 3 stacks.",
+       "diff": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to [[-150%-]]{{+200%+}} against enemies with 3 stacks."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadHeroicAbilityThornwoodVine",
+     "name": "Thornwood Vine",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Send forth vines that deal 176(+4%) damage to all enemies in a line.\nStores up to 3 charges.",
+       "after": "Send forth vines that deal 184(+4%) damage to all enemies in a line.\nStores up to 3 charges.",
+       "diff": "Send forth vines that deal [[-176(+4%)-]]{{+184(+4%)+}} damage to all enemies in a line.\nStores up to 3 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadHippityHop",
+     "name": "Hippity Hop",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After not Basic Attacking or taking damage for 4 seconds, increase the Move Speed bonus of Dryad's Swiftness by 10%.",
+       "after": "After not Basic Attacking or taking damage for 2 seconds, increase the Move Speed bonus of Dryad's Swiftness by 10%.",
+       "diff": "After not Basic Attacking or taking damage for [[-4-]]{{+2+}} seconds, increase the Move Speed bonus of Dryad's Swiftness by 10%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadWildVigor",
+     "name": "Wild Vigor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Crippling Spores increases the damage of Lunara's next 4 Basic Attacks by 50%.",
+       "after": "Using Crippling Spores increases the damage of Lunara's next 4 Basic Attacks by 70%.",
+       "diff": "Using Crippling Spores increases the damage of Lunara's next 4 Basic Attacks by [[-50%.-]]{{+70%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Hanzo": {
+   "name": "Hanzo",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1323,
+      "scale": 0.04,
+      "regenRate": 2.758,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1375,
+      "scale": 0.04,
+      "regenRate": 2.863,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "HanzoDragonstrike|Heroic",
+     "name": "Dragonstrike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "after": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 75% increased damage.",
+       "diff": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take [[-50%-]]{{+75%+}} increased damage."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "HanzoNaturalAgility|Trait",
+     "name": "Natural Agility",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-30-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoDragonstrike",
+     "name": "Dragonstrike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 50% increased damage.",
+       "after": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take 75% increased damage.",
+       "diff": "After 1.5 seconds, summon a pair of Spirit Dragons which travel forward, dealing 84(+4%) damage every 0.25 seconds to enemy Heroes in its area. Enemies in the center take [[-50%-]]{{+75%+}} increased damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoSharpenedArrowheads",
+     "name": "Sharpened Arrowheads",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 2 for 3 seconds, up to a maximum reduction of 20 Armor.",
+       "after": "Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 3 for 3 seconds, up to a maximum reduction of 20 Armor.",
+       "diff": "Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by [[-2-]]{{+3+}} for 3 seconds, up to a maximum reduction of 20 Armor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HanzoTheDragonHungers",
+     "name": "The Dragon Hungers",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Storm Bow grants 5% Spell Power for 10 seconds, stacking up to 20%.",
+       "after": "Hitting a Hero with Storm Bow grants 5% Spell Power for 12 seconds, stacking up to 20%.",
+       "diff": "Hitting a Hero with Storm Bow grants 5% Spell Power for [[-10-]]{{+12+}} seconds, stacking up to 20%."
+      }
+     ]
+    }
+   ]
+  },
+  "Leoric": {
+   "name": "Leoric",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LeoricSkeletalSwing|Q",
+     "name": "Skeletal Swing",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leoric swings his mace, dealing 150(+4%) damage and Slowing enemies by 40% for 2.5 seconds. If an enemy Hero is hit, refund 50% of the cooldown and Mana cost. Peasants!",
+       "after": "Leoric swings his mace, dealing 150(+4%) damage and Slowing enemies by 40% for 2.5 seconds. If an enemy Hero is hit, refund 50% of the cooldown and Mana cost. Deals 75% additional damage to Minions. Peasants!",
+       "diff": "Leoric swings his mace, dealing 150(+4%) damage and Slowing enemies by 40% for 2.5 seconds. If an enemy Hero is hit, refund 50% of the cooldown and Mana cost. {{+Deals 75% additional damage to Minions. +}}Peasants!"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LeoricUndyingTrait|Trait",
+     "name": "Undying",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leoric becomes a ghost when he dies, and resurrects upon reaching full Health. Leoric deals no damage while dead.\nWrath Of The Bone King\nLeoric's first two Basic Attacks cleave for 100% damage, and his third Basic Attack deals 200% damage to a single target.",
+       "after": "Leoric becomes a ghost when he dies, and resurrects upon reaching full Health. Leoric deals no damage while dead.\nWrath Of The Bone King\nLeoric's first two Basic Attacks cleave for 100% damage, and his third Basic Attack deals 225% damage to a single target.",
+       "diff": "Leoric becomes a ghost when he dies, and resurrects upon reaching full Health. Leoric deals no damage while dead.\nWrath Of The Bone King\nLeoric's first two Basic Attacks cleave for 100% damage, and his third Basic Attack deals [[-200%-]]{{+225%+}} damage to a single target."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LeoricSkeletalSwingKneelPeasantsTalent",
+     "name": "Kneel, Peasants!",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Skeletal Swing deals 100% more damage to Minions, Mercenaries, and Monsters.",
+       "after": "Skeletal Swing deals 75% additional damage to Mercenaries and Monsters, and hitting them activates Skeletal Swing's cost and cooldown refund.",
+       "diff": "[[-Skeletal Swing deals 100% more damage to Minions, Mercenaries, and Monsters.-]]{{+Skeletal Swing deals 75% additional damage to Mercenaries and Monsters, and hitting them activates Skeletal Swing's cost and cooldown refund.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1515,
+      "scale": 0.04,
+      "regenRate": 3.156,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1560,
+      "scale": 0.04,
+      "regenRate": 3.25,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "MedicHealingBeam|Q",
+     "name": "Healing Beam",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate 5 Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling.",
+       "after": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate 6 Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling.",
+       "diff": "Heal target allied Hero or Minion for 172(+4%) Health per second as long as they are in range. After not channeling Healing Beam for 2 seconds, regenerate [[-5-]]{{+6+}} Energy per second.\nReactivate to switch targets, or self-cast to cancel channeling."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedicSafeguard|W",
+     "name": "Safeguard",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant target ally Hero 30 Armor for 3 seconds.",
+       "after": "Grant target ally Hero 35 Armor for 3 seconds.",
+       "diff": "Grant target ally Hero [[-30-]]{{+35+}} Armor for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicTraumaTrigger",
+     "name": "Trauma Trigger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Taking damage while below 40% Health grants 40 Armor for 3 seconds. This effect has a 40 second cooldown.\nPassive: Increase the healing provided by Caduceus Reactor from 2% to 4% of Lt. Morales's maximum Health per second.",
+       "after": "Taking damage while below 40% Health grants 40 Armor for 3 seconds. This effect has a 30 second cooldown.\nPassive: Increase the healing provided by Caduceus Reactor from 2% to 4% of Lt. Morales's maximum Health per second.",
+       "diff": "Taking damage while below 40% Health grants 40 Armor for 3 seconds. This effect has a [[-40-]]{{+30+}} second cooldown.\nPassive: Increase the healing provided by Caduceus Reactor from 2% to 4% of Lt. Morales's maximum Health per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedicVanadiumPlating",
+     "name": "Vanadium Plating",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 25 Armor.\nPassive: Increase the duration of Safeguard by 1 second.",
+       "after": "While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional 20 Armor.\nPassive: Increase the duration of Safeguard by 1 second.",
+       "diff": "While an ally affected by Safeguard is Stunned or Rooted, Safeguard grants an additional [[-25-]]{{+20+}} Armor.\nPassive: Increase the duration of Safeguard by 1 second."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "NexusHunterEnsnaringSwing",
+     "name": "Ensnaring Swing",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The primary target of Revolving Sweep is Slowed by 40% while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds.",
+       "after": "The primary target of Revolving Sweep is Slowed by 60% while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds.",
+       "diff": "The primary target of Revolving Sweep is Slowed by [[-40%-]]{{+60%+}} while Qhira is attached to them. Secondary targets hit by Revolving Sweep's swing are Slowed by 40% for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFatalWounds",
+     "name": "Fatal Wounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 200 times, Blood Rage's duration is increased by 2 seconds.",
+       "after": "While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage 150 times, Blood Rage's duration is increased by 2 seconds.",
+       "diff": "While at maximum stacks, Blood Rage's bleed deals 30% additional damage to enemy Heroes under 50% Health.\nQuest: Damage enemy Heroes with Blood Rage's bleed damage. \nReward: After damaging Heroes with Blood Rage's bleed damage [[-200-]]{{+150+}} times, Blood Rage's duration is increased by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterGrapplingHookUtilityBelt",
+     "name": "Utility Belt",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grappling Hook's cooldown is reset when hitting an enemy Hero with the initial impact of Revolving Sweep and recharges 900% faster if Qhira hasn't taken damage within the last 5 seconds.",
+       "after": "Grappling Hook's cooldown is reset when hitting an enemy Hero with the initial impact of Revolving Sweep and recharges 900% faster if Qhira hasn't taken damage within the last 2 seconds.",
+       "diff": "Grappling Hook's cooldown is reset when hitting an enemy Hero with the initial impact of Revolving Sweep and recharges 900% faster if Qhira hasn't taken damage within the last [[-5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterPulsingPain",
+     "name": "Pulsing Pain",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional 115(+4%) damage.",
+       "after": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional 135(+4%) damage.",
+       "diff": "Each additional enemy Hero hit by Revolving Sweep causes the primary target to take an additional [[-115(+4%)-]]{{+135(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepLingeringAilment",
+     "name": "Lingering Ailment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 15 for 3 seconds.",
+       "after": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 25 for 3 seconds.",
+       "diff": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by [[-15-]]{{+25+}} for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepSwingLifeAway",
+     "name": "Swing Life Away",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Revolving Sweep's cooldown recharges 250% faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2.5 seconds after the re-activation impact.",
+       "after": "Revolving Sweep's cooldown recharges 250% faster while Qhira is swinging around her target. She also gains 60 Spell Armor for 5 seconds after the re-activation impact.",
+       "diff": "Revolving Sweep's cooldown recharges 250% faster while Qhira is swinging around her target. She also gains [[-50-]]{{+60+}} Spell Armor for [[-2.5-]]{{+5+}} seconds after the re-activation impact."
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 3060,
+      "scale": 0.04,
+      "regenRate": 6.379,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 3020,
+      "scale": 0.04,
+      "regenRate": 6.293,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "StitchesShamblingHorror|Trait",
+     "name": "Shambling Horror",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for 5 seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional 36(+4%) damage over 4 seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters.",
+       "after": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for 4 seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional 36(+4%) damage over 4 seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters.",
+       "diff": "Activate to spread Vile Gas in a large area every second and prevent your Movement Speed from being reduced below 110% for [[-5-]]{{+4+}} seconds.\nVile Gas\nHitting enemies with Basic Attacks or the inner area of Slam afflicts them with Vile Gas, dealing an additional 36(+4%) damage over 4 seconds. Deals 150% more damage to Minions, Mercenaries, and Monsters."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesPulverizeSlam",
+     "name": "Pulverize",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "All enemies hit by Slam are Slowed by 80% for 0.75 seconds and Heroes have their Armor reduced by 10 for 4 seconds.",
+       "after": "All enemies hit by Slam are Slowed by 70% for 0.75 seconds and Heroes have their Armor reduced by 10 for 3 seconds.",
+       "diff": "All enemies hit by Slam are Slowed by [[-80%-]]{{+70%+}} for 0.75 seconds and Heroes have their Armor reduced by 10 for [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesTenderizer",
+     "name": "Tenderizer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes Slow by 25% for 2.5 seconds and restore 1.75% of Stitches' maximum Health.",
+       "after": "Basic Attacks against enemy Heroes Slow by 20% for 1.5 seconds and restore 1.75% of Stitches' maximum Health.",
+       "diff": "Basic Attacks against enemy Heroes Slow by [[-25%-]]{{+20%+}} for [[-2.5-]]{{+1.5+}} seconds and restore 1.75% of Stitches' maximum Health."
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorCorpseSpiders|Q",
+     "name": "Corpse Spiders",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 9 seconds",
+       "after": "Cooldown: 8 seconds",
+       "diff": "Cooldown: [[-9-]]{{+8+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 40",
+       "diff": "Mana: [[-50-]]{{+40+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorAnnihilatingSpirits",
+     "name": "Annihilating Spirit",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the range of Ravenous Spirit by 50%, and each time it damages an enemy Hero increase its damage 5% for the rest of its duration.",
+       "after": "When Ravenous Spirit damages an enemy Hero, reduce their healing received by 50% for 1 second and increase Ravenous Spirit's damage by 5% for the rest of its duration.\nPassive: Increases the range of Ravenous Spirit by 50%.",
+       "diff": "[[-Increases the range of Ravenous Spirit by 50%, and each time it damages an enemy Hero increase its damage 5% for the rest of its duration.-]]{{+When Ravenous Spirit damages an enemy Hero, reduce their healing received by 50% for 1 second and increase Ravenous Spirit's damage by 5% for the rest of its duration.\nPassive: Increases the range of Ravenous Spirit by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorBloodRitual",
+     "name": "Blood Ritual",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.",
+       "after": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.\nPassive: Takedowns grant 5 stacks of Voodoo Ritual.",
+       "diff": "If an enemy dies while poisoned by Voodoo Ritual, restore 2% of Nazeebo's maximum Health and Mana.{{+\nPassive: Takedowns grant 5 stacks of Voodoo Ritual.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorGuardianToads",
+     "name": "Guardian Toads",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for 1.5 seconds, stacking up to 4 seconds.",
+       "after": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for 2 seconds, stacking up to 6 seconds.",
+       "diff": "Hitting an enemy Hero with Plague of Toads grants 30 Armor for [[-1.5-]]{{+2+}} seconds, stacking up to [[-4-]]{{+6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorHumongoid",
+     "name": "Humongoid",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.",
+       "after": "Gargantuan Stomp's area is increased by 25% and its slow amount is increased to 50%.\nPassive: Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.",
+       "diff": "[[-Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.-]]{{+Gargantuan Stomp's area is increased by 25% and its slow amount is increased to 50%.\nPassive: Reduce Gargantuan's cooldown by 40 seconds and its Mana cost by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorPandemic",
+     "name": "Pandemic",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reward: After hitting 40 Heroes with Plague of Toads, it spawns 2 additional toads.",
+       "after": "Quest: Hit Heroes with Plague of Toads.\nReward: After hitting 40 Heroes with Plague of Toads, it spawns 2 additional toads.\nReward: After hitting 80 Heroes with Plague of Toads, it reduces the damage Heroes deal by 5%, stacking up to 25%.",
+       "diff": "[[-Reward: After hitting 40 Heroes with Plague of Toads, it spawns 2 additional toads.-]]{{+Quest: Hit Heroes with Plague of Toads.\nReward: After hitting 40 Heroes with Plague of Toads, it spawns 2 additional toads.\nReward: After hitting 80 Heroes with Plague of Toads, it reduces the damage Heroes deal by 5%, stacking up to 25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorSpiderColony",
+     "name": "Spider Colony",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Corpse Spider Attacks against Heroes reduce the cooldowns of Zombie Wall and Plague of Toads by 0.25 seconds.",
+       "after": "Corpse Spider Attacks against Heroes reduce the cooldowns of Zombie Wall and Plague of Toads by 0.25 seconds and the cooldown of Corpse Spiders by 0.125 seconds.",
+       "diff": "Corpse Spider Attacks against Heroes reduce the cooldowns of Zombie Wall and Plague of Toads by 0.25 {{+seconds and the cooldown of Corpse Spiders by 0.125 +}}seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorSpiritofArachyr",
+     "name": "Spirit of Arachyr",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Corpse Spiders hits only one enemy, it creates 2 additional spiders.",
+       "after": "The number of Corpse Spiders spawned is increased from 3 to 4. If Corpse Spiders' jar hits only one enemy, it creates an additional spider.",
+       "diff": "[[-If Corpse Spiders hits only one enemy, it creates 2 additional spiders.-]]{{+The number of Corpse Spiders spawned is increased from 3 to 4. If Corpse Spiders' jar hits only one enemy, it creates an additional spider.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorSuperstition",
+     "name": "Superstition",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 40 Spell Armor. Heroic Basic Attacks against Nazeebo remove this bonus for 3 seconds.",
+       "after": "Gain 40 Spell Armor. Heroic Basic Attacks against Nazeebo remove this bonus for 3 seconds and spawn a Corpse Spider to attack the Hero.",
+       "diff": "Gain 40 Spell Armor. Heroic Basic Attacks against Nazeebo remove this bonus for 3 [[-seconds.-]]{{+seconds and spawn a Corpse Spider to attack the Hero.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorWidowmakers",
+     "name": "Widowmakers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Corpse Spiders by 10.\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by 30% and the cooldown is reduced by 2 seconds.",
+       "after": "Enemies hit by Corpse Spiders' jar are Slowed by 30% for 1.5 seconds.\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by 30% and their duration is increased by 1 second.",
+       "diff": "[[-Reduce-]]{{+Enemies+}} [[-the-]]{{+hit+}} [[-Mana cost of-]]{{+by+}} Corpse [[-Spiders-]]{{+Spiders' jar are Slowed+}} by [[-10.-]]{{+30% for 1.5 seconds.+}}\nReward: After Corpse Spiders attack Heroes 100 times, their attack damage is increased by 30% and [[-the-]]{{+their+}} [[-cooldown-]]{{+duration+}} is [[-reduced-]]{{+increased+}} by [[-2-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 20,
+     "idFrom": "GenericTalentFuryoftheStorm",
+     "idTo": "WitchDoctorBadMedicine",
+     "nameFrom": "Fury of the Storm",
+     "nameTo": "Bad Medicine",
+     "fullBefore": "Every 5 seconds, your next Basic Attack will deal an additional 91(+4%) damage to the target, and 228(+4%) damage to all nearby Minions, Mercenaries, and Monsters.",
+     "fullAfter": "Consume 5 stacks of Voodoo Ritual to become Unstoppable, gain 20% increased Movement Speed, and 50 Armor for 2 seconds.",
+     "cooldownBefore": "",
+     "cooldownAfter": "Cooldown: 30 seconds",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1575,
+      "scale": 0.04,
+      "regenRate": 3.281,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1500,
+      "scale": 0.04,
+      "regenRate": 3.125,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 6.6,
+       "period": 0.8,
+       "damage": 85,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 6.6,
+       "period": 0.8,
+       "damage": 83,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZagaraBanelingBarrage|Q",
+     "name": "Baneling Barrage",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch 2 Banelings that deal 86(+4%) damage to enemies they hit.\nStores up to 2 charges.",
+       "after": "Launch 2 Banelings that deal 80(+4%) damage to enemies they hit.\nStores up to 2 charges.",
+       "diff": "Launch 2 Banelings that deal [[-86(+4%)-]]{{+80(+4%)+}} damage to enemies they hit.\nStores up to 2 charges."
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 3 seconds",
+       "after": "Charge Cooldown: 4 seconds",
+       "diff": "Charge Cooldown: [[-3-]]{{+4+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 10",
+       "after": "Mana: 15",
+       "diff": "Mana: [[-10-]]{{+15+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryBanelingMassacre",
+     "name": "Baneling Massacre",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 2 additional charges of Banelings, and reduce the cooldown of Baneling Barrage by 0.5 seconds.",
+       "after": "Gain 2 additional charges of Banelings Barrage, but increase its cooldown by 2 seconds.",
+       "diff": "Gain 2 additional charges of [[-Banelings,-]]{{+Banelings+}} [[-and-]]{{+Barrage,+}} [[-reduce-]]{{+but+}} [[-the-]]{{+increase its+}} cooldown [[-of Baneling Barrage -]]by [[-0.5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryVolatileAcid",
+     "name": "Volatile Acid",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Banelings can travel 50% further before exploding and their damage is increased by 20%.",
+       "after": "Banelings can travel 50% further before exploding.",
+       "diff": "Banelings can travel 50% further before [[-exploding and their damage is increased by 20%.-]]{{+exploding.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraPackInstinct",
+     "name": "Pack Instinct",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Zagara and her summons deal 25% more damage to enemies attacked by a Hunter Killer in the last 3 seconds.",
+       "after": "Zagara and her summons deal 20% more damage to enemies attacked by a Hunter Killer in the last 2 seconds.",
+       "diff": "Zagara and her summons deal [[-25%-]]{{+20%+}} more damage to enemies attacked by a Hunter Killer in the last [[-3-]]{{+2+}} seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 10,
+  "changes": 62,
+  "replaced": 1,
+  "subs": 1
+ },
+ "lang": "en"
+}

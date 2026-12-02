@@ -1,0 +1,876 @@
+{
+ "from": "2.47.3.76124",
+ "to": "2.48.0.76268",
+ "fromBuild": 76124,
+ "toBuild": 76268,
+ "fromDate": "2019-10-12",
+ "toDate": "2019-10-12",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 116,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 110,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "JunkratFragLauncher|Q",
+     "name": "Frag Launcher",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a grenade that explodes at the end of its path or upon hitting an enemy, dealing 128(+4%) damage to nearby enemies. Grenades can ricochet off of terrain. Deals 50% less damage to Structures.\nStores up to 4 charges. Frag Launcher's cooldown replenishes all charges at the same time.",
+       "after": "Launch a grenade that explodes at the end of its path or upon hitting an enemy, dealing 118(+4%) damage to nearby enemies. Grenades can ricochet off of terrain. Deals 50% less damage to Structures.\nStores up to 4 charges. Frag Launcher's cooldown replenishes all charges at the same time.",
+       "diff": "Launch a grenade that explodes at the end of its path or upon hitting an enemy, dealing [[-128(+4%)-]]{{+118(+4%)+}} damage to nearby enemies. Grenades can ricochet off of terrain. Deals 50% less damage to Structures.\nStores up to 4 charges. Frag Launcher's cooldown replenishes all charges at the same time."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "JunkratRIPTire|Heroic",
+     "name": "RIP-Tire",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-80-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "JunkratRocketRide|Heroic",
+     "name": "Rocket Ride",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 750(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "after": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 815(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "diff": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing [[-750(+4%)-]]{{+815(+4%)+}} damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratConcussionMineBOOMPOW",
+     "name": "BOOM POW",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by 12 seconds.",
+       "after": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by 8 seconds.",
+       "diff": "Hitting an enemy Hero with Concussion Mine reduces its cooldown by [[-12-]]{{+8+}} seconds."
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 4,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "JunkratConcussionMineBoggedDown",
+     "name": "Bogged Down",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Enemies launched by Concussion Mine are Slowed by 60% for 2 seconds upon landing.",
+       "after": "Enemies launched by Concussion Mine are Slowed by 40% for 2.5 seconds upon landing.",
+       "diff": "Enemies launched by Concussion Mine are Slowed by [[-60%-]]{{+40%+}} for [[-2-]]{{+2.5+}} seconds upon landing."
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherExtraWoundTimers",
+     "name": "Extra-Wound Timers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "after": "The final grenade launched from Frag Launcher deals 60% bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "diff": "{{+The final grenade launched from Frag Launcher deals 60% bonus damage, and +}}Frag Launcher grenades last an additional 2 seconds before automatically detonating."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherTasteForExplosions",
+     "name": "Taste For Explosions",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting a Hero with Frag Launcher increases its damage by 0.5, up to 100.",
+       "after": "Quest: Hitting a Hero with Frag Launcher increases its damage by 0.2%, up to 40%.",
+       "diff": "Quest: Hitting a Hero with Frag Launcher increases its damage by [[-0.5,-]]{{+0.2%,+}} up to [[-100.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherTrickyShuffles",
+     "name": "Tricky Shuffles",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "While Frag Launcher has no charges left, gain 15% Movement Speed.",
+       "after": "While Frag Launcher has no charges left, Junkrat gains 10% Movement Speed and his Basic Attacks deal 15% bonus damage.",
+       "diff": "While Frag Launcher has no charges left, [[-gain-]]{{+Junkrat gains 10% Movement Speed and his Basic Attacks deal+}} 15% [[-Movement-]]{{+bonus+}} [[-Speed.-]]{{+damage.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "JunkratRIPTire",
+     "name": "RIP-Tire",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-80-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratRIPTireExtraOomph",
+     "name": "Extra Oomph",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase RIP-Tire's knockback distance by 50%, and its cooldown is reduced by 20 seconds for each enemy Hero hit.",
+       "after": "Increase RIP-Tire's knockback distance by 50%, and its cooldown is reduced by 25 seconds for each enemy Hero hit.",
+       "diff": "Increase RIP-Tire's knockback distance by 50%, and its cooldown is reduced by [[-20-]]{{+25+}} seconds for each enemy Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratRocketRide",
+     "name": "Rocket Ride",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 750(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "after": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing 815(+4%) damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted.",
+       "diff": "After 1.25 seconds, Junkrat launches into the air. While in the air, he can steer the landing location by moving.\nAfter 3.75 seconds, Junkrat lands, dealing [[-750(+4%)-]]{{+815(+4%)+}} damage to nearby enemies and activating Total Mayhem. 5 seconds after landing, Junkrat reappears at the Hall of Storms and gains 150% additional Movement Speed until dismounted."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratRocketRidePuckishScamp",
+     "name": "Puckish Scamp",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Rocket Ride's cooldown by 45 seconds and increase its damage by 15%.",
+       "after": "Junkrat also gains the Ability RIP-Tire. Each time he uses his Heroic, it swaps to the alternate ability. Each Heroic has its own separate cooldown.",
+       "diff": "[[-Reduce Rocket Ride's cooldown by 45 seconds and increase its damage by 15%.-]]{{+Junkrat also gains the Ability RIP-Tire. Each time he uses his Heroic, it swaps to the alternate ability. Each Heroic has its own separate cooldown.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapBigAs",
+     "name": "Big As",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Steel Trap's radius and damage by 50%.",
+       "after": "Increase Steel Trap's radius and damage by 50% and enemy Heroes who are hit have their Armor reduced by 10 for 3 seconds.",
+       "diff": "[[-Increase Steel Trap's radius and damage by 50%.-]]{{+Increase Steel Trap's radius and damage by 50% and enemy Heroes who are hit have their Armor reduced by 10 for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapChatteringTeeth",
+     "name": "Chattering Teeth",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapGottaTrapEmAll",
+     "name": "Gotta Trap 'Em All!",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Quest: Hit 7 Heroes with Steel Trap.\nReward: Reduce Steel Trap's cooldown by 3 seconds and increase the maximum number of active traps to 3.",
+       "after": "Reduce Steel Trap's cooldown by 5 seconds and increase the maximum number of active traps to 2.",
+       "diff": "[[-Quest: Hit 7 Heroes with Steel Trap.\nReward: -]]Reduce Steel Trap's cooldown by [[-3-]]{{+5+}} seconds and increase the maximum number of active traps to [[-3.-]]{{+2.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapStickyWicket",
+     "name": "Sticky Wicket",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Steel Trap no longer Roots enemies, and instead Slows them by 90% for 3.5 seconds.",
+       "after": "Enemy Heroes who are hit by Steel Trap are Silenced for 2.5 seconds.",
+       "diff": "[[-Steel Trap no longer Roots enemies, and instead Slows them by 90% for 3.5 seconds.-]]{{+Enemy Heroes who are hit by Steel Trap are Silenced for 2.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "JunkratFragLauncherPutSomeEnglishOnIt",
+     "name": "Put Some English On It",
+     "level": 1,
+     "full": "Increase Frag Launcher's travel distance by 50%, but does not increase its speed.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_frag_launcher_c.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "JunkratFragLauncherBouncyBouncy",
+     "name": "Bouncy Bouncy",
+     "level": 1,
+     "full": "Upon colliding with terrain for the first time, Frag Launcher grenades deal 20% more damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_frag_launcher_a.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "JunkratConcussionMineBonzerHits",
+     "name": "Bonzer Hits",
+     "level": 4,
+     "full": "Quest: Hit enemy Heroes 12 times with Concussion Mine.\nReward: Concussion Mine deals 40% more damage and knocks enemies back 30% farther.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_concussion_mine.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "JunkratConcussionMineBlowEmUp",
+     "name": "Blow 'Em Up!",
+     "level": 1,
+     "full": "Hitting an enemy Hero with Concussion Mine or Steel Trap causes Junkrat to deal 25% more damage with Basic Attacks and Basic Abilities for 6 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_trap_mine.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "JunkratTotalMayhemDirtyTricksterTalent",
+     "name": "Dirty Trickster",
+     "level": 7,
+     "full": "Increase the explosion radius of Total Mayhem by 20%. When Junkrat is Stunned, Rooted, or damaged by an enemy Hero while below 50% Health, he uses Total Mayhem, dropping 5 grenades at his feet that explode. \nThis effect has a 12 second cooldown.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_bomb_pack.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "JunkratFragLauncherBombsAwayTalent",
+     "name": "Bombs Away",
+     "level": 13,
+     "full": "Increase Junkrat's Basic Attack range by 1. Frag Launcher grenades fired within 0.5 seconds of using a Basic Attack deal 25% bonus damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_frag_launcher.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "JunkratIHateWaitingTalent",
+     "name": "I Hate Waiting!",
+     "level": 20,
+     "full": "Junkrat always rides his Rocket Ride Mount, which grants 150% increased Movement Speed, but his Mount cooldown is increased to 12 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_junkrat_mount_rocket.png"
+    }
+   ]
+  },
+  "KelThuzad": {
+   "name": "Kel'Thuzad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "KelThuzadShadowFissure|Heroic",
+     "name": "Shadow Fissure",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, reset its cooldown.",
+       "after": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, set its cooldown to 1.5 seconds.",
+       "diff": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, [[-reset-]]{{+set+}} its [[-cooldown.-]]{{+cooldown to 1.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KelThuzadShadowFissure",
+     "name": "Shadow Fissure",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, reset its cooldown.",
+       "after": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, set its cooldown to 1.5 seconds.",
+       "diff": "Create a fissure anywhere on the Battleground that explodes after 1.5 seconds, dealing 320(+2.5%) damage to enemy Heroes in its area. If an enemy Hero is hit, [[-reset-]]{{+set+}} its [[-cooldown.-]]{{+cooldown to 1.5 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MaievVaultOfTheWardens|Trait",
+     "name": "Vault of the Wardens",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap into the air, becoming immune to all hostile effects for 0.75 seconds.",
+       "after": "Leap into the air, becoming Immune to all hostile effects for 0.75 seconds.",
+       "diff": "Leap into the air, becoming [[-immune-]]{{+Immune+}} to all hostile effects for 0.75 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NexusHunterRevolvingSweep|E",
+     "name": "Revolving Sweep",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attach your sword on the first enemy Hero hit, dealing 96(+4%) damage and Stunning them for 0.25 seconds. Once attached, Qhira becomes immune to all effects, swinging around the target for 2.75 seconds and dealing 105(+4%) damage to enemies between you and the target.\nRe-activate to send you to the target's location knocking them away, dealing 108(+4%) damage and Stunning them for 0.75 seconds.",
+       "after": "Attach your sword on the first enemy Hero hit, dealing 96(+4%) damage and Stunning them for 0.25 seconds. Once attached, Qhira becomes Immune to all effects, swinging around the target for 2.75 seconds and dealing 105(+4%) damage to enemies between you and the target.\nRe-activate to send you to the target's location knocking them away, dealing 108(+4%) damage and Stunning them for 0.75 seconds.",
+       "diff": "Attach your sword on the first enemy Hero hit, dealing 96(+4%) damage and Stunning them for 0.25 seconds. Once attached, Qhira becomes [[-immune-]]{{+Immune+}} to all effects, swinging around the target for 2.75 seconds and dealing 105(+4%) damage to enemies between you and the target.\nRe-activate to send you to the target's location knocking them away, dealing 108(+4%) damage and Stunning them for 0.75 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 0.85,
+       "damage": 60,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 0.85,
+       "damage": 55,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneDesperatePlea|Q",
+     "name": "Desperate Plea",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 60, and stacks up to 3 times.\nCurrent Mana Cost: 30",
+       "after": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 45, and stacks up to 3 times.\nCurrent Mana Cost: 45",
+       "diff": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by [[-60,-]]{{+45,+}} and stacks up to 3 times.\nCurrent Mana Cost: [[-30-]]{{+45+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 30",
+       "after": "Mana: 45",
+       "diff": "Mana: [[-30-]]{{+45+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneDivineReckoning|Heroic",
+     "name": "Divine Reckoning",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside.",
+       "after": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside. 25% of the damage dealt to Heroes is returned as Mana.",
+       "diff": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside.{{+ 25% of the damage dealt to Heroes is returned as Mana.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-100-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneInquisition|W",
+     "name": "Inquisition",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on an enemy Hero for up to 3 seconds, dealing 50(+4%) damage every 0.5 seconds and Slowing them by 30%.",
+       "after": "Channel on an enemy Hero for up to 3 seconds, dealing 47(+4%) damage every 0.5 seconds and Slowing them by 30%.\nShares a cooldown with Clemency.",
+       "diff": "Channel on an enemy Hero for up to 3 seconds, dealing [[-50(+4%)-]]{{+47(+4%)+}} damage every 0.5 seconds and Slowing them by 30%.{{+\nShares a cooldown with Clemency.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneScarletAegis|Heroic",
+     "name": "Scarlet Aegis",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-60-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneSearingLash|E",
+     "name": "Searing Lash",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, smite enemies in a straight line for 82(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.",
+       "after": "After 0.5 seconds, smite enemies in a straight line for 75(+4%) damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.",
+       "diff": "After 0.5 seconds, smite enemies in a straight line for [[-82(+4%)-]]{{+75(+4%)+}} damage.\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay."
+      }
+     ]
+    },
+    {
+     "type": "ability_added",
+     "id": "WhitemaneInquisitionClemency|Active",
+     "name": "Clemency",
+     "abilityType": "Active",
+     "full": "Activate to cast Inquisition on an allied Hero, healing them for up to 329(+4%) over 3 seconds while Channeling.\nShares a cooldown with Inquisition.",
+     "cooldown": "Cooldown: 12 seconds"
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaMartyrdom",
+     "name": "Martyrdom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Each stack of Desperation increases Desperate Plea's healing by 30%.",
+       "after": "Desperate Plea's healing is increased by 10%. Increase this by an additional 10% for each active Zeal.",
+       "diff": "[[-Each stack of Desperation increases Desperate Plea's healing by 30%.-]]{{+Desperate Plea's healing is increased by 10%. Increase this by an additional 10% for each active Zeal.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaUnwaveringFaith",
+     "name": "Unwavering Faith",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Desperate Plea's Mana cost by 15.\nUpon reaching 3 stacks of Desperation, gain a 250(+4%) Shield for 5 seconds.",
+       "after": "Increase Whitemane's Basic Attack range by 1.1. Whitemane gains 20% increased Basic Attack damage for each active Zeal buff.",
+       "diff": "[[-Reduce Desperate Plea's Mana cost by 15.\nUpon reaching 3 stacks of Desperation, gain a 250(+4%) Shield for 5 seconds.-]]{{+Increase Whitemane's Basic Attack range by 1.1. Whitemane gains 20% increased Basic Attack damage for each active Zeal buff.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDivineReckoning",
+     "name": "Divine Reckoning",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside.",
+       "after": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside. 25% of the damage dealt to Heroes is returned as Mana.",
+       "diff": "After 1 second, consecrate an area for 4 seconds, dealing 50(+4%) damage every 0.5 seconds to enemies inside.{{+ 25% of the damage dealt to Heroes is returned as Mana.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-100-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDivineReckoningJudgmentDay",
+     "name": "Judgment Day",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Divine Reckoning deals 30% more damage and pulls enemies to its center the first time it hits them.",
+       "after": "Divine Reckoning deals 50% more damage and pulls enemies to its center the first time it hits them.",
+       "diff": "Divine Reckoning deals [[-30%-]]{{+50%+}} more damage and pulls enemies to its center the first time it hits them."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneFanaticalPower",
+     "name": "Fanatical Power",
+     "level": 20,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 20
+      },
+      {
+       "field": "full",
+       "before": "Activate to gain 50% Spell Power and lose 25 Armor for 5 seconds.",
+       "after": "Activate to cast a permanent Desperate Prayer on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.",
+       "diff": "[[-Activate to gain 50% Spell Power and lose 25 Armor for 5 seconds.-]]{{+Activate to cast a permanent Desperate Prayer on an allied Hero that costs no Mana and doesn't grant Desperation. Only one can be active at a time and has global cast range.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 20,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneInquisitionSharedPunishment",
+     "name": "Shared Punishment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing 35(+4%) damage every 0.5 seconds.",
+       "after": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing 35(+4%) damage every 0.5 seconds. Affected enemies lose 10 Armor.",
+       "diff": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing 35(+4%) damage every 0.5 seconds.{{+ Affected enemies lose 10 Armor.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneInquisitionSubjugation",
+     "name": "Subjugation",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Inquisition reduces all damage the target deals by 75%.",
+       "after": "Inquisition reduces all damage the target deals by 50%.",
+       "diff": "Inquisition reduces all damage the target deals by [[-75%.-]]{{+50%.+}}"
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 13,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneIntercession",
+     "name": "Intercession",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneScarletAegis",
+     "name": "Scarlet Aegis",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-60-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashHarshDiscipline",
+     "name": "Harsh Discipline",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashLashingOut",
+     "name": "Lashing Out",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Searing Lash's second strike deals 25% more damage and reduces Searing Lash's cooldown to 1 second if it hits a Hero.",
+       "after": "If Searing Lash's second strike hits an enemy Hero, reduce its cooldown to 1 second.",
+       "diff": "[[-Searing Lash's second strike deals 25% more damage and reduces Searing Lash's cooldown to 1 second if it hits a Hero.-]]{{+If Searing Lash's second strike hits an enemy Hero, reduce its cooldown to 1 second.+}}"
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashRighteousFlame",
+     "name": "Righteous Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Searing Lash deals 75% more damage to enemies who are Stunned, Rooted, Silenced or Slowed.",
+       "after": "Searing Lash deals 25% more damage to enemies. This is increased to 50% against those who are Stunned, Rooted, Silenced or Slowed.",
+       "diff": "Searing Lash deals [[-75%-]]{{+25%+}} more damage to [[-enemies-]]{{+enemies. This is increased to 50% against those+}} who are Stunned, Rooted, Silenced or Slowed."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealPityTheFrail",
+     "name": "Pity the Frail",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies below 50% Health receive 25% more healing from Zeal.",
+       "after": "For every Hero hit with Searing Lash, lower the cooldown of Inquisition by 1 second. Allies below 30% Health receive 25% more healing from Whitemane.",
+       "diff": "[[-Allies below 50% Health receive 25% more healing from Zeal.-]]{{+For every Hero hit with Searing Lash, lower the cooldown of Inquisition by 1 second. Allies below 30% Health receive 25% more healing from Whitemane.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealIndulgence",
+     "idFrom": "WhitemaneSearingLashIndulgence",
+     "idTo": "WhitemaneZealIndulgence",
+     "renamed": true,
+     "name": "Indulgence",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Searing Lash's first strike restores 20 Mana per Hero hit, and its second strike restores 40 Mana per Hero hit.",
+       "after": "Gain 5% Movement Speed. Increase this by an additional 5% for each active Zeal.",
+       "diff": "[[-Searing Lash's first strike restores 20 Mana per Hero hit, and its second strike restores 40 Mana per Hero hit.-]]{{+Gain 5% Movement Speed. Increase this by an additional 5% for each active Zeal.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 1,
+     "idFrom": "WhitemaneInquisitionClemency",
+     "idTo": "WhitemaneInquisitorsPrayer",
+     "nameFrom": "Clemency",
+     "nameTo": "Inquisitor's Prayer",
+     "fullBefore": "Activate to cast Inquisition on an allied Hero, healing them for up to 350(+4%) over 3 seconds while Channeling.\nPassive: Reduce Inquisition's cooldown by 4 seconds.",
+     "fullAfter": "Quest: Hit Heroes with Searing Lash.\nReward: Each Hero hit grants 3 permanent Health and 2 permanent Mana. Heroes hit with the second strike count as 2 hits.",
+     "cooldownBefore": "Cooldown: 10 seconds",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "WhitemaneInquisitionHighInquisitor",
+     "name": "High Inquisitor",
+     "level": 4,
+     "full": "Casting Inquisition instantly removes all stacks of Desperation and restores 50 Mana per stack removed.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_whitemane_inquisition.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "WhitemaneDesperatePleaSelfRighteous",
+     "name": "Self-Righteous",
+     "level": 13,
+     "full": "Casting Desperate Plea on an ally heals Whitemane for 135(+4%). Does not grant Zeal.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_whitemane_desperation.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "WhitemaneZealGuidingLight",
+     "name": "Guiding Light",
+     "level": 13,
+     "full": "Whenever Zeal is applied to allies other than Whitemane, it grants them 20% Movement Speed for 2 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_whitemane_zeal.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "WhitemaneZealScarletWrath",
+     "name": "Scarlet Wrath",
+     "level": 7,
+     "full": "Basic Attacks against Heroes increase the duration of active Zeal by 0.75 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_whitemane_zeal.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "WhitemaneSaintlyGreatstaff",
+     "name": "Saintly Greatstaff",
+     "level": 13,
+     "full": "Zeal healing from Basic Attacks is increased by 100%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_whitemane_zeal.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 5,
+  "changes": 55,
+  "renamed": 1,
+  "replaced": 1,
+  "moved": 10
+ },
+ "lang": "en"
+}

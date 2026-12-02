@@ -1,0 +1,742 @@
+{
+ "from": "2.55.10.93810",
+ "to": "2.55.11.94189",
+ "fromBuild": 93810,
+ "toBuild": 94189,
+ "fromDate": "2025-03-12",
+ "toDate": "2025-05-16",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnaBioticGrenade|W",
+     "name": "Biotic Grenade",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Toss a grenade at the target area. Allied Heroes hit are healed for 152(+4%) Health and receive 25% increased healing from Ana for 4 seconds. Enemies hit take 60(+4%) damage and receive 100% less healing for 1.75 seconds.",
+       "after": "Toss a grenade at the target area. Allied Heroes hit are healed for 152(+4%) Health and receive 25% increased healing from Ana for 4 seconds. Enemies hit take 60(+4%) damage and receive 100% less healing for 1.75 seconds.\nIf Biotic Grenade does not hit any enemies, reduce its cooldown by 3 seconds, and if Ana is the only target hit, reduce its cooldown by an additional 2 seconds.",
+       "diff": "Toss a grenade at the target area. Allied Heroes hit are healed for 152(+4%) Health and receive 25% increased healing from Ana for 4 seconds. Enemies hit take 60(+4%) damage and receive 100% less healing for 1.75 seconds.{{+\nIf Biotic Grenade does not hit any enemies, reduce its cooldown by 3 seconds, and if Ana is the only target hit, reduce its cooldown by an additional 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaEyeOfHorusDeadeye",
+     "name": "Deadeye",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Eye Of Horus' healing and damage by 5% for every Hero hit. This bonus resets after all shots have been fired.",
+       "after": "Eye of Horus cooldown reduced to 6 seconds, but it only regains new rounds every 10 seconds. Remaining cooldown is converted to rounds.\nFor every Hero Eye of Horus hits, increases its damage and healing by 5%. This bonus resets after leaving Eye of Horus or after 4 seconds.",
+       "diff": "[[-Increase Eye Of Horus' healing and damage by 5% for every Hero hit. This bonus resets after all shots have been fired.-]]{{+Eye of Horus cooldown reduced to 6 seconds, but it only regains new rounds every 10 seconds. Remaining cooldown is converted to rounds.\nFor every Hero Eye of Horus hits, increases its damage and healing by 5%. This bonus resets after leaving Eye of Horus or after 4 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaShrikeVampiricRounds",
+     "name": "Vampiric Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 1%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "after": "Increase Shrike's healing by 15%.\nRepeatable Quest: Stack 5 Doses to increase Shrike's healing by 1%.\nRepeatable Quest: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "diff": "{{+Increase Shrike's healing by 15%.\nRepeatable +}}Quest:[[- Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward:-]] Stack 5 Doses to increase Shrike's healing by 1%.\n[[-Reward:-]]{{+Repeatable Quest:+}} Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AnaEyeOfHorusHighPoweredRound|Heroic",
+     "name": "High Powered Round",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "",
+       "after": "Cooldown: 1 second",
+       "diff": "[[--]]{{+Cooldown: 1 second+}}"
+      }
+     ],
+     "parent": "Eye of Horus"
+    },
+    {
+     "type": "ability",
+     "id": "AnaEyeOfHorusHighPoweredRound|Q",
+     "name": "High Powered Round",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "",
+       "after": "Cooldown: 1 second",
+       "diff": "[[--]]{{+Cooldown: 1 second+}}"
+      }
+     ],
+     "parent": "Eye of Horus"
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnubarakScarabHostTrait|Trait",
+     "name": "Scarab Host",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "",
+       "diff": "[[-Cooldown: 8 seconds-]]{{++}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AurielBestowHope|Trait",
+     "name": "Bestow Hope",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: 80% of the damage Auriel deals to Heroes and 40% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "after": "Passive: 70% of the damage Auriel deals to Heroes and 35% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "diff": "Passive: [[-80%-]]{{+70%+}} of the damage Auriel deals to Heroes and [[-40%-]]{{+35%+}} dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielEnergizedCordRayOfHeavenTalent",
+     "name": "Energized Cord",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the energy stored from Auriel's Basic Attacks to 140% of the damage against Heroes and 75% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1.",
+       "after": "Increases the energy stored from Auriel's Basic Attacks to 130% of the damage against Heroes and 70% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1.",
+       "diff": "Increases the energy stored from Auriel's Basic Attacks to [[-140%-]]{{+130%+}} of the damage against Heroes and [[-75%-]]{{+70%+}} of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1."
+      }
+     ]
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AzmodanSinsGrasp",
+     "name": "Sin's Grasp",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration or kills an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds.",
+       "after": "All Shall Burn Slows enemy Heroes. While active, the target is Slowed by 15%, and if it lasts its full duration, they are Slowed by 50% for 2.5 seconds.\nIf All Shall Burn's Channel kills or lasts its full duration against a Hero, reduce its cooldown by 50%.",
+       "diff": "[[-All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration or kills an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds.-]]{{+All Shall Burn Slows enemy Heroes. While active, the target is Slowed by 15%, and if it lasts its full duration, they are Slowed by 50% for 2.5 seconds.\nIf All Shall Burn's Channel kills or lasts its full duration against a Hero, reduce its cooldown by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanTrample",
+     "name": "Trample",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to charge a short distance, dealing 275(+4%) damage and Slowing enemies caught in the path by 60% for 1.25 second.",
+       "after": "Activate to charge a short distance, dealing 275(+4%) damage and Slowing enemies caught in the path by 60% for 1.25 second.\nAfter hitting an enemy Hero with Trample, reduce the cooldown of Azmodan's Heroic Ability by 25%.",
+       "diff": "Activate to charge a short distance, dealing 275(+4%) damage and Slowing enemies caught in the path by 60% for 1.25 second.{{+\nAfter hitting an enemy Hero with Trample, reduce the cooldown of Azmodan's Heroic Ability by 25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AzmodanAllShallBurnCancel|E",
+     "name": "All Shall Burn",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 1 second",
+       "after": "",
+       "diff": "[[-Cooldown: 1 second-]]{{++}}"
+      }
+     ],
+     "parent": "All Shall Burn"
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChromieDetonateTimeTrap|Trait",
+     "name": "Detonate Time Trap",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 2 seconds",
+       "after": "",
+       "diff": "[[-Cooldown: 2 seconds-]]{{++}}"
+      }
+     ],
+     "parent": "Time Trap"
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DryadEndlessSpores",
+     "name": "Endless Spores",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Crippling Spores while at least 2 Heroes are afflicted by Nature's Toxin reduces the cooldown by 4 seconds.",
+       "after": "Casting Crippling Spores while at least 2 Heroes are afflicted by Nature's Toxin reduces the cooldown by 4 seconds and refunds 50 Mana.",
+       "diff": "Casting Crippling Spores while at least 2 Heroes are afflicted by Nature's Toxin reduces the cooldown by 4 [[-seconds.-]]{{+seconds and refunds 50 Mana.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadForestsWrath",
+     "name": "Forest's Wrath",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Thornwood Vine now applies 2 stacks of Nature's Toxin. Increase Thornwood Vine's range by 30% and Lunara's vision radius by 35%.",
+       "after": "Lunara's Heroic Ability now applies 2 stacks of Nature's Toxin, and its range is increased by 30%.\nPassive: Increase Lunara's vision radius by 35%.",
+       "diff": "[[-Thornwood-]]{{+Lunara's+}} [[-Vine-]]{{+Heroic Ability+}} now applies 2 stacks of Nature's [[-Toxin.-]]{{+Toxin,+}} [[-Increase-]]{{+and+}} [[-Thornwood Vine's-]]{{+its+}} range {{+is increased +}}by [[-30%-]]{{+30%.\nPassive:+}} [[-and-]]{{+Increase+}} Lunara's vision radius by 35%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadSplinteredSpear",
+     "name": "Splintered Spear",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Noxious Blossom causes Lunara's next Basic Attack to hit up to 4 enemies. These extra attacks can apply Nature's Toxin.",
+       "after": "Casting Noxious Blossom grants Lunara 3 stacks of Splintered Spear. When Lunara uses her Basic Attack, it hits an additional enemy for each stack of Splintered Spear, consuming 1 stack for each target. Stores up to 3 stacks.\nSplintered Spear deals 90(+4%) damage, and applies Nature's Toxin.",
+       "diff": "[[-Using Noxious Blossom causes Lunara's next Basic Attack to hit up to 4 enemies. These extra attacks can apply Nature's Toxin.-]]{{+Casting Noxious Blossom grants Lunara 3 stacks of Splintered Spear. When Lunara uses her Basic Attack, it hits an additional enemy for each stack of Splintered Spear, consuming 1 stack for each target. Stores up to 3 stacks.\nSplintered Spear deals 90(+4%) damage, and applies Nature's Toxin.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "DryadForTheWildlands",
+     "name": "For the Wildlands",
+     "level": 20,
+     "full": "Thornwood Vine shoots 4 additional vines in an arc.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_lunara_wildspear.png"
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallOgreRampage",
+     "name": "Ogre Rampage",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the damage bonus of Ogre Rage by 5%. Each time Gall damages an enemy Hero this bonus increases by 1% for 4 seconds, up to an additional 10% bonus damage.",
+       "after": "Increase the damage bonus of Ogre Rage by 5%. Each time Gall damages an enemy Hero while Ogre Rage is active, this bonus increases by 1% for 4 seconds, up to an additional 10% bonus damage.",
+       "diff": "Increase the damage bonus of Ogre Rage by 5%. Each time Gall damages an enemy Hero {{+while Ogre Rage is active, +}}this bonus increases by 1% for 4 seconds, up to an additional 10% bonus damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GenjiXStrike|Heroic",
+     "name": "X-Strike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Perform two slashes dealing 135(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 275(+4%) damage to enemies in their area.",
+       "after": "Perform two slashes dealing 145(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 290(+4%) damage to enemies in their area.",
+       "diff": "Perform two slashes dealing [[-135(+4%)-]]{{+145(+4%)+}} damage. The slashes detonate after 1.25 seconds causing an additional [[-275(+4%)-]]{{+290(+4%)+}} damage to enemies in their area."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-60-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityPathfinder",
+     "name": "Pathfinder",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 4 seconds.",
+       "after": "Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 4 seconds.\nPassive: Genji's Heroic Ability heals him for 10% of the damage dealt to enemy Heroes, increasing up to 30% the lower Genji's Health is.",
+       "diff": "[[-Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 4 seconds.-]]{{+Jumping over terrain with Cyber Agility increases Movement Speed by 30%, and grants Stealth, for 4 seconds.\nPassive: Genji's Heroic Ability heals him for 10% of the damage dealt to enemy Heroes, increasing up to 30% the lower Genji's Health is.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiHeroicXStrike",
+     "name": "X-Strike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Perform two slashes dealing 135(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 275(+4%) damage to enemies in their area.",
+       "after": "Perform two slashes dealing 145(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 290(+4%) damage to enemies in their area.",
+       "diff": "Perform two slashes dealing [[-135(+4%)-]]{{+145(+4%)+}} damage. The slashes detonate after 1.25 seconds causing an additional [[-275(+4%)-]]{{+290(+4%)+}} damage to enemies in their area."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 75 seconds",
+       "diff": "Cooldown: [[-60-]]{{+75+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiShurikenShingan",
+     "name": "Shingan",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy with all 3 Shuriken deals 100(+4%) bonus damage.",
+       "after": "Hitting an enemy with all 3 Shuriken deals 100(+4%) bonus damage. Deals 40% less damage to Structures.",
+       "diff": "Hitting an enemy with all 3 Shuriken deals 100(+4%) bonus damage.{{+ Deals 40% less damage to Structures.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiXStrikeLivingWeapon",
+     "name": "Living Weapon",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by X-Strike reduces its cooldown by 10 seconds.",
+       "after": "Each enemy Hero hit by X-Strike reduces its cooldown by 12.5 seconds.",
+       "diff": "Each enemy Hero hit by X-Strike reduces its cooldown by [[-10-]]{{+12.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ImperiusMoltenArmor|E",
+     "name": "Molten Armor",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes.",
+       "after": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes. Strikes 2 additional targets if no Heroes are in range.",
+       "diff": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes.{{+ Strikes 2 additional targets if no Heroes are in range.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusAngelicArmamentsHeavenlyHost",
+     "name": "Heavenly Host",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Nearby allied Heroes gain 600(+4%) Shield for 3 seconds.\nIf the Shield lasts the full duration, fire a sword at the nearest enemy Hero, dealing 140(+4%) damage.",
+       "after": "Shields granted by Angelic Armaments no longer expire, and on initial activation, nearby allied Heroes gain a Shield that absorbs 600(+4%) damage.\nIf a Shield granted to an allied Hero lasts 3 seconds, it fires 1 sword at a nearby enemy, prioritizing closest Heroes, dealing 140(+4%) damage.",
+       "diff": "[[-Nearby allied Heroes gain 600(+4%) Shield for 3 seconds.\nIf the Shield lasts the full duration, fire a sword at the nearest enemy Hero, dealing 140(+4%) damage.-]]{{+Shields granted by Angelic Armaments no longer expire, and on initial activation, nearby allied Heroes gain a Shield that absorbs 600(+4%) damage.\nIf a Shield granted to an allied Hero lasts 3 seconds, it fires 1 sword at a nearby enemy, prioritizing closest Heroes, dealing 140(+4%) damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargeImpalingLight",
+     "name": "Impaling Light",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Celestial Charge's final damage is increased by 75% and its cooldown is reduced by 1.25 seconds for each Valorous Brand on the target when the Stun completes.",
+       "after": "Celestial Charge deals 180% more damage to Heroes, reduced by 20% for each additional Hero hit. For each Valorous Brand on the target when Celestial Charge's Stun completes, reduce its cooldown by 1 second.\nPassive: Reduce Celestial Charge's cooldown by 2 seconds, and its Mana cost from 40 to 30.",
+       "diff": "[[-Celestial Charge's final damage is increased by 75% and its cooldown is reduced by 1.25 seconds for each Valorous Brand on the target when the Stun completes.-]]{{+Celestial Charge deals 180% more damage to Heroes, reduced by 20% for each additional Hero hit. For each Valorous Brand on the target when Celestial Charge's Stun completes, reduce its cooldown by 1 second.\nPassive: Reduce Celestial Charge's cooldown by 2 seconds, and its Mana cost from 40 to 30.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusHolyFervor",
+     "name": "Holy Fervor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.\nPassive: Casting Molten Armor grants Holy Fervor for 2 Basic Attacks.",
+       "after": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.",
+       "diff": "Activate to cause the next 4 Basic Attacks within 10 seconds to cleave for 30% additional damage.[[-\nPassive: Casting Molten Armor grants Holy Fervor for 2 Basic Attacks.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 2 seconds for 205(+4%) damage, dealing bonus damage with Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 1.75 seconds for 205(+4%) damage, dealing bonus damage with Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its center that explodes after [[-2-]]{{+1.75+}} seconds for 205(+4%) damage, dealing bonus damage with Valorous Brand marks."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "ImperiusMoltenWrath",
+     "name": "Molten Wrath",
+     "level": 20,
+     "full": "Molten Armor always strikes 2 additional targets, even if there are Heroes in range.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_imperius_e.png"
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "L90ETCFaceMelt|W",
+     "name": "Face Melt",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-12-]]{{+10+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "L90ETCGuitarSolo|E",
+     "name": "Guitar Solo",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Regenerate 66(+4%) Health per second for 4 seconds.",
+       "after": "Regenerate 66 Health per second for 4 seconds.",
+       "diff": "Regenerate [[-66(+4%)-]]{{+66+}} Health per second for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "L90ETCRockstar|Trait",
+     "name": "Rockstar",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using a Basic Ability grants 20 Armor for 2 seconds. Heroic Abilities grant 60 Armor.",
+       "after": "Using a Basic Ability grants 25 Armor for 2 seconds. Heroic Abilities grant 50 Armor.",
+       "diff": "Using a Basic Ability grants [[-20-]]{{+25+}} Armor for 2 seconds. Heroic Abilities grant [[-60-]]{{+50+}} Armor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCCrowdSurfer",
+     "name": "Crowd Surfer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 7 seconds and refund the Mana cost.",
+       "after": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 6 seconds and refund the Mana cost.",
+       "diff": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by [[-7-]]{{+6+}} seconds and refund the Mana cost."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryEncore",
+     "name": "Encore",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 5%.",
+       "after": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 4%.",
+       "diff": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by [[-5%.-]]{{+4%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryHammeron",
+     "name": "Hammer-on",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Guitar Solo is active your Basic Attacks deal 35% more damage.",
+       "after": "E.T.C.'s Basic Attacks deal 12% more damage, increased to 36% while Guitar Solo is active.",
+       "diff": "[[-While Guitar Solo is active your Basic Attacks deal 35% more damage.-]]{{+E.T.C.'s Basic Attacks deal 12% more damage, increased to 36% while Guitar Solo is active.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 20,
+     "idFrom": "GenericTalentStormShield",
+     "idTo": "L90ETCPoweroftheHorde",
+     "nameFrom": "Storm Shield",
+     "nameTo": "Power of the Horde",
+     "fullBefore": "Activate to give all nearby allied Heroes a Shield for 20% of their max Health for 3 seconds.",
+     "fullAfter": "Activate to grant nearby allied Heroes a Shield that absorbs damage equal to 30% of their maximum Health for 5 seconds, increased by 2% for each other allied Hero in the area.",
+     "cooldownBefore": "Cooldown: 45 seconds",
+     "cooldownAfter": "Cooldown: 45 seconds",
+     "match": "icon+text",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentFlashoftheStorms",
+     "name": "Bolt of the Storm",
+     "level": 20,
+     "full": "Activate to teleport to a nearby location.",
+     "cooldown": "Cooldown: 70 seconds",
+     "icon": "storm_ui_icon_talent_boltofthestorm.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "L90ETCRidetheLightning",
+     "name": "Ride the Lightning",
+     "level": 20,
+     "full": "Activate to teleport to a nearby location and deal 48(+4%) damage to nearby enemy Heroes. The cooldown is reduced by 10 second for every enemy Hero hit, up to 50 seconds.",
+     "cooldown": "Cooldown: 70 seconds",
+     "icon": "storm_ui_icon_talent_boltofthestorm.png"
+    }
+   ]
+  },
+  "Leoric": {
+   "name": "Leoric",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LeoricMasteryRoyalFocusWraithWalk",
+     "name": "Royal Focus",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Wraith Walk increases the damage of the next Skeletal Swing within 5 seconds by 50%. Each enemy Hero hit by this Skeletal Swing reduces the cooldown of Wraith Walk by 7 seconds.",
+       "after": "Wraith Walk increases the damage of the next Skeletal Swing within 5 seconds by 50%. Each enemy Hero hit by Skeletal Swing reduces the cooldown of Wraith Walk by 7 seconds.",
+       "diff": "Wraith Walk increases the damage of the next Skeletal Swing within 5 seconds by 50%. Each enemy Hero hit by [[-this -]]Skeletal Swing reduces the cooldown of Wraith Walk by 7 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LiLiCancelJugof1000Cups|Heroic",
+     "name": "Cancel Jug of 1,000 Cups",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 1 second",
+       "after": "",
+       "diff": "[[-Cooldown: 1 second-]]{{++}}"
+      }
+     ],
+     "parent": "Jug of 1,000 Cups"
+    }
+   ]
+  },
+  "Malthael": {
+   "name": "Malthael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalthaelTormentedSouls|Heroic",
+     "name": "Tormented Souls",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds. When Tormented Souls is cast and when it expires, reset the cooldown of Wraith Strike.",
+       "after": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds.\nTormented Souls resets the cooldown of Wraith Strike when activated, and while active, Wraith Strike costs no Mana its cooldown is reduced to 2 seconds.",
+       "diff": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds.[[- When -]]{{+\n+}}Tormented Souls [[-is cast and when it expires, reset-]]{{+resets+}} the cooldown of Wraith [[-Strike.-]]{{+Strike when activated, and while active, Wraith Strike costs no Mana its cooldown is reduced to 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelBlackHarvest",
+     "name": "Black Harvest",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Apply Reaper's Mark to Heroes for a total of 180 seconds.\nReward: Permanently increase Reaper's Mark's duration by 2 seconds.",
+       "after": "Quest: Apply Reaper's Mark to Heroes for a total of 150 seconds.\nReward: Permanently increase Reaper's Mark's duration by 2 seconds.",
+       "diff": "Quest: Apply Reaper's Mark to Heroes for a total of [[-180-]]{{+150+}} seconds.\nReward: Permanently increase Reaper's Mark's duration by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelReaperOfSouls",
+     "name": "Reaper of Souls",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Tormented Souls' duration by 2 seconds. While Tormented Souls is active, Hero Takedowns refresh the duration.",
+       "after": "Increase the duration of Tormented Souls to 6 seconds, and while Tormented Souls is active, Hero Takedowns refresh its duration.\nIf 2 or more enemy Heroes are in Tormented Souls' radius, it does not decay.",
+       "diff": "[[-Increase Tormented Souls' duration by 2 seconds. While Tormented Souls is active, Hero Takedowns refresh the duration.-]]{{+Increase the duration of Tormented Souls to 6 seconds, and while Tormented Souls is active, Hero Takedowns refresh its duration.\nIf 2 or more enemy Heroes are in Tormented Souls' radius, it does not decay.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelTormentedSouls",
+     "name": "Tormented Souls",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds. When Tormented Souls is cast and when it expires, reset the cooldown of Wraith Strike.",
+       "after": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds.\nTormented Souls resets the cooldown of Wraith Strike when activated, and while active, Wraith Strike costs no Mana its cooldown is reduced to 2 seconds.",
+       "diff": "Unleash a torrent of souls, continually applying Reaper's Mark to nearby enemies for 4 seconds.[[- When -]]{{+\n+}}Tormented Souls [[-is cast and when it expires, reset-]]{{+resets+}} the cooldown of Wraith [[-Strike.-]]{{+Strike when activated, and while active, Wraith Strike costs no Mana its cooldown is reduced to 2 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TinkerFocusTurrets|Active",
+     "name": "Focus Turrets!",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 1 second",
+       "after": "",
+       "diff": "[[-Cooldown: 1 second-]]{{++}}"
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorRavenousSpiritCancel|Heroic",
+     "name": "Ravenous Spirit",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 1.5 seconds",
+       "after": "",
+       "diff": "[[-Cooldown: 1.5 seconds-]]{{++}}"
+      }
+     ],
+     "parent": "Ravenous Spirit"
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryCorrosiveSaliva",
+     "name": "Corrosive Saliva",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When attacking Heroes, Hunter Killers and Roachlings deal additional damage equal to 1.75% of their maximum Health.",
+       "after": "When attacking Heroes, Hunter Killers and Roachlings deal additional damage equal to 1.5% of their maximum Health.",
+       "diff": "When attacking Heroes, Hunter Killers and Roachlings deal additional damage equal to [[-1.75%-]]{{+1.5%+}} of their maximum Health."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 16,
+  "changes": 46,
+  "replaced": 1,
+  "subs": 6
+ },
+ "lang": "en"
+}

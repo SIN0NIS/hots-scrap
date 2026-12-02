@@ -1,0 +1,953 @@
+{
+ "from": "2.51.1.80702",
+ "to": "2.51.2.81376",
+ "fromBuild": 80702,
+ "toBuild": 81376,
+ "fromDate": "2020-07-16",
+ "toDate": "2020-08-19",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AmazonPowerStrike",
+     "name": "Power Strike",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lightning Fury pierces but only splits on Heroes. Heroes hit by it are marked for 15 seconds. Upon reaching 3 marks, remove the marks and cast a Blinding Light at their feet.",
+       "after": "Lightning Fury pierces but only splits on Heroes. Enemy Heroes hit reduce its cooldown by 1 second and become marked for 15 seconds. Upon reaching 3 marks, remove them and cast a Blinding Light at their feet.",
+       "diff": "Lightning Fury pierces but only splits on Heroes. {{+Enemy +}}Heroes hit {{+reduce its cooldown +}}by [[-it-]]{{+1+}} [[-are-]]{{+second and become+}} marked for 15 seconds. Upon reaching 3 marks, remove [[-the marks-]]{{+them+}} and cast a Blinding Light at their feet."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonSurgeOfLight",
+     "name": "Surge of Light",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 285(+4%) damage to enemies around her.",
+       "after": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 250(+4%) damage to enemies around her.",
+       "diff": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal [[-285(+4%)-]]{{+250(+4%)+}} damage to enemies around her."
+      }
+     ]
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent_replaced",
+     "level": 13,
+     "idFrom": "GenericTalentBurningRage",
+     "idTo": "AnubarakBurningBeetles",
+     "nameFrom": "Burning Rage",
+     "nameTo": "Burning Beetles",
+     "fullBefore": "Deal 23(+4%) damage per second to nearby enemies.",
+     "fullAfter": "Deal 21(+4%) damage per second to nearby enemies. Beetles deal 7(+4%) damage per second to nearby enemies.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArthasDeathsAdvance",
+     "name": "Death's Advance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Movement Speed by 30% for 5 seconds.\nPassive: Increases Movement Speed by 10%.",
+       "after": "Increases Movement Speed by 10%. Frozen Tempest's maximum Movement Speed Slow and Attack Speed Slow increased from 40% to 60%",
+       "diff": "[[-Activate to increase Movement Speed by 30% for 5 seconds.\nPassive: Increases Movement Speed by 10%.-]]{{+Increases Movement Speed by 10%. Frozen Tempest's maximum Movement Speed Slow and Attack Speed Slow increased from 40% to 60%+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostPresenceHowlingBlast",
+     "name": "Frost Presence",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Root enemy Heroes with Howling Blast.\nReward: After Rooting 5 Heroes, Howling Blast's cooldown is reduced by 2 seconds.\nReward: After Rooting 10 Heroes, Howling Blast's range is increased by 30%.\nReward: After Rooting 20 Heroes, Howling Blast also Roots enemies in its path.",
+       "after": "Quest: Root enemy Heroes with Howling Blast.\nReward: After Rooting 5 Heroes, Howling Blast's cooldown is reduced by 2 seconds.\nReward: After Rooting 10 Heroes, Howling Blast's range is increased by 20%.\nReward: After Rooting 20 Heroes, Howling Blast also Roots enemies in its path.",
+       "diff": "Quest: Root enemy Heroes with Howling Blast.\nReward: After Rooting 5 Heroes, Howling Blast's cooldown is reduced by 2 seconds.\nReward: After Rooting 10 Heroes, Howling Blast's range is increased by [[-30%.-]]{{+20%.+}}\nReward: After Rooting 20 Heroes, Howling Blast also Roots enemies in its path."
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChenCelerity",
+     "name": "Celerity",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Stunned, Rooted, or Slowed enemy Heroes reduce the cooldown of Stagger by 1.5 seconds and grant Chen 30 Armor for 3 seconds.",
+       "after": "Basic Attacks against Stunned, Rooted, or Slowed enemy Heroes reduce the cooldown of Stagger by 2 seconds and grant Chen 30 Armor for 3 seconds.",
+       "diff": "Basic Attacks against Stunned, Rooted, or Slowed enemy Heroes reduce the cooldown of Stagger by [[-1.5-]]{{+2+}} seconds and grant Chen 30 Armor for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenFreshestIngredients",
+     "name": "Freshest Ingredients",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the healing duration of Regeneration Globes by 100%.\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by 1 second, and 50% of its Shield persists indefinitely after drinking.",
+       "after": "Increase the healing duration of Regeneration Globes by 150%.\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by 1 second, and 50% of its Shield persists indefinitely after drinking.",
+       "diff": "Increase the healing duration of Regeneration Globes by [[-100%.-]]{{+150%.+}}\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by 1 second, and 50% of its Shield persists indefinitely after drinking."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ChenBreathOfFire|W",
+     "name": "Breath of Fire",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Breathe a cone of flames, dealing 85(+4%) damage. Enemies that are soaked in Brew are Ignited, dealing 165(+4%) additional damage over 3 seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies.",
+       "after": "Breathe a cone of flames, dealing 85(+4%) damage. Enemies that are soaked in Brew are Ignited, dealing 171(+4%) additional damage over 3 seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies.",
+       "diff": "Breathe a cone of flames, dealing 85(+4%) damage. Enemies that are soaked in Brew are Ignited, dealing [[-165(+4%)-]]{{+171(+4%)+}} additional damage over 3 seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies."
+      }
+     ],
+     "parent": "Keg Smash"
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChromieSlowingSands|Heroic",
+     "name": "Slowing Sands",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a sand vortex that Slows enemies by 7% every 0.25 seconds, up to 70%.",
+       "after": "Summon a sand vortex that Slows enemies by 10% every 0.25 seconds, up to 70%.",
+       "diff": "Summon a sand vortex that Slows enemies by [[-7%-]]{{+10%+}} every 0.25 seconds, up to 70%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathDeepBreathing",
+     "name": "Deep Breathing",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 3, up to 75.\nReward: After hitting 25 Heroes, increase its damage by an additional 75 and also increase Chromie's vision radius by 100%.",
+       "after": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 1.5%, up to 30%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 5 seconds and its Mana cost from 65 to 30.",
+       "diff": "Quest: Every time Dragon's Breath hits a Hero increase its damage by [[-3,-]]{{+1.5%,+}} up to [[-75.-]]{{+30%.+}}\nReward: After hitting [[-25-]]{{+20+}} Heroes, [[-increase-]]{{+reduce the cooldown of Dragon's Breath by 5 seconds and+}} its [[-damage-]]{{+Mana+}} [[-by-]]{{+cost+}} [[-an-]]{{+from+}} [[-additional-]]{{+65+}} [[-75-]]{{+to+}} [[-and also increase Chromie's vision radius by 100%.-]]{{+30.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathMobiusLoop",
+     "name": "Mobius Loop",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Dragon's Breath reduces its cooldown by 2 seconds and restores 40 Mana.",
+       "after": "Dragon's Breath deals 50% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for 1 second.",
+       "diff": "[[-Hitting a Hero with Dragon's Breath reduces its cooldown by 2 seconds and restores 40 Mana.-]]{{+Dragon's Breath deals 50% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieHeroicAbilitySlowingSands",
+     "name": "Slowing Sands",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a sand vortex that Slows enemies by 7% every 0.25 seconds, up to 70%.",
+       "after": "Summon a sand vortex that Slows enemies by 10% every 0.25 seconds, up to 70%.",
+       "diff": "Summon a sand vortex that Slows enemies by [[-7%-]]{{+10%+}} every 0.25 seconds, up to 70%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSlowingSandsUnravelling",
+     "name": "Unravelling",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 5 up to 30.",
+       "after": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 7 up to 35. Slowing Sands persists for 5 seconds after it is cancelled.",
+       "diff": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by [[-5-]]{{+7+}} up to [[-30.-]]{{+35. Slowing Sands persists for 5 seconds after it is cancelled.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimewalkersPursuit",
+     "name": "Timewalker's Pursuit",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to reveal the targeted area for 2 seconds. Enemies seen are revealed for 4 seconds.\nQuest: Gather 15 Regeneration Globes.\nReward: After gathering 15 Globes, Chromie gains 15% Spell Power.",
+       "after": "Gain 15% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 2 seconds. Enemies seen are revealed for 4 seconds.",
+       "diff": "[[-Activate to reveal the targeted area for 2 seconds. Enemies seen are revealed for 4 seconds.\nQuest: Gather 15 Regeneration Globes.\nReward: After gathering 15 Globes, Chromie gains 15% Spell Power.-]]{{+Gain 15% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 2 seconds. Enemies seen are revealed for 4 seconds.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DeathwingMoltenBlood",
+     "name": "Molten Blood",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Deathwing has 3 or more Armor Plates, he heals for 0.5% of his maximum Health per second.",
+       "after": "While Deathwing has 3 or more Armor Plates, he heals for 0.6% of his maximum Health per second.",
+       "diff": "While Deathwing has 3 or more Armor Plates, he heals for [[-0.5%-]]{{+0.6%+}} of his maximum Health per second."
+      }
+     ]
+    }
+   ]
+  },
+  "Deckard": {
+   "name": "Deckard",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DeckardSafetyInNumbers",
+     "name": "Safety in Numbers",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If at least 3 allied Heroes are nearby, Fortitude of the Faithful grants an additional 15 Armor, 50% Mana Regeneration per second, and causes Deckard's Basic Abilities to recharge an additional 50% faster.",
+       "after": "If at least 2 allied Heroes are nearby, Fortitude of the Faithful grants an additional 10 Armor, 50% Mana Regeneration per second, and causes Deckard's Basic Abilities to recharge an additional 50% faster.",
+       "diff": "If at least [[-3-]]{{+2+}} allied Heroes are nearby, Fortitude of the Faithful grants an additional [[-15-]]{{+10+}} Armor, 50% Mana Regeneration per second, and causes Deckard's Basic Abilities to recharge an additional 50% faster."
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FirebatEnduranceStimpack",
+     "name": "Endurance Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain a Shield that absorbs 480(+4%) damage over 5 seconds.\nWhen taking damage while below 30% maximum Health, Endurance Stimpack will automatically be cast if it is not on cooldown.",
+       "after": "Activate to gain a Shield that absorbs 530(+4%) damage over 5 seconds.\nWhen taking damage while below 30% maximum Health, Endurance Stimpack will automatically be cast if it is not on cooldown.",
+       "diff": "Activate to gain a Shield that absorbs [[-480(+4%)-]]{{+530(+4%)+}} damage over 5 seconds.\nWhen taking damage while below 30% maximum Health, Endurance Stimpack will automatically be cast if it is not on cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatWeaponIncineratorGauntlets",
+     "name": "Incinerator Gauntlets",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 70%.",
+       "after": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 50%.",
+       "diff": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by [[-70%.-]]{{+50%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Illidan": {
+   "name": "Illidan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "IllidanCombatStyleHuntersOnslaught",
+     "name": "Hunter's Onslaught",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Abilities heal for 25% of the damage they deal. This bonus is doubled versus Heroes.",
+       "after": "Basic Abilities heal for 35% of the damage they deal. This bonus is doubled versus Heroes.",
+       "diff": "Basic Abilities heal for [[-25%-]]{{+35%+}} of the damage they deal. This bonus is doubled versus Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "IllidanFieryBrand",
+     "name": "Fiery Brand",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 4th attack against the same Hero deals an additional 9% of their maximum Health as damage.",
+       "after": "Every 3rd attack against the same Hero deals an additional 7% of their maximum Health as damage.",
+       "diff": "Every [[-4th-]]{{+3rd+}} attack against the same Hero deals an additional [[-9%-]]{{+7%+}} of their maximum Health as damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "IllidanMasteryRapidChaseDive",
+     "name": "Rapid Chase",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dive grants 20% Movement Speed for 3 seconds.",
+       "after": "Dive grants 20% Movement Speed for 3 seconds. If the target is an enemy Hero, reduce its cooldown by 1 second.",
+       "diff": "[[-Dive grants 20% Movement Speed for 3 seconds.-]]{{+Dive grants 20% Movement Speed for 3 seconds. If the target is an enemy Hero, reduce its cooldown by 1 second.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 110,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 1,
+       "damage": 120,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherBombsAwayTalent",
+     "name": "Bombs Away",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Junkrat's Basic Attack range by 1. Frag Launcher grenades fired within 0.5 seconds of using a Basic Attack deal 25% bonus damage.",
+       "after": "Increase Junkrat's Basic Attack range by 1. Frag Launcher grenades fired within 0.5 seconds of using a Basic Attack deal 30% bonus damage.",
+       "diff": "Increase Junkrat's Basic Attack range by 1. Frag Launcher grenades fired within 0.5 seconds of using a Basic Attack deal [[-25%-]]{{+30%+}} bonus damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratFragLauncherExtraWoundTimers",
+     "name": "Extra-Wound Timers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The final grenade launched from Frag Launcher deals 60% bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "after": "The final grenade launched from Frag Launcher deals 80% bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating.",
+       "diff": "The final grenade launched from Frag Launcher deals [[-60%-]]{{+80%+}} bonus damage, and Frag Launcher grenades last an additional 2 seconds before automatically detonating."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratIHateWaitingTalent",
+     "name": "I Hate Waiting!",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Junkrat always rides his Rocket Ride Mount, which grants 150% increased Movement Speed, but his Mount cooldown is increased to 12 seconds.",
+       "after": "Junkrat always rides his Rocket Ride Mount, which grants 150% increased Movement Speed, but his Mount cooldown is increased to 8 seconds.",
+       "diff": "Junkrat always rides his Rocket Ride Mount, which grants 150% increased Movement Speed, but his Mount cooldown is increased to [[-12-]]{{+8+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ETCCrowdSurfer",
+     "name": "Crowd Surfer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allows Powerslide to travel over walls and terrain.",
+       "after": "Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 5 seconds and refund the Mana cost.",
+       "diff": "[[-Allows Powerslide to travel over walls and terrain.-]]{{+Allows Powerslide to travel over walls and terrain. If no enemies are hit, reduce the cooldown by 5 seconds and refund the Mana cost.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryEncore",
+     "name": "Encore",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.",
+       "after": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 8%.",
+       "diff": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.{{+\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 8%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryGuitarHero",
+     "name": "Guitar Hero",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Guitar Solo is active, E.T.C. heals for 60% of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by 0.25 seconds.",
+       "after": "While Guitar Solo is active, E.T.C. heals for 50% of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by 0.5 seconds.",
+       "diff": "While Guitar Solo is active, E.T.C. heals for [[-60%-]]{{+50%+}} of his damage dealt by Basic Attacks. Basic Attacks increase the duration of Guitar Solo by [[-0.25-]]{{+0.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ETCMasteryHammeron",
+     "name": "Hammer-on",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After using an Ability, E.T.C.'s next 2 Basic Attacks deal 40% more damage.",
+       "after": "While Guitar Solo is active your Basic Attacks deal 30% more damage.",
+       "diff": "[[-After-]]{{+While+}} [[-using-]]{{+Guitar+}} [[-an-]]{{+Solo+}} [[-Ability,-]]{{+is+}} [[-E.T.C.'s-]]{{+active+}} [[-next 2-]]{{+your+}} Basic Attacks deal [[-40%-]]{{+30%+}} more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "L90ETCMasteryStageDiveCrowdPleaser",
+     "name": "Crowd Pleaser",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stage Dive's impact area is 50% bigger, and its cooldown is reduced by 10 seconds for every enemy Hero hit.",
+       "after": "Stage Dive's impact area is 50% bigger, and its Slow is increased by 30%.",
+       "diff": "Stage Dive's impact area is 50% bigger, and its [[-cooldown-]]{{+Slow+}} is [[-reduced-]]{{+increased+}} by [[-10 seconds for every enemy Hero hit.-]]{{+30%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "MeiOW": {
+   "name": "Mei",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MeiOWAvalanche|Heroic",
+     "name": "Avalanche",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and stunning them for 0.5 seconds per Hero consumed.",
+       "after": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and Stunning them for 0.5 seconds per Hero consumed.",
+       "diff": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and [[-stunning-]]{{+Stunning+}} them for 0.5 seconds per Hero consumed."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 70 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-70-]]{{+90+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-70-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MeiOWBlizzard|W",
+     "name": "Blizzard",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Command Snowball to create a blizzard at the target location for 2 seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the blizzard ends, enemies within its area take an additional 75(+4%) damage and are Stunned for 1.25 seconds.",
+       "after": "Command Snowball to create a Blizzard at the target location for 2 seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the Blizzard ends, enemies within its area take an additional 75(+4%) damage and are Stunned for 1.25 seconds.",
+       "diff": "Command Snowball to create a [[-blizzard-]]{{+Blizzard+}} at the target location for 2 seconds. Enemies within the blizzard take 13(+4%) damage every 0.25 seconds and are Slowed by 7%, stacking up to 35%. When the [[-blizzard-]]{{+Blizzard+}} ends, enemies within its area take an additional 75(+4%) damage and are Stunned for 1.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MeiOWIceWall|Heroic",
+     "name": "Ice Wall",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are slowed by 75%, decaying over 3 seconds.",
+       "after": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "diff": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are [[-slowed-]]{{+Slowed+}} by 75%, decaying over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWAcclimation",
+     "name": "Acclimation",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each time Mei Stuns or Slows an enemy Hero, the damage she deals and healing she receives is increased by 1%, stacking up to 20 times. While at maximum stacks, Mei also gains 10 armor. Lasts 8 seconds.",
+       "after": "Each time Mei Stuns or Slows an enemy Hero, the damage she deals and healing she receives is increased by 1%, stacking up to 20 times. While at maximum stacks, Mei also gains 10 Armor. Lasts 8 seconds.",
+       "diff": "Each time Mei Stuns or Slows an enemy Hero, the damage she deals and healing she receives is increased by 1%, stacking up to 20 times. While at maximum stacks, Mei also gains 10 [[-armor.-]]{{+Armor.+}} Lasts 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWAvalanche",
+     "name": "Avalanche",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and stunning them for 0.5 seconds per Hero consumed.",
+       "after": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and Stunning them for 0.5 seconds per Hero consumed.",
+       "diff": "After 0.5 seconds, roll a massive snowball that consumes enemy Heroes in its path. At the end of its path, the snowball crumbles, releasing the consumed Heroes, dealing 220(+4%) damage and [[-stunning-]]{{+Stunning+}} them for 0.5 seconds per Hero consumed."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 70 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-70-]]{{+90+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-70-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWColdFront",
+     "name": "Cold Front",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 7 seconds and she gains 50 Mana.",
+       "after": "If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by 8 seconds and she gains 70 Mana.",
+       "diff": "If Mei enters her own Blizzard while Icing is active, the cooldown of Icing is reduced by [[-7-]]{{+8+}} seconds and she gains [[-50-]]{{+70+}} Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWCrystallize",
+     "name": "Crystallize",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Cryo-Freeze by 10 seconds. Mei gains 50 Spell Armor while Cryo-Freeze is active and for 1 second after.",
+       "after": "Reduce the cooldown of Cryo-Freeze by 10 seconds. Mei gains 40 Spell Armor while Cryo-Freeze is active and for 1 second after.",
+       "diff": "Reduce the cooldown of Cryo-Freeze by 10 seconds. Mei gains [[-50-]]{{+40+}} Spell Armor while Cryo-Freeze is active and for 1 second after."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWFlurry",
+     "name": "Flurry",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While in her own Blizzard, Mei gains 50% increased Attack Speed and Blizzard's cooldown refreshes 75% faster. If Mei is in her own Blizzard when it ends, gain these bonuses for 3 additional seconds.",
+       "after": "While in her own Blizzard, Mei gains 50% increased Attack Speed and Blizzard's cooldown refreshes 100% faster. If Mei is in her own Blizzard when it ends, gain these bonuses for 3 additional seconds.",
+       "diff": "While in her own Blizzard, Mei gains 50% increased Attack Speed and Blizzard's cooldown refreshes [[-75%-]]{{+100%+}} faster. If Mei is in her own Blizzard when it ends, gain these bonuses for 3 additional seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWIceWall",
+     "name": "Ice Wall",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are slowed by 75%, decaying over 3 seconds.",
+       "after": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are Slowed by 75%, decaying over 3 seconds.",
+       "diff": "Vector Targeting\nAfter a 0.75 second delay, create an impassable wall that traps enemy Heroes hit for 2.5 seconds. When the wall expires, trapped Heroes are [[-slowed-]]{{+Slowed+}} by 75%, decaying over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MeiOWPolarVortex",
+     "name": "Polar Vortex",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using an ability causes Mei to deal 24(+4%) damage a second to nearby enemies for 4 seconds. Enemy Heroes damaged by this effect also have their Movement and Attack Speed Slowed by 20%.",
+       "after": "Using an ability causes Mei to deal 24(+4%) damage a second to nearby enemies for 4 seconds. Enemy Heroes damaged by this effect also have their Movement Speed and Attack Speed Slowed by 20%.",
+       "diff": "Using an ability causes Mei to deal 24(+4%) damage a second to nearby enemies for 4 seconds. Enemy Heroes damaged by this effect also have their Movement {{+Speed +}}and Attack Speed Slowed by 20%."
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinStormbolt|Q",
+     "name": "Storm Bolt",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\nQuest: Hit 25 Heroes with Storm Bolt. Heroes who die within 2.5 seconds of being hit by Storm Bolt count as hitting 3 additional Heroes.\nReward: Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 second.",
+       "after": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\nQuest: Hit 25 Heroes with Storm Bolt. Heroes who die within 2.5 seconds of being hit by Storm Bolt count as hitting 3 additional Heroes.\nReward: Storm Bolt pierces to hit an additional target. Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 second and restore 3 Mana.",
+       "diff": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds.\nQuest: Hit 25 Heroes with Storm Bolt. Heroes who die within 2.5 seconds of being hit by Storm Bolt count as hitting 3 additional Heroes.\nReward: Storm Bolt pierces to hit an additional [[-target, and-]]{{+target.+}} Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 1 [[-second.-]]{{+second and restore 3 Mana.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepLingeringAilment",
+     "name": "Lingering Ailment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Revolving Sweep's initial impact and swing have their Armor reduced by 15 for 3 seconds.",
+       "after": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 15 for 3 seconds.",
+       "diff": "Enemy Heroes hit by Revolving [[-Sweep's-]]{{+Sweep+}} [[-initial-]]{{+or+}} [[-impact-]]{{+by+}} [[-and-]]{{+Grappling+}} [[-swing-]]{{+Hook+}} have their Armor reduced by 15 for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepSwingLifeAway",
+     "name": "Swing Life Away",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Revolving Sweep's cooldown recharges 200% faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2.5 seconds after the re-activation impact.",
+       "after": "Revolving Sweep's cooldown recharges 250% faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2.5 seconds after the re-activation impact.",
+       "diff": "Revolving Sweep's cooldown recharges [[-200%-]]{{+250%+}} faster while Qhira is swinging around her target. She also gains 50 Spell Armor for 2.5 seconds after the re-activation impact."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterSiphoningLink",
+     "name": "Siphoning Link",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damaging an enemy Hero with Revolving Sweep's initial impact or swing causes Qhira to regenerate 96(+4%) Health over 4 seconds. Stacks up to 4 times.",
+       "after": "Damaging an enemy Hero with Revolving Sweep's initial impact or swing causes Qhira to regenerate 96(+4%) Health over 4 seconds. Stacks up to 4 times.\nPassive: Basic Attacks heal for 20% of the damage dealt.",
+       "diff": "Damaging an enemy Hero with Revolving Sweep's initial impact or swing causes Qhira to regenerate 96(+4%) Health over 4 seconds. Stacks up to 4 times.{{+\nPassive: Basic Attacks heal for 20% of the damage dealt.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterTheThirst",
+     "name": "The Thirst",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Anytime Carnage damages an enemy Hero, Qhira's next Basic Attack within 4 seconds against an enemy Hero deals 12% additional damage and restores 50% of the total damage dealt as Health. Damage stacks up to 10 times.",
+       "after": "Carnage heals for 50% of the damage dealt to enemy Heroes. Anytime Carnage damages an enemy Hero, Qhira's next Basic Attack within 4 seconds against an enemy Hero deals 15% additional damage, stacking up to 10 times.",
+       "diff": "{{+Carnage heals for 50% of the damage dealt to enemy Heroes. +}}Anytime Carnage damages an enemy Hero, Qhira's next Basic Attack within 4 seconds against an enemy Hero deals [[-12%-]]{{+15%+}} additional [[-damage-]]{{+damage,+}} [[-and restores 50% of the total damage dealt as Health. Damage stacks-]]{{+stacking+}} up to 10 times."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyrandeLightOfElune|Q",
+     "name": "Light of Elune",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an ally Hero for 255(+4%). Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande hits an enemy with a Basic Attack or damages an enemy Hero.\nStores up to 2 charges. Cooldown replenishes all charges at the same time.",
+       "after": "Heal an ally Hero for 270(+4%). Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande hits an enemy with a Basic Attack or damages an enemy Hero.\nStores up to 2 charges. Cooldown replenishes all charges at the same time.",
+       "diff": "Heal an ally Hero for [[-255(+4%).-]]{{+270(+4%).+}} Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande hits an enemy with a Basic Attack or damages an enemy Hero.\nStores up to 2 charges. Cooldown replenishes all charges at the same time."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeEmpower",
+     "name": "Empower",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Sentinel's cooldown by 3 seconds. The first Hero hit by Sentinel takes bonus damage equal to 7% of their maximum Health.",
+       "after": "Reduce Sentinel's cooldown by 3 seconds. Heroes hit by Sentinel takes bonus damage equal to 7% of their maximum Health.",
+       "diff": "Reduce Sentinel's cooldown by 3 seconds. [[-The first Hero-]]{{+Heroes+}} hit by Sentinel takes bonus damage equal to 7% of their maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeHarshMoonlight",
+     "name": "Harsh Moonlight",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sentinel Slows the first target hit by 40% and reduces their damage dealt by 40% for 4 seconds.",
+       "after": "Sentinel Slows enemies hit by 35% and reduces their damage dealt by 35% for 4 seconds.",
+       "diff": "Sentinel Slows [[-the first target-]]{{+enemies+}} hit by [[-40%-]]{{+35%+}} and reduces their damage dealt by [[-40%-]]{{+35%+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeRangersMark",
+     "name": "Ranger's Mark",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Hunter's Mark by 1 second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by 1.5 seconds.",
+       "after": "Basic Attacks reduce the cooldown of Hunter's Mark by 1 second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by 3 seconds.",
+       "diff": "Basic Attacks reduce the cooldown of Hunter's Mark by 1 second. Basic Attacks against marked targets reduce the cooldown of Lunar Flare by [[-1.5-]]{{+3+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1975,
+      "scale": 0.04,
+      "regenRate": 4.109,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "UtherHolyRadiance|W",
+     "name": "Holy Radiance",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal all allied Heroes and Minions in a line for 177(+4%) Health, dealing 177(+4%) damage to enemies.",
+       "after": "Heal all allied Heroes and Minions in a line for 194(+4%) Health, dealing 177(+4%) damage to enemies.",
+       "diff": "Heal all allied Heroes and Minions in a line for [[-177(+4%)-]]{{+194(+4%)+}} Health, dealing 177(+4%) damage to enemies."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-12-]]{{+10+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 55",
+       "diff": "Mana: [[-70-]]{{+55+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherBeaconOfLight",
+     "name": "Beacon of Light",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While below 50% Health, Uther receives 200% more self-healing when healing others with Holy Light.",
+       "after": "Uther receives 100% bonus self-healing when targeting others with Holy Light.  This bonus is increased to 200% while he is below 50% Health.",
+       "diff": "[[-While below 50% Health, Uther receives 200% more self-healing when healing others with Holy Light.-]]{{+Uther receives 100% bonus self-healing when targeting others with Holy Light.  This bonus is increased to 200% while he is below 50% Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherHolyRadianceTyrsDeliverance",
+     "name": "Tyr's Deliverance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies healed by Holy Radiance receive 40% increased healing from all sources for 6 seconds.",
+       "after": "Increase the damage and healing of Holy Radiance by 10%. Basic Attacks against enemy Heroes cause Uther's next cast of Holy Radiance to have its damage and healing increased by an additional 10%, stacking up to 4 times.",
+       "diff": "[[-Allies healed by Holy Radiance receive 40% increased healing from all sources for 6 seconds.-]]{{+Increase the damage and healing of Holy Radiance by 10%. Basic Attacks against enemy Heroes cause Uther's next cast of Holy Radiance to have its damage and healing increased by an additional 10%, stacking up to 4 times.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryWaveofLightHolyRadiance",
+     "name": "Wave of Light",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Damage or heal Heroes 60 times with Holy Radiance.\nReward: Increase the duration of Devotion by 0.5 seconds.\nPassive: Damaging or healing Heroes with Holy Radiance refunds 5 Mana and reduces its cooldown by 1 second.",
+       "after": "Quest: Damage or heal Heroes 60 times with Holy Radiance.\nReward: Increase the duration of Devotion by 0.5 seconds.\nPassive: Damaging or healing Heroes with Holy Radiance refunds 5 Mana and reduces its cooldown by 0.75 seconds.",
+       "diff": "Quest: Damage or heal Heroes 60 times with Holy Radiance.\nReward: Increase the duration of Devotion by 0.5 seconds.\nPassive: Damaging or healing Heroes with Holy Radiance refunds 5 Mana and reduces its cooldown by [[-1-]]{{+0.75+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zeratul": {
+   "name": "Zeratul",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZeratulShadowStrideTalent",
+     "name": "Shadow Stride",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Vorpal Blade by 10 seconds.",
+       "after": "Reduce the cooldown of Vorpal Blade by 10 seconds. Casting Vorpal Blade grants Zeratul a Shield that absorbs up to 260(+4%) damage for 3 seconds.",
+       "diff": "[[-Reduce the cooldown of Vorpal Blade by 10 seconds.-]]{{+Reduce the cooldown of Vorpal Blade by 10 seconds. Casting Vorpal Blade grants Zeratul a Shield that absorbs up to 260(+4%) damage for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZeratulUnwaveringPressure",
+     "name": "Unwavering Pressure",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes who are marked or Slowed by Singularity Spike reduce its cooldown by 1.25 seconds.",
+       "after": "Singularity Spike no longer costs Mana. Basic Attacks against enemies reduce its cooldown by 1.25 seconds, double versus Heroes.",
+       "diff": "[[-Basic Attacks against enemy Heroes who are marked or Slowed by Singularity Spike reduce its cooldown by 1.25 seconds.-]]{{+Singularity Spike no longer costs Mana. Basic Attacks against enemies reduce its cooldown by 1.25 seconds, double versus Heroes.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zuljin": {
+   "name": "Zul'jin",
+   "changes": [
+    {
+     "type": "talent_added",
+     "id": "ZuljinPassiveASurpriseForYa",
+     "name": "A Surprise For Ya",
+     "level": 20,
+     "full": "Basic Attacks bounce to a nearby enemy for 50% damage, prioritizing enemy Heroes.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_aoe.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 18,
+  "changes": 57,
+  "replaced": 1,
+  "subs": 1
+ },
+ "lang": "en"
+}

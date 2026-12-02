@@ -1,0 +1,906 @@
+{
+ "from": "2.55.6.92665",
+ "to": "2.55.7.92942",
+ "fromBuild": 92665,
+ "toBuild": 92942,
+ "fromDate": "2024-08-13",
+ "toDate": "2024-10-15",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 122,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 122,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 125,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 125,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonImpale",
+     "name": "Impale",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Fend's cast range and area of effect by 25%. It deals an additional 50% damage to enemies below 50% Health.",
+       "after": "Increase Fend's cast range and area of effect by 25%. It deals an additional 70% damage to enemies below 50% Health.",
+       "diff": "Increase Fend's cast range and area of effect by 25%. It deals an additional [[-50%-]]{{+70%+}} damage to enemies below 50% Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonInfiniteLightning",
+     "name": "Infinite Lightning",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ball Lightning can now bounce indefinitely. Every bounce reduces its cooldown by 5 seconds.",
+       "after": "Ball Lightning can now bounce indefinitely. Every bounce reduces its cooldown by 4 seconds.",
+       "diff": "Ball Lightning can now bounce indefinitely. Every bounce reduces its cooldown by [[-5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonThunderstroke",
+     "name": "Thunderstroke",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the damage of Lightning Fury by 15.\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero.",
+       "after": "Increase the damage of Lightning Fury by 20.\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero.",
+       "diff": "Increase the damage of Lightning Fury by [[-15.-]]{{+20.+}}\nQuest: Lightning Fury's damage is increased by 1.5 every time it hits a Hero."
+      }
+     ]
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnubarakAcidDrenchedMandibles",
+     "name": "Acid-Drenched Mandibles",
+     "level": 13,
+     "changes": [
+      {
+       "field": "name",
+       "before": "Acid Drenched Mandibles",
+       "after": "Acid-Drenched Mandibles",
+       "diff": "[[-Acid Drenched Mandibles-]]{{+Acid-Drenched Mandibles+}}"
+      },
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is slowed, rooted, or stunned increases Anub'arak's Basic Attack damage by 80% for 4 seconds.",
+       "after": "Attacking a Hero that is Slowed, Rooted, or Stunned increases Anub'arak's Basic Attack damage by 80% for 4 seconds.",
+       "diff": "Attacking a Hero that is [[-slowed,-]]{{+Slowed,+}} [[-rooted,-]]{{+Rooted,+}} or [[-stunned-]]{{+Stunned+}} increases Anub'arak's Basic Attack damage by 80% for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakMasteryBedOfBarbs",
+     "name": "Bed of Barbs",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a bed of spikes along Impale's path that slows enemies by 25% and deals 21(+4%) damage per second. Spikes persist for 3.5 seconds.",
+       "after": "Create a bed of spikes along Impale's path that Slows enemies by 25% and deals 21(+4%) damage per second. Spikes persist for 3.5 seconds.",
+       "diff": "Create a bed of spikes along Impale's path that [[-slows-]]{{+Slows+}} enemies by 25% and deals 21(+4%) damage per second. Spikes persist for 3.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakNerubianArmor",
+     "name": "Nerubian Armor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Hardened Carapace's Spell Armor by 25.",
+       "after": "Increase Harden Carapace's Spell Armor by 25.",
+       "diff": "Increase [[-Hardened-]]{{+Harden+}} Carapace's Spell Armor by 25."
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChenAccumulatingFlame",
+     "name": "Accumulating Flame",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Ignited damage by 20%. Basic Attacks against enemy Heroes who are Ignited increase its duration by 0.75 seconds.",
+       "after": "Increase Ignited damage by 30%. Basic Attacks against enemy Heroes who are Ignited increase its duration by 0.75 seconds.",
+       "diff": "Increase Ignited damage by [[-20%.-]]{{+30%.+}} Basic Attacks against enemy Heroes who are Ignited increase its duration by 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenEyeOfTheTiger",
+     "name": "Eye of the Tiger",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Brew-soaked enemy Heroes deal 40% more damage and heal Chen for 40% of the damage done.",
+       "after": "Basic Attacks against Brew-soaked enemy Heroes deal 50% more damage and heal Chen for 60% of the damage done.",
+       "diff": "Basic Attacks against Brew-soaked enemy Heroes deal [[-40%-]]{{+50%+}} more damage and heal Chen for [[-40%-]]{{+60%+}} of the damage done."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenGiftOfTheOxStagger",
+     "name": "Gift of the Ox",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Stagger's damage prevention by 1.5 seconds, and reduce the amount of damage taken over time to 50% of damage taken.",
+       "after": "Increase the duration of Stagger's damage prevention by 2 seconds, and reduce the amount of damage taken over time to 50% of damage taken.",
+       "diff": "Increase the duration of Stagger's damage prevention by [[-1.5-]]{{+2+}} seconds, and reduce the amount of damage taken over time to 50% of damage taken."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenMasteryKegSmashATouchOfHoney",
+     "name": "A Touch of Honey",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Slows from Keg Smash by 20% and its duration by 0.5 seconds.",
+       "after": "Increase the Slows from Keg Smash by 30% and its duration by 0.5 seconds.",
+       "diff": "Increase the Slows from Keg Smash by [[-20%-]]{{+30%+}} and its duration by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenMasteryWanderingKegUntappedPotential",
+     "name": "Untapped Potential",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Wandering Keg's Movement Speed bonus from 70% to 125%, and its Armor bonus to 75 for its duration and 3 seconds afterwards.",
+       "after": "Increase Wandering Keg's Movement Speed bonus from 70% to 125%, and its Armor bonus to 75 for its duration and 5 seconds afterwards.",
+       "diff": "Increase Wandering Keg's Movement Speed bonus from 70% to 125%, and its Armor bonus to 75 for its duration and [[-3-]]{{+5+}} seconds afterwards."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenRingofFire",
+     "name": "Ring of Fire",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After Igniting an enemy, become bathed in a fiery aura, dealing 55(+4%) damage every second to nearby enemies for 5 seconds.",
+       "after": "After Igniting an enemy, become bathed in a fiery aura, dealing 60(+4%) damage every second to nearby enemies for 6 seconds.",
+       "diff": "After Igniting an enemy, become bathed in a fiery aura, dealing [[-55(+4%)-]]{{+60(+4%)+}} damage every second to nearby enemies for [[-5-]]{{+6+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DemonHunterHatred|Trait",
+     "name": "Hatred",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks grant a stack of Hatred, up to 10. Each Hatred stack increases Basic Attack damage by 8% and Movement Speed by 1%. Lasts 6 seconds.",
+       "after": "Basic Attacks grant a stack of Hatred, up to 10. Each Hatred stack increases Basic Attack damage by 8% and Movement Speed by 1%. Lasts 5 seconds.",
+       "diff": "Basic Attacks grant a stack of Hatred, up to 10. Each Hatred stack increases Basic Attack damage by 8% and Movement Speed by 1%. Lasts [[-6-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DemonHunterStrafe|Heroic",
+     "name": "Strafe",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rapidly attack enemies within 10 range for 60(+4%) damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds.",
+       "after": "Rapidly attack enemies within 10 range for 70(+4%) damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds.",
+       "diff": "Rapidly attack enemies within 10 range for [[-60(+4%)-]]{{+70(+4%)+}} damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-80-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterHeroicAbilityStrafe",
+     "name": "Strafe",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rapidly attack enemies within 10 range for 60(+4%) damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds.",
+       "after": "Rapidly attack enemies within 10 range for 70(+4%) damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds.",
+       "diff": "Rapidly attack enemies within 10 range for [[-60(+4%)-]]{{+70(+4%)+}} damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for 4 seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-80-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterManticore",
+     "name": "Manticore",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack against the same Hero deals an additional 5% of their maximum Health as damage.",
+       "after": "Every 3rd Basic Attack against the same Hero deals an additional 4% of their maximum Health as damage.",
+       "diff": "Every 3rd Basic Attack against the same Hero deals an additional [[-5%-]]{{+4%+}} of their maximum Health as damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterPunishment",
+     "name": "Punishment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While at max Hatred, Multishot's cooldown recharges 50% faster.",
+       "after": "While at max Hatred, Multishot's cooldown recharges 50% faster.\nPassive: Reduce Multishot's Mana cost from 75 to 55.",
+       "diff": "While at max Hatred, Multishot's cooldown recharges 50% faster.{{+\nPassive: Reduce Multishot's Mana cost from 75 to 55.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FirebatBunkerDrop|Heroic",
+     "name": "Bunker Drop",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 170(+4%) damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+       "after": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 150(+4%) damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+       "diff": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing [[-170(+4%)-]]{{+150(+4%)+}} damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 70 seconds",
+       "after": "Cooldown: 80 seconds",
+       "diff": "Cooldown: [[-70-]]{{+80+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-70-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "FirebatFlameStream|Q",
+     "name": "Flame Stream",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fire two streams that deal 76(+4%) damage to enemies hit, and an additional 120(+4%) damage to enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "after": "Fire two streams that deal 76(+4%) damage to enemies hit, and an additional 120(+4%) damage to non-Structure enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with.",
+       "diff": "Fire two streams that deal 76(+4%) damage to enemies hit, and an additional 120(+4%) damage to {{+non-Structure +}}enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatAdrenalineStimpack",
+     "name": "Adrenaline Stimpack",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: While over 80% Health, gain 25% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "after": "Passive: While over 80% Health, gain 20% bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds.",
+       "diff": "Passive: While over 80% Health, gain [[-25%-]]{{+20%+}} bonus Attack Speed and 10% bonus Movement Speed.\nActivate to gain 100% Attack Speed and 25% Movement Speed for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatFlameStreamSuppressiveFire",
+     "name": "Suppressive Fire",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each stream of Flame Stream reduces the Spell Power of Heroes hit by 25% for 4 seconds, up to 50%.",
+       "after": "Each stream of Flame Stream reduces the Spell Power of Heroes hit by 20% for 4 seconds, up to 40%.",
+       "diff": "Each stream of Flame Stream reduces the Spell Power of Heroes hit by [[-25%-]]{{+20%+}} for 4 seconds, up to [[-50%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatHeroicAbilityBunkerDrop",
+     "name": "Bunker Drop",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 170(+4%) damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+       "after": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 150(+4%) damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+       "diff": "After 0.5 seconds, deploy and enter a Bunker with 1435(+4%) Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing [[-170(+4%)-]]{{+150(+4%)+}} damage to enemies in a line. \nExiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 70 seconds",
+       "after": "Cooldown: 80 seconds",
+       "diff": "Cooldown: [[-70-]]{{+80+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-70-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatJetPropulsionCollisionCourse",
+     "name": "Collision Course",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jet Propulsion's collision deals 275(+4%) damage to the first enemy Hero hit.",
+       "after": "Jet Propulsion's collision deals 260(+4%) damage to the first enemy Hero hit.",
+       "diff": "Jet Propulsion's collision deals [[-275(+4%)-]]{{+260(+4%)+}} damage to the first enemy Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatOilSpillNanomachineCoating",
+     "name": "Nanomachine Coating",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies standing in Oil Spills and Ignited Oil Spills have their Attack Speed reduced by 50% for 3 seconds.",
+       "after": "Enemies standing in Oil Spills and Ignited Oil Spills have their Attack Speed reduced by 35% for 4 seconds.",
+       "diff": "Enemies standing in Oil Spills and Ignited Oil Spills have their Attack Speed reduced by [[-50%-]]{{+35%+}} for [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FirebatWeaponIncineratorGauntlets",
+     "name": "Incinerator Gauntlets",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 50%.",
+       "after": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by 40%.",
+       "diff": "Increase Basic Attack area by 15%, and Basic Attack damage to Minions, Mercenaries, and Monsters by [[-50%.-]]{{+40%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GallTwistingNether|Heroic",
+     "name": "Twisting Nether",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, nearby enemies are slowed by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage.",
+       "after": "After 1 second, nearby enemies are Slowed by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage.",
+       "diff": "After 1 second, nearby enemies are [[-slowed-]]{{+Slowed+}} by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GallHeroicAbilityTwistingNether",
+     "name": "Twisting Nether",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, nearby enemies are slowed by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage.",
+       "after": "After 1 second, nearby enemies are Slowed by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage.",
+       "diff": "After 1 second, nearby enemies are [[-slowed-]]{{+Slowed+}} by 50% while Gall channels, up to 5 seconds. Activate to deal 353(+5%) damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HeroGenericExecutionerPassive",
+     "name": "Executioner",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is slowed, rooted, or stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "after": "Attacking a Hero that is Slowed, Rooted, or Stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "diff": "Attacking a Hero that is [[-slowed,-]]{{+Slowed,+}} [[-rooted,-]]{{+Rooted,+}} or [[-stunned-]]{{+Stunned+}} increases your Basic Attack damage by 30% for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanRainOfDestructionDeepImpact",
+     "name": "Deep Impact",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rain of Destruction slows enemies Movement Speed by 90% for 0.5 seconds.",
+       "after": "Rain of Destruction Slows enemies Movement Speed by 90% for 0.5 seconds.",
+       "diff": "Rain of Destruction [[-slows-]]{{+Slows+}} enemies Movement Speed by 90% for 0.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Hanzo": {
+   "name": "Hanzo",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HanzoGiantSlayer",
+     "name": "Giant Slayer",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Scatter Arrow and Basic Attacks take a bonus 2% of their maximum Health as damage.",
+       "after": "Enemy Heroes hit by Scatter Arrow and Basic Attacks take a bonus 1.6% of their maximum Health as damage.",
+       "diff": "Enemy Heroes hit by Scatter Arrow and Basic Attacks take a bonus [[-2%-]]{{+1.6%+}} of their maximum Health as damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargeCelestialSwiftness",
+     "name": "Celestial Swiftness",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 20% Movement Speed for 5 seconds after casting Celestial Charge. Gain 40% Attack Speed for 5 seconds for each Hero stunned with Celestial Charge.",
+       "after": "Gain 20% Movement Speed for 5 seconds after casting Celestial Charge. Gain 40% Attack Speed for 5 seconds for each Hero Stunned with Celestial Charge.",
+       "diff": "Gain 20% Movement Speed for 5 seconds after casting Celestial Charge. Gain 40% Attack Speed for 5 seconds for each Hero [[-stunned-]]{{+Stunned+}} with Celestial Charge."
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ETCMasteryFaceSmelt",
+     "name": "Face Smelt",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt slows enemies by 50% fading over 2 seconds.",
+       "after": "Face Melt Slows enemies by 50% fading over 2 seconds.",
+       "diff": "Face Melt [[-slows-]]{{+Slows+}} enemies by 50% fading over 2 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HeroGenericExecutionerPassive",
+     "name": "Executioner",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is slowed, rooted, or stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "after": "Attacking a Hero that is Slowed, Rooted, or Stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "diff": "Attacking a Hero that is [[-slowed,-]]{{+Slowed,+}} [[-rooted,-]]{{+Rooted,+}} or [[-stunned-]]{{+Stunned+}} increases your Basic Attack damage by 30% for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MephistoSkullMissileLightningReaction",
+     "name": "Lightning Reaction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Skull Missile explodes on contact with Lightning Nova, dealing 138(+4%) damage to nearby enemies.",
+       "after": "Skull Missile explodes on contact with Lightning Nova, dealing 120(+4%) damage to nearby enemies.",
+       "diff": "Skull Missile explodes on contact with Lightning Nova, dealing [[-138(+4%)-]]{{+120(+4%)+}} damage to nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSpite",
+     "name": "Spite",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Regeneration Globe healing duration by 150%. Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by 1 second.",
+       "after": "Increase Regeneration Globe healing duration by 100%. Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by 1 second.",
+       "diff": "Increase Regeneration Globe healing duration by [[-150%.-]]{{+100%.+}} Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by 1 second."
+      }
+     ]
+    }
+   ]
+  },
+  "Probius": {
+   "name": "Probius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ProbiusGravityWellWarpRift",
+     "name": "Gravity Well",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies are slowed more the closer they are to the center of the Warp Rift, up to a maximum slow of 60%.",
+       "after": "Enemies are Slowed more the closer they are to the center of the Warp Rift, up to a maximum slow of 60%.",
+       "diff": "Enemies are [[-slowed-]]{{+Slowed+}} more the closer they are to the center of the Warp Rift, up to a maximum slow of 60%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusQuantumEntanglementWarpRift",
+     "name": "Quantum Entanglement",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies continue to be slowed for 3 seconds after their last contact with a Warp Rift.",
+       "after": "Enemies continue to be Slowed for 3 seconds after their last contact with a Warp Rift.",
+       "diff": "Enemies continue to be [[-slowed-]]{{+Slowed+}} for 3 seconds after their last contact with a Warp Rift."
+      }
+     ]
+    }
+   ]
+  },
+  "Ragnaros": {
+   "name": "Ragnaros",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RagnarosBlastWaveSlowBurn",
+     "name": "Slow Burn",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Blast Wave slows enemies hit by 40% for 2 seconds.",
+       "after": "Blast Wave Slows enemies hit by 40% for 2 seconds.",
+       "diff": "Blast Wave [[-slows-]]{{+Slows+}} enemies hit by 40% for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RagnarosBigRagMeteorShower|W",
+     "name": "Meteor Shower",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals 151(+4%) damage and slows enemies by 25% for 2 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.",
+       "after": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals 151(+4%) damage and Slows enemies by 25% for 2 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters.",
+       "diff": "Vector Targeting\nSummon 3 meteors at the target point that fall in the target direction. Each meteor deals 151(+4%) damage and [[-slows-]]{{+Slows+}} enemies by 25% for 2 seconds.\nDamage increased by 25% versus Minions, Mercenaries, and Monsters."
+      }
+     ],
+     "unit": "용암 거인(화산 심장부)"
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldRisingStorm",
+     "name": "Rising Storm",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every time a Lighting Shield damages an enemy Hero, increase its damage by 10%. Stacks up to 15 times.\nPassive: Increase the duration of Lightning Shield by 3 seconds.",
+       "after": "Every time a Lightning Shield damages an enemy Hero, increase its damage by 10%. Stacks up to 15 times.\nPassive: Increase the duration of Lightning Shield by 3 seconds.",
+       "diff": "Every time a [[-Lighting-]]{{+Lightning+}} Shield damages an enemy Hero, increase its damage by 10%. Stacks up to 15 times.\nPassive: Increase the duration of Lightning Shield by 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Rexxar": {
+   "name": "Rexxar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RexxarSpiritBondPrimalIntimidation",
+     "name": "Primal Intimidation",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to slow the Attack Speed by 50% and Movement Speed by 20% of Heroes and Summons near Rexxar and Misha for 2.5 seconds.\nPassive: Heroes and Summons that attack Rexxar or Misha have their Attack Speed slowed by 20% for 2.5 seconds.",
+       "after": "Activate to Slow the Attack Speed by 50% and Movement Speed by 20% of Heroes and Summons near Rexxar and Misha for 2.5 seconds.\nPassive: Heroes and Summons that attack Rexxar or Misha have their Attack Speed slowed by 20% for 2.5 seconds.",
+       "diff": "Activate to [[-slow-]]{{+Slow+}} the Attack Speed by 50% and Movement Speed by 20% of Heroes and Summons near Rexxar and Misha for 2.5 seconds.\nPassive: Heroes and Summons that attack Rexxar or Misha have their Attack Speed slowed by 20% for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RexxarUnleashTheBoarsKillCommand",
+     "name": "Kill Command",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Unleash the Boars deals 50% more damage and roots for 1.5 seconds.",
+       "after": "Unleash the Boars deals 50% more damage and Roots for 1.5 seconds.",
+       "diff": "Unleash the Boars deals 50% more damage and [[-roots-]]{{+Roots+}} for 1.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HeroGenericExecutionerPassive",
+     "name": "Executioner",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is slowed, rooted, or stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "after": "Attacking a Hero that is Slowed, Rooted, or Stunned increases your Basic Attack damage by 30% for 3 seconds.",
+       "diff": "Attacking a Hero that is [[-slowed,-]]{{+Slowed,+}} [[-rooted,-]]{{+Rooted,+}} or [[-stunned-]]{{+Stunned+}} increases your Basic Attack damage by 30% for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1896,
+      "scale": 0.04,
+      "regenRate": 3.949,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1946,
+      "scale": 0.04,
+      "regenRate": 4.055,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "ThrallChainLightning|Q",
+     "name": "Chain Lightning",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shock an enemy with lightning, dealing 162(+4%) damage. The lightning then bounces 3 times to nearby enemies, dealing 81(+4%) damage to each enemy hit.",
+       "after": "Shock an enemy with lightning, dealing 170(+4%) damage. The lightning then bounces 3 times to nearby enemies, dealing 85(+4%) damage to each enemy hit.",
+       "diff": "Shock an enemy with lightning, dealing [[-162(+4%)-]]{{+170(+4%)+}} damage. The lightning then bounces 3 times to nearby enemies, dealing [[-81(+4%)-]]{{+85(+4%)+}} damage to each enemy hit."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ThrallFeralSpirit|W",
+     "name": "Feral Spirit",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-12-]]{{+10+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ThrallFrostwolfResilience|Trait",
+     "name": "Frostwolf Resilience",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dealing damage with Abilities grants 1 stack of Frostwolf Resilience. At 5 stacks, Thrall is instantly healed for 223(+4%) Health.",
+       "after": "Dealing damage with Abilities grants 1 stack of Frostwolf Resilience. At 5 stacks, Thrall is instantly healed for 240(+4%) Health.",
+       "diff": "Dealing damage with Abilities grants 1 stack of Frostwolf Resilience. At 5 stacks, Thrall is instantly healed for [[-223(+4%)-]]{{+240(+4%)+}} Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TracerPartingGift",
+     "name": "Parting Gift",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Recall leaves behind 6 bombs that deal 240(+4%) damage each to different targets. Heroes hit with these bombs are slowed by 50% for 0.75 seconds and grant 7% Pulse Bomb charge.",
+       "after": "Recall leaves behind 6 bombs that deal 240(+4%) damage each to different targets. Heroes hit with these bombs are Slowed by 50% for 0.75 seconds and grant 7% Pulse Bomb charge.",
+       "diff": "Recall leaves behind 6 bombs that deal 240(+4%) damage each to different targets. Heroes hit with these bombs are [[-slowed-]]{{+Slowed+}} by 50% for 0.75 seconds and grant 7% Pulse Bomb charge."
+      }
+     ]
+    }
+   ]
+  },
+  "Wizard": {
+   "name": "Li-Ming",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WizardDisintegrateTemporalFlux",
+     "name": "Temporal Flux",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Disintegrate gradually slows enemies caught in its beam, to a maximum of 60%.",
+       "after": "Disintegrate gradually Slows enemies caught in its beam, to a maximum of 60%.",
+       "diff": "Disintegrate gradually [[-slows-]]{{+Slows+}} enemies caught in its beam, to a maximum of 60%."
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZaryaPersonalBarrierSpellBarrier",
+     "name": "Spell Barrier",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon expiration or breaking, Personal Barrier grants Zarya 75 Spell Armor for 3 Seconds, reducing the damage taken from Abilities by 75%.",
+       "after": "Upon expiration or breaking, Personal Barrier grants Zarya 75 Spell Armor for 3 seconds, reducing the damage taken from Abilities by 75%.",
+       "diff": "Upon expiration or breaking, Personal Barrier grants Zarya 75 Spell Armor for 3 [[-Seconds,-]]{{+seconds,+}} reducing the damage taken from Abilities by 75%."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 22,
+  "changes": 51,
+  "units": 1
+ },
+ "lang": "en"
+}

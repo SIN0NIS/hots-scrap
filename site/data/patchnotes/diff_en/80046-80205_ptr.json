@@ -1,0 +1,382 @@
+{
+ "from": "2.50.2.80046",
+ "to": "2.51.0.80205",
+ "fromBuild": 80046,
+ "toBuild": 80205,
+ "fromDate": "2020-06-04",
+ "toDate": "2020-06-21",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AlexstraszaCleansingFlameDragonqueen|Heroic",
+     "name": "Cleansing Flame",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-90-]]{{+100+}} seconds"
+      }
+     ],
+     "unit": "용 형태(용의 여왕)"
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2500,
+      "scale": 0.04,
+      "regenRate": 5.211,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2375,
+      "scale": 0.04,
+      "regenRate": 4.949,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.3,
+       "period": 1.1,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.3,
+       "period": 1.1,
+       "damage": 92,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalGanisFelClawsFirst|Q",
+     "name": "Fel Claws",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Violently slash in the chosen direction, dealing 69(+4%) damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds.",
+       "after": "Violently slash in the chosen direction, dealing 63(+4%) damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds.",
+       "diff": "Violently slash in the chosen direction, dealing [[-69(+4%)-]]{{+63(+4%)+}} damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsBlackClaws",
+     "name": "Black Claws",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After Mal'Ganis hits an enemy Hero with Fel Claws, his next Basic Attack deals 60% more damage.",
+       "after": "After Mal'Ganis hits an enemy Hero with Fel Claws, his next Basic Attack deals 60% more damage and reduces the Armor of enemy Heroes by 15 for 2 seconds.",
+       "diff": "After Mal'Ganis hits an enemy Hero with Fel Claws, his next Basic Attack deals 60% more [[-damage.-]]{{+damage and reduces the Armor of enemy Heroes by 15 for 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsBlindAsABat",
+     "name": "Blind as a Bat",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds.",
+       "after": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds. \nEnemy Heroes hit by the final slash of Fel Claws reduces the cooldown of this Ability by 5 seconds.",
+       "diff": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds.{{+ \nEnemy Heroes hit by the final slash of Fel Claws reduces the cooldown of this Ability by 5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsVanquishTheWeak",
+     "name": "Vanquish the Weak",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damage from Fel Claws and Basic Attacks Slows enemies by 15% for 1.5 seconds, and Vampiric Touch converts 10% more damage into healing versus Slowed Heroes.",
+       "after": "Damage from Fel Claws and Basic Attacks Slows enemies by 25% for 1.5 seconds, and Vampiric Touch converts 10% more damage into healing versus Slowed Heroes.",
+       "diff": "Damage from Fel Claws and Basic Attacks Slows enemies by [[-15%-]]{{+25%+}} for 1.5 seconds, and Vampiric Touch converts 10% more damage into healing versus Slowed Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsWillOfTichondrius",
+     "name": "Will of Tichondrius",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The third slash of Fel Claws steals 3% of maximum Health from enemy Heroes.",
+       "after": "Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.25 seconds.",
+       "diff": "[[-The third slash of Fel Claws steals 3% of maximum Health from enemy Heroes.-]]{{+Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.25 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceEchoOfDoom",
+     "name": "Echo of Doom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Necrotic Embrace expires, it explodes again for 50(+4%) damage. If an enemy Hero is hit, Mal'Ganis retains 25 Armor for 1 more second.\nDoes not wake Sleeping targets.",
+       "after": "When Necrotic Embrace expires, it explodes again for 54(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "diff": "When Necrotic Embrace expires, it explodes again for [[-50(+4%)-]]{{+54(+4%)+}} damage. [[-If-]]{{+For+}} [[-an-]]{{+each+}} enemy Hero [[-is -]]hit, [[-Mal'Ganis-]]{{+gain+}} [[-retains-]]{{+5+}} [[-25-]]{{+Mana+}} [[-Armor-]]{{+and+}} [[-for-]]{{+reduce+}} [[-1-]]{{+the+}} [[-more-]]{{+cooldown+}} [[-second.-]]{{+of Necrotic Embrace by 0.75 seconds.+}}\nDoes not wake Sleeping targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceFueledByTorment",
+     "name": "Fueled by Torment",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Necrotic Embrace is active, Mal'Ganis heals for 11(+4%) when damage is taken and Vampiric Touch converts 15% more Hero damage into healing.",
+       "after": "While Necrotic Embrace is active, Mal'Ganis heals for 11(+4%) when damage is taken and Vampiric Touch converts 20% more Hero damage into healing.",
+       "diff": "While Necrotic Embrace is active, Mal'Ganis heals for 11(+4%) when damage is taken and Vampiric Touch converts [[-15%-]]{{+20%+}} more Hero damage into healing."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceMightOfSargeras",
+     "name": "Might of Sargeras",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Necrotic Embrace's Armor is increased to 50, but the duration is reduced to 2.5 seconds.",
+       "after": "Necrotic Embrace's Armor is increased to 50.",
+       "diff": "[[-Necrotic Embrace's Armor is increased to 50, but the duration is reduced to 2.5 seconds.-]]{{+Necrotic Embrace's Armor is increased to 50.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNightRushAloneInTheDark",
+     "name": "Alone in the Dark",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes put to Sleep by Night Rush have their vision greatly reduced during the Sleep and for 2 seconds after.",
+       "after": "Reduce the cooldown of Night Rush by 4 seconds. Enemy Heroes put to Sleep by Night Rush have their vision greatly reduced during the Sleep and for 2 seconds after.",
+       "diff": "{{+Reduce the cooldown of Night Rush by 4 seconds. +}}Enemy Heroes put to Sleep by Night Rush have their vision greatly reduced during the Sleep and for 2 seconds after."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNightRushSpreadingPlague",
+     "name": "Spreading Plague",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After Night Rush expires, deal 30(+4%) damage per second to nearby enemies for 5 seconds. Basic Attacks against Heroes refresh this.\nDoes not wake Sleeping targets.",
+       "after": "After casting Night Rush, deal 30(+4%) damage per second to nearby enemies. This effect lasts for 5 seconds and Basic Attacks against Heroes refresh its duration.\nDoes not wake Sleeping targets.",
+       "diff": "After{{+ casting+}} Night [[-Rush expires,-]]{{+Rush,+}} deal 30(+4%) damage per second to nearby [[-enemies-]]{{+enemies. This effect lasts+}} for 5 [[-seconds.-]]{{+seconds and+}} Basic Attacks against Heroes refresh [[-this.-]]{{+its duration.+}}\nDoes not wake Sleeping targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNightRushTheNightBeckons",
+     "name": "The Night Beckons",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After Night Rush's Sleep ends, targets are Slowed by 30% for 2.5 seconds.",
+       "after": "Basic Attacks deal 200% bonus damage to Sleeping enemies. After Night Rush's Sleep ends, targets are Slowed by 30% for 2.5 seconds.",
+       "diff": "{{+Basic Attacks deal 200% bonus damage to Sleeping enemies. +}}After Night Rush's Sleep ends, targets are Slowed by 30% for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchFrenziedAssault",
+     "name": "Frenzied Assault",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes with a higher Health percentage grant 50% Attack Speed and 20% increased Physical Damage for 3 seconds.",
+       "after": "Basic Attacks against Heroes with a higher Health percentage heal for an additional 50% of damage dealt.\nBasic Attacks against Heroes with a lower Health percentage grant 35% Attack Speed for 2 seconds.",
+       "diff": "[[-Basic Attacks against Heroes with a higher Health percentage grant 50% Attack Speed and 20% increased Physical Damage for 3 seconds.-]]{{+Basic Attacks against Heroes with a higher Health percentage heal for an additional 50% of damage dealt.\nBasic Attacks against Heroes with a lower Health percentage grant 35% Attack Speed for 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchTimeToFeed",
+     "name": "Time to Feed",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mal'Ganis heals for 52(+4%) when damaging a nearby enemy Hero. This can occur once every 6 seconds against each enemy Hero.",
+       "after": "Mal'Ganis heals for 44(+4%) when damaging a nearby enemy Hero. This healing is doubled if they are damaged by Fel Claws. This can occur once every 6 seconds against each enemy Hero.",
+       "diff": "Mal'Ganis heals for [[-52(+4%)-]]{{+44(+4%)+}} when damaging a nearby enemy Hero.{{+ This healing is doubled if they are damaged by Fel Claws.+}} This can occur once every 6 seconds against each enemy Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchVampiricAura",
+     "name": "Vampiric Aura",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mal'Ganis and nearby allied Heroes heal for 15% of Physical Damage dealt.",
+       "after": "Mal'Ganis heals for 30% of Physical Damage dealt, and nearby allied Heroes heal for 15% of Physical Damage dealt.",
+       "diff": "Mal'Ganis{{+ heals for 30% of Physical Damage dealt,+}} and nearby allied Heroes heal for 15% of Physical Damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "MalGanisNightmareFuel",
+     "name": "Nightmare Fuel",
+     "level": 7,
+     "full": "Casting Night Rush while in a bush increases its duration to 2.75 seconds. Basic Attacks deal 200% more damage to Sleeping targets.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_malganis_nightrush_b.png"
+    }
+   ]
+  },
+  "MeiOW": {
+   "name": "Mei",
+   "added": true,
+   "changes": []
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TracerRecall|E",
+     "name": "Recall",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tracer returns to the position she was at 2 seconds ago, refilling her ammo, and removing all negative status effects from herself.",
+       "after": "After 1.25 seconds, Tracer returns to the position she was at 2 seconds prior to casting, refilling her ammo, and removing all negative status effects from herself.",
+       "diff": "{{+After 1.25 seconds, +}}Tracer returns to the position she was at 2 seconds [[-ago,-]]{{+prior to casting,+}} refilling her ammo, and removing all negative status effects from herself."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerLeechingRounds",
+     "name": "Leeching Rounds",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Life Leech on your Basic Attacks against enemy Heroes by 5% for each Blink charge you currently have.",
+       "after": "Increase the healing from Basic Attacks against enemy Heroes by 5% for each Blink charge you currently have.",
+       "diff": "Increase the [[-Life-]]{{+healing+}} [[-Leech on your-]]{{+from+}} Basic Attacks against enemy Heroes by 5% for each Blink charge you currently have."
+      }
+     ]
+    }
+   ]
+  },
+  "Tychus": {
+   "name": "Tychus",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1925,
+      "scale": 0.04,
+      "regenRate": 4.012,
+      "regenScale": 0.045
+     },
+     "after": {
+      "amount": 1925,
+      "scale": 0.04,
+      "regenRate": 4.012,
+      "regenScale": 0.04
+     }
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyrandeLightOfElune|Q",
+     "name": "Light of Elune",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an ally Hero for 255(+4%). Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande damages an enemy.\nStores up to 2 charges. Cooldown replenishes all charges at the same time.",
+       "after": "Heal an ally Hero for 255(+4%). Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande hits an enemy with a Basic Attack or damages an enemy Hero.\nStores up to 2 charges. Cooldown replenishes all charges at the same time.",
+       "diff": "Heal an ally Hero for 255(+4%). Light of Elune's cooldown is reduced by 1.5 seconds every time Tyrande {{+hits an enemy with a Basic Attack or +}}damages an [[-enemy.-]]{{+enemy Hero.+}}\nStores up to 2 charges. Cooldown replenishes all charges at the same time."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "VarianTauntVigilance",
+     "name": "Vigilance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Being hit by a Hero Basic Attack reduces the cooldown of Taunt by 1 seconds.",
+       "after": "Being hit by a Hero Basic Attack reduces the cooldown of Taunt by 1 second.",
+       "diff": "Being hit by a Hero Basic Attack reduces the cooldown of Taunt by 1 [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 23,
+  "units": 1
+ },
+ "lang": "en"
+}

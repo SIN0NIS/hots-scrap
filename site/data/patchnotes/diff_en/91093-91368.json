@@ -1,0 +1,177 @@
+{
+ "from": "2.55.3.91093",
+ "to": "2.55.4.91368",
+ "fromBuild": 91093,
+ "toBuild": 91368,
+ "fromDate": "2023-09-28",
+ "toDate": "2023-11-20",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AurielReservoirofHopeRayOfHeavenTalent",
+     "name": "Reservoir of Hope",
+     "level": 16,
+     "changes": [
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallTheWillofGall",
+     "name": "The Will of Gall",
+     "level": 20,
+     "changes": [
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LiLiHealingBrew|Q",
+     "name": "Healing Brew",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal lowest Health ally (prioritizing Heroes) within 6 range for 175(+4%) Health.",
+       "after": "Heal the lowest Health allied Hero within 6 range for 175(+4%) Health.",
+       "diff": "Heal{{+ the+}} lowest Health [[-ally-]]{{+allied+}} [[-(prioritizing Heroes)-]]{{+Hero+}} within 6 range for 175(+4%) Health."
+      }
+     ]
+    }
+   ]
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LostVikingsVikingBribery|E",
+     "name": "Viking Bribery",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.\nCurrent number of Bribe stacks: 0",
+       "after": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.",
+       "diff": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.[[-\nCurrent number of Bribe stacks: 0-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryVikingBribery",
+     "name": "Viking Bribery",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.\nCurrent number of Bribe stacks: 0",
+       "after": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.",
+       "diff": "Enemy Minions or captured Mercenaries killed near The Lost Vikings grant stacks of Bribe. Use 40 stacks to bribe target Mercenary, instantly defeating them. Does not work on Elite Mercenaries. Maximum stacks available: 200.[[-\nCurrent number of Bribe stacks: 0-]]"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedicBedsideManner",
+     "name": "Bedside Manner",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. Morales' next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage.",
+       "after": "Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. Morales's next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage.",
+       "diff": "Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. [[-Morales'-]]{{+Morales's+}} next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Samuro": {
+   "name": "Samuro",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SamuroWindwalk|E",
+     "name": "Wind Walk",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 1% of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "after": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 3% of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "diff": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for [[-1%-]]{{+3%+}} of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWayOfTheWind",
+     "name": "Way of the Wind",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for 5% of his maximum Health.",
+       "after": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for 4% of his maximum Health.",
+       "diff": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for [[-5%-]]{{+4%+}} of his maximum Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyrandeHuntressFury",
+     "name": "Huntress' Fury",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark splash to nearby enemy Heroes.",
+       "after": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.",
+       "diff": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark [[-splash-]]{{+bounce+}} to nearby enemy Heroes."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 9
+ },
+ "lang": "en"
+}

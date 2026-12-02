@@ -958,7 +958,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
   function pagerHTML(row) {
     const i = INDEX.indexOf(row);
     const cell = (r, dir) => r
-      ? `<a href="?v=${patchKey(r)}" title="${esc(rowTitle(r))}"><span class="d">${dir === 'prev' ? '←' : ''} ${r.date} ${dir === 'next' ? '→' : ''}</span>${esc(r.title.length > 34 ? r.title.slice(0, 33) + '…' : r.title)}</a>`
+      ? `<a href="?v=${patchKey(r)}" title="${esc(rowTitle(r))}"><span class="d">${dir === 'prev' ? '←' : ''} ${r.date} ${dir === 'next' ? '→' : ''}</span>${esc(rowTitle(r).length > 34 ? rowTitle(r).slice(0, 33) + '…' : rowTitle(r))}</a>`
       : `<span>${dir === 'prev' ? '← 더 이전 회차 없음' : '더 최신 회차 없음 →'}</span>`;
     return `<div class="pager">${cell(INDEX[i + 1], 'prev')}${cell(INDEX[i - 1], 'next')}</div>`;
   }

@@ -1,0 +1,1132 @@
+{
+ "from": "2.49.2.77981",
+ "to": "2.49.3.78256",
+ "fromBuild": 77981,
+ "toBuild": 78256,
+ "fromDate": "2020-01-22",
+ "toDate": "2020-02-12",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AbathurLocustStrain|Trait",
+     "name": "Locust Strain",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 46(+4%) damage with each Basic Attack, dealing 50% bonus damage to enemy Structures.",
+       "after": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 46(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures.",
+       "diff": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 46(+4%) damage with each Basic Attack, dealing [[-50%-]]{{+25%+}} bonus damage to enemy Structures."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurMasteryProlificDispersal",
+     "name": "Prolific Dispersal",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Toxic Nest by 30%, reduce its cooldown by 2 seconds, and add 2 additional charges.",
+       "after": "Increase the duration of Toxic Nests by 45 seconds, reduce its cooldown by 2 seconds, and add 2 additional charges.",
+       "diff": "Increase the [[-range-]]{{+duration+}} of Toxic [[-Nest-]]{{+Nests+}} by [[-30%,-]]{{+45 seconds,+}} reduce its cooldown by 2 seconds, and add 2 additional charges."
+      }
+     ]
+    }
+   ]
+  },
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 68,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 64,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AurielResurrect|Heroic",
+     "name": "Resurrect",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 5 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for 1 second. After a [[-3-]]{{+5+}} second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AurielSacredSweep|Q",
+     "name": "Sacred Sweep",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sweep the area with sacred power, dealing 45(+4%) damage to enemies and an additional 180(+4%) damage to enemies caught in the center.",
+       "after": "Sweep the area with sacred power, dealing 40(+4%) damage to enemies and an additional 160(+4%) damage to enemies caught in the center.",
+       "diff": "Sweep the area with sacred power, dealing [[-45(+4%)-]]{{+40(+4%)+}} damage to enemies and an additional [[-180(+4%)-]]{{+160(+4%)+}} damage to enemies caught in the center."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielHeroicResurrect",
+     "name": "Resurrect",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 5 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for 1 second. After a [[-3-]]{{+5+}} second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AurielResurrectSelf|Heroic",
+     "name": "Resurrect",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 3 second delay, you are brought back to life with 100% of maximum Health at the location where you died.",
+       "after": "After a 5 second delay, you are brought back to life with 100% of maximum Health at the location where you died.",
+       "diff": "After a [[-3-]]{{+5+}} second delay, you are brought back to life with 100% of maximum Health at the location where you died."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ],
+     "parent": "Resurrect"
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AzmodanAllShallBurn|E",
+     "name": "All Shall Burn",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 30",
+       "after": "Mana: 25",
+       "diff": "Mana: [[-30-]]{{+25+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanSinsGrasp",
+     "name": "Sin's Grasp",
+     "level": 20,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 20
+      },
+      {
+       "field": "full",
+       "before": "All Shall Burn Slows the enemy target by 15% during its Channel. If All Shall Burn Channels for its full duration, its cooldown is reduced by 50%, and the enemy is Slowed by 45% for 2 seconds.",
+       "after": "All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration on an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds.",
+       "diff": "All Shall Burn Slows [[-the -]]enemy [[-target-]]{{+Heroes+}} by 15% during its Channel. If All Shall Burn Channels for its full [[-duration,-]]{{+duration on an enemy Hero,+}} its cooldown is reduced by 50%, and the [[-enemy-]]{{+target+}} is Slowed by [[-45%-]]{{+50%+}} for [[-2-]]{{+2.5+}} seconds."
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 20,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanTrample",
+     "name": "Trample",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "Activate to charge a short distance, dealing 240(+4%) damage and Slowing enemies caught in the path by 60% for 1 second.",
+       "after": "Activate to charge a short distance, dealing 275(+4%) damage and Slowing enemies caught in the path by 60% for 1.25 second.",
+       "diff": "Activate to charge a short distance, dealing [[-240(+4%)-]]{{+275(+4%)+}} damage and Slowing enemies caught in the path by 60% for [[-1-]]{{+1.25+}} second."
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 16,
+      "kind": "tweak"
+     }
+    }
+   ]
+  },
+  "Cho": {
+   "name": "Cho",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChoCallousedHide",
+     "name": "Calloused Hide",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ogre Hide also increases healing received and Movement Speed by 15%.",
+       "after": "While under 60% maximum Health, Cho gains 15% increased Movement Speed and healing received.",
+       "diff": "[[-Ogre Hide also increases healing received and Movement Speed by 15%.-]]{{+While under 60% maximum Health, Cho gains 15% increased Movement Speed and healing received.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoEnragedRegeneration",
+     "name": "Enraged Regeneration",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Gall's Ogre Rage is active, Cho's Health Regeneration is increased by 200% and enemy Heroes hit by Gall's Dread Orb receive 35% less healing for 4 seconds.",
+       "after": "Each time Cho hits an enemy Hero with an Ability or Basic Attack, he heals for 60(+4%) over 3 seconds. Enemy Heroes hit by Gall's Dread Orb receive 35% less healing for 4 seconds.",
+       "diff": "[[-While Gall's Ogre Rage is active, Cho's Health Regeneration is increased by 200% and enemy Heroes hit by Gall's Dread Orb receive 35% less healing for 4 seconds.-]]{{+Each time Cho hits an enemy Hero with an Ability or Basic Attack, he heals for 60(+4%) over 3 seconds. Enemy Heroes hit by Gall's Dread Orb receive 35% less healing for 4 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2.5,
+       "period": 1.5,
+       "damage": 170,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2.5,
+       "period": 1.5,
+       "damage": 155,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingCataclysm|Heroic",
+     "name": "Cataclysm",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 2 seconds, Deathwing flies in the targeted direction, dealing 90(+4%) damage on impact and leaving scorched ground that deals 44(+4%) damage a second. Lasts 6 seconds.",
+       "after": "After 2 seconds, Deathwing flies in the targeted direction, dealing 90(+4%) damage on impact and leaving scorched ground that deals 40(+4%) damage a second. Lasts 6 seconds.",
+       "diff": "After 2 seconds, Deathwing flies in the targeted direction, dealing 90(+4%) damage on impact and leaving scorched ground that deals [[-44(+4%)-]]{{+40(+4%)+}} damage a second. Lasts 6 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingIncinerate|W",
+     "name": "Incinerate",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, Deathwing flaps his wings, dealing 75(+4%) damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows",
+       "after": "After 0.75 seconds, Deathwing flaps his wings, dealing 70(+4%) damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows",
+       "diff": "After 0.75 seconds, Deathwing flaps his wings, dealing [[-75(+4%)-]]{{+70(+4%)+}} damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingSkyfall",
+     "name": "Skyfall",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1 second.",
+       "after": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for 2.5% of his maximum Health and reduces his landing cooldowns by 1 second.",
+       "diff": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for [[-3%-]]{{+2.5%+}} of his maximum Health and reduces his landing cooldowns by 1 second."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingSkyfallActive|E",
+     "name": "Skyfall",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1 seconds.",
+       "after": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for 2.5% of his maximum Health and reduces his landing cooldowns by 1 seconds.",
+       "diff": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for [[-3%-]]{{+2.5%+}} of his maximum Health and reduces his landing cooldowns by 1 seconds."
+      }
+     ],
+     "parent": "Skyfall"
+    }
+   ]
+  },
+  "Fenix": {
+   "name": "Fenix",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FenixEmergencyProtocol",
+     "name": "Emergency Protocol",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Shield Capacitor's Shield becomes depleted, gain 25% Movement Speed for 5 seconds.",
+       "after": "While Fenix has shields from Shield Capacitor, he gains 10% Movement Speed. This bonus is increased to 15% when Fenix loses shields from Shield Capacitor.",
+       "diff": "[[-When Shield Capacitor's Shield becomes depleted, gain 25% Movement Speed for 5 seconds.-]]{{+While Fenix has shields from Shield Capacitor, he gains 10% Movement Speed. This bonus is increased to 15% when Fenix loses shields from Shield Capacitor.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FenixInhibitingEnergy",
+     "name": "Inhibiting Energy",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Phase Bomb is active, Basic Attacks against Slowed Heroes Slow all enemies in the area by 30% for 3 seconds. Does not spread from Inhibiting Energy's Slow.",
+       "after": "While Phase Bomb is active, Basic Attacks against Slowed Heroes Slow all enemies in the area by 30% for 2.5 seconds.",
+       "diff": "While Phase Bomb is active, Basic Attacks against Slowed Heroes Slow all enemies in the area by 30% for [[-3-]]{{+2.5+}} seconds.[[- Does not spread from Inhibiting Energy's Slow.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FenixRapidRecharge",
+     "name": "Rapid Recharge",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whenever Fenix is healed, Shield Capacitor's Shield recharges for 60% of the healing received.",
+       "after": "The time before Shield Capacitor begins regenerating after taking damage is reduced by 2 seconds. Whenever Fenix is healed, Shield Capacitor's Shield recharges for 60% of the healing received.",
+       "diff": "{{+The time before Shield Capacitor begins regenerating after taking damage is reduced by 2 seconds. +}}Whenever Fenix is healed, Shield Capacitor's Shield recharges for 60% of the healing received."
+      }
+     ]
+    }
+   ]
+  },
+  "Gall": {
+   "name": "Gall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GallOgreRampage",
+     "name": "Ogre Rampage",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the damage bonus of Ogre Rage by 5%. Gall's Basic Abilities cooldown 75% faster for 5 seconds after Cho activates Ogre Hide.",
+       "after": "Increase the damage bonus of Ogre Rage by 5%. Each time Gall damages an enemy Hero this bonus increases by 1% for 4 seconds, up to an additional 10% bonus damage.",
+       "diff": "Increase the damage bonus of Ogre Rage by 5%. [[-Gall's-]]{{+Each+}} [[-Basic-]]{{+time+}} [[-Abilities-]]{{+Gall+}} [[-cooldown-]]{{+damages+}} [[-75%-]]{{+an+}} [[-faster-]]{{+enemy Hero this bonus increases by 1%+}} for [[-5-]]{{+4+}} [[-seconds-]]{{+seconds,+}} [[-after-]]{{+up+}} [[-Cho-]]{{+to+}} [[-activates-]]{{+an+}} [[-Ogre-]]{{+additional+}} [[-Hide.-]]{{+10% bonus damage.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Jaina": {
+   "name": "Jaina",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "JainaBlizzardSnowstorm",
+     "name": "Snowstorm",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The damage of the second wave of Blizzard is increased by 20%. The damage of the third wave is increased by 60%.",
+       "after": "The damage of the second wave of Blizzard is increased by 30%. The damage of the third wave is increased by 70%.",
+       "diff": "The damage of the second wave of Blizzard is increased by [[-20%.-]]{{+30%.+}} The damage of the third wave is increased by [[-60%.-]]{{+70%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaConeOfColdIceFloes",
+     "name": "Ice Floes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the width of Cone of Cold by 100% and cause each chilled Hero hit to reduce its cooldown by 3 seconds, up to a maximum of 6 seconds per use.",
+       "after": "Increase the width of Cone of Cold by 100% and cause each chilled Hero hit to reduce its cooldown by 3.5 seconds, up to a maximum of 7 seconds per use.",
+       "diff": "Increase the width of Cone of Cold by 100% and cause each chilled Hero hit to reduce its cooldown by [[-3-]]{{+3.5+}} seconds, up to a maximum of [[-6-]]{{+7+}} seconds per use."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaFrostboltIceLance",
+     "name": "Ice Lance",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Chilled target with Frostbolt reduces its cooldown by 1.5 seconds and restores 10 Mana.",
+       "after": "Hitting a Chilled target with Frostbolt reduces its cooldown by 1.25 seconds and restores 10 Mana.",
+       "diff": "Hitting a Chilled target with Frostbolt reduces its cooldown by [[-1.5-]]{{+1.25+}} seconds and restores 10 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MaievUmbralBindCruelChain",
+     "name": "Cruel Chain",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Umbral Bind grants 25% Movement Speed for 2.5 seconds, and its pull damage is increased by 30% for each tethered target beyond the first, up to 120%.",
+       "after": "Umbral Bind grants 25% Movement Speed for 2.5 seconds. In addition, each time Maiev deals damage to tethered targets, Umbral Bind's pull damage to all targets is increased by 30%, up to 150%.",
+       "diff": "[[-Umbral Bind grants 25% Movement Speed for 2.5 seconds, and its pull damage is increased by 30% for each tethered target beyond the first, up to 120%.-]]{{+Umbral Bind grants 25% Movement Speed for 2.5 seconds. In addition, each time Maiev deals damage to tethered targets, Umbral Bind's pull damage to all targets is increased by 30%, up to 150%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2600,
+      "scale": 0.04,
+      "regenRate": 5.414,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2500,
+      "scale": 0.04,
+      "regenRate": 5.211,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "MalGanisCarrionSwarm|Heroic",
+     "name": "Carrion Swarm",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing 126(+4%) damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes.",
+       "after": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing 120(+4%) damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes.",
+       "diff": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing [[-126(+4%)-]]{{+120(+4%)+}} damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisCarrionSwarm",
+     "name": "Carrion Swarm",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing 126(+4%) damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes.",
+       "after": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing 120(+4%) damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes.",
+       "diff": "After 1 second, disperse into an Invulnerable swarm of bats for 3 seconds, dealing [[-126(+4%)-]]{{+120(+4%)+}} damage per second to enemies.\nVampiric Touch heals for 75% of Carrion Swarm's damage to Heroes."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-80-]]{{+100+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Malfurion": {
+   "name": "Malfurion",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalfurionLifebloomRegrowth",
+     "name": "Lifebloom",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Regrowth instantly heals its target for 10% of their missing Health.",
+       "after": "Casting Regrowth instantly heals its target for 10% of their missing Health.",
+       "diff": "{{+Casting +}}Regrowth instantly heals its target for 10% of their missing Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionRejuvenation",
+     "name": "Rejuvenation",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Malfurion gains 100% base Health regeneration for every active Regrowth.",
+       "after": "Casting Regrowth on an ally also grants Malfurion its effect for 50% normal duration.",
+       "diff": "[[-Malfurion gains 100% base Health regeneration for every active Regrowth.-]]{{+Casting Regrowth on an ally also grants Malfurion its effect for 50% normal duration.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionRevitalizeInnervateTalent",
+     "name": "Revitalize",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Innervate also grants Malfurion 50 Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds.",
+       "after": "Using Innervate also grants Malfurion 80 Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds.",
+       "diff": "Using Innervate also grants Malfurion [[-50-]]{{+80+}} Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Malthael": {
+   "name": "Malthael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalthaelLastRites|Heroic",
+     "name": "Last Rites",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of 15 seconds.",
+       "after": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of 20 seconds.",
+       "diff": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of [[-15-]]{{+20+}} seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 65 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-65-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalthaelTormentedSouls|Heroic",
+     "name": "Tormented Souls",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelLastRites",
+     "name": "Last Rites",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of 15 seconds.",
+       "after": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of 20 seconds.",
+       "diff": "Apply a death sentence to an enemy Hero that, after 2 seconds, deals damage equal to 50% of their missing Health.\nQuest: Enemies killed between the application of Last Rites and within 1.5 seconds of it dealing damage permanently reduce its cooldown by 5 seconds, to a minimum of [[-15-]]{{+20+}} seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 65 seconds",
+       "after": "Cooldown: 70 seconds",
+       "diff": "Cooldown: [[-65-]]{{+70+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelThrowingShade",
+     "name": "Throwing Shade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 12 Heroes with Death Shroud.\nReward: Permanently increase Death Shroud's range by 33%, reduce its cooldown by 4 seconds, and reduce its Mana cost from 50 to 25.",
+       "after": "Increase Death Shroud's range by 33%, reduce its cooldown by 3 seconds, and reduce its Mana cost from 50 to 30.",
+       "diff": "[[-Quest: Hit 12 Heroes with Death Shroud.\nReward: Permanently increase-]]{{+Increase+}} Death Shroud's range by 33%, reduce its cooldown by [[-4-]]{{+3+}} seconds, and reduce its Mana cost from 50 to [[-25.-]]{{+30.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelTormentedSouls",
+     "name": "Tormented Souls",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinDwarfToss|E",
+     "name": "Dwarf Toss",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to target location, dealing 59(+4%) damage to enemies on landing. Upon leaping, gain 25 Armor for 2 seconds, reducing damage taken by 25%.",
+       "after": "Leap to target location, dealing 59(+4%) damage to enemies on landing. Upon leaping, gain 30 Armor for 2 seconds, reducing damage taken by 30%.",
+       "diff": "Leap to target location, dealing 59(+4%) damage to enemies on landing. Upon leaping, gain [[-25-]]{{+30+}} Armor for 2 seconds, reducing damage taken by [[-25%.-]]{{+30%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryDwarfTossHeavyImpact",
+     "name": "Heavy Impact",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by Dwarf Toss are Slowed by 80% for 1.25 seconds.",
+       "after": "Enemies hit by Dwarf Toss are Slowed by 80% for 1.5 seconds.",
+       "diff": "Enemies hit by Dwarf Toss are Slowed by 80% for [[-1.25-]]{{+1.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 1,
+     "idFrom": "GenericTalentBlock",
+     "idTo": "MuradinDwarfBlock",
+     "nameFrom": "Block",
+     "nameTo": "Dwarf Block",
+     "fullBefore": "Every 5 seconds, gain 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%.\nStores up to 2 charges.",
+     "fullAfter": "Casting Dwarf Toss grants 4 charges of Block. Each Block charge grants 75 Physical Armor against a single enemy Hero Basic Attack, reducing the damage taken by 75%. These Block charges last for 10 seconds.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RaynorAceInTheHole",
+     "name": "Ace In The Hole",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 15% more damage to Stunned or Slowed Heroes.",
+       "after": "Passive: Deal 15% more damage to Stunned or Slowed Heroes. \nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "diff": "[[-Deal 15% more damage to Stunned or Slowed Heroes.-]]{{+Passive: Deal 15% more damage to Stunned or Slowed Heroes. \nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorGiveEmSomePepperExterminator",
+     "name": "Exterminator",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks deal 50% more damage to Minions, Mercenaries, and Monsters. This is increased to 100% while Inspire is active.",
+       "after": "Basic Attacks deal 75% more damage to Minions, Mercenaries, and Monsters. This is increased to 125% while Inspire is active.",
+       "diff": "Basic Attacks deal [[-50%-]]{{+75%+}} more damage to Minions, Mercenaries, and Monsters. This is increased to [[-100%-]]{{+125%+}} while Inspire is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorGiveEmSomePepperUnstableCompound",
+     "name": "Unstable Compound",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the area of Give 'Em Some Pepper by 15%, and enemies hit by it are Slowed by 10% for 2.5 seconds.",
+       "after": "Increase the area of Give 'Em Some Pepper by 15%. Each enemy Hero hit by Give 'Em Some Pepper grants Raynor 10 Mana and reduces the cooldown of Penetrating Round and Inspire by 1 second.",
+       "diff": "[[-Increase the area of Give 'Em Some Pepper by 15%, and enemies hit by it are Slowed by 10% for 2.5 seconds.-]]{{+Increase the area of Give 'Em Some Pepper by 15%. Each enemy Hero hit by Give 'Em Some Pepper grants Raynor 10 Mana and reduces the cooldown of Penetrating Round and Inspire by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorVeteranMarksman",
+     "name": "Veteran Marksman",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 0.75%.",
+       "after": "Quest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by 1%.",
+       "diff": "Quest: Every time the primary target of Give 'Em Some Pepper is a Hero, permanently increase its damage bonus by [[-0.75%.-]]{{+1%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerBarricade",
+     "idFrom": "SgtHammerMasteryFlakCannons",
+     "idTo": "SgtHammerBarricade",
+     "renamed": true,
+     "name": "Barricade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Concussive Blast's cooldown by 3 seconds and it creates an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "after": "Reduce Concussive Blast's cooldown by 3 seconds, its Mana cost by 40, and when cast create an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "diff": "Reduce Concussive Blast's cooldown by 3 [[-seconds-]]{{+seconds, its Mana cost by 40,+}} and [[-it-]]{{+when+}} [[-creates-]]{{+cast create+}} an impassable wall in front of Sgt. Hammer for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "StitchesSlam|W",
+     "name": "Slam",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 40% for 1.5 seconds.",
+       "after": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds.",
+       "diff": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by [[-40%-]]{{+45%+}} for 1.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesDigestiveJuices",
+     "name": "Digestive Juices",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesFishingHook",
+     "name": "Fishing Hook",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesGasFlare",
+     "name": "Gas Flare",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesLacerate",
+     "name": "Lacerate",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesMeatHook",
+     "name": "Meat Hook",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over 4 seconds. For 4 seconds, Stitches's Basic Attacks against the Hero hit refreshes the healing duration.",
+       "after": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over 4 seconds. While active, Basic Attacks against the Hero hit refresh the healing duration.",
+       "diff": "Hitting an enemy Hero with Hook heals Stitches for 20% of his maximum Health over 4 seconds. [[-For-]]{{+While+}} [[-4 seconds, Stitches's-]]{{+active,+}} Basic Attacks against the Hero hit [[-refreshes-]]{{+refresh+}} the healing duration."
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "StitchesPatchworkCreation",
+     "name": "Patchwork Creation",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase regeneration effects and all healing received by 15%. Whenever a nearby enemy Minion dies, restore 30(+4%) Health. Takedowns restore 240(+4%) Health.",
+       "after": "Increase regeneration effects and all healing received by 15%. Whenever a nearby enemy Minion dies, restore 33(+4%) Health. Takedowns restore 255(+4%) Health.",
+       "diff": "Increase regeneration effects and all healing received by 15%. Whenever a nearby enemy Minion dies, restore [[-30(+4%)-]]{{+33(+4%)+}} Health. Takedowns restore [[-240(+4%)-]]{{+255(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StitchesPulverizeSlam",
+     "name": "Pulverize",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "All enemies hit by Slam are Slowed by 75% for 0.75 seconds.",
+       "after": "All enemies hit by Slam are Slowed by 80% for 0.75 seconds.",
+       "diff": "All enemies hit by Slam are Slowed by [[-75%-]]{{+80%+}} for 0.75 seconds."
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "tweak"
+     }
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyraelArchangelsWrath|Trait",
+     "name": "Archangel's Wrath",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon dying, become Invulnerable and explode for 550(+4%) damage after 3.5 seconds.",
+       "after": "Upon dying, become Invulnerable and explode for 550(+4%) damage after 3.5 seconds. Each enemy Hero hit by this effect reduces Tyrael's death timer by 10%.",
+       "diff": "Upon dying, become Invulnerable and explode for 550(+4%) damage after 3.5 seconds.{{+ Each enemy Hero hit by this effect reduces Tyrael's death timer by 10%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelArdentRestoration",
+     "name": "Ardent Restoration",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dealing damage to a Hero heals Tyrael for 18(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.",
+       "after": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.",
+       "diff": "Dealing damage to a Hero heals Tyrael for [[-18(+4%)-]]{{+20(+4%)+}} Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelDefenseOfTheAngels",
+     "name": "Defense of the Angels",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 50 Armor for 5 seconds.\nEach time Righteousness's Shield absorbs damage, Defense of the Angel's cooldown is reduced by 3 seconds.",
+       "after": "Activate to gain 50 Armor for 5 seconds.\nEach time Tyrael damages an enemy Hero with a Basic Attack or Basic Ability, increase the duration of this Armor bonus by 0.5 seconds.",
+       "diff": "Activate to gain 50 Armor for 5 seconds.\nEach time [[-Righteousness's-]]{{+Tyrael+}} [[-Shield-]]{{+damages+}} [[-absorbs-]]{{+an+}} [[-damage,-]]{{+enemy+}} [[-Defense-]]{{+Hero with a Basic Attack or Basic Ability, increase the duration+}} of [[-the-]]{{+this+}} [[-Angel's-]]{{+Armor+}} [[-cooldown is reduced-]]{{+bonus+}} by [[-3-]]{{+0.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2075,
+      "scale": 0.04,
+      "regenRate": 4.316,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "UtherHammerofJustice|E",
+     "name": "Hammer of Justice",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-8-]]{{+10+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryHolyShock",
+     "name": "Holy Shock",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Holy Light can be used on an enemy to do 50% of its healing amount as damage. When used this way, Uther receives its self-healing benefits, its cooldown is reduced by 6 seconds, and it refunds 45 Mana.",
+       "after": "Holy Light can be used on an enemy to do 40% of its healing amount as damage. When used this way, Uther receives its self-healing benefits, its cooldown is reduced by 6 seconds, and it refunds 45 Mana.",
+       "diff": "Holy Light can be used on an enemy to do [[-50%-]]{{+40%+}} of its healing amount as damage. When used this way, Uther receives its self-healing benefits, its cooldown is reduced by 6 seconds, and it refunds 45 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZaryaEnergyHitMe",
+     "name": "Hit Me",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damage absorbed by Zarya's Shields contributes 15% more Energy.",
+       "after": "Damage absorbed by Zarya's Shields contributes 20% more Energy.",
+       "diff": "Damage absorbed by Zarya's Shields contributes [[-15%-]]{{+20%+}} more Energy."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaExpulsionZoneClearOut",
+     "name": "Clear Out",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Expulsion Zone's duration by 1.5 seconds and its radius by 15%.",
+       "after": "Reduce Expulsion Zone's cooldown by 25 seconds and increase its duration by 1.5 seconds.",
+       "diff": "[[-Increases Expulsion Zone's duration by 1.5 seconds and its radius by 15%.-]]{{+Reduce Expulsion Zone's cooldown by 25 seconds and increase its duration by 1.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaParticleGrenadePinpointAccuracy",
+     "name": "Pinpoint Accuracy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Particle Grenade deals 30(+4%) more damage to enemies hit by the center of the blast.",
+       "after": "Particle Grenade deals 30(+4%) more damage and Slows Movement Speed by 25% for 2 seconds to enemies hit by the center of the blast.",
+       "diff": "Particle Grenade deals 30(+4%) more damage{{+ and Slows Movement Speed by 25% for 2 seconds+}} to enemies hit by the center of the blast."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaPersonalBarrierExplosiveBarrier",
+     "name": "Explosive Barrier",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon expiration or breaking, Personal Barrier explodes, dealing 100(+4%) damage to nearby enemies.",
+       "after": "Upon expiration or breaking, Personal Barrier explodes, dealing 110(+4%) damage to nearby enemies.",
+       "diff": "Upon expiration or breaking, Personal Barrier explodes, dealing [[-100(+4%)-]]{{+110(+4%)+}} damage to nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaWeaponToTheLimit",
+     "name": "To the Limit",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While above 50 Energy, Zarya's Basic Attack size is increased by 35%.",
+       "after": "While above 40 Energy, Zarya's Basic Attack size is increased by 35%.",
+       "diff": "While above [[-50-]]{{+40+}} Energy, Zarya's Basic Attack size is increased by 35%."
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "ZaryaParticleGrenadePlasmaShock",
+     "name": "Plasma Shock",
+     "level": 16,
+     "full": "Particle Grenade slows Movement Speed by 35% for 2 seconds to enemies near the center.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_zarya_particlegrenade.png"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 19,
+  "changes": 64,
+  "renamed": 1,
+  "replaced": 1,
+  "moved": 8,
+  "subs": 2
+ },
+ "lang": "en"
+}

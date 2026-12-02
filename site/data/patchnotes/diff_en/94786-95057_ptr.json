@@ -1,0 +1,662 @@
+{
+ "from": "2.55.12.94786",
+ "to": "2.55.13.95057",
+ "fromBuild": 94786,
+ "toBuild": 95057,
+ "fromDate": "2025-08-04",
+ "toDate": "2025-09-08",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AbathurLocustStrain|Trait",
+     "name": "Locust Strain",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 46(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures.",
+       "after": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 58(+4%) damage with each Basic Attack, dealing 25% bonus damage to enemy Structures.",
+       "diff": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal [[-46(+4%)-]]{{+58(+4%)+}} damage with each Basic Attack, dealing 25% bonus damage to enemy Structures."
+      }
+     ]
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AzmodanPride",
+     "name": "Pride",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After gaining 400 Annihilation, the area of Globe of Annihilation is increased by 15% and it deals 125 additional damage.",
+       "after": "Quest: Gain 400 stacks of Annihilation.\nReward: After gaining 400 Annihilation, the area of Globe of Annihilation is increased by 15% and it deals 125 additional damage.",
+       "diff": "{{+Quest: Gain 400 stacks of Annihilation.\nReward: +}}After gaining 400 Annihilation, the area of Globe of Annihilation is increased by 15% and it deals 125 additional damage."
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DehakaBrushstalkerApexPredator",
+     "name": "Apex Predator",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Brushstalker's cooldown by 50 seconds and the cast time by 0.5 seconds.",
+       "after": "Reduces Brushstalker's cooldown by 190 seconds and the cast time by 0.5 seconds.",
+       "diff": "Reduces Brushstalker's cooldown by [[-50-]]{{+190+}} seconds and the cast time by 0.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DemonHunterCombatStyleHotPursuit",
+     "name": "Hot Pursuit",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Movement Speed bonus of each stack of Hatred to 2%.",
+       "after": "Increase the Movement Speed bonus of each stack of Hatred to 1%.",
+       "diff": "Increase the Movement Speed bonus of each stack of Hatred to [[-2%.-]]{{+1%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DemonHunterMultishotFireAtWill",
+     "name": "Fire At Will",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting a Hero with Multishot grants 2 Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.",
+       "after": "Quest: Hitting a Hero with Multishot grants 1 Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.",
+       "diff": "Quest: Hitting a Hero with Multishot grants [[-2-]]{{+1+}} Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40."
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "BrightwingPixieBoostPixieDust",
+     "name": "Pixie Boost",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Pixie Dust gives 50% bonus Movement Speed, decaying to 20% over 3 seconds.",
+       "after": "Increase Pixie Dust's Movement Speed bonus to 50%, decaying to 20% over 3 seconds.",
+       "diff": "{{+Increase +}}Pixie [[-Dust-]]{{+Dust's+}} [[-gives-]]{{+Movement+}} [[-50%-]]{{+Speed+}} bonus [[-Movement-]]{{+to+}} [[-Speed,-]]{{+50%,+}} decaying to 20% over 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Illidan": {
+   "name": "Illidan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "IllidanFieryBrand",
+     "name": "Fiery Brand",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd attack against the same Hero deals an additional 7% of their maximum Health as damage.",
+       "after": "Every 21rd attack against the same Hero deals an additional 7% of their maximum Health as damage.",
+       "diff": "Every [[-3rd-]]{{+21rd+}} attack against the same Hero deals an additional 7% of their maximum Health as damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Kaelthas": {
+   "name": "Kael'thas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "KaelthasLivingBombSunKingsFury",
+     "name": "Sun King's Fury",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Living Bombs that spread to enemy Heroes deal 35% more damage.",
+       "after": "Living Bombs that have spread to enemy Heroes deal 35% more damage.",
+       "diff": "Living Bombs that{{+ have+}} spread to enemy Heroes deal 35% more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KaelthasPhoenixRebirth",
+     "name": "Rebirth",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Phoenix duration by 100%. While alive, the Phoenix may be ordered to move to a different location.",
+       "after": "Increases Phoenix duration by 100%. While alive, the Phoenix may be ordered to move to a different location. Stores 3 charges.",
+       "diff": "Increases Phoenix duration by 100%. While alive, the Phoenix may be ordered to move to a different location.{{+ Stores 3 charges.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KaelthasPhoenixRetarget|Heroic",
+     "name": "Phoenix Retarget",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "",
+       "after": "Cooldown: 1 second",
+       "diff": "[[--]]{{+Cooldown: 1 second+}}"
+      }
+     ],
+     "parent": "Phoenix"
+    }
+   ]
+  },
+  "Leoric": {
+   "name": "Leoric",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LeoricMasterySpectralLeech",
+     "name": "Spectral Leech",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes deal bonus damage equal to 2.5% of the Hero's maximum Health and heal Leoric for twice that amount.",
+       "after": "Basic Attacks against enemy Heroes deal bonus damage to the primary target damage equal 2.5% of the Hero's maximum Health and heal Leoric for 200% of the bonus damage dealt.",
+       "diff": "Basic Attacks against enemy Heroes deal bonus damage {{+to the primary target damage +}}equal[[- to-]] 2.5% of the Hero's maximum Health and heal Leoric for [[-twice-]]{{+200%+}} [[-that-]]{{+of+}} [[-amount.-]]{{+the bonus damage dealt.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LostVikingSelectBaleog|Active",
+     "name": "Select Baleog",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Baleog's Basic Attacks deal 50% splash damage to enemies behind his attack target.",
+       "after": "Baleog's Basic Attacks deal 50% damage to enemies behind his attack target.",
+       "diff": "Baleog's Basic Attacks deal 50%[[- splash-]] damage to enemies behind his attack target."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryExplosiveAttacks",
+     "name": "Explosive Attacks",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Baleog's splash damage against non-Heroes to 100%.",
+       "after": "Baleog's Basic Attack splash damage against non-Heroes is no longer reduced by 50%.",
+       "diff": "[[-Increases Baleog's splash damage against non-Heroes to 100%.-]]{{+Baleog's Basic Attack splash damage against non-Heroes is no longer reduced by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsMasteryImpatienceIsAVirtue",
+     "name": "Impatience Is a Virtue",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies damaged by a Viking's Basic Attack reduce the cooldown of all Viking Abilities by 0.31 seconds.",
+       "after": "Enemies damaged by a Viking's Basic Attack reduce the cooldown of all Viking Abilities by 0.3125 seconds.",
+       "diff": "Enemies damaged by a Viking's Basic Attack reduce the cooldown of all Viking Abilities by [[-0.31-]]{{+0.3125+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "field": "speed",
+     "before": 5.5658,
+     "after": 4.8398,
+     "unit": "Erik"
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LucioBoombox",
+     "name": "Boombox",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Place a boombox that plays Lúcio's active Crossfade track. Its volume adjusts with Amp It Up. Allied Heroes near the boombox gain 5 Armor.\nCrossfade tracks do not stack.",
+       "after": "Place a boombox that plays Lúcio's active Crossfade track. Its volume adjusts with Amp It Up. Allied Heroes near the boombox gain 5 Armor.\nCrossfade tracks from Lúcio and the Boombox do not stack.",
+       "diff": "Place a boombox that plays Lúcio's active Crossfade track. Its volume adjusts with Amp It Up. Allied Heroes near the boombox gain 5 Armor.\nCrossfade tracks {{+from Lúcio and the Boombox +}}do not stack."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioCrossfadePartyMixQuest",
+     "name": "Party Mix",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lucio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's range by 20%.",
+       "after": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's range by 140%.",
+       "diff": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase [[-Lucio's-]]{{+Lúcio's+}} maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's range by [[-20%.-]]{{+140%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Medic": {
+   "name": "Lt. Morales",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedicBedsideManner",
+     "name": "Bedside Manner",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. Morales's next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage.",
+       "after": "Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Hitting an enemy Hero with Displacement Grenade increases the next instance of this damage against them to 6% for 6 seconds.",
+       "diff": "[[-Heroes hit by Displacement Grenade will take an additional 6% of maximum Health as damage from Lt. Morales's next Basic Attack against them.\nPassive: Basic Attacks against Heroes deal an additional 1% of maximum Health as damage.-]]{{+Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Hitting an enemy Hero with Displacement Grenade increases the next instance of this damage against them to 6% for 6 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MuradinStormboltPerfectStorm",
+     "name": "Perfect Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Muradin hits an enemy Hero with a Basic Attack, increase Storm Bolt's damage by 0.75. If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt increase its damage by an additional 10.",
+       "after": "Repeatable Quest: Basic Attacks against enemy Heroes permanently increases Storm Bolt's damage by 0.75.\nRepeatable Quest: If an enemy Hero is killed within 3 seconds of being hit by a Storm Bolt, permanently increase its damage by 10.",
+       "diff": "{{+Repeatable +}}Quest: [[-Every-]]{{+Basic+}} [[-time-]]{{+Attacks+}} [[-Muradin hits an-]]{{+against+}} enemy [[-Hero-]]{{+Heroes+}} [[-with-]]{{+permanently+}} [[-a Basic Attack, increase-]]{{+increases+}} Storm Bolt's damage by 0.75.{{+\nRepeatable Quest:+}} If an enemy Hero is killed within 3 seconds of being hit by a Storm [[-Bolt-]]{{+Bolt, permanently+}} increase its damage by [[-an additional -]]10."
+      }
+     ]
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RaynorAdrenalineRushActivatable|E",
+     "name": "Adrenaline Rush",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal Raynor for 25% of his maximum Health over 1 second. Raynor's Basic Attacks lower the cooldown of this by 0.5 seconds, doubled against Heroes.",
+       "after": "Heal Raynor for 25% of his maximum Health over 1 second. Raynor's Basic Attacks reduce this cooldown by 0.5 seconds, increased to 1 second against Heroes.",
+       "diff": "Heal Raynor for 25% of his maximum Health over 1 second. Raynor's Basic Attacks [[-lower-]]{{+reduce+}} [[-the-]]{{+this+}} cooldown[[- of this-]] by 0.5 seconds, [[-doubled-]]{{+increased to 1 second+}} against Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorGiveEmSomePepperUnstableCompound",
+     "name": "Unstable Compound",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the area of Give 'Em Some Pepper by 15%. Each enemy Hero hit by Give 'Em Some Pepper grants Raynor 10 Mana and reduces the cooldown of Penetrating Round by 1.5 seconds.",
+       "after": "Increase the radius of Give 'Em Some Pepper by 15%. Each enemy Hero hit by Give 'Em Some Pepper grants Raynor 10 Mana and reduces the cooldown of Penetrating Round by 1.5 seconds.",
+       "diff": "Increase the [[-area-]]{{+radius+}} of Give 'Em Some Pepper by 15%. Each enemy Hero hit by Give 'Em Some Pepper grants Raynor 10 Mana and reduces the cooldown of Penetrating Round by 1.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorInspireFuelTheRush",
+     "name": "Fuel The Rush",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Adrenaline Rush from 75 to 45. While Inspire is active, increase Adrenaline Rush's cooldown reduction from Basic Attacks by 300%.",
+       "after": "While Inspire is active, Adrenaline Rush's cooldown reduction from Basic Attacks is increased to 2.25 seconds against non-Heroes, and to 4.5 seconds against Heroes.\nPassive: Reduce the Mana cost of Adrenaline Rush from 75 to 45.",
+       "diff": "[[-Reduce the Mana cost of Adrenaline Rush from 75 to 45. While Inspire is active, increase Adrenaline Rush's cooldown reduction from Basic Attacks by 300%.-]]{{+While Inspire is active, Adrenaline Rush's cooldown reduction from Basic Attacks is increased to 2.25 seconds against non-Heroes, and to 4.5 seconds against Heroes.\nPassive: Reduce the Mana cost of Adrenaline Rush from 75 to 45.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorMasteryGiveMeMoreAdrenalineRush",
+     "name": "Give Me More!",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Adrenaline Rush healing by 50%. While Inspire is active, gain 1 Basic Attack range.",
+       "after": "While Inspire is active, gain 1 Basic Attack range.\nPassive: Increase Adrenaline Rush duration by 0.5 seconds, increasing the total amount healed by 12.5% of Raynor's maximum Health.",
+       "diff": "[[-Increase Adrenaline Rush healing by 50%. While Inspire is active, gain 1 Basic Attack range.-]]{{+While Inspire is active, gain 1 Basic Attack range.\nPassive: Increase Adrenaline Rush duration by 0.5 seconds, increasing the total amount healed by 12.5% of Raynor's maximum Health.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StitchesPlaytime",
+     "name": "Playtime!",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce the cooldown of Slam by 0.75 seconds and restores 5 Mana. Hitting Heroes with the inner area of Slam reduces its cooldown by 1.5 seconds.",
+       "after": "Basic Attacks restore 5 Mana and reduce Slam's cooldown by 0.75 seconds.\nFor each enemy Hero hit by Slam's inner area, restore 5 Mana and reduce its cooldown by 1.5 seconds.",
+       "diff": "[[-Basic Attacks reduce the cooldown of Slam by 0.75 seconds and restores 5 Mana. Hitting Heroes with the inner area of Slam reduces its cooldown by 1.5 seconds.-]]{{+Basic Attacks restore 5 Mana and reduce Slam's cooldown by 0.75 seconds.\nFor each enemy Hero hit by Slam's inner area, restore 5 Mana and reduce its cooldown by 1.5 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "GenericTalentFollowThrough",
+     "idTo": "ThrallElementalAssault",
+     "nameFrom": "Follow Through",
+     "nameTo": "Elemental Assault",
+     "fullBefore": "After using an Ability, your next Basic Attack within 6 seconds deals 40% additional damage.",
+     "fullAfter": "After using an Ability, Thrall's next Basic Attack within 4 seconds deals 45% more damage.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TracerFocusFire",
+     "name": "Focus Fire",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If an entire ammo magazine is unloaded on an enemy, the last bullet will deal 80(+4%) bonus damage. This is equal to 35% of the total magazine.",
+       "after": "If an entire ammo magazine is unloaded on an enemy within 2 seconds, the last bullet will deal 80(+4%) bonus damage. This is equal to 35% of the total magazine.",
+       "diff": "If an entire ammo magazine is unloaded on an [[-enemy,-]]{{+enemy within 2 seconds,+}} the last bullet will deal 80(+4%) bonus damage. This is equal to 35% of the total magazine."
+      }
+     ]
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1975,
+      "scale": 0.04,
+      "regenRate": 4.109,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1975,
+      "scale": 0.04,
+      "regenRate": 4.115,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "UtherHandOfProtection",
+     "name": "Hand of Protection",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by 5 seconds.",
+       "after": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by -1 seconds.",
+       "diff": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by [[-5-]]{{+-1+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryBenediction",
+     "name": "Benediction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 1 seconds",
+       "diff": "Cooldown: [[-60-]]{{+1+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryHolyShock",
+     "name": "Holy Shock",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Holy Light can be used on an enemy to do 40% of its healing amount as damage. When used this way, Uther receives its self-healing benefits, its cooldown is reduced by 6 seconds, and it refunds 45 Mana.",
+       "after": "Activate to deal 145(+4%) damage to the target enemy, and gain the self-healing benefits of Holy Light. Shares a cooldown with Holy Light.",
+       "diff": "[[-Holy Light can be used on an enemy to do 40% of its healing amount as damage. When used this way, Uther receives its self-healing benefits, its cooldown is reduced by 6 seconds, and it refunds 45 Mana.-]]{{+Activate to deal 145(+4%) damage to the target enemy, and gain the self-healing benefits of Holy Light. Shares a cooldown with Holy Light.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Valeera": {
+   "name": "Valeera",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ValeeraEviscerateSliceAndDice",
+     "name": "Slice and Dice",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Eviscerating an enemy with 3 Combo Points grants 150% Attack Speed. Lasts 3 seconds or 3 Basic Attacks.\nPassive: Basic Attacks restore 2 Energy.",
+       "after": "Eviscerating an enemy with 3 Combo Points grants 400% Attack Speed. Lasts 3 seconds or 3 Basic Attacks.\nPassive: Basic Attacks restore 2 Energy.",
+       "diff": "Eviscerating an enemy with 3 Combo Points grants [[-150%-]]{{+400%+}} Attack Speed. Lasts 3 seconds or 3 Basic Attacks.\nPassive: Basic Attacks restore 2 Energy."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "VarianTwinBladesOfFury|Heroic",
+     "name": "Twin Blades of Fury",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "after": "Basic Attacks reduce Heroic Strike's cooldown by an additional 7 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "diff": "Basic Attacks reduce Heroic Strike's cooldown by [[-9-]]{{+an additional 7+}} seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianBannersGloryToTheAlliance",
+     "name": "Glory to the Alliance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by 50%.",
+       "after": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by -98%.",
+       "diff": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by [[-50%.-]]{{+-98%.+}}",
+       "suspect": true
+      }
+     ],
+     "suspect": true
+    },
+    {
+     "type": "talent",
+     "id": "VarianChargeWarbringer",
+     "name": "Warbringer",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Charge's cooldown by 8 seconds and Mana cost from 45 to 22. Additionally, Charge can be cast on allied Heroes.",
+       "after": "Reduce Charge's cooldown by 8 seconds and Mana cost from 45 to 25. Additionally, Charge can be cast on allied Heroes.",
+       "diff": "Reduce Charge's cooldown by 8 seconds and Mana cost from 45 to [[-22.-]]{{+25.+}} Additionally, Charge can be cast on allied Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianDemoralizingShout",
+     "name": "Demoralizing Shout",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.\nEach time an enemy Hero affected by Demoralizing Shout deals damage to a Hero, reduce its cooldown and Parry's cooldown by 2.5%.",
+       "after": "Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.\nEach time an enemy Hero affected by Demoralizing Shout deals damage to a Hero, reduce its cooldown and Parry's cooldown by 5%.",
+       "diff": "Activate to demoralize nearby enemy Heroes, reducing damage they deal by 40% for 5 seconds.\nEach time an enemy Hero affected by Demoralizing Shout deals damage to a Hero, reduce its cooldown and Parry's cooldown by [[-2.5%.-]]{{+5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianTwinBladesOfFury",
+     "name": "Twin Blades of Fury",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Heroic Strike's cooldown by 9 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "after": "Basic Attacks reduce Heroic Strike's cooldown by an additional 7 seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%.",
+       "diff": "Basic Attacks reduce Heroic Strike's cooldown by [[-9-]]{{+an additional 7+}} seconds, and increase Varian's Movement Speed by 30% for 2 seconds.\nPassive: Attack Speed increased by 100%.\nPassive: Base Attack Damage reduced by 25%."
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryInfest",
+     "name": "Infest",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Nearby Ranged Minions deal an additional 125% damage, plus an additional 1% per 1000 Siege damage Zagara has dealt. Can be toggled on or off.",
+       "after": "Nearby Ranged Minions deal an additional 100% damage, plus an additional 1% per 1000 Siege damage Zagara has dealt. Can be toggled on or off.",
+       "diff": "Nearby Ranged Minions deal an additional [[-125%-]]{{+100%+}} damage, plus an additional 1% per 1000 Siege damage Zagara has dealt. Can be toggled on or off."
+      }
+     ]
+    }
+   ]
+  },
+  "Zeratul": {
+   "name": "Zeratul",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZeratulMasterWarpBlade",
+     "name": "Master Warp-Blade",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every third consecutive Basic Attack against the same target deals 125% bonus damage.",
+       "after": "Every third consecutive Basic Attack against the same target deals 125% more damage.",
+       "diff": "Every third consecutive Basic Attack against the same target deals 125% [[-bonus-]]{{+more+}} damage."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 21,
+  "changes": 38,
+  "replaced": 1,
+  "units": 1,
+  "subs": 1,
+  "suspect": 1
+ },
+ "lang": "en"
+}

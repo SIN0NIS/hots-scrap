@@ -1,0 +1,688 @@
+{
+ "from": "2.49.4.78725",
+ "to": "2.50.0.79155",
+ "fromBuild": 78725,
+ "toBuild": 79155,
+ "fromDate": "2020-03-18",
+ "toDate": "2020-04-14",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1787,
+      "scale": 0.04,
+      "regenRate": 3.723,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1698,
+      "scale": 0.04,
+      "regenRate": 3.539,
+      "regenScale": 0.04
+     },
+     "unit": "용 형태(용의 여왕)"
+    }
+   ]
+  },
+  "Cho": {
+   "name": "Cho",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChoUpheaval|Heroic",
+     "name": "Upheaval",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, pull enemies towards Cho'gall, slowing them by 25% for 3 seconds and dealing 175(+4%) damage.",
+       "after": "After 1 second, pull enemies towards Cho'gall, Slowing them by 25% for 3 seconds and dealing 175(+4%) damage.",
+       "diff": "After 1 second, pull enemies towards Cho'gall, [[-slowing-]]{{+Slowing+}} them by 25% for 3 seconds and dealing 175(+4%) damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoHeroicAbilityUpheaval",
+     "name": "Upheaval",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, pull enemies towards Cho'gall, slowing them by 25% for 3 seconds and dealing 175(+4%) damage.",
+       "after": "After 1 second, pull enemies towards Cho'gall, Slowing them by 25% for 3 seconds and dealing 175(+4%) damage.",
+       "diff": "After 1 second, pull enemies towards Cho'gall, [[-slowing-]]{{+Slowing+}} them by 25% for 3 seconds and dealing 175(+4%) damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargeFlashOfAnger",
+     "name": "Flash of Anger",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Consuming a mark from Celestial Charge deals 180(+4%) damage around the target and grants Imperius 300(+4%) point Shield for 4 seconds.",
+       "after": "Consuming a mark from Celestial Charge deals 180(+4%) damage to the target and nearby enemies and grants Imperius a 300(+4%) point Shield for 4 seconds.",
+       "diff": "Consuming a mark from Celestial Charge deals 180(+4%) damage [[-around-]]{{+to+}} the target and {{+nearby enemies and +}}grants Imperius{{+ a+}} 300(+4%) point Shield for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Necromancer": {
+   "name": "Xul",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2200,
+      "scale": 0.04,
+      "regenRate": 4.582,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2080,
+      "scale": 0.04,
+      "regenRate": 4.332,
+      "regenScale": 0.04
+     }
+    }
+   ]
+  },
+  "Tassadar": {
+   "name": "Tassadar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1350,
+      "scale": 0.04,
+      "regenRate": 2.812,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1550,
+      "scale": 0.04,
+      "regenRate": 3.23,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 6.5,
+       "period": 0.25,
+       "damage": 15,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 6.5,
+       "period": 0.25,
+       "damage": 14,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TassadarArchon|Heroic",
+     "name": "Archon",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon and gains a Plasma Shield. His Basic Attacks deal 158(+4%) damage, slow the target by 30% for 1 second and splash for 79(+4%) damage to enemies within 2.5 range. Lasts for 10 seconds.\nPassive: Archon refreshes the cooldown of Dimensional Shift.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "[[-Tassadar transforms into an Archon and gains a Plasma Shield. His Basic Attacks deal 158(+4%) damage, slow the target by 30% for 1 second and splash for 79(+4%) damage to enemies within 2.5 range. Lasts for 10 seconds.\nPassive: Archon refreshes the cooldown of Dimensional Shift.-]]{{+Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-100-]]{{+90+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 100",
+       "diff": "Mana: [[-80-]]{{+100+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TassadarPsionicStorm|W",
+     "name": "Psionic Storm",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 82(+4%) damage per second to enemies in target area for 3 seconds. Damage increases by 12% for each consecutive instance of damage, up to 60%.",
+       "after": "Create a Psionic Storm at the targeted location for 3 seconds. While in a storm, enemies take 38(+4%) damage every 0.5 seconds, increasing by 20% for each consecutive instance of damage, up to 100%.",
+       "diff": "[[-Deal 82(+4%) damage per second to enemies in target area for 3 seconds. Damage increases by 12% for each consecutive instance of damage, up to 60%.-]]{{+Create a Psionic Storm at the targeted location for 3 seconds. While in a storm, enemies take 38(+4%) damage every 0.5 seconds, increasing by 20% for each consecutive instance of damage, up to 100%.+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-50-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability_moved",
+     "id": "TassadarForceWall|E",
+     "name": "Force Wall",
+     "typeFrom": "Heroic",
+     "typeTo": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a wall that blocks all units from moving through it for 2 seconds. \nPassive: Increases the slow amount of Distortion Beam to 35%.",
+       "after": "After a .5 second delay, create a wall that blocks all units from moving through it for 2 seconds.",
+       "diff": "[[-Create-]]{{+After a .5 second delay, create+}} a wall that blocks all units from moving through it for 2 seconds.[[- \nPassive: Increases the slow amount of Distortion Beam to 35%.-]]"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "Cooldown: 21 seconds",
+       "diff": "Cooldown: [[-8-]]{{+21+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 25",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-25-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability_replaced",
+     "abilityType": "Q",
+     "idFrom": "TassadarPlasmaShield|Q",
+     "idTo": "TassadarShockRay|Q",
+     "nameFrom": "Plasma Shield",
+     "nameTo": "Shock Ray",
+     "fullBefore": "Grant an allied Hero, Minion, or Structure a Shield that absorbs 455(+4%) damage over 4 seconds. If the target is a Hero, they heal for 40% of their Basic Attack damage done while Shielded.",
+     "fullAfter": "Channel a beam of Psionic energy, dealing 280(+4%) damage and Slowing enemies in a line by 25% for 2 seconds.",
+     "cooldownBefore": "Cooldown: 8 seconds",
+     "cooldownAfter": "Cooldown: 7 seconds",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "ability_replaced",
+     "abilityType": "Trait",
+     "idFrom": "TassadarOracle|Trait",
+     "idTo": "TassadarResonanceBeam|Trait",
+     "nameFrom": "Oracle",
+     "nameTo": "Resonance Beam",
+     "fullBefore": "Activate to greatly increase Tassadar's vision radius, allow him to see over obstacles, and detect stealthed units. Lasts for 5 seconds.\nDistortion Beam\nTassadar's Basic Attack is a beam that Slows enemy units by 25%.",
+     "fullAfter": "Tassadar's Basic Attack is a Channeled beam that Slows by 10%. While Channeling, your Basic Attack damage and Mana regeneration increases by 25% a second, to a maximum of 100%. While at full charge, gain an extra 3 Mana every second.\nThis bonus is lost after 6 seconds of not Channeling.",
+     "cooldownBefore": "Cooldown: 30 seconds",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "ability_removed",
+     "id": "TassadarDimensionalShift|E",
+     "name": "Dimensional Shift",
+     "abilityType": "E",
+     "full": "Tassadar becomes Invulnerable and Unrevealable for 2 seconds. While shifted, he has 25% increased Movement Speed."
+    },
+    {
+     "type": "ability_added",
+     "id": "TassadarBlackHole|Heroic",
+     "name": "Black Hole",
+     "abilityType": "Heroic",
+     "full": "After a 0.5 second cast, create a Black Hole that travels in a long line. Enemy Heroes within the Black Hole's area are quickly pulled towards its center. Touching the center deals 310(+4%) damage and Stuns the target for 1.25 seconds.",
+     "cooldown": "Cooldown: 70 seconds"
+    },
+    {
+     "type": "talent",
+     "id": "TassadarHeroicAbilityArchon",
+     "name": "Archon",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon and gains a Plasma Shield. His Basic Attacks deal 158(+4%) damage, slow the target by 30% for 1 second and splash for 79(+4%) damage to enemies within 2.5 range. Lasts for 10 seconds.\nPassive: Archon refreshes the cooldown of Dimensional Shift.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "[[-Tassadar transforms into an Archon and gains a Plasma Shield. His Basic Attacks deal 158(+4%) damage, slow the target by 30% for 1 second and splash for 79(+4%) damage to enemies within 2.5 range. Lasts for 10 seconds.\nPassive: Archon refreshes the cooldown of Dimensional Shift.-]]{{+Tassadar transforms into an Archon, gaining a Shield equal to 40% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-100-]]{{+90+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "Mana: 100",
+       "diff": "Mana: [[-80-]]{{+100+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarMasteryForceBarrier",
+     "name": "Force Barrier",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Force Wall's Range is increased by 100% and its cooldown is reduced by 5 seconds.",
+       "after": "Increase the duration of Force Wall by 0.5 seconds, its range by 50%, and reduce its cooldown by 10 seconds.",
+       "diff": "[[-Force Wall's Range is increased by 100% and its cooldown is reduced by 5 seconds.-]]{{+Increase the duration of Force Wall by 0.5 seconds, its range by 50%, and reduce its cooldown by 10 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarPsionicEcho",
+     "name": "Psionic Echo",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "A second Psionic Storm can be cast within 2 seconds of casting the first. Enemies can only be affected by one Psionic Storm at a time.",
+       "after": "Casting Psionic Storm causes your next Shock Ray within 3 seconds to only cost 30 Mana and create a Psionic Storm on the first enemy Hero hit.",
+       "diff": "[[-A second Psionic Storm can be cast within 2 seconds of casting the first. Enemies can only be affected by one Psionic Storm at a time.-]]{{+Casting Psionic Storm causes your next Shock Ray within 3 seconds to only cost 30 Mana and create a Psionic Storm on the first enemy Hero hit.+}}"
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TassadarPsionicStormPsiInfusion",
+     "name": "Psi-Infusion",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Gain 1 Mana for every non-Structure enemy hit by Psionic Storm.\nReward: After hitting 500 enemies, increase the size of Psionic Storm by 20%.\nReward: After hitting 1000 enemies, increase the damage of Psionic Storm by 20%",
+       "after": "Increases the range of Psionic Storm by 33%. Each non-Structure enemy hit by Psionic Storm restores 0.5 Mana, increased to 5 against Heroes.",
+       "diff": "[[-Quest: Gain 1 Mana for every non-Structure enemy hit by Psionic Storm.\nReward: After hitting 500 enemies, increase the size of Psionic Storm by 20%.\nReward: After hitting 1000 enemies, increase the damage of Psionic Storm by 20%-]]{{+Increases the range of Psionic Storm by 33%. Each non-Structure enemy hit by Psionic Storm restores 0.5 Mana, increased to 5 against Heroes.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 10,
+     "idFrom": "TassadarHeroicAbilityForceWall",
+     "idTo": "TassadarHeroicAbilityBlackHole",
+     "nameFrom": "Force Wall",
+     "nameTo": "Black Hole",
+     "fullBefore": "Create a wall that blocks all units from moving through it for 2 seconds. \nPassive: Increases the slow amount of Distortion Beam to 35%.",
+     "fullAfter": "After a 0.5 second cast, create a Black Hole that travels in a long line. Enemy Heroes within the Black Hole's area are quickly pulled towards its center. Touching the center deals 310(+4%) damage and Stuns the target for 1.25 seconds.",
+     "cooldownBefore": "Cooldown: 8 seconds",
+     "cooldownAfter": "Cooldown: 70 seconds",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarTemplarsWill",
+     "name": "Templar's Will",
+     "level": 1,
+     "full": "Quest: Attacking enemy Heroes restores 8 mana per second.\nReward: After spending 30 seconds attacking Heroes, Distortion Beam's damage is increased by 125%.\nReward: After spending 60 seconds attacking Heroes, Distortion Beam's range is increased by an additional 1.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_mana.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarKhaydarinResonance",
+     "name": "Khaydarin Resonance",
+     "level": 1,
+     "full": "Quest: Regeneration Globes grant an additional 100% Mana. \nReward: After collecting 10 Regeneration Globes, Plasma Shield's value is increased by 15%.\nReward: After collecting 20 Regeneration Globes, Plasma Shield's value is increased by 30%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_conjurerspursuit.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarKhalasCelerityPlasmaShield",
+     "name": "Khala's Celerity",
+     "level": 4,
+     "full": "Plasma Shield also grants 20% Movement Speed for 4 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_plasmashield.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarKhalasEmbrace",
+     "name": "Khala's Embrace",
+     "level": 4,
+     "full": "Increase the Life Steal of Plasma Shield to 75%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_plasmashield_a.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarKhalasLight",
+     "name": "Khala's Light",
+     "level": 4,
+     "full": "Plasma Shield grants Heroes 20 Armor for 3 seconds upon breaking or expiring, causing them to take 20% less damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_plasmashield_b.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarPsionicProjection",
+     "name": "Psionic Projection",
+     "level": 7,
+     "full": "Increases the cast range of Plasma Shield and Psionic Storm by 40%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_elunesgrace.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarResonation",
+     "name": "Resonation",
+     "level": 7,
+     "full": "Distortion Beam Slows enemies affected by Psionic Storm by 60%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_psionicstorm.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarMasteryMentalAcuity",
+     "name": "Mental Acuity",
+     "level": 7,
+     "full": "Quest: Each Takedown earned lowers the cooldown of Oracle by 3 seconds, to a maximum of 15 seconds.\nReward: Upon getting 5 Takedowns, the sight range of Oracle is increased by 50%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_oracle.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarDeepShift",
+     "name": "Deep Shift",
+     "level": 13,
+     "full": "Dimensional Shift's duration and Movement Speed bonuses are increased by 50%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_dimensionalshift.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarAdunsWisdom",
+     "name": "Adun's Wisdom",
+     "level": 13,
+     "full": "While Oracle is active, Basic Abilities cooldown 75% faster.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_oracle.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarNullification",
+     "name": "Nullification",
+     "level": 13,
+     "full": "Activate to reduce the damage the target enemy Hero deals by 75% for 4 seconds.",
+     "cooldown": "Cooldown: 60 seconds",
+     "icon": "storm_ui_icon_talent_shrinkray.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarPhaseDisruption",
+     "name": "Phase Disruption",
+     "level": 16,
+     "full": "Enemy Heroes being hit by Psionic Storm have their Physical Armor reduced by 35, causing them to take 35% more damage from Basic Attacks.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_psionicstorm.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarFocusedBeam",
+     "name": "Focused Beam",
+     "level": 16,
+     "full": "While Oracle is active, Basic Attacks against Heroes deal an additional 1.5% of the target's maximum Health as damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_oracle.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarPrismaticLink",
+     "name": "Prismatic Link",
+     "level": 20,
+     "full": "Distortion Beam bounces to hit 2 additional targets for 50% damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_aoe.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TassadarShieldBattery",
+     "name": "Shield Battery",
+     "level": 20,
+     "full": "Activate to give all nearby allied Heroes an untalented Plasma Shield.",
+     "cooldown": "Cooldown: 60 seconds",
+     "icon": "storm_ui_icon_talent_stormshield.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarStaticCharge",
+     "name": "Static Charge",
+     "level": 1,
+     "full": "Quest: Heroes hit by Shock Ray permanently increases its damage by 4 and grants 33% Resonance Beam charge. \nMaximum of 200 bonus damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_q_ray.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarKhaydarinAmulet",
+     "name": "Khaydarin Amulet",
+     "level": 1,
+     "full": "Quest: Resonance Beam charges 50% faster.\nReward: After Resonance Beam has been fully charged for 80 seconds, it bounces to hit 1 additional target for 50% damage, prioritizing Heroes.\nReward: After Resonance Beam has been fully charged for 160 seconds, it bounces to hit 2 additional targets for 50% damage, prioritizing Heroes.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_trait.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarInduction",
+     "name": "Induction",
+     "level": 4,
+     "full": "Casting Shock Ray grants Tassadar 15% increased Movement Speed for 3 seconds. If an enemy Hero is hit, increase this speed bonus to 25%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_q_ray.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarElectricFence",
+     "name": "Electric Fence",
+     "level": 4,
+     "full": "Force Wall deals 92(+4%) damage a second to nearby enemies and Slows them by 35%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_forcewall.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarPlasmaShield",
+     "name": "Plasma Shield",
+     "level": 4,
+     "full": "While Resonance Beam is fully charged, gain a Shield equal to 3% of max Health every second, stacking up to 15%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_trait.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarBeamAlignment",
+     "name": "Beam Alignment",
+     "level": 7,
+     "full": "While Resonance Beam is fully charged, Tassadar's Basic Attack range is increased by 1 and Shock Ray's cooldown refreshes 100% faster.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_q_ray.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarArcDischarge",
+     "name": "Arc Discharge",
+     "level": 7,
+     "full": "When Resonance Beam is fully charged, its next instance of damage also creates a Psionic Storm on the target. This effect has a 20 second cooldown that decays twice as fast while Resonance Beam is fully charged.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_trait.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarFeedback",
+     "name": "Feedback",
+     "level": 13,
+     "full": "When an enemy Hero is affected by Psionic Storm, Resonance Beam's Slow is increased to 50% and it reduces Physical Armor by 25.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_psionicstorm.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarShadowWalk",
+     "name": "Shadow Walk",
+     "level": 13,
+     "full": "Tassadar becomes Stealthed and Unrevealable, but cannot attack or use Abilities for 1.5 seconds. While this effect is active, gain 40% increased Movement Speed and 25 Armor.\nCan be cast while Channeling Shock Ray.",
+     "cooldown": "Cooldown: 60 seconds",
+     "icon": "storm_ui_icon_tassadar_dimensionalshift.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarOracle",
+     "name": "Oracle",
+     "level": 13,
+     "full": "Passive: While stationary, gain 30 Spell Armor for 0.75 seconds and restore 12(+4%) Health a second.\nActivate to Channel for up to 4 seconds, revealing a gradually increasing area anywhere on the map.",
+     "cooldown": "Cooldown: 45 seconds",
+     "icon": "storm_ui_icon_tassadar_oracle.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarThermalLance",
+     "name": "Thermal Lance",
+     "level": 16,
+     "full": "Shock Ray deals an additional 8% of maximum Health as damage to the first Hero it hits.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_q_ray.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarPsychicShock",
+     "name": "Psychic Shock",
+     "level": 16,
+     "full": "Psionic Storm deals damage 25% faster.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_psionicstorm.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarExecutorsWill",
+     "name": "Executor's Will",
+     "level": 16,
+     "full": "Activate to gain full Resonance Beam charge, 15% Spell Power, and cause Basic and Heroic Ability cooldowns to regenerate 25% faster. This effect lasts as long as Resonance Beam remains at full charge.",
+     "cooldown": "Cooldown: 40 seconds",
+     "icon": "storm_temp_btn-upgrade-protoss-khaydarinamulet.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarKugelblitz",
+     "name": "Kugelblitz",
+     "level": 20,
+     "full": "Each Hero hit by Black Hole's center creates a Psionic Storm at their location.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_blackhole.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "TassadarKhalasGift",
+     "name": "Khala's Gift",
+     "level": 20,
+     "full": "Gain 4% Spell Power for yourself and each nearby ally Hero, up to 20% total Spell Power. Your total bonus is shared with all contributing allies.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_tassadar_rework_active_khala.png"
+    },
+    {
+     "type": "ability_added",
+     "id": "TassadarResonanceBeam|Trait",
+     "name": "Resonance Beam",
+     "abilityType": "Trait",
+     "full": "Tassadar's Basic Attack is a Channeled beam that Slows by 10%. While Channeling, your Basic Attack damage and Mana regeneration increases by 25% a second, to a maximum of 100%. While at full charge, gain an extra 3 Mana every second.\nThis bonus is lost after 6 seconds of not Channeling.",
+     "cooldown": "Cooldown: 20 seconds",
+     "parent": "Arc Discharge"
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallMasteryRollingThunder",
+     "name": "Rolling Thunder",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount\nPassive: Increase the number of Chain Lightning bounces by 1.",
+       "after": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.\nPassive: Increase the number of Chain Lightning bounces by 1.",
+       "diff": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same [[-amount-]]{{+amount.+}}\nPassive: Increase the number of Chain Lightning bounces by 1."
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WitchDoctorThingOfTheDeep",
+     "name": "Thing of the Deep",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the range of Nazeebo's Basic Abilities by 20%.\nReward: After gaining 50 stacks of Voodoo Ritual, gain 5% Spell Power.\nReward: After gaining 100 stacks of Voodoo Ritual, gain an additional 5% Spell Power.",
+       "after": "Increase the range of Nazeebo's Basic Abilities by 20%.\nReward: After gaining 50 stacks of Voodoo Ritual, gain 5% Spell Power.\nReward: After gaining 100 stacks of Voodoo Ritual, gain an additional 5% Spell Power.",
+       "diff": "[[-Increases-]]{{+Increase+}} the range of Nazeebo's Basic Abilities by 20%.\nReward: After gaining 50 stacks of Voodoo Ritual, gain 5% Spell Power.\nReward: After gaining 100 stacks of Voodoo Ritual, gain an additional 5% Spell Power."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 52,
+  "replaced": 3,
+  "moved": 2,
+  "units": 1,
+  "subs": 1
+ },
+ "lang": "en"
+}

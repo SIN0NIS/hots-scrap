@@ -1,0 +1,62 @@
+{
+ "from": "2.55.7.93009",
+ "to": "2.55.7.93054",
+ "fromBuild": 93009,
+ "toBuild": 93054,
+ "fromDate": "2024-10-15",
+ "toDate": "2024-10-21",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Firebat": {
+   "name": "Blaze",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 4.5,
+       "period": 1,
+       "damage": 55,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 4.5,
+       "period": 1,
+       "damage": 60,
+       "damageScale": 0.04
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallSpiritShield",
+     "name": "Spirit Shield",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for 4 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "after": "Every 45 seconds, gain 70 Spell Armor against the next enemy Ability and subsequent Abilities for 4 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "diff": "Every 45 seconds, gain [[-50-]]{{+70+}} Spell Armor against the next enemy Ability and subsequent Abilities for 4 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 2,
+  "changes": 2
+ },
+ "lang": "en"
+}

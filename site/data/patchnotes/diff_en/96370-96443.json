@@ -1,0 +1,448 @@
+{
+ "from": "2.55.15.96370",
+ "to": "2.55.15.96443",
+ "fromBuild": 96370,
+ "toBuild": 96443,
+ "fromDate": "2026-02-11",
+ "toDate": "2026-02-19",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AzmodanSummonDemonWarrior|W",
+     "name": "Summon Demon Warrior",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawn a Demon Warrior that marches forward. Warriors deal 53(+4%) damage per Attack. Loses Health over 17 seconds. Deals 100% bonus damage to Minions and Mercs.\nUsable while Channeling All Shall Burn.",
+       "after": "Spawn a Demon Warrior that marches forward. Warriors deal 53(+4%) damage per Attack. Loses Health over 17 seconds. Deals 100% bonus damage to Minions and Mercenaries.\nUsable while Channeling All Shall Burn.",
+       "diff": "Spawn a Demon Warrior that marches forward. Warriors deal 53(+4%) damage per Attack. Loses Health over 17 seconds. Deals 100% bonus damage to Minions and [[-Mercs.-]]{{+Mercenaries.+}}\nUsable while Channeling All Shall Burn."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanBattleborn",
+     "name": "Battleborn",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Summon Demon Warrior from 25 to 20. Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by -1 seconds and Demon Lieutenant by -1 seconds.",
+       "after": "Reduce the Mana cost of Summon Demon Warrior from 25 to 20. Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by 0.75 seconds and Demon Lieutenant by 1.5 seconds.",
+       "diff": "Reduce the Mana cost of Summon Demon Warrior from 25 to 20. Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by [[--1-]]{{+0.75+}} seconds and Demon Lieutenant by [[--1-]]{{+1.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DeathwingIncinerate|W",
+     "name": "Incinerate",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 6 seconds",
+       "after": "Cooldown: 7 seconds",
+       "diff": "Cooldown: [[-6-]]{{+7+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingDeathDrop",
+     "name": "Death Drop",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Destroyer or World Breaker's landing damage reduces their Spell Armor by 15 for 6 seconds and Deathwing's Basic Ability cooldowns by 2 seconds.",
+       "after": "Hitting an enemy Hero with Destroyer or World Breaker's landing damage reduces their Spell Armor by 15 for 4 seconds and Deathwing's Basic Ability cooldowns by 2 seconds.",
+       "diff": "Hitting an enemy Hero with Destroyer or World Breaker's landing damage reduces their Spell Armor by 15 for [[-6-]]{{+4+}} seconds and Deathwing's Basic Ability cooldowns by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingDestroyersRampage",
+     "name": "Destroyer's Rampage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For the next 6 seconds after landing in Destroyer form, Deathwing's damage is increased by 40% and his Basic Ability cooldowns recharge 50% faster.\nDamaging Heroes refreshes this effect and switching to World Breaker form removes the effect.",
+       "after": "For the next 6 seconds after landing in Destroyer form, Deathwing's damage is increased by 40% and his Basic Ability cooldowns recharge 50% faster.\nDamaging Heroes refreshes this effect.",
+       "diff": "For the next 6 seconds after landing in Destroyer form, Deathwing's damage is increased by 40% and his Basic Ability cooldowns recharge 50% faster.\nDamaging Heroes refreshes this [[-effect and switching to World Breaker form removes the -]]effect."
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionEchoedCorruption",
+     "name": "Echoed Corruption",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\nPinnacle Reward: After 85 hits, Corruption heals for 100% of the damage dealt.",
+       "after": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\nMythic Reward: After 85 hits, Corruption heals for 100% of the damage dealt.",
+       "diff": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction.\n[[-Pinnacle-]]{{+Mythic+}} Reward: After 85 hits, Corruption heals for 100% of the damage dealt."
+      }
+     ]
+    }
+   ]
+  },
+  "Jaina": {
+   "name": "Jaina",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "JainaTraitFrostbite|Trait",
+     "name": "Frostbite",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal Ability damage to Chilled Heroes.\nReward: Upon dealing 12000 damage, unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.\nMythic Reward: Upon dealing 30000 damage, Ice Block upgrades to \"Ice Cold\", allowing Jaina to move and cast while active.",
+       "after": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal Ability damage to Chilled Heroes.\nReward: Upon dealing 12000 damage, unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.\nMythic Reward: Upon dealing 30000 damage, Ice Block upgrades to Ice Cold, allowing Jaina to move and cast while active.",
+       "diff": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal Ability damage to Chilled Heroes.\nReward: Upon dealing 12000 damage, unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.\nMythic Reward: Upon dealing 30000 damage, Ice Block upgrades to [[-\"Ice-]]{{+Ice+}} [[-Cold\",-]]{{+Cold,+}} allowing Jaina to move and cast while active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaConeOfColdNumbingBlast",
+     "name": "Numbing Blast",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Cone of Cold Roots Chilled targets for 0.8 second.",
+       "after": "Cone of Cold Roots Chilled targets for 0.75 seconds.",
+       "diff": "Cone of Cold Roots Chilled targets for [[-0.8-]]{{+0.75+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "JainaImprovedIceBlockHotbar|Active",
+     "name": "Improved Ice Block",
+     "abilityType": "Active",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "",
+       "diff": "[[-Cooldown: 40 seconds-]]{{++}}"
+      }
+     ],
+     "parent": "Frostbite"
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "Kerrigan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "KerriganRavage|Q",
+     "name": "Ravage",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 0.8 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within a short distance of Kerrigan. Minions grant 1 stack and Heroes grant 7 stacks. \nReward: After reaching 100 stacks, Ravage deals 125 additional damage and Hero kills now provide 14 stacks.\nMythic Reward: After reaching a 250 stacks, Ravage deals a further 200 additional damage.",
+       "after": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 0.75 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within a short distance of Kerrigan. Minions grant 1 stack and Heroes grant 7 stacks. \nReward: After reaching 100 stacks, Ravage deals 125 additional damage and Hero kills now provide 14 stacks.\nMythic Reward: After reaching a 250 stacks, Ravage deals a further 200 additional damage.",
+       "diff": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within [[-0.8-]]{{+0.75+}} seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within a short distance of Kerrigan. Minions grant 1 stack and Heroes grant 7 stacks. \nReward: After reaching 100 stacks, Ravage deals 125 additional damage and Hero kills now provide 14 stacks.\nMythic Reward: After reaching a 250 stacks, Ravage deals a further 200 additional damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinStormbolt|Q",
+     "name": "Storm Bolt",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack enemies affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks.\nReward: Upon hitting 50 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 200 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "after": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack enemies affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks.\nReward: Upon hitting 40 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "diff": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack enemies affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks.\nReward: Upon hitting [[-50-]]{{+40+}} targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting [[-200-]]{{+160+}} targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinGiveEmTheAxeExecutioner60DamageBonus",
+     "name": "Give 'em the Axe!",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is Stunned, Rooted, or Slowed increases Muradin's Basic Attack damage by 50% for 3 seconds.",
+       "after": "Attacking a Hero that is Stunned, Rooted, or Slowed increases Muradin's Basic Attack damage by 40% for 3 seconds.",
+       "diff": "Attacking a Hero that is Stunned, Rooted, or Slowed increases Muradin's Basic Attack damage by [[-50%-]]{{+40%+}} for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryStormhammerSledgehammer",
+     "name": "Sledgehammer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stormbolt deals 500% damage to non-Heroic enemies.",
+       "after": "Storm Bolt deals 500% damage to non-Heroic enemies. Stormbolt cooldown is reduced by 1.5 seconds.",
+       "diff": "[[-Stormbolt deals 500% damage to non-Heroic enemies.-]]{{+Storm Bolt deals 500% damage to non-Heroic enemies. Stormbolt cooldown is reduced by 1.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryThunderclapHealingStatic",
+     "name": "Healing Static",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Muradin heals for 5% of his maximum Health for each Hero hit by Thunder Clap.",
+       "after": "Muradin heals for 6% of his maximum Health for each Hero hit by Thunder Clap.",
+       "diff": "Muradin heals for [[-5%-]]{{+6%+}} of his maximum Health for each Hero hit by Thunder Clap."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinStormboltPerfectStorm",
+     "name": "Perfect Storm",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Storm Bolt's cooldown is reset if an enemy dies within 3 seconds of being hit by it. This effect has a 10 second cooldown.",
+       "after": "Storm Bolt's cooldown is reset and 25 Mana is refunded if an enemy dies within 3 seconds of being hit by it. This effect has an 8.5 second cooldown.",
+       "diff": "Storm Bolt's cooldown is reset{{+ and 25 Mana is refunded+}} if an enemy dies within 3 seconds of being hit by it. This effect has [[-a-]]{{+an+}} [[-10-]]{{+8.5+}} second cooldown."
+      }
+     ]
+    }
+   ]
+  },
+  "Murky": {
+   "name": "Murky",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MurkyMarchOfTheMurlocs|Heroic",
+     "name": "March of the Murlocs",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 110 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-110-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MurkySlime|Q",
+     "name": "Slime",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 86(+4%) damage and apply Slime on nearby enemies for 6 seconds, slowing them by 20%. \nDeal 210(+4%) damage to enemies who are already Slimed. Structures take 50% damage.",
+       "after": "Deal 86(+4%) damage and apply Slime on nearby enemies for 6 seconds, Slowing them by 20%. \nDeal 210(+4%) damage to enemies who are already Slimed. Structures take 50% damage.",
+       "diff": "Deal 86(+4%) damage and apply Slime on nearby enemies for 6 seconds, [[-slowing-]]{{+Slowing+}} them by 20%. \nDeal 210(+4%) damage to enemies who are already Slimed. Structures take 50% damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MurkyEggShell",
+     "name": "Egg Shell",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon casting Spawn Egg, or when one of his eggs is killed, Murky gains a Shield for an amount equal to 35% of Murky's current Health.",
+       "after": "Upon casting Spawn Egg, or when one of his eggs is killed, Murky gains a Shield for an amount equal to 50% of Murky's current Health.",
+       "diff": "Upon casting Spawn Egg, or when one of his eggs is killed, Murky gains a Shield for an amount equal to [[-35%-]]{{+50%+}} of Murky's current Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MurkyFishEye",
+     "name": "Fish Eye",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.\nPassive: Increase the Egg's Health and Shields by 100%, its sight radius by 300%, and it reveals all enemies in its sight radius.",
+       "after": "Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.\nPassive: Increase the Egg's Health by 100%, its sight radius by 300%, and it reveals all enemies in its sight radius.",
+       "diff": "Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.\nPassive: Increase the Egg's Health [[-and Shields -]]by 100%, its sight radius by 300%, and it reveals all enemies in its sight radius."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MurkyHeroicAbilityMarchoftheMurlocs",
+     "name": "March of the Murlocs",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 110 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-110-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MurkyMasteryNeverEndingMurlocs",
+     "name": "Never-Ending Murlocs",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "March of the Murlocs can be channeled, sending little Murlocs indefinitely. In addition, March of the Murlocs no longer deals reduced damage to structures.",
+       "after": "March of the Murlocs can be channeled indefinitely, and will always last its base duration when canceled early. \nIn addition, it no longer deals reduced damage to Structures.",
+       "diff": "March of the Murlocs can be [[-channeled,-]]{{+channeled+}} [[-sending-]]{{+indefinitely,+}} [[-little-]]{{+and+}} [[-Murlocs-]]{{+will+}} [[-indefinitely.-]]{{+always+}} {{+last its base duration when canceled early. \n+}}In addition, [[-March of the Murlocs-]]{{+it+}} no longer deals reduced damage to [[-structures.-]]{{+Structures.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MurkyShellGame",
+     "name": "Shell Game",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Murky can now place 2 eggs and will randomly revive from them, however, the cooldown of placing an egg is increased by 15 seconds.",
+       "after": "Murky can now place 2 Eggs and will randomly revive from them, however, the cooldown of placing an Egg is increased by 15 seconds.",
+       "diff": "Murky can now place 2 [[-eggs-]]{{+Eggs+}} and will randomly revive from them, however, the cooldown of placing an [[-egg-]]{{+Egg+}} is increased by 15 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SylvanasTalentLostSoul",
+     "name": "Lost Soul",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes and Structures with 3 stacks of Black Arrows reduce the cooldown of Shadow Dagger by 0.75 seconds, doubled against Heroes.\nPassive: Shadow Dagger deals 10% more damage.",
+       "after": "Basic Attacks against Heroes and Structures with 3 stacks of Black Arrows reduce the cooldown of Shadow Dagger by 0.75 seconds, doubled against Heroes.",
+       "diff": "Basic Attacks against Heroes and Structures with 3 stacks of Black Arrows reduce the cooldown of Shadow Dagger by 0.75 seconds, doubled against Heroes.[[-\nPassive: Shadow Dagger deals 10% more damage.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentMercenaryQueen",
+     "name": "Mercenary Queen",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. Sylvanas's Basic Attacks Stun and instantly apply 3 stacks of Black Arrows to Mercenaries. Sylvanas deals 30% additional damage to Mercenaries with 3 stacks of Black Arrows.",
+       "after": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. \nSylvanas's Basic Attacks Stun and instantly apply 3 stacks of Black Arrows to neutral Mercenaries. Sylvanas deals 30% additional damage to Mercenaries with 3 stacks of Black Arrows.",
+       "diff": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage.[[- -]]{{+ \n+}}Sylvanas's Basic Attacks Stun and instantly apply 3 stacks of Black Arrows to{{+ neutral+}} Mercenaries. Sylvanas deals 30% additional damage to Mercenaries with 3 stacks of Black Arrows."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallCrashLightning",
+     "name": "Crash Lightning",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose 6 stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\nReward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes.",
+       "after": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose 6 stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\nMythic Reward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes.",
+       "diff": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose 6 stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\n{{+Mythic +}}Reward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyrandeLunarFlare|E",
+     "name": "Lunar Flare",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 mana per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 4%, up to 180%.\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting 45 Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing Heroes affected by Hunter's Mark.",
+       "after": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 Mana per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 4%, up to 160%.\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting 40 Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing Heroes.",
+       "diff": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 [[-mana-]]{{+Mana+}} per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 4%, up to [[-180%.-]]{{+160%.+}}\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting [[-45-]]{{+40+}} Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing [[-Heroes affected by Hunter's Mark.-]]{{+Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ElunesGift",
+     "name": "Elune's Gift",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy hero with Lunar Flare grants 20% Spell Power for 10 seconds.",
+       "after": "Hitting an enemy Hero with Lunar Flare grants 20% Spell Power for 10 seconds.",
+       "diff": "Hitting an enemy [[-hero-]]{{+Hero+}} with Lunar Flare grants 20% Spell Power for 10 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 10,
+  "changes": 27,
+  "subs": 1
+ },
+ "lang": "en"
+}

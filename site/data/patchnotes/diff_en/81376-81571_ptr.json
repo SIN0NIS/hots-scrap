@@ -1,0 +1,1620 @@
+{
+ "from": "2.51.2.81376",
+ "to": "2.52.0.81571",
+ "fromBuild": 81376,
+ "toBuild": 81571,
+ "fromDate": "2020-08-19",
+ "toDate": "2020-09-09",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alarak": {
+   "name": "Alarak",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1900,
+      "scale": 0.04,
+      "regenRate": 3.957,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1950,
+      "scale": 0.04,
+      "regenRate": 4.059,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "AlarakNegativelyCharged",
+     "name": "Negatively Charged",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to 150%.\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by 4%.",
+       "after": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to 175%.\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by 4%.",
+       "diff": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to [[-150%.-]]{{+175%.+}}\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by 4%."
+      }
+     ]
+    }
+   ]
+  },
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AmazonSurgeOfLight",
+     "name": "Surge of Light",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After taking 500(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 250(+4%) damage to enemies around her.",
+       "after": "After taking 650(+4%) damage with Avoidance active, Cassia can activate Avoidance to deal 240(+4%) damage to enemies around her.",
+       "diff": "After taking [[-500(+4%)-]]{{+650(+4%)+}} damage with Avoidance active, Cassia can activate Avoidance to deal [[-250(+4%)-]]{{+240(+4%)+}} damage to enemies around her."
+      }
+     ]
+    }
+   ]
+  },
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnaSleepDartNightTerrors",
+     "name": "Night Terrors",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 25% Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.",
+       "after": "Gain 25% Movement Speed for 2 seconds for every Hero hit by Sleep Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.",
+       "diff": "Gain 25% Movement Speed for 2 seconds for every Hero hit by [[-Sleeping-]]{{+Sleep+}} Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathDeepBreathing",
+     "name": "Deep Breathing",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 1.5%, up to 30%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 5 seconds and its Mana cost from 65 to 30.",
+       "after": "Quest: Every time Dragon's Breath hits a Hero increase its damage by 1%, up to 20%.\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by 4 seconds and its Mana cost from 65 to 40.",
+       "diff": "Quest: Every time Dragon's Breath hits a Hero increase its damage by [[-1.5%,-]]{{+1%,+}} up to [[-30%.-]]{{+20%.+}}\nReward: After hitting 20 Heroes, reduce the cooldown of Dragon's Breath by [[-5-]]{{+4+}} seconds and its Mana cost from 65 to [[-30.-]]{{+40.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathMobiusLoop",
+     "name": "Mobius Loop",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dragon's Breath deals 50% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for 1 second.",
+       "after": "Dragon's Breath deals 30% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for 0.75 seconds.",
+       "diff": "Dragon's Breath deals [[-50%-]]{{+30%+}} bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for [[-1-]]{{+0.75+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "DVa": {
+   "name": "D.Va",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2250,
+      "scale": 0.04,
+      "regenRate": 4.688,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 3.75,
+       "period": 0.25,
+       "damage": 26,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 3.75,
+       "period": 0.25,
+       "damage": 23,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaBunnyHopOn|Heroic",
+     "name": "Bunny Hop",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 60(+4%) damage and Slowing enemies by 40%. Lasts 4 seconds.\nRequires Mech Mode.",
+       "after": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 52(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "diff": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing [[-60(+4%)-]]{{+52(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more+}} damage and [[-Slowing-]]{{+Stuns+}} [[-enemies-]]{{+them+}} [[-by-]]{{+for+}} [[-40%.-]]{{+0.5+}} {{+seconds.\n+}}Lasts{{+ for+}} 4 seconds.\nRequires Mech Mode."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 Seconds",
+       "after": "Cooldown: 80 Seconds",
+       "diff": "Cooldown: [[-100-]]{{+80+}} Seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMechBoosters|Q",
+     "name": "Boosters",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase D.Va's Movement Speed by 125% for 2 seconds. Enemies that are hit take 135(+4%) damage and are knocked away. \nD.Va cannot be Slowed while Boosters are active, and each enemy can only be hit once per use.",
+       "after": "Increase D.Va's Movement Speed by 115% for 1.75 seconds. Enemies that are hit take 135(+4%) damage and are knocked away. \nD.Va cannot be Slowed while Boosters are active, and each enemy can only be hit once per use.",
+       "diff": "Increase D.Va's Movement Speed by [[-125%-]]{{+115%+}} for [[-2-]]{{+1.75+}} seconds. Enemies that are hit take 135(+4%) damage and are knocked away. \nD.Va cannot be Slowed while Boosters are active, and each enemy can only be hit once per use."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 9 Seconds",
+       "after": "Cooldown: 10 Seconds",
+       "diff": "Cooldown: [[-9-]]{{+10+}} Seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMechDefenseMatrix|W",
+     "name": "Defense Matrix",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by 75%. The Mech can move while channeling, but cannot turn.\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge.",
+       "after": "Project a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by 50%.\nActivate again to change the angle of projection.\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge.",
+       "diff": "[[-Channel-]]{{+Project+}} a defensive field in the target direction for 3 seconds, reducing the damage dealt by enemy Heroes inside it by [[-75%.-]]{{+50%.\nActivate+}} [[-The-]]{{+again+}} [[-Mech-]]{{+to+}} [[-can-]]{{+change+}} [[-move-]]{{+the+}} [[-while-]]{{+angle+}} [[-channeling,-]]{{+of+}} [[-but cannot turn.-]]{{+projection.+}}\nDamage dealt to the Mech from enemies within Defense Matrix still grants the same amount of Self-Destruct Charge."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 Seconds",
+       "after": "Cooldown: 12 Seconds",
+       "diff": "Cooldown: [[-10-]]{{+12+}} Seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMechMechMode|Trait",
+     "name": "Mech Mode",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "When D.Va's Mech dies, she is ejected out after 0.75 seconds and can continue to fight. D.Va's Mech only awards 50% of a normal Hero's experience upon dying.",
+       "after": "When D.Va's Mech dies, she is ejected out after 0.75 seconds and can continue to fight. D.Va's Mech only awards 50% of a normal Hero's experience upon dying.\nFusion Cannons\nD.Va's Mech Basic Attacks deal 23(+4%) damage in a large area every 0.25 seconds. Deals 50% bonus damage against enemies very close to the Mech.",
+       "diff": "When D.Va's Mech dies, she is ejected out after 0.75 seconds and can continue to fight. D.Va's Mech only awards 50% of a normal Hero's experience upon dying.{{+\nFusion Cannons\nD.Va's Mech Basic Attacks deal 23(+4%) damage in a large area every 0.25 seconds. Deals 50% bonus damage against enemies very close to the Mech.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DVaMechSelfDestruct|E",
+     "name": "Self-Destruct",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Eject from the Mech, setting it to self-destruct after 4 seconds. Deals 1200(+4%) to 400(+4%) damage in a large area, depending on distance from center. Only deals 50% damage against Structures.\nGain 1% Charge for every 2 seconds spent Basic Attacking, and 30% Charge per 100% of Mech Health lost.",
+       "after": "Eject from the Mech, setting it to self-destruct after 4 seconds. Deals 400(+4%) to 1100(+4%) damage in a large area, depending on distance from center. Deals 50% damage against Structures.\nGain 1% Charge for every 2 seconds spent Basic Attacking, and 25% Charge per 100% of Mech Health lost.",
+       "diff": "Eject from the Mech, setting it to self-destruct after 4 seconds. Deals [[-1200(+4%)-]]{{+400(+4%)+}} to [[-400(+4%)-]]{{+1100(+4%)+}} damage in a large area, depending on distance from center. [[-Only deals-]]{{+Deals+}} 50% damage against Structures.\nGain 1% Charge for every 2 seconds spent Basic Attacking, and [[-30%-]]{{+25%+}} Charge per 100% of Mech Health lost."
+      }
+     ]
+    },
+    {
+     "type": "ability_added",
+     "id": "DVaMicroMissiles|Heroic",
+     "name": "Micro Missiles",
+     "abilityType": "Heroic",
+     "full": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 44(+4%) damage in a small area and Slowing Heroes hit by 35% for 2 seconds.\nStores 2 charges with a 5 second cooldown between each use.\nRequires Mech Mode.",
+     "cooldown": "Charge Cooldown: 20 seconds"
+    },
+    {
+     "type": "talent",
+     "id": "DVaBigShotPewPewPew",
+     "name": "Pew! Pew! Pew!",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Instead of a single shot, Big Shot fires 3 shots over 0.5 seconds. Each shot deals 50% damage.",
+       "after": "Pilot Mode: Instead of a single shot, Big Shot fires 3 shots over 0.5 seconds. Each shot deals 75% damage.",
+       "diff": "{{+Pilot Mode: +}}Instead of a single shot, Big Shot fires 3 shots over 0.5 seconds. Each shot deals [[-50%-]]{{+75%+}} damage."
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaBoostersHitTheNitrous",
+     "name": "Hit the Nitrous",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Initial speed bonus of Boosters is increased to 325%, then decays to normal boost speed over 0.5 seconds. During this time, Boosters deals 50% extra damage.",
+       "after": "The initial speed bonus of Boosters is increased to 300%, then decays to normal boost speed over 0.5 seconds. During this time, Boosters Stuns for 0.5 seconds.",
+       "diff": "[[-Initial-]]{{+The initial+}} speed bonus of Boosters is increased to [[-325%,-]]{{+300%,+}} then decays to normal boost speed over 0.5 seconds. During this time, Boosters [[-deals-]]{{+Stuns+}} [[-50%-]]{{+for+}} [[-extra-]]{{+0.5+}} [[-damage.-]]{{+seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaBoostersRushdown",
+     "name": "Rush-down",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "If D.Va neither takes nor deals damage during Boosters, its cooldown is lowered by 7 seconds.",
+       "after": "Boosters deals an additional 4% of maximum Health as damage to Heroes and heals D.Va's Mech for the damage dealt. Boosters deals 100% increased damage to non-Heroic enemies.",
+       "diff": "[[-If D.Va neither takes nor deals damage during Boosters, its cooldown is lowered by 7 seconds.-]]{{+Boosters deals an additional 4% of maximum Health as damage to Heroes and heals D.Va's Mech for the damage dealt. Boosters deals 100% increased damage to non-Heroic enemies.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaBunnyHop",
+     "name": "Bunny Hop",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 60(+4%) damage and Slowing enemies by 40%. Lasts 4 seconds.\nRequires Mech Mode.",
+       "after": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing 52(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more damage and Stuns them for 0.5 seconds.\nLasts for 4 seconds.\nRequires Mech Mode.",
+       "diff": "D.Va's Mech becomes Unstoppable and stomps every 0.5 seconds, dealing [[-60(+4%)-]]{{+52(+4%) damage in a large area. Every 4th consecutive hit on a Hero deals 100% more+}} damage and [[-Slowing-]]{{+Stuns+}} [[-enemies-]]{{+them+}} [[-by-]]{{+for+}} [[-40%.-]]{{+0.5+}} {{+seconds.\n+}}Lasts{{+ for+}} 4 seconds.\nRequires Mech Mode."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 Seconds",
+       "after": "Cooldown: 80 Seconds",
+       "diff": "Cooldown: [[-100-]]{{+80+}} Seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaBunnyHopStopAndPop",
+     "name": "Stop and Pop",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bunny Hop deals 200% more damage if D.Va isn't moving at the moment of impact.",
+       "after": "Bunny Hop's duration does not decay while D.Va's Mech is stationary.",
+       "diff": "[[-Bunny Hop deals 200% more damage if D.Va isn't moving at the moment of impact.-]]{{+Bunny Hop's duration does not decay while D.Va's Mech is stationary.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaDefenseMatrixAggressionMatrix",
+     "name": "Aggression Matrix",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Basic Attacks in Mech Mode against Heroes lower the cooldown of Defense Matrix by 0.25 seconds.",
+       "after": "Enemy Heroes within your Defense Matrix receive 30% less healing.\nPassive: Basic Attacks against Heroes lower the cooldown of Defense Matrix by 0.125 seconds.",
+       "diff": "{{+Enemy Heroes within your Defense Matrix receive 30% less healing.\nPassive: +}}Basic Attacks[[- in Mech Mode-]] against Heroes lower the cooldown of Defense Matrix by [[-0.25-]]{{+0.125+}} seconds."
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaDefenseMatrixDivertingPower",
+     "name": "Diverting Power",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "The area of Defense Matrix is 100% wider and 25% longer, but D.Va's Movement Speed is reduced by 30% for the duration.",
+       "after": "Defense Matrix's area grows drastically in size and each time it reduces damage D.Va's Mech is healed for 35(+4%) Health.",
+       "diff": "[[-The area of Defense Matrix is 100% wider and 25% longer, but D.Va's Movement Speed is reduced by 30% for the duration.-]]{{+Defense Matrix's area grows drastically in size and each time it reduces damage D.Va's Mech is healed for 35(+4%) Health.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 16,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaDefenseMatrixFusionGenerator",
+     "name": "Fusion Generator",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Every time an enemy Hero deals damage while inside Defense Matrix, D.Va's Self-Destruct Charge increases by 1%.\nMax of 15% Charge gained per use.",
+       "after": "Every time an enemy Hero deals damage while inside Defense Matrix, D.Va's Self-Destruct Charge increases by 1%. Max of 20% Charge gained per use. \nPassive: While at full Self-Destruct charge, Fusion Cannons' bonus damage is increased to 75%.",
+       "diff": "Every time an enemy Hero deals damage while inside Defense Matrix, D.Va's Self-Destruct Charge increases by 1%.[[-\n-]]{{+ +}}Max of [[-15%-]]{{+20%+}} Charge gained per use.{{+ \nPassive: While at full Self-Destruct charge, Fusion Cannons' bonus damage is increased to 75%.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaMechAblativeArmor",
+     "name": "Ablative Armor",
+     "level": 20,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 20
+      },
+      {
+       "field": "full",
+       "before": "Damage against D.Va's Mech that would deal 4% or less of its maximum Health is reduced by 50%.\nThis does not decrease the amount of Self-Destruct Charge gained.",
+       "after": "45% of Ability damage dealt to D.Va's Mech is returned as healing over 4 seconds.",
+       "diff": "[[-Damage against D.Va's Mech that would deal 4% or less of its maximum Health is reduced by 50%.\nThis does not decrease the amount of Self-Destruct Charge gained.-]]{{+45% of Ability damage dealt to D.Va's Mech is returned as healing over 4 seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 20,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaMechEmergencyShielding",
+     "name": "Emergency Shielding",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs 210(+4%) damage over 6 seconds.\nThis effect has a 15 second cooldown.",
+       "after": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs 280(+4%) damage over 4 seconds.\nThis effect has a 30 second cooldown.",
+       "diff": "When D.Va's Mech would be destroyed, it instead gains a Shield that absorbs [[-210(+4%)-]]{{+280(+4%)+}} damage over [[-6-]]{{+4+}} seconds.\nThis effect has a [[-15-]]{{+30+}} second cooldown."
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 16,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "DVaMechProMoves",
+     "name": "Pro Moves",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "D.Va's Mech gains 2% Movement Speed for 1.5 seconds every time it takes damage, up to 30%.",
+       "after": "D.Va's Mech gains 2% Movement Speed and 2 Armor every time it takes damage, stacking up to 15 times. Stacks of this effect decay every 0.5 seconds.\nBasic Attacks against enemy Heroes in Pilot Mode reduce the cooldown of Call Mech by 1 additional second.",
+       "diff": "[[-D.Va's Mech gains 2% Movement Speed for 1.5 seconds every time it takes damage, up to 30%.-]]{{+D.Va's Mech gains 2% Movement Speed and 2 Armor every time it takes damage, stacking up to 15 times. Stacks of this effect decay every 0.5 seconds.\nBasic Attacks against enemy Heroes in Pilot Mode reduce the cooldown of Call Mech by 1 additional second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DVaSelfDestructNuclearOption",
+     "name": "Nuclear Option",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Increase Self Destruct's detonation timer by 3 seconds. Detonation damage increased by 70%.\nA new Mech can still be called after 4 seconds.",
+       "after": "Hitting your self-destructing Mech with Big Shot causes it to self-destruct 40% faster.\nPassive: When Fusion Cannons deal bonus damage to an enemy Hero, gain 0.25 Self-Destruct Charge.",
+       "diff": "[[-Increase Self Destruct's detonation timer by 3 seconds. Detonation damage increased by 70%.\nA new Mech can still be called after 4 seconds.-]]{{+Hitting your self-destructing Mech with Big Shot causes it to self-destruct 40% faster.\nPassive: When Fusion Cannons deal bonus damage to an enemy Hero, gain 0.25 Self-Destruct Charge.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent_replaced",
+     "level": 10,
+     "idFrom": "DVaBigShot",
+     "idTo": "DVaMicroMissiles",
+     "nameFrom": "Big Shot",
+     "nameTo": "Micro Missiles",
+     "fullBefore": "Deal 250(+4%) damage to all enemies in a line. The cooldown of Call Mech is reduced by 8 seconds for each enemy Hero hit.\nRequires Pilot Mode.",
+     "fullAfter": "After .375 seconds, Channel to launch a volley of 12 missiles in a target direction. Each missile impacts the first enemy in its path, dealing 44(+4%) damage in a small area and Slowing Heroes hit by 35% for 2 seconds.\nStores 2 charges with a 5 second cooldown between each use.\nRequires Mech Mode.",
+     "cooldownBefore": "Cooldown: 4 seconds",
+     "cooldownAfter": "Charge Cooldown: 20 seconds",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaBoostersCrashCourse",
+     "name": "Crash Course",
+     "level": 1,
+     "full": "Quest: Damage enemy Heroes with Boosters.\nReward: After damaging 20 Heroes, each use of Boosters lowers its cooldown by 1 second per Hero hit.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_boosters_b.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaDefenseMatrixGetThroughThis",
+     "name": "Get Through This!",
+     "level": 4,
+     "full": "Increase the duration of Defense Matrix by 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_defensematrix_a.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaSelfDestructBringItOn",
+     "name": "Bring It On",
+     "level": 4,
+     "full": "Self-Destruct's Charge amount gained from losing Mech Health is increased by 30%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_selfdestruct.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaBoostersComingThrough",
+     "name": "Coming Through",
+     "level": 7,
+     "full": "Knockback distance of Boosters is increased by 100%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_boosters.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaDefenseMatrixDazerZone",
+     "name": "Dazer Zone",
+     "level": 7,
+     "full": "Enemy Heroes affected by Defense Matrix are Slowed by 20%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_defensematrix.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaMechExpensivePlating",
+     "name": "Expensive Plating",
+     "level": 13,
+     "full": "Increase Mech Health by 20%, but also increase the cooldown of Call Mech by 15 seconds.\nThis does not decrease the amount of Self-Destruct Charge gained.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_callmech.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotTorpedoDash",
+     "name": "Torpedo Dash",
+     "level": 16,
+     "full": "D.Va gains the Torpedo Dash ability, allowing her to dash forward and pass through enemies.\nRequires Pilot Mode.",
+     "cooldown": "Cooldown: 12 seconds",
+     "icon": "storm_ui_icon_dva_jetpackattack.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotGGWP",
+     "name": "GG, WP",
+     "level": 16,
+     "full": "Increase Pilot Mode Basic Attack damage by 50%. Participating in a Takedown while in Pilot Mode instantly refreshes the cooldown of Call Mech.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_pilotmode.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotNanoweaveSuit",
+     "name": "Nanoweave Suit",
+     "level": 16,
+     "full": "For 4 seconds after ejecting from her Mech, D.Va gains 50 Armor and her Basic Attacks grant 50% more cooldown reduction towards Call Mech.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_pilotmode_a.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotSuppressingFire",
+     "name": "Suppressing Fire",
+     "level": 16,
+     "full": "Pilot Mode Basic Attacks have 20% increased range and Slow enemy Movement Speed by 20% for 2.5 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_pilotmode_b.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotConcussivePulse",
+     "name": "Concussive Pulse",
+     "level": 20,
+     "full": "D.Va gains the Concussive Pulse ability, allowing her to deal 141(+4%) damage to enemies in a cone and knock them back.\nRequires Pilot Mode.",
+     "cooldown": "Cooldown: 7 seconds",
+     "icon": "storm_ui_icon_dva_concussivecharge.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "DVaPilotCallMechMEKAfall",
+     "name": "MEKAfall",
+     "level": 20,
+     "full": "Call Mech is instant and can target a location. Upon landing, the Mech deals 202(+4%) damage to enemies in the impact area.",
+     "cooldown": "Cooldown: 45 seconds",
+     "icon": "storm_ui_icon_dva_callmech.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaFullMetal",
+     "name": "Full Metal",
+     "level": 1,
+     "full": "D.Va's Mech gains 10% increased Health and its Fusion Cannons heal for 20% of the bonus damage dealt.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_mechmode.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaLiquidCooling",
+     "name": "Liquid Cooling",
+     "level": 1,
+     "full": "Activate to gain the effects of Healing Fountain. Requires Mech Mode.\nPassive: While in Mech Mode, Healing Fountain's cooldown is reduced to 50 seconds and its effects last 25% longer.",
+     "cooldown": "Cooldown: 50 seconds",
+     "icon": "storm_ui_icon_dva_mechmode_b.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DvaGetOnThePoint",
+     "name": "Get On The Point!",
+     "level": 7,
+     "full": "Casting Boosters grants nearby allies 20% Movement Speed for 2 seconds. \nPassive: If D.Va has not taken damage in the last 3 seconds, Boosters' cooldown refreshes 100% faster.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_boosters.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaTargetLocked",
+     "name": "Target Locked",
+     "level": 13,
+     "full": "Enemy Heroes that remain in your Defense Matrix for 1.5 seconds have their Armor reduced by 15 and their Movement Speed reduced by 25% for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_defensematrix.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaGoodToGo",
+     "name": "Good To Go",
+     "level": 13,
+     "full": "Pilot Mode: Unlocks the Concussive Pulse and Torpedo Dash abilities.\nTorpedo Dash: Dash a short distance. 10 second cooldown.\nConcussive Pulse: Deal 120(+4%) damage to enemies in a cone and knock them back. 10 second cooldown.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_pilotmode.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaInForTheKill",
+     "name": "In For The Kill",
+     "level": 16,
+     "full": "Casting Boosters grants a Shield equal to 10% of maximum life for 2.5 seconds. Each Enemy Hero hit by Boosters increase Basic Attack damage by 10% for 5 seconds, stacking up to 5 times.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_boosters.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaTimingAttack",
+     "name": "Timing Attack",
+     "level": 20,
+     "full": "Micro Missiles gains an additional charge. Each time Micro Missiles hits an enemy Hero, reduce its cooldown by 0.5 seconds and charge cooldown by 0.25 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_micromissiles.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "DVaHeadshot",
+     "name": "Headshot!",
+     "level": 20,
+     "full": "Pilot Mode: Increase Big Shot's damage by 75% and reduce its cooldown by 2 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_dva_bigshot.png"
+    },
+    {
+     "type": "ability",
+     "id": "DVaPilotConcussivePulseAbility|W",
+     "name": "Concussive Pulse",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 141(+4%) damage to enemies in a cone and knock them back.",
+       "after": "Deal 120(+4%) damage to enemies in a cone and knock them back.",
+       "diff": "Deal [[-141(+4%)-]]{{+120(+4%)+}} damage to enemies in a cone and knock them back."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 7 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-7-]]{{+10+}} seconds"
+      }
+     ],
+     "unit": "조종사 모드"
+    },
+    {
+     "type": "ability",
+     "id": "DVaPilotTorpedoDashAbility|Q",
+     "name": "Torpedo Dash",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 10 seconds",
+       "diff": "Cooldown: [[-12-]]{{+10+}} seconds"
+      }
+     ],
+     "unit": "조종사 모드"
+    },
+    {
+     "type": "ability_added",
+     "id": "DVaRetargetDefenseMatrix|W",
+     "name": "Retarget Defense Matrix",
+     "abilityType": "W",
+     "full": "Retarget Defense Matrix",
+     "cooldown": "",
+     "parent": "Defense Matrix"
+    }
+   ]
+  },
+  "Deckard": {
+   "name": "Deckard",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DeckardGemRuby",
+     "name": "Ruby",
+     "level": 4,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-10-]]{{+20+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargeFlashOfAnger",
+     "name": "Flash of Anger",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Consuming a mark from Celestial Charge deals 180(+4%) damage to the target and nearby enemies and grants Imperius a 300(+4%) point Shield for 4 seconds.",
+       "after": "Consuming a mark from Celestial Charge deals 165(+4%) damage to the target and nearby enemies and grants Imperius a 275(+4%) point Shield for 4 seconds.",
+       "diff": "Consuming a mark from Celestial Charge deals [[-180(+4%)-]]{{+165(+4%)+}} damage to the target and nearby enemies and grants Imperius a [[-300(+4%)-]]{{+275(+4%)+}} point Shield for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ETCMasteryEncore",
+     "name": "Encore",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 8%.",
+       "after": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by 6%.",
+       "diff": "Face Melt leaves an Amp behind, which will knock enemies away again 2 seconds later.\nPassive: Each enemy Hero hit by Face Melt or the Amp reduces your Heroic Ability cooldown by [[-8%.-]]{{+6%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MaievSpiritOfVengeanceVengefulKnives",
+     "name": "Vengeful Knives",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dealing damage to enemy Heores causes the next cast of Fan of Knives that hits enemy Heroes to deal 1% maximum Health as bonus damage, up to 5%.",
+       "after": "Dealing damage to enemy Heroes causes the next cast of Fan of Knives that hits enemy Heroes to deal 1% maximum Health as bonus damage, up to 5%.",
+       "diff": "Dealing damage to enemy [[-Heores-]]{{+Heroes+}} causes the next cast of Fan of Knives that hits enemy Heroes to deal 1% maximum Health as bonus damage, up to 5%."
+      }
+     ]
+    }
+   ]
+  },
+  "Orphea": {
+   "name": "Orphea",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "OrpheaAbyssalSymbiosis",
+     "name": "Abyssal Symbiosis",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Chomp instantly grants Orphea maximum Chaos and a 180(+4%) Shield for 3 seconds.",
+       "after": "Hitting a Hero with Chomp instantly grants Orphea maximum Chaos and a 170(+4%) Shield for 3 seconds.",
+       "diff": "Hitting a Hero with Chomp instantly grants Orphea maximum Chaos and a [[-180(+4%)-]]{{+170(+4%)+}} Shield for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaAncestralStrength",
+     "name": "Ancestral Strength",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Non-Heroic Abilities deal 20% more damage to Stunned, Rooted, Silenced or Slowed enemies. Enemy Heroes who are hit with Overflowing Chaos are Slowed by 20% for 2.5 seconds.",
+       "after": "Non-Heroic Abilities deal 15% more damage to Stunned, Rooted, Silenced or Slowed enemies. Enemy Heroes who are hit with Overflowing Chaos are Slowed by 20% for 2.5 seconds.",
+       "diff": "Non-Heroic Abilities deal [[-20%-]]{{+15%+}} more damage to Stunned, Rooted, Silenced or Slowed enemies. Enemy Heroes who are hit with Overflowing Chaos are Slowed by 20% for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaDeadMagic",
+     "name": "Dead Magic",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks that consume Chaos ignore Armor and deal 95(+4%) Spell Damage to the target and all enemies around them.",
+       "after": "Basic Attacks that consume Chaos ignore Armor and deal 90(+4%) Spell Damage to the target and all enemies around them.",
+       "diff": "Basic Attacks that consume Chaos ignore Armor and deal [[-95(+4%)-]]{{+90(+4%)+}} Spell Damage to the target and all enemies around them."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaMindDevourer",
+     "name": "Mind Devourer",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting Heroes with Dread increases its damage by 4, up to 160.\nReward: After hitting 40 Heroes, hitting an enemy Hero with Dread's eruption sets its cooldown to 6 seconds and refunds 50 Mana.",
+       "after": "Quest: Hitting Heroes with Dread increases its damage by 5, up to 150.\nReward: After hitting 30 Heroes, hitting an enemy Hero with Dread's eruption sets its cooldown to 6 seconds and refunds 50 Mana.",
+       "diff": "Quest: Hitting Heroes with Dread increases its damage by [[-4,-]]{{+5,+}} up to [[-160.-]]{{+150.+}}\nReward: After hitting [[-40-]]{{+30+}} Heroes, hitting an enemy Hero with Dread's eruption sets its cooldown to 6 seconds and refunds 50 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "Stitches": {
+   "name": "Stitches",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "StitchesSlam|W",
+     "name": "Slam",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds. Deals 50% bonus damage to Minions and Mercenaries.",
+       "after": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds. Deals 60% bonus damage to Minions and Mercenaries.",
+       "diff": "Deal 104(+4%) damage to enemies within the target area. Enemies in the inner impact area take 40% more damage and are Slowed by 45% for 1.5 seconds. Deals [[-50%-]]{{+60%+}} bonus damage to Minions and Mercenaries."
+      }
+     ]
+    }
+   ]
+  },
+  "Tassadar": {
+   "name": "Tassadar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TassadarArchon|Heroic",
+     "name": "Archon",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon, gaining a Shield equal to 30% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 25% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 140(+4%) damage to the target and splashes 70(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "Tassadar transforms into an Archon, gaining a Shield equal to [[-30%-]]{{+25%+}} of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals [[-150(+4%)-]]{{+140(+4%)+}} damage to the target and splashes [[-75(+4%)-]]{{+70(+4%)+}} damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarHeroicAbilityArchon",
+     "name": "Archon",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tassadar transforms into an Archon, gaining a Shield equal to 30% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 150(+4%) damage to the target and splashes 75(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "after": "Tassadar transforms into an Archon, gaining a Shield equal to 25% of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals 140(+4%) damage to the target and splashes 70(+4%) damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active.",
+       "diff": "Tassadar transforms into an Archon, gaining a Shield equal to [[-30%-]]{{+25%+}} of his maximum Health and empowering Resonance Beam. Lasts for 12 seconds.\nResonance Beam: Deals [[-150(+4%)-]]{{+140(+4%)+}} damage to the target and splashes [[-75(+4%)-]]{{+70(+4%)+}} damage to nearby enemies. Heroes hit have their Spell Armor reduced by 20 for 2 seconds. Resonance Beam is fully charged while Archon is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarStaticCharge",
+     "name": "Static Charge",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Heroes hit by Shock Ray permanently increases its damage by 5 and grants 33% Resonance Beam charge. \nMaximum of 250 bonus damage.",
+       "after": "Quest: Heroes hit by Shock Ray permanently increases its damage by 5 and grants 33% Resonance Beam charge. \nMaximum of 200 bonus damage.",
+       "diff": "Quest: Heroes hit by Shock Ray permanently increases its damage by 5 and grants 33% Resonance Beam charge. \nMaximum of [[-250-]]{{+200+}} bonus damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1826,
+      "scale": 0.04,
+      "regenRate": 3.805,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2275,
+      "scale": 0.04,
+      "regenRate": 4.74,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "energy",
+     "before": {
+      "amount": 500,
+      "regenRate": 3
+     },
+     "after": {
+      "amount": 10,
+      "regenRate": 0
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.25,
+       "period": 0.8,
+       "damage": 95,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.25,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerGravOBomb3000|Heroic",
+     "name": "Grav-O-Bomb 3000",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 2 second delay, pull enemies toward the center of an area and deal 251(+4%) damage.",
+       "after": "After a 1.5 second delay, pull enemies toward the center of an area and deal 220(+4%) damage. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "diff": "After a [[-2-]]{{+1.5+}} second delay, pull enemies toward the center of an area and deal [[-251(+4%)-]]{{+220(+4%)+}} damage.{{+ Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-90-]]{{+60+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "",
+       "diff": "[[-Mana: 80-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerRoboGoblinPassive|Heroic",
+     "name": "Robo-Goblin",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 40 Armor and 30% Movement Speed for 4 seconds. \nPassive: Basic Attacks deal 100% bonus damage.",
+       "after": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 80(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "diff": "[[-Activate to gain 40 Armor and 30% Movement Speed for 4 seconds. \nPassive: Basic Attacks deal 100% bonus damage.-]]{{+Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 80(+4%) bonus damage over 5 seconds, stacking up to 3 times.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-60-]]{{+40+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerRockItTurret|Q",
+     "name": "Rock-It! Turret",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Creates a turret that deals 62(+4%) damage. Lasts for 30 seconds.\nStores up to 2 charges.",
+       "after": "Create a turret that deals 36(+4%) damage. Lasts for 15 seconds.\nTurrets prioritize nearest the enemy Hero when first created.",
+       "diff": "[[-Creates-]]{{+Create+}} a turret that deals [[-62(+4%)-]]{{+36(+4%)+}} damage. Lasts for [[-30-]]{{+15+}} seconds.\n[[-Stores-]]{{+Turrets+}} [[-up-]]{{+prioritize+}} [[-to-]]{{+nearest+}} [[-2-]]{{+the+}} [[-charges.-]]{{+enemy Hero when first created.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 15 seconds",
+       "after": "",
+       "diff": "[[-Charge Cooldown: 15 seconds-]]{{++}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Scrap: 4",
+       "diff": "[[-Mana: 70-]]{{+Scrap: 4+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerXplodiumCharge|E",
+     "name": "Xplodium Charge",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Places a bomb that deals 233(+4%) damage to enemies within target area after 2.5 seconds, stunning them for 1.75 seconds.",
+       "after": "Place a bomb that deals 155(+4%) damage to enemies within the target area after 1.25 seconds. Enemies hit are also Stunned for 1 second.",
+       "diff": "[[-Places-]]{{+Place+}} a bomb that deals [[-233(+4%)-]]{{+155(+4%)+}} damage to enemies within {{+the +}}target area after [[-2.5-]]{{+1.25+}} [[-seconds,-]]{{+seconds.+}} [[-stunning-]]{{+Enemies+}} [[-them-]]{{+hit are also Stunned+}} for [[-1.75-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 14 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-14-]]{{+12+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "",
+       "diff": "[[-Mana: 60-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "GazloweDethLazor|W",
+     "idFrom": "TinkerDethLazor|W",
+     "idTo": "GazloweDethLazor|W",
+     "renamed": true,
+     "name": "Deth Lazor",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Charged attack that deals 137(+4%) damage to enemies in a line. Damage and range increase the longer the Ability is charged, up to 100% after 3 seconds.\nDeth Lazor can be channeled indefinitely.",
+       "after": "After 0.65 seconds, deal 174(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "diff": "[[-Charged attack that deals 137(+4%) damage to enemies in a line. Damage and range increase the longer the Ability is charged, up to 100% after 3 seconds.\nDeth Lazor can be channeled indefinitely.-]]{{+After 0.65 seconds, deal 174(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 Seconds",
+       "after": "Cooldown: 8 seconds",
+       "diff": "Cooldown: [[-12-]]{{+8+}} [[-Seconds-]]{{+seconds+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "",
+       "diff": "[[-Mana: 60-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "ability_replaced",
+     "abilityType": "Trait",
+     "idFrom": "TinkerSalvager|Trait",
+     "idTo": "GazloweReduceReuseRecycleTrait|Trait",
+     "nameFrom": "Salvager",
+     "nameTo": "Reduce, Reuse, Recycle",
+     "fullBefore": "Destroyed enemy Structures and Rock-it! Turrets drop Scrap. Collecting Scrap restores 30 Mana and causes Abilities to recharge three times as fast over 3 seconds. \nActivate Salvager to dismantle a target Rock-it! Turret and turn it into Scrap.",
+     "fullAfter": "Regenerate 1 Scrap every 4 seconds. Destroyed Rock-It! Turrets drop 1 Scrap, which can be picked up.\nActivate to destroy a target Rock-It! Turret.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent",
+     "id": "TinkerHeroicAbilityGravOBomb3000",
+     "name": "Grav-O-Bomb 3000",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 2 second delay, pull enemies toward the center of an area and deal 251(+4%) damage.",
+       "after": "After a 1.5 second delay, pull enemies toward the center of an area and deal 220(+4%) damage. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "diff": "After a [[-2-]]{{+1.5+}} second delay, pull enemies toward the center of an area and deal [[-251(+4%)-]]{{+220(+4%)+}} damage.{{+ Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-90-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerHeroicAbilityRoboGoblin",
+     "name": "Robo-Goblin",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 40 Armor and 30% Movement Speed for 4 seconds. \nPassive: Basic Attacks deal 100% bonus damage.",
+       "after": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 80(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "diff": "[[-Activate to gain 40 Armor and 30% Movement Speed for 4 seconds. \nPassive: Basic Attacks deal 100% bonus damage.-]]{{+Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 80(+4%) bonus damage over 5 seconds, stacking up to 3 times.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-60-]]{{+40+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerItsRainingScrap",
+     "name": "It's Raining Scrap",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to create 5 Scrap around Gazlowe over 5 seconds.",
+       "after": "Reduce the Scrap cost of Rock-It! Turrets by 1. Regain 2 Scrap for each Scrap pickup.",
+       "diff": "[[-Activate to create 5 Scrap around Gazlowe over 5 seconds.-]]{{+Reduce the Scrap cost of Rock-It! Turrets by 1. Regain 2 Scrap for each Scrap pickup.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerMasteryEZPZDimensionalRipper",
+     "name": "EZ-PZ Dimensional Ripper",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Deth Lazor Slows Heroes by 50% and Stuns non-Heroes for 3 seconds.",
+       "after": "Activate to gain 35 Armor for 3 seconds, reducing damage taken by 35%, and reduce damage dealt of all nearby enemy Heroes and Summons by 50% for 3 seconds",
+       "diff": "[[-Deth Lazor Slows Heroes by 50% and Stuns non-Heroes for 3 seconds.-]]{{+Activate to gain 35 Armor for 3 seconds, reducing damage taken by 35%, and reduce damage dealt of all nearby enemy Heroes and Summons by 50% for 3 seconds+}}"
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TinkerMasteryGoblinFusion",
+     "name": "Goblin Fusion",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Deth Lazor can be charged for 1 additional second to increase its damage bonus by an additional 100%.",
+       "after": "Generate 3 Scrap for each Hero hit by Deth Lazor.",
+       "diff": "[[-Deth Lazor can be charged for 1 additional second to increase its damage bonus by an additional 100%.-]]{{+Generate 3 Scrap for each Hero hit by Deth Lazor.+}}"
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TinkerMasteryMechaLord",
+     "name": "Mecha-Lord",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks deal an additional 100% damage.\nPassive: Gain 25 Armor.",
+       "after": "Basic Attacks increase Gazlowe's Armor by 10 for 10 seconds, up to a maximum of 30, and deal 50% bonus damage to Stunned or Slowed enemies.",
+       "diff": "[[-Basic Attacks deal an additional 100% damage.\nPassive: Gain 25 Armor.-]]{{+Basic Attacks increase Gazlowe's Armor by 10 for 10 seconds, up to a maximum of 30, and deal 50% bonus damage to Stunned or Slowed enemies.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerMasteryMiniatureBlackHole",
+     "name": "Miniature Black Hole",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Grav-O-Bomb radius by 25% and damage by 50%.",
+       "after": "Increase Grav-O-Bomb 3000's radius by 25% and its damage by 50%. Each enemy Hero pulled reduces its cooldown by 12 seconds.",
+       "diff": "[[-Increases Grav-O-Bomb radius by 25% and damage by 50%.-]]{{+Increase Grav-O-Bomb 3000's radius by 25% and its damage by 50%. Each enemy Hero pulled reduces its cooldown by 12 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweHyperfocusCoils",
+     "idFrom": "TinkerMasteryHyperfocusCoils",
+     "idTo": "GazloweHyperfocusCoils",
+     "renamed": true,
+     "name": "Hyperfocus Coils",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "The mana cost of Deth Lazor is reduced by 30 and it charges twice as fast.",
+       "after": "Heroes hit by Deth Lazor or Xplodium Charge take an additional 2% of their maximum Health in damage. Gazlowe is healed for 150% of the damage dealt.",
+       "diff": "[[-The mana cost of Deth Lazor is reduced by 30 and it charges twice as fast.-]]{{+Heroes hit by Deth Lazor or Xplodium Charge take an additional 2% of their maximum Health in damage. Gazlowe is healed for 150% of the damage dealt.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "GazloweRockItTurretSuperiorSchematics",
+     "idFrom": "TinkerSuperiorSchematics",
+     "idTo": "GazloweRockItTurretSuperiorSchematics",
+     "renamed": true,
+     "name": "Superior Schematics",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Gazlowe's Rock-It! Turrets have 25% increased range while he is within their attack range.",
+       "after": "Rock-It! Turrets attack up to 2 additional enemies for 75% damage and have 50% increased attack range.",
+       "diff": "[[-Gazlowe's Rock-It! Turrets have 25% increased range while he is within their attack range.-]]{{+Rock-It! Turrets attack up to 2 additional enemies for 75% damage and have 50% increased attack range.+}}"
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "GazloweDethLazorFirinMahLazorz",
+     "idFrom": "TinkerTalentFirinMahLazorz",
+     "idTo": "GazloweDethLazorFirinMahLazorz",
+     "renamed": true,
+     "name": "Firin' Mah Lazorz",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "Firing Deth Lazor causes all of Gazlowe's Rock-It! Turrets to fire a Deth Lazor of their own that deals 137(+4%) damage.",
+       "after": "Firing Deth Lazor causes all of Gazlowe's Rock-It! Turrets to fire a Deth Lazor of their own that deals 125(+4%) damage.",
+       "diff": "Firing Deth Lazor causes all of Gazlowe's Rock-It! Turrets to fire a Deth Lazor of their own that deals [[-137(+4%)-]]{{+125(+4%)+}} damage."
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 16,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryExtraTNT",
+     "name": "Extra TNT",
+     "level": 1,
+     "full": "Increases Xplodium Charge damage by 10% per target hit, up to 100%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerCombatStyleScrapoMaticSmelter",
+     "name": "Scrap-o-Matic Smelter",
+     "level": 1,
+     "full": "Increases the Mana restored from Scrap by 100%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_salvager.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerCombatStyleBreakitDown",
+     "name": "Break it Down!",
+     "level": 1,
+     "full": "Scrap causes Abilities to cooldown four times as fast for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_salvager_var1.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerGoblinRepairs",
+     "name": "Goblin Repairs",
+     "level": 1,
+     "full": "Quest: Gathering a Regeneration Globe increases Health Regeneration by 1 per second, up to 25.\nReward: After gathering 25 Globes, gain an additional 15 Health Regeneration per second.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_regenerationmaster.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerCombatStyleClockwerkSteamFists",
+     "name": "Clockwerk Steam Fists",
+     "level": 4,
+     "full": "Quest: Basic Attacks increase the duration of active Rock-It! Turrets by 1.5 seconds.\nReward: After increasing turret duration by 600 total seconds, reduce the charge cooldown of Rock-It! Turret by 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryARKReaktor",
+     "name": "ARK Reaktor",
+     "level": 4,
+     "full": "Reduces Xplodium Charge's cooldown by 2 seconds. If Xplodium Charge hits an enemy Hero, gain 2 charges of Rock-It! Turret.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerCombatStyleReduceReuseRecycle",
+     "name": "Reduce, Reuse, Recycle",
+     "level": 4,
+     "full": "Enemy Minions that die nearby have a 15% chance to drop Scrap.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_salvager.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerHiredGoons",
+     "name": "Hired Goons",
+     "level": 4,
+     "full": "Friendly non-Boss Mercenaries near Gazlowe deal 50% more damage. Rock-it! Turrets gain 50 Armor against Minions and Mercenaries, reducing their damage taken by 50%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_mercenarylord.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryRockitTurretXL",
+     "name": "Rock-It! Turret XL",
+     "level": 7,
+     "full": "Rock-It! Turrets attack up to 2 additional enemies for 60% damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryEngineGunk",
+     "name": "Engine Gunk",
+     "level": 7,
+     "full": "Rock-It! Turret attacks Slow enemies by 20% for 2 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret_var1.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryXTraLargeBombs",
+     "name": "X-Tra Large Bombs",
+     "level": 13,
+     "full": "Increases Xplodium Charge radius by 30%. Being stunned or rooted causes an Xplodium Charge to drop at Gazlowe's feet.\nThis effect has a 10 second cooldown.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryTurretStorage",
+     "name": "Turret Storage",
+     "level": 16,
+     "full": "Increases Rock-It! Turret maximum charges from 2 to 3.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "TinkerMasteryQuikReleaseCharge",
+     "name": "Kwik Release Charge",
+     "level": 16,
+     "full": "Xplodium Charge gains a second charge.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweXplodiumChargeRocketBoots",
+     "name": "Rocket Boots",
+     "level": 1,
+     "full": "Increase the cast range of Xplodium Charge by 30% and its damage by 20%. Hitting an enemy Hero increases Movement Speed by 20% for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweBigGameHunter",
+     "name": "Big Game Hunter",
+     "level": 1,
+     "full": "Increase maximum Scrap by 2. Dealing damage with Basic Attacks to enemy Heroes, Mercenaries, or Monsters reduces the cooldown of Reduce, Reuse, Recycle by 2 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_salvager.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweOneManWreckingCrew",
+     "name": "One Man Wrecking Crew",
+     "level": 1,
+     "full": "Casting Basic Abilities cause Gazlowe's next Basic Attack within 6 seconds to deal 45% more damage. Stores up to 2 charges.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_damage.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweRockItSockIt",
+     "name": "Rock It Sock It",
+     "level": 4,
+     "full": "Casting Rock-It! Turret grants Gazlowe a Shield that absorbs up to 215(+4%) damage for 2.5 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweOverload",
+     "name": "Overload",
+     "level": 7,
+     "full": "Deth Lazor can now store up to 2 charges. Each enemy Hero hit by Deth Lazor reduces its cooldown by 0.5 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_dethlazor_a.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweMasterBlaster",
+     "name": "Master Blaster",
+     "level": 7,
+     "full": "Deth Lazor and Xplodium Charge Slow enemies hit by 35% for 2.5 seconds. Rock-It! Turret Basic Attacks extend the Slow duration by 0.25 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_combo_w_e.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweRockItTurretPositiveReinforcement",
+     "name": "Positive Reinforcement",
+     "level": 13,
+     "full": "Primary Rock-It! Turret attacks against Heroes increase Gazlowe's Attack Speed by 40% for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweRockItTurretOverchargedCapacitors",
+     "name": "Overcharged Capacitors",
+     "level": 13,
+     "full": "Gazlowe gains 5% Spell Power for each active Rock-It! Turret, up to a maximum of 15%. Dealing Basic Attack damage extends the duration of Rock-It! Turrets by 1.25 seconds",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_rockitturret_var2.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweXplodiumChargeArkReaktor",
+     "name": "Ark Reaktor",
+     "level": 16,
+     "full": "Reduce the cooldown of Xplodium Charge by 3 seconds. Casting Xplodium Charge creates 3 miniature Rock-It! Turrets that last for 3 seconds.\nThese Turrets do not drop Scrap or benefit from other Talents.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweOverklock",
+     "name": "Overklock",
+     "level": 16,
+     "full": "Basic Attacks grant Gazlowe 15% Movement Speed for 2 seconds.\nDealing Basic Attack damage to Heroes causes them to take an additional 2.5% of their maximum Health as damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_searing.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "GazloweXplodiumChargeBombToss",
+     "name": "Bomb Toss",
+     "level": 20,
+     "full": "Xplodium Charge launches 2 more bombs when it detonates.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_gazlowe_explodiumcharge.png"
+    },
+    {
+     "type": "ability_removed",
+     "id": "TinkerDethLazorCancel|W",
+     "name": "Deth Lazor End",
+     "abilityType": "W",
+     "full": "Ends the Deth Lazor ability.",
+     "parent": "TinkerDethLazorCharged"
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "YrelDauntless",
+     "name": "Dauntless",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting a Basic Ability grants Yrel 40 Physical Armor for 2.5 seconds.",
+       "after": "Casting a Basic Ability grants Yrel 35 Physical Armor for 2.5 seconds.",
+       "diff": "Casting a Basic Ability grants Yrel [[-40-]]{{+35+}} Physical Armor for 2.5 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 14,
+  "changes": 107,
+  "renamed": 4,
+  "replaced": 2,
+  "moved": 14,
+  "units": 2,
+  "subs": 2
+ },
+ "lang": "en"
+}

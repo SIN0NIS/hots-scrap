@@ -1,0 +1,155 @@
+{
+ "from": "2.55.4.91418",
+ "to": "2.55.4.91756",
+ "fromBuild": 91418,
+ "toBuild": 91756,
+ "fromDate": "2023-11-22",
+ "toDate": "2024-02-06",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AbathurHeroicAbilityEvolveMonstrosity",
+     "name": "Evolve Monstrosity",
+     "level": 10,
+     "changes": [
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    }
+   ]
+  },
+  "DVa": {
+   "name": "D.Va",
+   "changes": [
+    {
+     "type": "ability_added",
+     "id": "DVaMechSelfDestruct|Active",
+     "name": "Self-Destruct",
+     "abilityType": "Active",
+     "full": "Eject from the Mech, setting it to self-destruct after 4 seconds. Deals 400(+4%) to 1100(+4%) damage in a large area, depending on distance from center. Deals 50% damage against Structures.\nGain 1% Charge for every 2 seconds spent Basic Attacking, and 25% Charge per 100% of Mech Health lost.",
+     "cooldown": "",
+     "unit": "조종사 모드"
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LiLiJugof1000Cups|Heroic",
+     "name": "Jug of 1,000 Cups",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for 66(+4%) Health.",
+       "after": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for 80(+4%) Health.",
+       "diff": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for [[-66(+4%)-]]{{+80(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiHeroicAbilityJugof1000Cups",
+     "name": "Jug of 1,000 Cups",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for 66(+4%) Health.",
+       "after": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for 80(+4%) Health.",
+       "diff": "Channel for up to 6 seconds. Every 0.25 seconds, increase the cooldown of Jug of 1,000 Cups by 2 seconds, up to 50 additional seconds, and heal the lowest Health nearby allied Hero for [[-66(+4%)-]]{{+80(+4%)+}} Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Medivh": {
+   "name": "Medivh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedivhPortalMageArmor",
+     "name": "Mage Armor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The first time an ally uses a Portal, they gain 30 Armor for 4 seconds, reducing their damage taken by 30%.",
+       "after": "The first time an ally uses a Portal, they gain 50 Armor for 6 seconds, reducing their damage taken by 50%.",
+       "diff": "The first time an ally uses a Portal, they gain [[-30-]]{{+50+}} Armor for [[-4-]]{{+6+}} seconds, reducing their damage taken by [[-30%.-]]{{+50%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NexusHunterBloodRage|W",
+     "name": "Blood Rage",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nActive: Qhira deals 32(+4%) damage and heals for 85(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.",
+       "after": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for 85(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.",
+       "diff": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\n[[-Active: -]]Qhira deals 32(+4%) damage and heals for 85(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero."
+      }
+     ]
+    }
+   ]
+  },
+  "Nova": {
+   "name": "Nova",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "NovaAdvancedCloaking",
+     "name": "Advanced Cloaking",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After being Stealthed for 1 second, gain an additional 10% Movement Speed. While Stealthed, regenerate 3 Mana per second.",
+       "after": "After being Stealthed for 1 second, gain an additional 10% Movement Speed. While Stealthed, regenerate 6 Mana per second.",
+       "diff": "After being Stealthed for 1 second, gain an additional 10% Movement Speed. While Stealthed, regenerate [[-3-]]{{+6+}} Mana per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaCombatStyleAntiArmorShells",
+     "name": "Anti-Armor Shells",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Nova's Basic Attacks deal 250% damage and decrease the Physical Armor of Heroic targets by 15 for 3 seconds, but her Attack Speed is proportionally slower.",
+       "after": "Nova's Basic Attacks deal 250% damage and decrease the Physical Armor of Heroic targets by 15 for 5 seconds, but her Attack Speed is proportionally slower.",
+       "diff": "Nova's Basic Attacks deal 250% damage and decrease the Physical Armor of Heroic targets by 15 for [[-3-]]{{+5+}} seconds, but her Attack Speed is proportionally slower."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 6,
+  "changes": 8,
+  "units": 1
+ },
+ "lang": "en"
+}

@@ -1,0 +1,51 @@
+{
+ "from": "2.53.2.84200",
+ "to": "2.53.2.84249",
+ "fromBuild": 84200,
+ "toBuild": 84249,
+ "fromDate": "2021-03-03",
+ "toDate": "2021-03-06",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MephistoDuranceOfHate|Heroic",
+     "name": "Durance of Hate",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "after": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "diff": "After [[-0.75-]]{{+1+}} second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoDuranceOfHate",
+     "name": "Durance of Hate",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "after": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "diff": "After [[-0.75-]]{{+1+}} second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 1,
+  "changes": 2
+ },
+ "lang": "en"
+}

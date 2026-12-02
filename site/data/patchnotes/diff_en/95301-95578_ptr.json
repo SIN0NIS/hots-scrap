@@ -1,0 +1,1373 @@
+{
+ "from": "2.55.13.95301",
+ "to": "2.55.14.95578",
+ "fromBuild": 95301,
+ "toBuild": 95578,
+ "fromDate": "2025-10-07",
+ "toDate": "2025-11-10",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alarak": {
+   "name": "Alarak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AlarakAppliedForce",
+     "name": "Applied Force",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Sadism by 10%, but Telekinesis pushes 15% further and has 20% increased range.",
+       "after": "Reduce Sadism by 10%, but Telekinesis pushes 15% further and has 15% increased range.",
+       "diff": "Reduce Sadism by 10%, but Telekinesis pushes 15% further and has [[-20%-]]{{+15%+}} increased range."
+      }
+     ]
+    }
+   ]
+  },
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AlexstraszaLifebinder|Heroic",
+     "name": "Life-Binder",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by 50%.",
+       "after": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by 45%.",
+       "diff": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by [[-50%.-]]{{+45%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaLifebinder",
+     "name": "Life-Binder",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by 50%.",
+       "after": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by 45%.",
+       "diff": "Bind Alexstrasza's life force with an allied Hero. Both her and her target are healed for 480(+4%) Health over 2 seconds. Afterwards, the Hero with a lower percentage of Health is healed to the same Health percentage as the other Hero.\nDragonqueen: Cast range increased by [[-50%.-]]{{+45%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AmazonImpale",
+     "name": "Impale",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Fend's cast range and area of effect by 25%. It deals an additional 70% damage to enemies below 50% Health.",
+       "after": "Increase Fend's cast range and radius by 25%. It deals an additional 70% damage to enemies below 50% Health.",
+       "diff": "Increase Fend's cast range and [[-area of effect-]]{{+radius+}} by 25%. It deals an additional 70% damage to enemies below 50% Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArthasDeathlord",
+     "name": "Deathlord",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Death Coil by 30%, reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded.",
+       "after": "Increase the range of Death Coil by 25%, reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded.",
+       "diff": "Increase the range of Death Coil by [[-30%,-]]{{+25%,+}} reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded."
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderPunish|Q",
+     "name": "Punish",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Step forward dealing 113(+4%) damage and Slowing enemies by 60%, decaying over 2 seconds.",
+       "after": "Step forward dealing 113(+4%) damage and Slowing enemies by 50%, decaying over 2 seconds.",
+       "diff": "Step forward dealing 113(+4%) damage and Slowing enemies by [[-60%,-]]{{+50%,+}} decaying over 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryPunishSubdue",
+     "name": "Subdue",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting 2 or more Heroes at the same time with Punish increases the Slow to 80% and the Slow amount does not decay.\nQuest: Hit 4 or more Heroes at the same time with Punish.\nReward: Punish always Slows by 80%.",
+       "after": "Hitting 2 or more Heroes at the same time with Punish increases the Slow to 70% and the Slow amount does not decay.\nQuest: Hit 4 or more Heroes at the same time with Punish.\nReward: Punish always Slows by 70%.",
+       "diff": "Hitting 2 or more Heroes at the same time with Punish increases the Slow to [[-80%-]]{{+70%+}} and the Slow amount does not decay.\nQuest: Hit 4 or more Heroes at the same time with Punish.\nReward: Punish always Slows by [[-80%.-]]{{+70%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DemonHunterCombatStyleHotPursuit",
+     "name": "Hot Pursuit",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Movement Speed bonus of each stack of Hatred to 1%.",
+       "after": "Increase the Movement Speed bonus of each stack of Hatred from 1% to 2%.",
+       "diff": "Increase the Movement Speed bonus of each stack of Hatred {{+from 1% +}}to [[-1%.-]]{{+2%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DryadBlossomSwell",
+     "name": "Blossom Swell",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Noxious Blossom's range by 25% and its radius by 20%. Blossom Swell applies 2 stacks of Nature's Toxin to enemies hit.",
+       "after": "Increases Noxious Blossom's cast range by 25%. and its radius by 20%. Blossom Swell applies 1 additional stack of Nature's Toxin to enemies hit.",
+       "diff": "Increases Noxious Blossom's {{+cast +}}range by [[-25%-]]{{+25%.+}} and its radius by 20%. Blossom Swell applies [[-2-]]{{+1+}} [[-stacks-]]{{+additional stack+}} of Nature's Toxin to enemies hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadForestsWrath",
+     "name": "Forest's Wrath",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lunara's Heroic Ability now applies 2 stacks of Nature's Toxin, and its range is increased by 30%.\nPassive: Increase Lunara's vision radius by 35%.",
+       "after": "Lunara's Heroic Ability applies 1 additional stack of Nature's Toxin to enemies, and its range is increased by 30%.\nPassive: Increase Lunara's vision radius by 35%.",
+       "diff": "Lunara's Heroic Ability [[-now -]]applies [[-2-]]{{+1+}} [[-stacks-]]{{+additional stack+}} of Nature's [[-Toxin,-]]{{+Toxin to enemies,+}} and its range is increased by 30%.\nPassive: Increase Lunara's vision radius by 35%."
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "BrightwingDreamShotArcaneFlare",
+     "name": "Dream Shot",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Arcane Flare's range by 50%. Hitting a Hero with Arcane Flare's center reduces its cooldown to 2 seconds.",
+       "after": "Increase Arcane Flare's range by 60%. Hitting a Hero with Arcane Flare's center reduces its cooldown to 2 seconds.",
+       "diff": "Increase Arcane Flare's range by [[-50%.-]]{{+60%.+}} Hitting a Hero with Arcane Flare's center reduces its cooldown to 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingGreaterPolymorphPolymorph",
+     "name": "Greater Polymorph",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Increase Polymorph's range by 30%. \nIf Brightwing hits an enemy Hero with Arcane Flare's center within 2 seconds of being Polymorphed, then reduce Polymorph's cooldown by 7 seconds and gain 50 Mana.",
+       "after": "Passive: Increase Polymorph's range by 125%. \nIf Brightwing hits an enemy Hero with Arcane Flare's center within 2 seconds of being Polymorphed, then reduce Polymorph's cooldown by 7 seconds and gain 50 Mana.",
+       "diff": "Passive: Increase Polymorph's range by [[-30%.-]]{{+125%.+}} \nIf Brightwing hits an enemy Hero with Arcane Flare's center within 2 seconds of being Polymorphed, then reduce Polymorph's cooldown by 7 seconds and gain 50 Mana."
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FalstadHammerangGatheringStorm",
+     "name": "Gathering Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Hammerang hits a Hero increase its damage by 0.5% and refund 6 Mana.\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 15%.",
+       "after": "Quest: Hit enemy heroes with Hammerang. Refund 6 Mana for each hero hit. Lose 8 hits on death.\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 30%.\nReward: After hitting 80 Heroes with Hammerang, increase its damage by an additional 50%.\nPinnacle Reward: After hitting 150 Heroes with Hammerang, increase its damage by an additional 70%.",
+       "diff": "[[-Quest: Every time Hammerang hits a Hero increase its damage by 0.5% and refund 6 Mana.\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 15%.-]]{{+Quest: Hit enemy heroes with Hammerang. Refund 6 Mana for each hero hit. Lose 8 hits on death.\nReward: After hitting 30 Heroes with Hammerang, increase its damage by 30%.\nReward: After hitting 80 Heroes with Hammerang, increase its damage by an additional 50%.\nPinnacle Reward: After hitting 150 Heroes with Hammerang, increase its damage by an additional 70%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadLightningRodDishonorableDischarge",
+     "name": "Dishonorable Discharge",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 1%, up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward: After 75 subsequent strikes, Takedowns reset Lightning Rod's cooldown.",
+       "after": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest:Each strike upon a hero after 3 subsequent Lightning Rod strikes, generate 1 quest stack. If a hero dies under the effect of Lightning Rod, generate 2 stacks.\nReward: After 20 stacks, increase Lightning Rod's damage by 30%.\nReward: After 45 stacks, further reduce Lightning Rod's cooldown by 2 seconds and increase its damage by 75%.\nPinnacle Reward: After 75 stacks, increases number of Lightning Rod strikes by 2 and the final strike now stuns for 1.25 seconds.",
+       "diff": "[[-Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 1%, up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward: After 75 subsequent strikes, Takedowns reset Lightning Rod's cooldown.-]]{{+Reduce Lightning Rod's cooldown by 2 seconds.\nQuest:Each strike upon a hero after 3 subsequent Lightning Rod strikes, generate 1 quest stack. If a hero dies under the effect of Lightning Rod, generate 2 stacks.\nReward: After 20 stacks, increase Lightning Rod's damage by 30%.\nReward: After 45 stacks, further reduce Lightning Rod's cooldown by 2 seconds and increase its damage by 75%.\nPinnacle Reward: After 75 stacks, increases number of Lightning Rod strikes by 2 and the final strike now stuns for 1.25 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryLightningRodChargedUp",
+     "name": "Charged Up",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Increases the number of Lightning Rod strikes by 2 and its range by 25%.",
+       "after": "Increases Lightning Rod range by 25% and its cooldown is now reset upon enemy hero takedown.",
+       "diff": "[[-Increases the number of Lightning Rod strikes by 2 and its range by 25%.-]]{{+Increases Lightning Rod range by 25% and its cooldown is now reset upon enemy hero takedown.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryLightningRodThunderstrikes",
+     "name": "Thunderstrikes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "FalstadTailwindFrequentFlyer",
+     "name": "Frequent Flyer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage.",
+       "after": "Activate Frequent Flyer to gain 25% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 1 stack. Hero Takedowns grant 5 stacks.\nReward: After 50 stacks, gain 20 attack damage.\nReward: After 125 stacks, gain 50 attack damage.\nPinnacle Reward: After 300 stacks, gain 125 attack damage.",
+       "diff": "[[-Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage.-]]{{+Activate Frequent Flyer to gain 25% Attack Speed and Tailwind for 4 seconds.\nQuest: Minion kills grant 1 stack. Hero Takedowns grant 5 stacks.\nReward: After 50 stacks, gain 20 attack damage.\nReward: After 125 stacks, gain 50 attack damage.\nPinnacle Reward: After 300 stacks, gain 125 attack damage.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Garrosh": {
+   "name": "Garrosh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GarroshWreckingBallUnrivaledStrength",
+     "name": "Unrivaled Strength",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Wrecking Ball's throw range by 25% and its damage by 125%.",
+       "after": "Increase Wrecking Ball's throw range by 20% and its damage by 125%.",
+       "diff": "Increase Wrecking Ball's throw range by [[-25%-]]{{+20%+}} and its damage by 125%."
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionEchoedCorruption",
+     "name": "Echoed Corruption",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 40 enemy Heroes with Corruption.\nReward: After the third strike, Corruption strikes 3 times in the opposite direction.",
+       "after": "Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction at 20% reduced damage.\nPinnacle Reward: After 100 hits, Corruption heals for 50% of the damage dealt.",
+       "diff": "[[-Quest: Hit 40 enemy Heroes with Corruption.\nReward: After the third strike, Corruption strikes 3 times in the opposite direction.-]]{{+Quest: Hit enemy Heroes with Corruption.\nReward: After hitting 40 heroes, Corruption gains new functionality. After the third strike, Corruption strikes 3 times in the opposite direction at 20% reduced damage.\nPinnacle Reward: After 100 hits, Corruption heals for 50% of the damage dealt.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanFelFlamePursuitOfFlame",
+     "name": "Pursuit of Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 30 enemy Heroes with Fel Flame.\nReward: Fel Flame's radius is increased by 10%.",
+       "after": "Quest: Hit 30 enemy Heroes with Fel Flame.\nReward: Fel Flame's area is increased by 33%.\nLose 6 stacks on death.",
+       "diff": "Quest: Hit 30 enemy Heroes with Fel Flame.\nReward: Fel Flame's [[-radius-]]{{+area+}} is increased by [[-10%.-]]{{+33%.\nLose 6 stacks on death.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Hogger": {
+   "name": "Hogger",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "HoggerBruteForce",
+     "name": "Brute Force",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Loot Hoard by 20% and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional 6 damage.",
+       "after": "Increase the range of Loot Hoard by 25% and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional 6 damage.",
+       "diff": "Increase the range of Loot Hoard by [[-20%-]]{{+25%+}} and its damage by 50%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 150 bonus damage. Enemy Heroes that hit terrain grant an additional 6 damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Kaelthas": {
+   "name": "Kael'thas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "KaelthasFlamestrikeConvection",
+     "name": "Convection",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Damaging an enemy Hero with Flamestrike increase its damage by 5, up to 100. This bonus is lost on death.\nReward: After hitting 20 enemy Heroes, increase Flamestrike damage by an additional 100 and no longer lose any bonuses on death.",
+       "after": "Repeatable Quest: Hitting an enemy Hero with Flamestrike increase its damage by 5. Progress can be lost on death.\nRepeatable Reward: Every 20th Hero hit prevents already gained bonuses from being lost, and permanently increases Flamestrike damage by an additional 30, and Kael'thas's maximum Health by 50.",
+       "diff": "{{+Repeatable +}}Quest: [[-Damaging-]]{{+Hitting+}} an enemy Hero with Flamestrike increase its damage by [[-5,-]]{{+5.+}} [[-up-]]{{+Progress+}} [[-to-]]{{+can+}} [[-100. This bonus is-]]{{+be+}} lost on death.\n{{+Repeatable +}}Reward: [[-After-]]{{+Every+}} [[-hitting-]]{{+20th+}} [[-20-]]{{+Hero+}} [[-enemy-]]{{+hit+}} [[-Heroes,-]]{{+prevents+}} [[-increase-]]{{+already gained bonuses from being lost, and permanently increases+}} Flamestrike damage by an additional [[-100-]]{{+30,+}} and [[-no-]]{{+Kael'thas's+}} [[-longer-]]{{+maximum+}} [[-lose-]]{{+Health+}} [[-any-]]{{+by+}} [[-bonuses on death.-]]{{+50.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "Kerrigan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "KerriganAssimilation|Trait",
+     "name": "Assimilation",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 10% of damage dealt from Basic Attacks and Abilities as Shields for 6 seconds. Shield amount gained doubled against Heroes.\nCurrent maximum: 1004(+4%)",
+       "after": "Gain 10% of damage dealt from Abilities and 20% from Basic Attacks as Shields for 6 seconds. Shield amount gained doubled against Heroes.\nCurrent maximum: 1004",
+       "diff": "Gain 10% of damage dealt from {{+Abilities and 20% from +}}Basic Attacks[[- and Abilities-]] as Shields for 6 seconds. Shield amount gained doubled against Heroes.\nCurrent maximum: [[-1004(+4%)-]]{{+1004+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KerriganImpalingBlades|W",
+     "name": "Impaling Blades",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.25 seconds, deal 165(+4%) damage to enemies within the target area, Stunning them for 1 second.",
+       "after": "After 1.25 seconds, deal 150(+4%) damage to enemies within the target area, Stunning them for 0.75 seconds.",
+       "diff": "After 1.25 seconds, deal [[-165(+4%)-]]{{+150(+4%)+}} damage to enemies within the target area, Stunning them for [[-1-]]{{+0.75+}} [[-second.-]]{{+seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 9 seconds",
+       "diff": "Cooldown: [[-12-]]{{+9+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KerriganPrimalGrasp|E",
+     "name": "Primal Grasp",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Pulls enemies within the target area towards Kerrigan, dealing 25(+4%) damage. After 2.5 seconds, an explosion occurs around Kerrigan, dealing 195(+4%) damage to nearby enemies.",
+       "after": "Pulls enemies within the target area towards Kerrigan, dealing 40(+4%) damage. After 2.5 seconds, an explosion occurs around Kerrigan, dealing 160(+4%) damage to nearby enemies.",
+       "diff": "Pulls enemies within the target area towards Kerrigan, dealing [[-25(+4%)-]]{{+40(+4%)+}} damage. After 2.5 seconds, an explosion occurs around Kerrigan, dealing [[-195(+4%)-]]{{+160(+4%)+}} damage to nearby enemies."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 8 seconds",
+       "diff": "Cooldown: [[-10-]]{{+8+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KerriganRavage|Q",
+     "name": "Ravage",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Leap to a target, dealing 130(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.",
+       "after": "Leap to a target, dealing 115(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within 1.5 seconds of being hit by Ravage. Minions grant 1 stack and Heroes grant 5 stacks. \nReward: After reaching 75 stacks, Ravage deals 125 additional damage.\nPinnacle Reward: After reaching a 125 stacks, Ravage deals a further 200 additional damage.",
+       "diff": "[[-Leap to a target, dealing 130(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.-]]{{+Leap to a target, dealing 115(+4%) damage. If the enemy dies within 1.5 seconds, restore 1 charge and refund 20 Mana.\nQuest: Kill enemies within 1.5 seconds of being hit by Ravage. Minions grant 1 stack and Heroes grant 5 stacks. \nReward: After reaching 75 stacks, Ravage deals 125 additional damage.\nPinnacle Reward: After reaching a 125 stacks, Ravage deals a further 200 additional damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "KerriganSummonUltralisk|Heroic",
+     "name": "Summon Ultralisk",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing 250(+4%) damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk.",
+       "after": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing 225(+4%) damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk.",
+       "diff": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing [[-250(+4%)-]]{{+225(+4%)+}} damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganChrysalis",
+     "name": "Chrysalis",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to place Kerrigan in a Chrysalis with 750(+4%) Health for 5 seconds. While inside, Kerrigan regenerates 5% of her maximum Health per second.\nEnemies can destroy the Chrysalis to end its effects early.",
+       "after": "Activate to place Kerrigan in a Chrysalis with 650(+4%) Health for 5 seconds. While inside, Kerrigan regenerates 4% of her maximum Health per second.\nEnemies can destroy the Chrysalis to end its effects early.",
+       "diff": "Activate to place Kerrigan in a Chrysalis with [[-750(+4%)-]]{{+650(+4%)+}} Health for 5 seconds. While inside, Kerrigan regenerates [[-5%-]]{{+4%+}} of her maximum Health per second.\nEnemies can destroy the Chrysalis to end its effects early."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganFuryOfTheSwarm",
+     "name": "Fury of the Swarm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 10% more Assimilation Shields from Basic Attacks. After casting Ravage, Kerrigan's next Basic Attack within 3 seconds splashes for 100% damage around the target.",
+       "after": "After casting Ravage, Kerrigan's next Basic Attack within 3 seconds splashes for 100% damage around the target.",
+       "diff": "[[-Gain 10% more Assimilation Shields from Basic Attacks. -]]After casting Ravage, Kerrigan's next Basic Attack within 3 seconds splashes for 100% damage around the target."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganHeroicAbilitySummonUltralisk",
+     "name": "Summon Ultralisk",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing 250(+4%) damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk.",
+       "after": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing 225(+4%) damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk.",
+       "diff": "After 0.5 seconds, summon an Ultralisk that rushes forward upon spawning, dealing [[-250(+4%)-]]{{+225(+4%)+}} damage to the first enemy Hero hit and Stunning them for 0.5 seconds.\nThe Ultralisk's Basic Attacks deal 50% of their damage in an area around their target. Reactivate to retarget the Ultralisk."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganImpalingBladesPainfulSpikes",
+     "name": "Painful Spikes",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by Impaling Blades take an additional 70(+4%) damage the next 6 times Kerrigan damages them within 5 seconds.",
+       "after": "Enemies hit by Impaling Blades take an additional 60(+4%) damage the next 6 times Kerrigan damages them within 5 seconds.",
+       "diff": "Enemies hit by Impaling Blades take an additional [[-70(+4%)-]]{{+60(+4%)+}} damage the next 6 times Kerrigan damages them within 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganOmegastormMaelstrom",
+     "name": "Omegastorm",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Maelstrom's duration is increased by 0.25 seconds every time it damages a Hero.",
+       "after": "Maelstrom's duration is increased by 0.4 seconds every time it damages a Hero.",
+       "diff": "Maelstrom's duration is increased by [[-0.25-]]{{+0.4+}} seconds every time it damages a Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganRavageBoundlessFury",
+     "name": "Boundless Fury",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Ravage grants a charge of Ravage. Can only occur once every 10 seconds per Hero.",
+       "after": "Hitting an enemy Hero with Ravage grants a charge of Ravage. Can only occur once every 12 seconds per Hero.",
+       "diff": "Hitting an enemy Hero with Ravage grants a charge of Ravage. Can only occur once every [[-10-]]{{+12+}} seconds per Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganRavageQueenOfBlades",
+     "name": "Queen of Blades",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Ravage by 3 seconds and increase its damage to Minions and Mercenaries by 100%.",
+       "after": "Reduce the cooldown of Ravage by 4 seconds and increase its damage to Minions and Mercenaries by 100%.",
+       "diff": "Reduce the cooldown of Ravage by [[-3-]]{{+4+}} seconds and increase its damage to Minions and Mercenaries by 100%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "KerriganRavageSharpenedBlades",
+     "name": "Ravaging Ferocity",
+     "level": 4,
+     "changes": [
+      {
+       "field": "name",
+       "before": "Sharpened Blades",
+       "after": "Ravaging Ferocity",
+       "diff": "[[-Sharpened Blades-]]{{+Ravaging Ferocity+}}"
+      },
+      {
+       "field": "full",
+       "before": "Quest: Minions and Heroes that die within 1.5 seconds of being hit by Ravage increase its damage up to a maximum of 75.\nMinions grant 1 increased damage and Heroes grant 5 increased damage.\nReward: After reaching a 75 damage increase, Ravage gains 50 additional damage.",
+       "after": "Ravage grants Kerrigan 25% Attack Speed for 3 seconds.",
+       "diff": "[[-Quest: Minions and Heroes that die within 1.5 seconds of being hit by Ravage increase its damage up to a maximum of 75.\nMinions grant 1 increased damage and Heroes grant 5 increased damage.\nReward: After reaching a 75 damage increase, Ravage gains 50 additional damage.-]]{{+Ravage grants Kerrigan 25% Attack Speed for 3 seconds.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LucioCrossfadePartyMixQuest",
+     "name": "Party Mix",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's range by 140%.",
+       "after": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's radius by 20%.",
+       "diff": "Quest: Play Lúcio's Crossfade tracks to nearby allies. Multiple allies provide additional time.\nReward: For every 1 Minute played, permanently increase Lúcio's maximum Mana by 10. \nReward: Once you have played for 8 minutes or more, permanently increase Crossfade's [[-range-]]{{+radius+}} by [[-140%.-]]{{+20%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Nova": {
+   "name": "Nova",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "NovaMasteryLongshot",
+     "name": "Longshot",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the cast range of Pinning Shot by 30%. Pinning Shot also increases the range of Nova's next Basic Attack by 2.",
+       "after": "Increases the cast range of Pinning Shot by 30%. Pinning Shot also increases the range of Nova's next Basic Attack by 2.3.",
+       "diff": "Increases the cast range of Pinning Shot by 30%. Pinning Shot also increases the range of Nova's next Basic Attack by [[-2.-]]{{+2.3.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemGroundedTotem",
+     "name": "Grounded Totem",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 15% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "after": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 15% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's cast range by 45%.",
+       "diff": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 15% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's {{+cast +}}range by [[-50%.-]]{{+45%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerMasteryAdvancedLavaStrikeNapalmStrike",
+     "name": "Advanced Lava Strike",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Napalm Strike's range is increased by 75% and its impact does 50% more damage.",
+       "after": "Increase the cast range of Napalm Strike by 75%, and its impact deals 50% more damage.",
+       "diff": "[[-Napalm-]]{{+Increase+}} [[-Strike's-]]{{+the cast+}} range [[-is-]]{{+of+}} [[-increased-]]{{+Napalm Strike+}} by [[-75%-]]{{+75%,+}} and its impact [[-does-]]{{+deals+}} 50% more damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovWeightedPustuleReactiveBallistospores",
+     "name": "Reactive Ballistospores",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While below 50% Health, the cooldown of Bio-Kill Switch refreshes 100% faster. \nActivate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nThis effect has a 75 second cooldown.",
+       "after": "Activate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\nPassive: While below 50% Health, the cooldown of Bio-Kill Switch refreshes 100% faster.",
+       "diff": "[[-While below 50% Health, the cooldown of Bio-Kill Switch refreshes 100% faster. \n-]]Activate to instantly spread a Weighted Pustule to all nearby enemy Heroes and reset the cooldown of Bio-Kill Switch.\n[[-This-]]{{+Passive:+}} [[-effect-]]{{+While+}} [[-has-]]{{+below+}} [[-a-]]{{+50%+}} [[-75-]]{{+Health,+}} [[-second-]]{{+the+}} [[-cooldown.-]]{{+cooldown of Bio-Kill Switch refreshes 100% faster.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SylvanasBlackArrows|Trait",
+     "name": "Black Arrows",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to cause all Basic Attacks and Abilities to Stun Minions, non-Elite Mercenaries, and Structures for 3 seconds. Lasts for 10 seconds. \nBanshee's Curse\nBasic Attacks infect enemies with Banshee's Curse for 3 seconds, stacking up to 3 times. Deal 25% more damage to enemies with 3 stacks.",
+       "after": "Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage Heroes and non-Wall Structures with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\nPinnacle Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 50% of damage dealt at 3 stacks.",
+       "diff": "[[-Activate to cause all Basic Attacks and Abilities to Stun Minions, non-Elite Mercenaries, and Structures for 3 seconds. Lasts for 10 seconds. \nBanshee's Curse\nBasic Attacks infect enemies with Banshee's Curse for 3 seconds, stacking up to 3 times. Deal 25% more damage to enemies with 3 stacks.-]]{{+Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage Heroes and non-Wall Structures with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\nPinnacle Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 50% of damage dealt at 3 stacks.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-40-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "SylvanasMindControlMissile|Heroic",
+     "name": "Mind Control",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of Banshee's Curse applied to them, and are forced to walk towards Sylvanas for 1.75 seconds.",
+       "after": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of Black Arrows applied to them, and are forced to walk towards Sylvanas for 1.75 seconds.",
+       "diff": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse-]]{{+Arrows+}} applied to them, and are forced to walk towards Sylvanas for 1.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability_added",
+     "id": "SylvanasPossession|Active",
+     "name": "Possession",
+     "abilityType": "Active",
+     "full": "Activate to force an enemy Minion to fight for Sylvanas's team. Catapults require 4 charges. Stores up to 4 charges.",
+     "cooldown": "Charge Cooldown: 25 seconds"
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasMindControl",
+     "name": "Mind Control",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of Banshee's Curse applied to them, and are forced to walk towards Sylvanas for 1.75 seconds.",
+       "after": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of Black Arrows applied to them, and are forced to walk towards Sylvanas for 1.75 seconds.",
+       "diff": "After 0.25 seconds, fire a missile that Mind Controls the first enemy Hero hit. Heroes hit are Silenced, Slowed by 30%, have 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse-]]{{+Arrows+}} applied to them, and are forced to walk towards Sylvanas for 1.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentFesteringWounds",
+     "name": "Festering Wounds",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Haunting Wave's damage by 15%. Haunting Wave applies 3 stacks of Banshee's Curse.",
+       "after": "Increase Haunting Wave's damage by 15%. Haunting Wave applies 3 stacks of Black Arrows.",
+       "diff": "Increase Haunting Wave's damage by 15%. Haunting Wave applies 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse.-]]{{+Arrows.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentLifeDrain",
+     "name": "Life Drain",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal for 15% of damage dealt by Sylvanas to enemies with 3 stacks of Banshee's Curse. Healing is doubled against Heroes.",
+       "after": "Heal for 15% of damage dealt by Sylvanas to enemies with 3 stacks of Black Arrows. Healing is doubled against Heroes.",
+       "diff": "Heal for 15% of damage dealt by Sylvanas to enemies with 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse.-]]{{+Arrows.+}} Healing is doubled against Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentLostSoul",
+     "name": "Lost Soul",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Shadow Dagger's damage by 10%. Basic Attacks against Heroes with 3 stacks of Banshee's Curse reduce the cooldown of Shadow Dagger by 1.75 seconds.",
+       "after": "Basic Attacks against Heroes and non-Wall Structures with 3 stacks of Black Arrows reduce the cooldown of Shadow Dagger by 0.75 seconds, doubled against Heroes.\nPassive: Shadow Dagger deals 10% more damage.",
+       "diff": "[[-Increase Shadow Dagger's damage by 10%. Basic Attacks against Heroes with 3 stacks of Banshee's Curse reduce the cooldown of Shadow Dagger by 1.75 seconds.-]]{{+Basic Attacks against Heroes and non-Wall Structures with 3 stacks of Black Arrows reduce the cooldown of Shadow Dagger by 0.75 seconds, doubled against Heroes.\nPassive: Shadow Dagger deals 10% more damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentMercenaryQueen",
+     "name": "Mercenary Queen",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Banshee's Curse.",
+       "after": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of Black Arrows.",
+       "diff": "Friendly non-Elite Mercenaries near Sylvanas deal 60% more damage. Sylvanas Stuns and deals 30% additional damage to Mercenaries with 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse.-]]{{+Arrows.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentOverwhelmingAffliction",
+     "name": "Overwhelming Affliction",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes with 3 stacks of Banshee's Curse are Slowed by 15%. Sylvanas's Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health as damage.",
+       "after": "Enemy Heroes with 3 stacks of Black Arrows are Slowed by 15%. Sylvanas's Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health as damage.",
+       "diff": "Enemy Heroes with 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse-]]{{+Arrows+}} are Slowed by 15%. Sylvanas's Basic Attacks against Slowed enemy Heroes deal 1% of their maximum Health as damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentRemorseless",
+     "name": "Remorseless",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Sylvanas's Basic Attack range by 1. Sylvanas's Basic Attacks against enemy Heroes with 3 stacks of Banshee's Curse shoot an untalented shot of Withering Fire. This shot of Withering Fire applies Banshee's Curse.",
+       "after": "Sylvanas's Basic Attacks against enemy Heroes with 3 stacks of Black Arrows shoot an untalented shot of Withering Fire. This shot of Withering Fire applies Black Arrows.\n Increase Sylvanas's Basic Attack range by 1.",
+       "diff": "[[-Increase Sylvanas's Basic Attack range by 1. -]]Sylvanas's Basic Attacks against enemy Heroes with 3 stacks of [[-Banshee's-]]{{+Black+}} [[-Curse-]]{{+Arrows+}} shoot an untalented shot of Withering Fire. This shot of Withering Fire applies [[-Banshee's-]]{{+Black+}} [[-Curse.-]]{{+Arrows.\n Increase Sylvanas's Basic Attack range by 1.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentWindrunnerHauntingWave",
+     "name": "Windrunner",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Haunting Wave can be cast a second time for free within 5 seconds after teleporting. Teleporting with Haunting Wave resets the cooldown of Withering Fire.",
+       "after": "Haunting Wave can be cast a second time for free within 4 seconds after teleporting. Teleporting with Haunting Wave resets the cooldown of Withering Fire.",
+       "diff": "Haunting Wave can be cast a second time for free within [[-5-]]{{+4+}} seconds after teleporting. Teleporting with Haunting Wave resets the cooldown of Withering Fire."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentWitheringBarrage",
+     "name": "Withering Barrage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Withering Fire applies Banshee's Curse, and Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds.",
+       "after": "Withering Fire applies Black Arrows, and Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds.",
+       "diff": "Withering Fire applies [[-Banshee's-]]{{+Black+}} [[-Curse,-]]{{+Arrows,+}} and Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentWitheringFireBarbedShot",
+     "name": "Barbed Shot",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting the same enemy with 5 shots of Withering Fire causes the 5th shot to deal 350% bonus damage.",
+       "after": "Hitting the same enemy with 5 shots of Withering Fire causes the 5th shot to deal 400% bonus damage.",
+       "diff": "Hitting the same enemy with 5 shots of Withering Fire causes the 5th shot to deal [[-350%-]]{{+400%+}} bonus damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasUnfurlingShadowsShadowDagger",
+     "name": "Unrelenting Torment",
+     "level": 1,
+     "changes": [
+      {
+       "field": "name",
+       "before": "Unfurling Shadows",
+       "after": "Unrelenting Torment",
+       "diff": "[[-Unfurling Shadows-]]{{+Unrelenting Torment+}}"
+      },
+      {
+       "field": "full",
+       "before": "Quest: Each time an enemy Hero with 3 stacks of Banshee's Curse is hit by Shadow Dagger, its damage is permanently increased by 0.5%.",
+       "after": "Increase the damage of Shadow Dagger by 20% and increase its duration by 1 second.",
+       "diff": "[[-Quest: Each time an enemy Hero with 3 stacks of Banshee's Curse is hit by Shadow Dagger, its damage is permanently increased by 0.5%.-]]{{+Increase the damage of Shadow Dagger by 20% and increase its duration by 1 second.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 4,
+     "idFrom": "SylvanasHeroicAbilityPossession",
+     "idTo": "SylvanasHauntingArrows",
+     "nameFrom": "Possession",
+     "nameTo": "Haunting Arrows",
+     "fullBefore": "Activate to force an enemy Minion to fight for Sylvanas's team. Catapults require 3 charges. Stores up to 3 charges.",
+     "fullAfter": "Black Arrows can now be activated to cause all Basic Attacks and Abilities to Stun Minions, non-Elite Mercenaries, and Structures for 3 seconds. Lasts for 10 seconds. Basic Attacks against non-Wall Structures reduce this cooldown by 3 seconds.",
+     "cooldownBefore": "Charge Cooldown: 12 seconds",
+     "cooldownAfter": "Cooldown: 90 seconds",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "ability_added",
+     "id": "SylvanasBlackArrowsPassive|Trait",
+     "name": "Black Arrows",
+     "abilityType": "Trait",
+     "full": "Basic Attacks infect enemies with Black Arrows for 3 seconds, stacking up to 3 times. Sylvanas deals 15% more damage to enemies with 3 stacks.\nQuest: Damage enemy non-Minions with 3 stacks of Black Arrows.\nReward: Upon damaging enemies 250 times, increase the damage bonus provided by Black Arrows to 50%.\nPinnacle Reward: Upon damaging enemies 400 times, Black Arrows now heals Sylvanas for 50% of damage dealt at 3 stacks.",
+     "cooldown": "",
+     "parent": "Black Arrows"
+    }
+   ]
+  },
+  "Tassadar": {
+   "name": "Tassadar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TassadarMasteryForceBarrier",
+     "name": "Force Barrier",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Force Wall by 0.5 seconds, its range by 50%, and reduce its cooldown by 10 seconds.",
+       "after": "Increase the duration of Force Wall by 0.5 seconds, its cast range by 50%, and reduce its cooldown by 10 seconds.",
+       "diff": "Increase the duration of Force Wall by 0.5 seconds, its {{+cast +}}range by 50%, and reduce its cooldown by 10 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TassadarPsionicStormPsiInfusion",
+     "name": "Psi-Infusion",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the range of Psionic Storm by 33%. Each non-Structure enemy hit by Psionic Storm restores 0.5 Mana, increased to 5 against Heroes.",
+       "after": "Each non-Structure enemy hit by Psionic Storm restores 0.5 Mana, increased to 5 against Heroes.\nPassive: Increase the cast range of Psionic Storm by 33%.",
+       "diff": "[[-Increases the range of Psionic Storm by 33%. -]]Each non-Structure enemy hit by Psionic Storm restores 0.5 Mana, increased to 5 against Heroes.{{+\nPassive: Increase the cast range of Psionic Storm by 33%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallCrashLightning",
+     "name": "Crash Lightning",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Repeatable Quest: Hitting at least 2 Heroes with a single use of Chain Lightning increases the damage of its bounces by 12, up to 360.\nReward: After hitting multiple Heroes 30 times, Chain Lightning prioritizes bouncing to Heroes.",
+       "after": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage to the primary target and when bouncing.\nReward: After hitting multiple Heroes 30 times, Chain Lightning deals 270 additional damage to the primary target and when bouncing, and prioritizes bouncing to enemy Heroes.\nUpon dying, lose 6 stacks. Gained rewards cannot be lost.",
+       "diff": "[[-Repeatable Quest: Hitting at least 2 Heroes with a single use of Chain Lightning increases the damage of its bounces by 12, up to 360.\nReward: After hitting multiple Heroes 30 times, Chain Lightning prioritizes bouncing to Heroes.-]]{{+Quest: Hit at least 2 Heroes with a single use of Chain Lightning.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage to the primary target and when bouncing.\nReward: After hitting multiple Heroes 30 times, Chain Lightning deals 270 additional damage to the primary target and when bouncing, and prioritizes bouncing to enemy Heroes.\nUpon dying, lose 6 stacks. Gained rewards cannot be lost.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallEchooftheElements",
+     "name": "Echo of the Elements",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 10 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing 20 enemies, gain a second charge of Chain Lightning.",
+       "after": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 20 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing 40 enemies, Chain Lightning bounces an additional time and gains an extra charge.\nPinnacle Reward: After killing 100 enemies, each Chain Lighting bounce forks to an additional target.",
+       "diff": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing [[-10-]]{{+20+}} enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing [[-20-]]{{+40+}} enemies, [[-gain-]]{{+Chain+}} [[-a-]]{{+Lightning+}} [[-second-]]{{+bounces+}} [[-charge-]]{{+an+}} [[-of-]]{{+additional time and gains an extra charge.\nPinnacle Reward: After killing 100 enemies, each+}} Chain [[-Lightning.-]]{{+Lighting bounce forks to an additional target.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMaelstromWeapon",
+     "name": "Maelstrom Weapon",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Repeatable Quest: Basic Attacks against Heroes while Windfury's Movement Speed bonus is active increase Attack Damage by 1.\nReward: After gaining 20 Attack Damage, increase the Movement Speed bonus of Windfury to 40%.\nReward: After gaining 40 Attack Damage, Thrall permanently gains 15% increased Movement Speed.",
+       "after": "Quest: Basic Attack Heroes while Windfury's Movement Speed bonus is active.\nReward: After hitting 20 Heroes, increase the Movement Speed bonus of Windfury to 40% and Thrall's Basic Attacks deal 40 additional damage.\nReward: After hitting 40 Heroes, Thrall permanently gains 15% increased Movement Speed and his Basic Attacks gain an additional 75 damage.\nPinnacle Reward: After hitting 100 Heroes, Frostwolf Resilience healing restores 200% more Health.",
+       "diff": "[[-Repeatable Quest: Basic Attacks against Heroes while Windfury's Movement Speed bonus is active increase Attack Damage by 1.\nReward: After gaining 20 Attack Damage, increase the Movement Speed bonus of Windfury to 40%.\nReward: After gaining 40 Attack Damage, Thrall permanently gains 15% increased Movement Speed.-]]{{+Quest: Basic Attack Heroes while Windfury's Movement Speed bonus is active.\nReward: After hitting 20 Heroes, increase the Movement Speed bonus of Windfury to 40% and Thrall's Basic Attacks deal 40 additional damage.\nReward: After hitting 40 Heroes, Thrall permanently gains 15% increased Movement Speed and his Basic Attacks gain an additional 75 damage.\nPinnacle Reward: After hitting 100 Heroes, Frostwolf Resilience healing restores 200% more Health.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMasteryRollingThunder",
+     "name": "Rolling Thunder",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.\nPassive: Increase the number of Chain Lightning bounces by 1.",
+       "after": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.",
+       "diff": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.[[-\nPassive: Increase the number of Chain Lightning bounces by 1.-]]"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMasteryTempestFury",
+     "name": "Tempest Fury",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The final strike of Windfury hits 3 times for 75% normal damage.",
+       "after": "The final strike of Windfury hits 3 times for 75% normal damage. These hits do not provide quest progress.",
+       "diff": "The final strike of Windfury hits 3 times for 75% normal damage.{{+ These hits do not provide quest progress.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallThunderstorm",
+     "name": "Thunderstorm",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Chain Lightning Slows the primary target by 8% for 2 seconds when used on Heroes.\nQuest: Targeting a Hero directly with Chain Lightning increases this Slow by 8%, up to an additional 40%.\nReward: While at a 40% bonus, Chain Lightning's damage is increased by 25%.\nBonuses are reset if Chain Lightning is used on the same Hero it was last used on, or if Thrall dies.",
+       "after": "Chain Lightning Slows the primary target by 8% for 2 seconds when used on Heroes.\nQuest: Targeting a Hero directly with Chain Lightning increases this Slow by 8%, up to an additional 40%.\nReward: While at a 40% bonus, Chain Lightning's damage is increased by 30%.\nBonuses are reset if Chain Lightning is used on the same Hero it was last used on, or if Thrall dies.",
+       "diff": "Chain Lightning Slows the primary target by 8% for 2 seconds when used on Heroes.\nQuest: Targeting a Hero directly with Chain Lightning increases this Slow by 8%, up to an additional 40%.\nReward: While at a 40% bonus, Chain Lightning's damage is increased by [[-25%.-]]{{+30%.+}}\nBonuses are reset if Chain Lightning is used on the same Hero it was last used on, or if Thrall dies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallWindRush",
+     "name": "Wind Rush",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-80-]]{{+90+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Tychus": {
+   "name": "Tychus",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TychusMasteryQuarterback",
+     "name": "Quarterback",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Frag Grenade's damage by 10% and its range by 50%.",
+       "after": "Increases Frag Grenade's damage by 10% and its range by 45%.",
+       "diff": "Increases Frag Grenade's damage by 10% and its range by [[-50%.-]]{{+45%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyraelSanctificationStationary|Heroic",
+     "name": "Sanctification",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 85 seconds",
+       "diff": "Cooldown: [[-90-]]{{+85+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-75-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelArdentRestoration",
+     "name": "Ardent Restoration",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.\nQuest: Every Regeneration Globe gathered increases this heal amount by 1%.",
+       "after": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 8 times.\nQuest: Every Regeneration Globe gathered increases this heal amount by 1%.",
+       "diff": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to [[-10-]]{{+8+}} times.\nQuest: Every Regeneration Globe gathered increases this heal amount by 1%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelAspectofJustice",
+     "name": "Aspect of Justice",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1.5 seconds, gain the effects of Archangel's Wrath without dying. Cooldown is reduced by 10% for each enemy Hero hit by the explosion.",
+       "after": "After 1.25 seconds, gain the effects of Archangel's Wrath without dying. Cooldown is reduced by 15% for each enemy Hero hit by the explosion.",
+       "diff": "After [[-1.5-]]{{+1.25+}} seconds, gain the effects of Archangel's Wrath without dying. Cooldown is reduced by [[-10%-]]{{+15%+}} for each enemy Hero hit by the explosion."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelBurningHalo",
+     "name": "Burning Halo",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Both Tyrael and El'druin deal 15(+4%) damage per second to nearby enemies. Teleporting increases this damage from Tyrael by 125% for 2 seconds.",
+       "after": "Both Tyrael and El'druin deal 12(+4%) damage per second to nearby enemies. Teleporting increases this damage from Tyrael by 125% for 2 seconds.",
+       "diff": "Both Tyrael and El'druin deal [[-15(+4%)-]]{{+12(+4%)+}} damage per second to nearby enemies. Teleporting increases this damage from Tyrael by 125% for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelHeroicAbilitySanctification",
+     "name": "Sanctification",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 85 seconds",
+       "diff": "Cooldown: [[-90-]]{{+85+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-75-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelMasteryRighteousnessReciprocate",
+     "name": "Reciprocate",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyrael heals for 3% of his maximum Health.",
+       "after": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 170(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyrael heals for 3% of his maximum Health.",
+       "diff": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals [[-190(+4%)-]]{{+170(+4%)+}} damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyrael heals for 3% of his maximum Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyrandeHuntressFury",
+     "name": "Huntress' Fury",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.",
+       "after": "Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.\nPassive: Increase Hunter's Mark duration by 1 second, and its cast range by 25%.",
+       "diff": "[[-Increase the cast range and duration of Hunter's Mark by 25%. Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.-]]{{+Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.\nPassive: Increase Hunter's Mark duration by 1 second, and its cast range by 25%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Valeera": {
+   "name": "Valeera",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ValeeraStealth|Trait",
+     "name": "Vanish",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vanish from sight, becoming Stealthed, gaining 20% Movement Speed and access to new Abilities. For the first second, Valeera is Unrevealable and can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nAfter being Stealthed for 3 seconds, Ambush, Cheap Shot, and Garrote have 100% increased range, and cause Valeera to teleport to the target when used.",
+       "after": "Vanish from sight, becoming Stealthed, gaining 20% Movement Speed and access to new Abilities. For the first second, Valeera is Unrevealable and can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nAfter being Stealthed for 3 seconds, the cast range of Ambush, Cheap Shot, and Garrote is increased from 2.5 to 5, and they cause Valeera to teleport to the target when used.",
+       "diff": "Vanish from sight, becoming Stealthed, gaining 20% Movement Speed and access to new Abilities. For the first second, Valeera is Unrevealable and can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nAfter being Stealthed for 3 seconds, {{+the cast range of +}}Ambush, Cheap Shot, and Garrote [[-have 100%-]]{{+is+}} increased [[-range,-]]{{+from 2.5 to 5,+}} and{{+ they+}} cause Valeera to teleport to the target when used."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "VarianBannersGloryToTheAlliance",
+     "name": "Glory to the Alliance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by -98%.",
+       "after": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by 50%.",
+       "diff": "Banner now also increases health regeneration and all healing received for nearby allied Heroes by 50%, and the cooldown is reduced by [[--98%.-]]{{+50%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryEndlessCreep",
+     "name": "Endless Creep",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "The cast range for Creep Tumor is increased by 2000%. Creep Tumors now last 600 seconds. While on Creep, Zagara gains an additional 10% Movement Speed.",
+       "after": "Increase Creep Tumor's cast range from 2.5 to 50. Creep Tumors now last 600 seconds. While on Creep, Zagara gains an additional 10% Movement Speed.",
+       "diff": "[[-The-]]{{+Increase Creep Tumor's+}} cast range [[-for-]]{{+from+}} [[-Creep-]]{{+2.5+}} [[-Tumor-]]{{+to+}} [[-is increased by 2000%.-]]{{+50.+}} Creep Tumors now last 600 seconds. While on Creep, Zagara gains an additional 10% Movement Speed."
+      }
+     ]
+    }
+   ]
+  },
+  "Zuljin": {
+   "name": "Zul'jin",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 96,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 94,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinBerserker|Trait",
+     "name": "Berserker",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1, up to 50.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "after": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.\nLose 3 stacks on death.",
+       "diff": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by [[-1, up to 50.-]]{{+1.+}}\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.{{+\nLose 3 stacks on death.+}}",
+       "suspect": true
+      }
+     ],
+     "suspect": true
+    },
+    {
+     "type": "talent",
+     "id": "ZuljinHeadhunter",
+     "name": "Headhunter",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Zul'jin's first Takedown against each enemy Hero permanently increases his damage dealt by 2%.\nReward: After getting Takedowns on every enemy Hero, Basic Attack range is increased by 1.1.",
+       "after": "Quest: Zul'jin's first Takedown against each enemy Hero permanently increases his damage dealt by 2.5%.\nReward: After getting Takedowns on every enemy Hero, Basic Attack range is increased by 1.1.",
+       "diff": "Quest: Zul'jin's first Takedown against each enemy Hero permanently increases his damage dealt by [[-2%.-]]{{+2.5%.+}}\nReward: After getting Takedowns on every enemy Hero, Basic Attack range is increased by 1.1."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinCancelBerserker|Trait",
+     "name": "Cancel Berserker",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1, up to 50.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "after": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.\nLose 3 stacks on death.",
+       "diff": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by [[-1, up to 50.-]]{{+1.+}}\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.{{+\nLose 3 stacks on death.+}}",
+       "suspect": true
+      }
+     ],
+     "parent": "Berserker",
+     "suspect": true
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 29,
+  "changes": 80,
+  "replaced": 1,
+  "moved": 4,
+  "subs": 2,
+  "suspect": 2
+ },
+ "lang": "en"
+}

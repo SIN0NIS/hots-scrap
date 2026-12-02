@@ -1,0 +1,1925 @@
+{
+ "from": "2.53.1.83716",
+ "to": "2.53.2.84200",
+ "fromBuild": 83716,
+ "toBuild": 84200,
+ "fromDate": "2021-01-22",
+ "toDate": "2021-03-03",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AlexstraszaCircleOfLifeAbundance",
+     "name": "Circle of Life",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Collect Regeneration Globes.\nReward: After collecting 10 Regeneration Globes, Abundance heals for an additional 5% maximum Health.\nReward: After collecting 20 Regeneration Globes, Abundance's healing burst creates a Regeneration Globe.",
+       "after": "Quest: Collect Regeneration Globes.\nReward: After collecting 10 Regeneration Globes, Abundance heals for an additional 5% maximum Health.\nReward: After collecting 15 Regeneration Globes, Abundance's healing burst creates a Regeneration Globe.",
+       "diff": "Quest: Collect Regeneration Globes.\nReward: After collecting 10 Regeneration Globes, Abundance heals for an additional 5% maximum Health.\nReward: After collecting [[-20-]]{{+15+}} Regeneration Globes, Abundance's healing burst creates a Regeneration Globe."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaDraconicDisciplineDragonqueen",
+     "name": "Draconic Discipline",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Dragonqueen's duration by 7 seconds.",
+       "after": "Increase Dragonqueen's duration by 6 seconds.",
+       "diff": "Increase Dragonqueen's duration by [[-7-]]{{+6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaLifeblossomGiftOfLife",
+     "name": "Lifeblossom",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Alexstrasza is above 75% Health, Gift of Life creates a Lifeblossom at the target's location. Alexstrasza can collect the Lifeblossom to make her next Gift of Life cost no Health.",
+       "after": "While Alexstrasza is above 75% Health, Gift of Life creates a Lifeblossom at the target's location. Alexstrasza can collect the Lifeblossom to make her next Gift of Life cost no Health.\nPassive: Reduces the cost of Gift of Life to 10% of Alexstrasza's current Health.",
+       "diff": "While Alexstrasza is above 75% Health, Gift of Life creates a Lifeblossom at the target's location. Alexstrasza can collect the Lifeblossom to make her next Gift of Life cost no Health.{{+\nPassive: Reduces the cost of Gift of Life to 10% of Alexstrasza's current Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaLiveAndLetLiveGiftOfLife",
+     "name": "Live and Let Live",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Alexstrasza is above 75% Health, Gift of Life's cooldown recharges 100% faster.",
+       "after": "While Alexstrasza is above 75% Health, Gift of Life's cooldown recharges 125% faster.",
+       "diff": "While Alexstrasza is above 75% Health, Gift of Life's cooldown recharges [[-100%-]]{{+125%+}} faster."
+      }
+     ]
+    }
+   ]
+  },
+  "Artanis": {
+   "name": "Artanis",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ArtanisBladeDash|Q",
+     "name": "Blade Dash",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dash forward and deal 57(+4%) damage to enemies, then return and deal 171(+4%) damage. Every enemy hit reduces the cooldown on Shield Overload by 1 second, and Heroes by 2 seconds.",
+       "after": "Dash forward and deal 63(+4%) damage to enemies, then return and deal 171(+4%) damage. Every enemy hit reduces the cooldown on Shield Overload by 1 second, and Heroes by 2 seconds.",
+       "diff": "Dash forward and deal [[-57(+4%)-]]{{+63(+4%)+}} damage to enemies, then return and deal 171(+4%) damage. Every enemy hit reduces the cooldown on Shield Overload by 1 second, and Heroes by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisBladeDashSolariteReaper",
+     "name": "Solarite Reaper",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the damage of the first dash of Blade Dash by 150%.",
+       "after": "Increases the damage of the first dash of Blade Dash by 175%.",
+       "diff": "Increases the damage of the first dash of Blade Dash by [[-150%.-]]{{+175%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisPhasePrismGravitonVortex",
+     "name": "Graviton Vortex",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Phase Prism from 50 to 25. Hitting an enemy Hero with Basic Attacks or Blade Dash reduces the cooldown of Phase Prism by 1.75 seconds.",
+       "after": "Reduce the Mana cost of Phase Prism from 50 to 25. Hitting an enemy Hero with Basic Attacks or Blade Dash reduces the cooldown of Phase Prism by 2 seconds.",
+       "diff": "Reduce the Mana cost of Phase Prism from 50 to 25. Hitting an enemy Hero with Basic Attacks or Blade Dash reduces the cooldown of Phase Prism by [[-1.75-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisPhasePrismPsionicSynergy",
+     "name": "Psionic Synergy",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Phase Prism grants 30 Armor for 3 seconds.",
+       "after": "Hitting an enemy Hero with Phase Prism grants 30 Armor for 5 seconds.",
+       "diff": "Hitting an enemy Hero with Phase Prism grants 30 Armor for [[-3-]]{{+5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChromieSlowingSands|Heroic",
+     "name": "Slowing Sands",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 3 per second",
+       "after": "Mana: 5 per second",
+       "diff": "Mana: [[-3-]]{{+5+}} per second"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieAProperGreeting",
+     "name": "A Proper Greeting",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damaging a Stunned, Rooted, or Slowed enemy Hero grants 25% additional damage for 5 seconds.",
+       "after": "Damaging a Stunned, Rooted, or Slowed enemy Hero grants 20% additional damage for 3 seconds.",
+       "diff": "Damaging a Stunned, Rooted, or Slowed enemy Hero grants [[-25%-]]{{+20%+}} additional damage for [[-5-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieHeroicAbilitySlowingSands",
+     "name": "Slowing Sands",
+     "level": 10,
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 3 per second",
+       "after": "Mana: 5 per second",
+       "diff": "Mana: [[-3-]]{{+5+}} per second"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSandBlastOnceAgainTheFirstTime",
+     "name": "Once Again the First Time",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 40 Heroes with Sand Blast from Chromie or her Echoes.\nReward: Increase the maximum number of active Echoes to 2.",
+       "after": "Quest: Hit 40 Heroes with Sand Blast from Chromie or her Echoes.\nReward: Increase the maximum number of active Echoes to 2, and increase Echo damage to 45%.",
+       "diff": "Quest: Hit 40 Heroes with Sand Blast from Chromie or her Echoes.\nReward: Increase the maximum number of active Echoes to [[-2.-]]{{+2, and increase Echo damage to 45%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieSlowingSandsUnravelling",
+     "name": "Unravelling",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 7 up to 35. Slowing Sands persists for 5 seconds after it is cancelled.",
+       "after": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by 10 up to 50. Slowing Sands persists for 5 seconds after it is cancelled.",
+       "diff": "Every 0.25 seconds, enemy Heroes Slowed by Slowing Sands have their Spell Armor reduced by [[-7-]]{{+10+}} up to [[-35.-]]{{+50.+}} Slowing Sands persists for 5 seconds after it is cancelled."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimeTrapTimeTroubles",
+     "name": "Time Troubles",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After its Time Stop ends, enemies affected by Time Trap lose 20 Armor for 3 seconds and allies gain 20 Armor for 3 seconds.",
+       "after": "After its Time Stop ends, enemies affected by Time Trap lose 15 Armor for 3 seconds and allies gain 30 Armor for 3 seconds.",
+       "diff": "After its Time Stop ends, enemies affected by Time Trap lose [[-20-]]{{+15+}} Armor for 3 seconds and allies gain [[-20-]]{{+30+}} Armor for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimewalkersPursuit",
+     "name": "Timewalker's Pursuit",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 15% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 2 seconds. Enemies seen are revealed for 4 seconds.",
+       "after": "Gain 10% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds.",
+       "diff": "Gain [[-15%-]]{{+10%+}} Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for [[-2-]]{{+4+}} seconds. Enemies seen are revealed for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DiabloDebilitatingFlames",
+     "name": "Debilitating Flames",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Fire Stomp are Slowed by 5% for 4 seconds, up to 50%. Heroes Slowed by 25% or more by Debilitating Flames deal 50% less damage.",
+       "after": "Enemy Heroes hit by Fire Stomp are Slowed by 6% for 4 seconds, up to 60%. Heroes Slowed by 24% or more by Debilitating Flames deal 50% less damage.",
+       "diff": "Enemy Heroes hit by Fire Stomp are Slowed by [[-5%-]]{{+6%+}} for 4 seconds, up to [[-50%.-]]{{+60%.+}} Heroes Slowed by [[-25%-]]{{+24%+}} or more by Debilitating Flames deal 50% less damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloHellfire",
+     "name": "Hellfire",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 17(+4%) damage per second to nearby enemies.",
+       "after": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 30(+4%) damage per second to nearby enemies.",
+       "diff": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals [[-17(+4%)-]]{{+30(+4%)+}} damage per second to nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloLifeLeech",
+     "name": "Life Leech",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Diablo gains 1 Soul and heals for 2% of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to 4% of his maximum Health.",
+       "after": "Diablo gains 1 Soul and heals for 1.75% of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to 3.5% of his maximum Health.",
+       "diff": "Diablo gains 1 Soul and heals for [[-2%-]]{{+1.75%+}} of his maximum Health when Basic Attacking an enemy Hero. While at 100 Souls, increase this healing to [[-4%-]]{{+3.5%+}} of his maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloMasteryFeastOnFearBlackSoulstone",
+     "name": "Feast on Fear",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stunning an enemy Hero with Shadow Charge or Overpower heals Diablo for 12% of his maximum Health over 3 seconds.",
+       "after": "Stunning an enemy Hero with Shadow Charge or Overpower heals Diablo for 10% of his maximum Health over 3 seconds.",
+       "diff": "Stunning an enemy Hero with Shadow Charge or Overpower heals Diablo for [[-12%-]]{{+10%+}} of his maximum Health over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloShadowChargeSacrificialSoul",
+     "name": "Sacrificial Soul",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stunning a Hero with Shadow Charge grants 10 Souls and 25 Armor for 4 seconds. While at 100 Souls, increase this Armor to 50.",
+       "after": "Stunning a Hero with Shadow Charge grants 10 Souls and 20 Armor for 3 seconds. While at 100 Souls, increase this Armor to 40.",
+       "diff": "Stunning a Hero with Shadow Charge grants 10 Souls and [[-25-]]{{+20+}} Armor for [[-4-]]{{+3+}} seconds. While at 100 Souls, increase this Armor to [[-50.-]]{{+40.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FalstadHammerang|Q",
+     "name": "Hammerang",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw out a Hammer that returns to Falstad, dealing 121(+4%) damage and slowing enemies by 25% for 2 seconds.",
+       "after": "Throw out a Hammer that returns to Falstad, dealing 80(+4%) damage and Slowing enemies hit by 25% for 2 seconds. Reactive to explode the Hammer, dealing 95(+4%) damage to nearby enemies.",
+       "diff": "Throw out a Hammer that returns to Falstad, dealing [[-121(+4%)-]]{{+80(+4%)+}} damage and [[-slowing-]]{{+Slowing+}} enemies{{+ hit+}} by 25% for 2 seconds.{{+ Reactive to explode the Hammer, dealing 95(+4%) damage to nearby enemies.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "FalstadLightningRod|W",
+     "name": "Lightning Rod",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage per second for 4 seconds while close to the target.",
+       "after": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage per second for 4 seconds while close to the target. Deals 100% increased damage to Minions and Mercenaries.",
+       "diff": "Deal 107(+4%) damage to an enemy, and an additional 75(+4%) damage per second for 4 seconds while close to the target.{{+ Deals 100% increased damage to Minions and Mercenaries.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHammerangBOOMerang",
+     "name": "BOOMerang",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reactivate Hammerang mid-flight to deal 165(+4%) damage around the hammer.",
+       "after": "Hammerang's explosion deals 75% additional damage, and hitting enemy Heroes reduces their Spell Armor by 15 for 3 seconds.",
+       "diff": "[[-Reactivate Hammerang mid-flight to deal 165(+4%) damage around the hammer.-]]{{+Hammerang's explosion deals 75% additional damage, and hitting enemy Heroes reduces their Spell Armor by 15 for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHammerangGatheringStorm",
+     "name": "Gathering Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Each time a Hero is hit by Hammerang, its damage is permanently increased by 2 and it refunds 10 Mana.",
+       "after": "Quest: Every time Hammerang hits a Hero increase its damage by 0.2% and refund 6 Mana.",
+       "diff": "Quest: [[-Each-]]{{+Every+}} time{{+ Hammerang hits+}} a Hero [[-is hit by Hammerang,-]]{{+increase+}} its damage [[-is permanently increased -]]by [[-2-]]{{+0.2%+}} and [[-it-]]{{+refund+}} [[-refunds 10-]]{{+6+}} Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryCripplingHammerHammerang",
+     "name": "Crippling Hammer",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Hammerang's Slow from 25% to 60%.",
+       "after": "Increase Hammerang's Slow from 25% to 50%, and Hammerang's explosion also Slows.",
+       "diff": "[[-Increases-]]{{+Increase+}} Hammerang's Slow from 25% to [[-60%.-]]{{+50%, and Hammerang's explosion also Slows.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryLightningRodStaticShield",
+     "name": "Static Shield",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain a Shield equal to 4% of Falstad's maximum Health after every Lightning Rod strike. Lasts 4 seconds and stacks.",
+       "after": "Lightning Rod strikes grant a Shield equal to 4% of Falstad's maximum Health, up to 28%, for 4 seconds.",
+       "diff": "[[-Gain-]]{{+Lightning Rod strikes grant+}} a Shield equal to 4% of Falstad's maximum [[-Health-]]{{+Health,+}} [[-after-]]{{+up+}} [[-every-]]{{+to+}} [[-Lightning-]]{{+28%,+}} [[-Rod strike. Lasts-]]{{+for+}} 4 [[-seconds and stacks.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 13,
+     "idFrom": "GenericTalentGiantKiller",
+     "idTo": "FalstadTailwindSustainedWinds",
+     "nameFrom": "Giant Killer",
+     "nameTo": "Sustained Winds",
+     "fullBefore": "Basic Attacks against enemy Heroes deal bonus damage equal to 1.5% of the Hero's maximum Health.",
+     "fullAfter": "Basic Attacks against enemy Heroes deal bonus damage equal to 1.5% of the Hero's maximum Health, increased to 2% while Tailwind is active.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentSeasonedMarksman",
+     "name": "Seasoned Marksman",
+     "level": 1,
+     "full": "Quest: Every Minion killed near you grants 0.2 Attack Damage, and Takedowns grant 0.5 Attack Damage.\nReward: Upon gaining 40 bonus Attack Damage, you can also activate Seasoned Marksman to increase your Attack Speed by 40% for 4 seconds. 30 second cooldown.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_seasonedmarksman.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "FalstadWingman",
+     "name": "Wingman",
+     "level": 1,
+     "full": "Enemy Minions killed near Falstad grant a stack of Bribe. Falstad can use 20 stacks to bribe a Mercenary, instantly defeating them and permanently increasing the damage of Lightning Rod by 5%.\nDoes not work on Elite Mercenaries. Maximum of 80 stacks.\nPassive: Reduce Lightning Rod's cooldown by 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_bribe.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "FalstadLightningRodDishonorableDischarge",
+     "name": "Dishonorable Discharge",
+     "level": 1,
+     "full": "Reduce Lightning Rod's cooldown by 3 seconds, and Takedowns reset its cooldown.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 1%, up to 75%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_falstad_lightningrod.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "FalstadTailwindFrequentFlyer",
+     "name": "Frequent Flyer",
+     "level": 1,
+     "full": "Activate Frequent Flyer to gain 40% Attack Speed and Tailwind for 5 seconds.\nQuest: Minion kills grant 0.2 Basic Attack Damage. Hero Takedowns grant 0.5 Basic Attack Damage.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_falstad_tailwind_a.png"
+    },
+    {
+     "type": "ability",
+     "id": "FalstadHammerangBOOMerangActive|Q",
+     "name": "Explode",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "name",
+       "before": "BOOMerang",
+       "after": "Explode",
+       "diff": "[[-BOOMerang-]]{{+Explode+}}"
+      },
+      {
+       "field": "full",
+       "before": "Deal 165(+4%) additional damage in a small area around the hammer.",
+       "after": "Deal 95(+4%) additional damage in a small area around the Hammer.",
+       "diff": "Deal [[-165(+4%)-]]{{+95(+4%)+}} additional damage in a small area around the [[-hammer.-]]{{+Hammer.+}}"
+      }
+     ],
+     "parent": "Hammerang"
+    }
+   ]
+  },
+  "Fenix": {
+   "name": "Fenix",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FenixArsenalOvercharge",
+     "name": "Arsenal Overcharge",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fenix's Basic Attacks reduce his Ability cooldowns by 0.5 seconds.",
+       "after": "Basic Attacks with Repeater Cannon reduce Ability cooldowns by 0.5 seconds. Basic Attacks with Phase Bomb active reduce Ability cooldowns by 0.5 seconds per Hero hit.",
+       "diff": "[[-Fenix's Basic Attacks reduce his Ability cooldowns by 0.5 seconds.-]]{{+Basic Attacks with Repeater Cannon reduce Ability cooldowns by 0.5 seconds. Basic Attacks with Phase Bomb active reduce Ability cooldowns by 0.5 seconds per Hero hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FenixDampeningField",
+     "name": "Dampening Field",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fenix gains 25 Spell Armor while he has a Shield from Shield Capacitor.",
+       "after": "Fenix gains 30 Spell Armor while he has a Shield from Shield Capacitor.",
+       "diff": "Fenix gains [[-25-]]{{+30+}} Spell Armor while he has a Shield from Shield Capacitor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FenixInhibitingEnergy",
+     "name": "Inhibiting Energy",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Slowed enemies with Phase Bomb active Slow all enemies hit by 30% for 2.5 seconds.",
+       "after": "Every 10 seconds, Fenix's next Basic Attack with Phase Bomb active Slows all enemies hit by 60%, decaying in strength over 1.5 seconds.",
+       "diff": "{{+Every 10 seconds, Fenix's next +}}Basic [[-Attacks against Slowed enemies-]]{{+Attack+}} with Phase Bomb active [[-Slow-]]{{+Slows+}} all enemies hit by [[-30%-]]{{+60%,+}} [[-for-]]{{+decaying+}} [[-2.5-]]{{+in strength over 1.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FenixPhotonicWeaponry",
+     "name": "Photonic Weaponry",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fenix deals 15% more damage while he has a Shield from Shield Capacitor.",
+       "after": "Fenix deals 20% more damage while he has a Shield from Shield Capacitor.",
+       "diff": "Fenix deals [[-15%-]]{{+20%+}} more damage while he has a Shield from Shield Capacitor."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "FenixArmageddonBeam",
+     "name": "Armageddon Beam",
+     "level": 20,
+     "full": "Planet Cracker's width increases by 100% over 1.5 seconds.\nPassive: Reduce Planet Cracker's cooldown by 40 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_fenix_r_planet_cracker.png"
+    }
+   ]
+  },
+  "Hogger": {
+   "name": "Hogger",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "HoggerHoggWild|E",
+     "name": "Hogg Wild",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.25 seconds, become Unstoppable and uncontrollably spin towards the target direction, ricocheting off terrain. Every 0.125 seconds, deal 36(+4%) damage to nearby non-Structure enemies, increased by 1% for each point of Rage. Ricocheting off terrain refreshes the duration.",
+       "after": "After 0.25 seconds, become Unstoppable and uncontrollably spin towards the target direction, ricocheting off terrain. Every 0.125 seconds, deal 32(+4%) damage to nearby non-Structure enemies, increased by 1% for each point of Rage. Ricocheting off terrain refreshes the duration.",
+       "diff": "After 0.25 seconds, become Unstoppable and uncontrollably spin towards the target direction, ricocheting off terrain. Every 0.125 seconds, deal [[-36(+4%)-]]{{+32(+4%)+}} damage to nearby non-Structure enemies, increased by 1% for each point of Rage. Ricocheting off terrain refreshes the duration."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "HoggerBruteForce",
+     "name": "Brute Force",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Loot Hoard by 15%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 1, to a maximum of 125 bonus damage. Enemy Heroes that hit terrain grant an additional 8 damage.",
+       "after": "Increase the range of Loot Hoard by 15%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by 2, to a maximum of 125 bonus damage. Enemy Heroes that hit terrain grant an additional 8 damage.",
+       "diff": "Increase the range of Loot Hoard by 15%.\nQuest: Hitting Heroes with Staggering Blow permanently increases Basic Attack damage by [[-1,-]]{{+2,+}} to a maximum of 125 bonus damage. Enemy Heroes that hit terrain grant an additional 8 damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Illidan": {
+   "name": "Illidan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "IllidanCombatStyleHuntersOnslaught",
+     "name": "Hunter's Onslaught",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "IllidanMasteryFriendOrFoeDive",
+     "name": "Friend or Foe",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "IllidanMasteryRapidChaseDive",
+     "name": "Rapid Chase",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "IllidanMasteryUnboundSweepingStrike",
+     "name": "Unbound",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Sweeping Strike can go over walls and terrain.\nReward: After hitting 30 Heroes with Sweeping Strike, gain a second charge.",
+       "after": "Sweeping Strike can go over walls and terrain.\nReward: After hitting 15 Heroes with Sweeping Strike, gain a second charge.",
+       "diff": "Sweeping Strike can go over walls and terrain.\nReward: After hitting [[-30-]]{{+15+}} Heroes with Sweeping Strike, gain a second charge."
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "IllidanReflexiveBlock",
+     "name": "Reflexive Block",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "IllidanSweepingStrikesThirstingBlade",
+     "name": "Thirsting Blade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "moved"
+     }
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LiLiBlindingWind|E",
+     "name": "Blinding Wind",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a cloud of wind at the 2 nearest enemies (prioritizing Heroes), dealing 133(+4%) damage. Affected targets are Blinded for 1.5 seconds, causing their Basic Attacks to miss and deal no damage.",
+       "after": "Throw a cloud of wind at the 2 nearest enemies (prioritizing Heroes), dealing 133(+4%) damage. Heroes hit are Blinded and Slowed by 15% for 1.5 seconds.",
+       "diff": "Throw a cloud of wind at the 2 nearest enemies (prioritizing Heroes), dealing 133(+4%) damage. [[-Affected-]]{{+Heroes+}} [[-targets-]]{{+hit+}} are Blinded {{+and Slowed by 15% +}}for 1.5 [[-seconds, causing their Basic Attacks to miss and deal no damage.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "LiLiWaterDragon|Heroic",
+     "name": "Water Dragon",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-45-]]{{+50+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-50-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiBlessingsOfYulon",
+     "name": "Blessings Of Yu’lon",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Cloud Serpent heals its bearer for an additional 1% of their maximum Health each time it attacks.",
+       "after": "Cloud Serpent grants its bearer 10% increased healing received and heals them for an additional 0.5% of their maximum Health each time it attacks.",
+       "diff": "Cloud Serpent [[-heals-]]{{+grants+}} its bearer{{+ 10% increased healing received and heals them+}} for an additional [[-1%-]]{{+0.5%+}} of their maximum Health each time it attacks."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiEagerAdventurer",
+     "name": "Eager Adventurer",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Fast Feet's duration by 125% and increase Mana regeneration by 125% while Fast Feet is active.",
+       "after": "Increase Fast Feet's duration by 150% and increase Mana regeneration by 150% while Fast Feet is active.",
+       "diff": "Increase Fast Feet's duration by [[-125%-]]{{+150%+}} and increase Mana regeneration by [[-125%-]]{{+150%+}} while Fast Feet is active."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiHeroicAbilityWaterDragon",
+     "name": "Water Dragon",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-45-]]{{+50+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-50-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiHinderingWinds",
+     "name": "Hindering Winds",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Blinding Wind Slows enemy Hero Movement Speed by 25% for 2 seconds.",
+       "after": "Increase Blinding Wind's Slow amount to 30% and its duration to 2 seconds.",
+       "diff": "[[-Blinding Wind Slows enemy Hero Movement Speed by 25% for 2 seconds.-]]{{+Increase Blinding Wind's Slow amount to 30% and its duration to 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiLetsGo",
+     "name": "Let's Go!",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to heal an allied Hero for 140(+4%) and make them Unstoppable for 1 second. Let's Go's cooldown is affected by Fast Feet.\nCannot be used on Li Li.",
+       "after": "Activate to heal an allied Hero for 160(+4%) and make them Unstoppable for 1 second. Let's Go's cooldown is affected by Fast Feet.\nCannot be used on Li Li.",
+       "diff": "Activate to heal an allied Hero for [[-140(+4%)-]]{{+160(+4%)+}} and make them Unstoppable for 1 second. Let's Go's cooldown is affected by Fast Feet.\nCannot be used on Li Li."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryBlindingWindGaleForce",
+     "name": "Gale Force",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Blinding Wind's duration by 0.75 seconds. Li Li's Basic Attacks against Blinded Heroes deal 75% increased damage.",
+       "after": "Increase Blinding Wind's Blind duration by 0.75 seconds. Li Li's Basic Attacks against Blinded Heroes deal 100% increased damage.",
+       "diff": "Increase Blinding Wind's{{+ Blind+}} duration by 0.75 seconds. Li Li's Basic Attacks against Blinded Heroes deal [[-75%-]]{{+100%+}} increased damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryBlindingWindMassVortex",
+     "name": "Mass Vortex",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 7
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 7,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryCloudSerpentLightningSerpent",
+     "name": "Lightning Serpent",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Cloud Serpent attacks bounce to hit 2 additional Heroes for 13(+4%) damage and 10(+4%) healing.",
+       "after": "Cloud Serpent attacks bounce to hit 2 additional targets for 13(+4%) damage and 10(+4%) healing.",
+       "diff": "Cloud Serpent attacks bounce to hit 2 additional [[-Heroes-]]{{+targets+}} for 13(+4%) damage and 10(+4%) healing."
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryCloudSerpentSerpentSidekick",
+     "name": "Serpent Sidekick",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Cloud Serpent's duration is increased by 0.6 seconds every time it attacks a Hero.",
+       "after": "Cloud Serpent no longer costs Mana and while Fast Feet is active its cooldown refreshes an additional 75% faster.",
+       "diff": "[[-Cloud Serpent's duration is increased by 0.6 seconds every time it attacks a Hero.-]]{{+Cloud Serpent no longer costs Mana and while Fast Feet is active its cooldown refreshes an additional 75% faster.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryFastFeetSafetySprint",
+     "name": "Safety Sprint",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain Fast Feet for 3 seconds and increase its Movement Speed bonus to 30% while active.\nPassive: Increase the movement speed bonus of Fast Feet to 15%.",
+       "after": "Activate to gain Fast Feet, 30 Armor, and 30% Movement Speed for 3 seconds.\nPassive: While Fast Feet is active, Li Li gains 10 Armor.",
+       "diff": "[[-Activate to gain Fast Feet for 3 seconds and increase its Movement Speed bonus to 30% while active.\nPassive: Increase the movement speed bonus of Fast Feet to 15%.-]]{{+Activate to gain Fast Feet, 30 Armor, and 30% Movement Speed for 3 seconds.\nPassive: While Fast Feet is active, Li Li gains 10 Armor.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-25-]]{{+30+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiShakeItOff",
+     "name": "Shake It Off",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 8 Armor per second while Fast Feet is active, up to 30 Armor.",
+       "after": "Gain 35 Armor while Stunned, Silenced, or Rooted.\nPassive: Increase Fast Feet's cooldown refresh rate to 75%",
+       "diff": "[[-Gain 8 Armor per second while Fast Feet is active, up to 30 Armor.-]]{{+Gain 35 Armor while Stunned, Silenced, or Rooted.\nPassive: Increase Fast Feet's cooldown refresh rate to 75%+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiWindSerpent",
+     "name": "Wind Serpent",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Casting Cloud Serpent also launches a Blinding Wind at the nearest enemy to the target (prioritizing Heroes).",
+       "after": "Cloud Serpent grants its bearer 10% increased Movement Speed. Casting Blinding Wind increases this bonus to 20% for 3 seconds. \nPassive: Cloud Serpent attacks 25% faster.",
+       "diff": "[[-Casting Cloud Serpent also launches a Blinding Wind at the nearest enemy to the target (prioritizing Heroes).-]]{{+Cloud Serpent grants its bearer 10% increased Movement Speed. Casting Blinding Wind increases this bonus to 20% for 3 seconds. \nPassive: Cloud Serpent attacks 25% faster.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "ability",
+     "id": "LiLiFastFeet|Trait",
+     "name": "Fast Feet",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-25-]]{{+30+}} seconds"
+      }
+     ],
+     "parent": "Safety Sprint"
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2550,
+      "scale": 0.04,
+      "regenRate": 5.312,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2600,
+      "scale": 0.04,
+      "regenRate": 5.414,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.3,
+       "period": 1.1,
+       "damage": 92,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.3,
+       "period": 1.1,
+       "damage": 96,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalGanisFelClawsFirst|Q",
+     "name": "Fel Claws",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Violently slash in the chosen direction, dealing 63(+4%) damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds.",
+       "after": "Violently slash in the chosen direction, dealing 66(+4%) damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds.",
+       "diff": "Violently slash in the chosen direction, dealing [[-63(+4%)-]]{{+66(+4%)+}} damage to enemies.\nReactivate to slash up to 2 more times. The third slash Stuns enemies for 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MalGanisNightRush|E",
+     "name": "Night Rush",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 16 seconds",
+       "after": "Cooldown: 14 seconds",
+       "diff": "Cooldown: [[-16-]]{{+14+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsBlindAsABat",
+     "name": "Blind as a Bat",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds. \nEnemy Heroes hit by the final slash of Fel Claws reduces the cooldown of this Ability by 5 seconds.",
+       "after": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds. \nEnemy Heroes hit by the final slash of Fel Claws reduces the cooldown of this Ability by 4 seconds.",
+       "diff": "Activate to erupt with blind rage, removing the cooldown and Mana cost of Fel Claws, but losing all vision. Lasts 6 seconds. \nEnemy Heroes hit by the final slash of Fel Claws reduces the cooldown of this Ability by [[-5-]]{{+4+}} seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-80-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsWillOfTichondrius",
+     "name": "Will of Tichondrius",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.25 seconds.",
+       "after": "Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.5 seconds.",
+       "diff": "Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional [[-0.25-]]{{+0.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceEchoOfDoom",
+     "name": "Echo of Doom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Necrotic Embrace expires, it explodes again for 66(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "after": "When Necrotic Embrace expires, it explodes again for 68(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "diff": "When Necrotic Embrace expires, it explodes again for [[-66(+4%)-]]{{+68(+4%)+}} damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceFueledByTorment",
+     "name": "Fueled by Torment",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Necrotic Embrace is active, Mal'Ganis heals for 11(+4%) when damage is taken and Vampiric Touch converts 20% more Hero damage into healing.",
+       "after": "While Necrotic Embrace is active, Mal'Ganis heals for 12(+4%) when damage is taken and Vampiric Touch converts 20% more Hero damage into healing.",
+       "diff": "While Necrotic Embrace is active, Mal'Ganis heals for [[-11(+4%)-]]{{+12(+4%)+}} when damage is taken and Vampiric Touch converts 20% more Hero damage into healing."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNightRushSpreadingPlague",
+     "name": "Spreading Plague",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After casting Night Rush, deal 30(+4%) damage per second to nearby enemies. This effect lasts for 5 seconds and Basic Attacks against Heroes refresh its duration.\nDoes not wake Sleeping targets.",
+       "after": "After casting Night Rush, deal 33(+4%) damage per second to nearby enemies. This effect lasts for 5 seconds and Basic Attacks against Heroes refresh its duration.\nDoes not wake Sleeping targets.",
+       "diff": "After casting Night Rush, deal [[-30(+4%)-]]{{+33(+4%)+}} damage per second to nearby enemies. This effect lasts for 5 seconds and Basic Attacks against Heroes refresh its duration.\nDoes not wake Sleeping targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchBloodRush",
+     "name": "Blood Rush",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Mal'Ganis is healed by a Hero, he gains 1% Movement Speed for 8 seconds, up to 15%.",
+       "after": "When Mal'Ganis is healed by a Hero, he gains 1% Movement Speed for 6 seconds, up to 15%.",
+       "diff": "When Mal'Ganis is healed by a Hero, he gains 1% Movement Speed for [[-8-]]{{+6+}} seconds, up to 15%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchFrenziedAssault",
+     "name": "Frenzied Assault",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes with a higher Health percentage heal for an additional 50% of damage dealt.\nBasic Attacks against Heroes with a lower Health percentage grant 35% Attack Speed for 2 seconds.",
+       "after": "Basic Attacks against Heroes with a higher Health percentage heal for an additional 50% of damage dealt.\nBasic Attacks against Heroes with a lower Health percentage grant 35% Attack Speed for 3 seconds.",
+       "diff": "Basic Attacks against Heroes with a higher Health percentage heal for an additional 50% of damage dealt.\nBasic Attacks against Heroes with a lower Health percentage grant 35% Attack Speed for [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchTimeToFeed",
+     "name": "Time to Feed",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mal'Ganis heals for 44(+4%) when damaging a nearby enemy Hero. This healing is doubled if they are damaged by Fel Claws. This can occur once every 6 seconds against each enemy Hero.",
+       "after": "Mal'Ganis heals for 70(+4%) when damaging a nearby enemy Hero. This can occur once every 6 seconds against each enemy Hero, but is also refreshed when they are Slept by Night Rush.",
+       "diff": "Mal'Ganis heals for [[-44(+4%)-]]{{+70(+4%)+}} when damaging a nearby enemy Hero.[[- This healing is doubled if they are damaged by Fel Claws.-]] This can occur once every 6 seconds against each enemy [[-Hero.-]]{{+Hero, but is also refreshed when they are Slept by Night Rush.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Malfurion": {
+   "name": "Malfurion",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalfurionCelestialAlignment",
+     "name": "Celestial Alignment",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionCombatStyleShandosClarity",
+     "name": "Shan'do's Clarity",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Innervate's cooldown recharges 25% faster per ally affected by Regrowth.",
+       "after": "Gain a second charge of Innervate. Its cooldown recharges 25% faster per ally affected by Regrowth.",
+       "diff": "[[-Innervate's-]]{{+Gain a second charge of Innervate. Its+}} cooldown recharges 25% faster per ally affected by Regrowth."
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionEntanglingRootsDeepRootsTalent",
+     "name": "Deep Roots",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.",
+       "after": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.\nRepeatable Quest: Every time an enemy Hero becomes Rooted, gain 10 Mana permanently.",
+       "diff": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.{{+\nRepeatable Quest: Every time an enemy Hero becomes Rooted, gain 10 Mana permanently.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionMasteryHinderingMoonfire",
+     "name": "Hindering Moonfire",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Moonfire Slows Heroes hit by 25% for 2 seconds.",
+       "after": "Moonfire Slows Heroes hit by 25% for 3 seconds.",
+       "diff": "Moonfire Slows Heroes hit by 25% for [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionMasteryVengefulRoots",
+     "name": "Vengeful Roots",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionRejuvenation",
+     "name": "Rejuvenation",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent_removed",
+     "id": "MalfurionMasteryStranglingVinesEntanglingRoots",
+     "name": "Strangling Vines",
+     "level": 4,
+     "full": "Enemy Heroes Rooted by Entangling Roots receive 40% less healing from all sources for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_malfurion_entanglingroots.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "MalfurionEntanglingRootsEmeraldDreams",
+     "name": "Emerald Dreams",
+     "level": 1,
+     "full": "Entangling Roots Sleeps enemy Heroes for 2 seconds after its Root expires.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_malfurion_entanglingroots_a.png"
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MephistoDuranceOfHate|Heroic",
+     "name": "Durance of Hate",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "after": "After 0.75 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "diff": "After [[-1-]]{{+0.75+}} second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MephistoSkullMissile|Q",
+     "name": "Skull Missile",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Conjure a skull that travels in the target direction after 0.75 seconds, dealing 127(+4%) damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.",
+       "after": "Conjure a skull that travels in the target direction after 0.625 seconds, dealing 127(+4%) damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds.",
+       "diff": "Conjure a skull that travels in the target direction after [[-0.75-]]{{+0.625+}} seconds, dealing 127(+4%) damage to enemies hit and Slowing Heroes hit by 25% for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoDuranceOfHate",
+     "name": "Durance of Hate",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "after": "After 0.75 second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes.",
+       "diff": "After [[-1-]]{{+0.75+}} second, unleash a wave of evil spirits that Root the first enemy Hero hit for 2.5 seconds and deal 250(+4%) damage to them over the same duration.\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoGhastlyArmor",
+     "name": "Ghastly Armor",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 20 Armor while active and for 2.5 seconds after it ends.",
+       "after": "Shade of Mephisto grants 25 Armor while active and for 2.5 seconds after it ends.",
+       "diff": "Shade of Mephisto grants [[-20-]]{{+25+}} Armor while active and for 2.5 seconds after it ends."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSkullMissileAbhorredSkull",
+     "name": "Abhorred Skull",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Skull Missile grants 25% Spell Power for 6 seconds.",
+       "after": "Hitting a Hero with Skull Missile grants 25% Spell Power for 6 seconds. Skull Missile deals 40% more damage to Heroes under 50% Health.",
+       "diff": "Hitting a Hero with Skull Missile grants 25% Spell Power for 6 seconds.{{+ Skull Missile deals 40% more damage to Heroes under 50% Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSkullMissileUnyieldingPower",
+     "name": "Unyielding Power",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Skull Missile.\nReward: After hitting 20 Heroes, increase Skull Missile's damage by 100.\nReward: After hitting 40 Heroes, Skull Missile's cooldown is permanently reduced to 5 seconds.",
+       "after": "Quest: Hit Heroes with Skull Missile.\nReward: After hitting 20 Heroes, increase Skull Missile's damage by 100.\nReward: After hitting 40 Heroes, Skull Missile gains an additional charge.",
+       "diff": "Quest: Hit Heroes with Skull Missile.\nReward: After hitting 20 Heroes, increase Skull Missile's damage by 100.\nReward: After hitting 40 Heroes, Skull [[-Missile's-]]{{+Missile+}} [[-cooldown-]]{{+gains+}} [[-is-]]{{+an+}} [[-permanently-]]{{+additional+}} [[-reduced to 5 seconds.-]]{{+charge.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinAvatar|Heroic",
+     "name": "Avatar",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Transform for 20 seconds, gaining 1053(+4%) Health.",
+       "after": "Transform for 20 seconds, gaining 1000(+4%) Health.",
+       "diff": "Transform for 20 seconds, gaining [[-1053(+4%)-]]{{+1000(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinBronzebeardRage",
+     "name": "Bronzebeard Rage",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 20(+4%) damage per second to nearby enemies and heal for 75% of the damage dealt this way. Basic Attacks against a Hero that is Stunned, Rooted, or Slowed increase this damage by 100% for 3 seconds.",
+       "after": "Deal 15(+4%) damage per second to nearby enemies and heal for 75% of the damage dealt. Hitting an enemy Hero with Storm Bolt increase this damage by 200% for 3 seconds.",
+       "diff": "Deal [[-20(+4%)-]]{{+15(+4%)+}} damage per second to nearby enemies and heal for 75% of the damage [[-dealt-]]{{+dealt.+}} [[-this-]]{{+Hitting+}} [[-way.-]]{{+an+}} [[-Basic Attacks against a-]]{{+enemy+}} Hero [[-that-]]{{+with+}} [[-is-]]{{+Storm+}} [[-Stunned, Rooted, or Slowed-]]{{+Bolt+}} increase this damage by [[-100%-]]{{+200%+}} for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinDwarfBlock",
+     "name": "Dwarf Block",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Dwarf Toss grants 4 charges of Block. Each Block charge grants 75 Physical Armor against a single enemy Hero Basic Attack, reducing the damage taken by 75%. These Block charges last for 10 seconds.",
+       "after": "Casting Dwarf Toss grants 4 charges of Block. Each Block charge grants 75 Physical Armor against a single enemy Hero Basic Attack, reducing the damage taken by 75%.",
+       "diff": "Casting Dwarf Toss grants 4 charges of Block. Each Block charge grants 75 Physical Armor against a single enemy Hero Basic Attack, reducing the damage taken by 75%.[[- These Block charges last for 10 seconds.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinHeroicAbilityAvatar",
+     "name": "Avatar",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Transform for 20 seconds, gaining 1053(+4%) Health.",
+       "after": "Transform for 20 seconds, gaining 1000(+4%) Health.",
+       "diff": "Transform for 20 seconds, gaining [[-1053(+4%)-]]{{+1000(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryDwarfTossDwarfLaunch",
+     "name": "Dwarf Launch",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Dwarf Toss by 40%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by 3 seconds.",
+       "after": "Increase the range of Dwarf Toss by 40%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by 2 seconds.",
+       "diff": "Increase the range of Dwarf Toss by 40%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by [[-3-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryThunderburn",
+     "name": "Thunder Burn",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Thunder Clap triggers a second explosion 2 seconds later in the same location that deals 50% damage.",
+       "after": "Hitting an enemy Hero with Thunder Clap triggers a second explosion 2 seconds later in the same location that deals 75% damage.",
+       "diff": "Hitting an enemy Hero with Thunder Clap triggers a second explosion 2 seconds later in the same location that deals [[-50%-]]{{+75%+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinStormboltPerfectStorm",
+     "name": "Perfect Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Storm Bolt hits a Hero, increase its damage by 5.",
+       "after": "Quest: Every time Storm Bolt hits a Hero, increase its damage by 4.",
+       "diff": "Quest: Every time Storm Bolt hits a Hero, increase its damage by [[-5.-]]{{+4.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Ragnaros": {
+   "name": "Ragnaros",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RagnarosEmpowerSulfurasCauterizeWounds",
+     "name": "Cauterize Wounds",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Empower Sulfuras heals for an additional 40% of damage dealt to Heroes over 2 seconds.",
+       "after": "Empower Sulfuras heals for an additional 45% of damage dealt to Heroes over 2 seconds.",
+       "diff": "Empower Sulfuras heals for an additional [[-40%-]]{{+45%+}} of damage dealt to Heroes over 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosEmpowerSulfurasHandOfRagnaros",
+     "name": "Hand of Ragnaros",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Empower Sulfuras hits at least 2 enemy Heroes, it restores 10 Mana and its cooldown is reduced by 2 seconds.",
+       "after": "If Empower Sulfuras hits at least 2 enemy Heroes, refund 10 Mana and its cooldown recharges 100% faster for 4 seconds.",
+       "diff": "If Empower Sulfuras hits at least 2 enemy Heroes, [[-it restores-]]{{+refund+}} 10 Mana and its cooldown [[-is-]]{{+recharges+}} [[-reduced-]]{{+100%+}} [[-by-]]{{+faster+}} [[-2-]]{{+for 4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosEmpowerSulfurasSulfurasHungers",
+     "name": "Sulfuras Hungers",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Empower Sulfuras kills a Minion, its damage is increased by 1, up to 30.\nReward: After killing 30 Minions, increase its damage by an additional 90.",
+       "after": "Quest: Every time Empower Sulfuras kills a Minion, its damage is increased by 1, up to 25.\nReward: After killing 25 Minions, increase its damage by an additional 100.",
+       "diff": "Quest: Every time Empower Sulfuras kills a Minion, its damage is increased by 1, up to [[-30.-]]{{+25.+}}\nReward: After killing [[-30-]]{{+25+}} Minions, increase its damage by an additional [[-90.-]]{{+100.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RagnarosLivingMeteorMeteorBomb",
+     "name": "Meteor Bomb",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Living Meteor explodes at the end of its path, dealing 220(+4%) damage to all nearby enemies.",
+       "after": "Living Meteor explodes at the end of its path, dealing 220(+4%) damage. Enemies at its center take 30% increased damage.",
+       "diff": "Living Meteor explodes at the end of its path, dealing 220(+4%) [[-damage-]]{{+damage.+}} [[-to-]]{{+Enemies+}} [[-all-]]{{+at+}} [[-nearby-]]{{+its+}} [[-enemies.-]]{{+center take 30% increased damage.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TracerMelee|W",
+     "name": "Melee",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 220(+4%) damage to a nearby enemy, prioritizing Heroes. Gain 6% Pulse Bomb charge when using Melee against an enemy, and 12% against Heroes.",
+       "after": "Deal 220(+4%) damage to a nearby enemy, prioritizing Heroes. Gain 5% Pulse Bomb charge when using Melee against an enemy, and 10% against Heroes.",
+       "diff": "Deal 220(+4%) damage to a nearby enemy, prioritizing Heroes. Gain [[-6%-]]{{+5%+}} Pulse Bomb charge when using Melee against an enemy, and [[-12%-]]{{+10%+}} against Heroes."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TracerPulseBomb|Heroic",
+     "name": "Pulse Bomb",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fire a short range bomb that can attach to an enemy if it hits them. The bomb explodes after 2 seconds dealing 288(+6%) damage to them and 144(+6%) damage to other nearby enemies.\nThis ability is slowly charged over time by dealing damage to enemies with Basic Attacks and Melee.",
+       "after": "Fire a short range bomb that can attach to an enemy if it hits them. The bomb explodes after 2 seconds dealing 298(+6%) damage to them and 149(+6%) damage to other nearby enemies.\nThis ability is slowly charged over time by dealing damage to enemies with Basic Attacks and Melee.",
+       "diff": "Fire a short range bomb that can attach to an enemy if it hits them. The bomb explodes after 2 seconds dealing [[-288(+6%)-]]{{+298(+6%)+}} damage to them and [[-144(+6%)-]]{{+149(+6%)+}} damage to other nearby enemies.\nThis ability is slowly charged over time by dealing damage to enemies with Basic Attacks and Melee."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerGetStuffedMelee",
+     "name": "Get Stuffed!",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Melee's Pulse Bomb charge against Heroes from 12% to 24%. Hitting an enemy with Melee who is stuck with a Pulse Bomb causes the bomb to instantly explode and knock the target away.",
+       "after": "Increases Melee's Pulse Bomb charge against Heroes from 10% to 20%. Hitting an enemy with Melee who is stuck with a Pulse Bomb causes the bomb to instantly explode and knock the target away.",
+       "diff": "Increases Melee's Pulse Bomb charge against Heroes from [[-12%-]]{{+10%+}} to [[-24%.-]]{{+20%.+}} Hitting an enemy with Melee who is stuck with a Pulse Bomb causes the bomb to instantly explode and knock the target away."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerIsThataHealthPack",
+     "name": "Is That a Health Pack?!",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Increases Regeneration Globe and Healing Fountain healing by 100%.\nCollecting a Regeneration Globe reduces the cooldown of Healing Fountain by 15 seconds.",
+       "after": "Collecting a Regeneration Globe instantly heals Tracer for 10% of her maximum Health and reduces the cooldown of Healing Fountain by 15 seconds.\nDrinking from a Healing Fountain instantly heals for 20% of Tracer's maximum Health.",
+       "diff": "[[-Passive: Increases Regeneration Globe and Healing Fountain healing by 100%.\nCollecting a Regeneration Globe reduces the cooldown of Healing Fountain by 15 seconds.-]]{{+Collecting a Regeneration Globe instantly heals Tracer for 10% of her maximum Health and reduces the cooldown of Healing Fountain by 15 seconds.\nDrinking from a Healing Fountain instantly heals for 20% of Tracer's maximum Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerJumper",
+     "name": "Jumper",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: When Blink has no charges remaining, its cooldown refreshes 125% faster.\nCasting Blink grants Tracer a Shield equal to 6% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "after": "Passive: When Blink has no charges remaining, its cooldown refreshes 150% faster.\nCasting Blink grants Tracer a Shield equal to 8% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "diff": "Passive: When Blink has no charges remaining, its cooldown refreshes [[-125%-]]{{+150%+}} faster.\nCasting Blink grants Tracer a Shield equal to [[-6%-]]{{+8%+}} of her maximum Health for 3 seconds. This Shield stacks up to 3 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerLeechingRounds",
+     "name": "Leeching Rounds",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the healing from Basic Attacks against enemy Heroes by 5%. This bonus is further increased by 5% for each Blink charge you currently have.",
+       "after": "Increase the healing from Basic Attacks by up to 200%, based on the amount of health Tracer is missing.",
+       "diff": "[[-Increase the healing from Basic Attacks against enemy Heroes by 5%. This bonus is further increased by 5% for each Blink charge you currently have.-]]{{+Increase the healing from Basic Attacks by up to 200%, based on the amount of health Tracer is missing.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerPartingGift",
+     "name": "Parting Gift",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Recall leaves behind 3 bombs that deal 250(+4%) damage each to different targets. Each Hero hit with these bombs grants 5% Pulse Bomb charge.",
+       "after": "Recall leaves behind 6 bombs that deal 240(+4%) damage each to different targets. Heroes hit with these bombs are slowed by 50% for 0.75 seconds and grant 7% Pulse Bomb charge.",
+       "diff": "Recall leaves behind [[-3-]]{{+6+}} bombs that deal [[-250(+4%)-]]{{+240(+4%)+}} damage each to different targets. [[-Each Hero-]]{{+Heroes+}} hit with these bombs [[-grants-]]{{+are+}} [[-5%-]]{{+slowed by 50% for 0.75 seconds and grant 7%+}} Pulse Bomb charge."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerTelefrag",
+     "name": "Telefrag",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by 0.3125 seconds.\nWhen Tracer arrives at her Recall location, nearby enemies are knocked back and take 160(+4%) damage.",
+       "after": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by 0.1875 seconds.\nWhen Tracer arrives at her Recall location she becomes Unkillable for 1 second and nearby enemies take 175(+4%) damage and are knocked back.",
+       "diff": "Passive: Basic Attacks against enemy Heroes reduce the cooldown of Recall by [[-0.3125-]]{{+0.1875+}} seconds.\nWhen Tracer arrives at her Recall [[-location,-]]{{+location she becomes Unkillable for 1 second and+}} nearby enemies {{+take 175(+4%) damage and +}}are knocked [[-back and take 160(+4%) damage.-]]{{+back.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerUntouchable",
+     "name": "Untouchable",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: After Blinking, gain 20% Movement Speed for 2 seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 30%. These bonuses are lost on death.",
+       "after": "Passive: After Blinking, gain 20% Movement Speed for 1.5 seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 25%. These bonuses are lost on death.",
+       "diff": "Passive: After Blinking, gain 20% Movement Speed for [[-2-]]{{+1.5+}} seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to [[-30%.-]]{{+25%.+}} These bonuses are lost on death."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyraelArchangelsWrath|Trait",
+     "name": "Archangel's Wrath",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon dying, become Invulnerable and explode for 550(+4%) damage after 3.5 seconds. Each enemy Hero hit by this effect reduces Tyrael's death timer by 10%.",
+       "after": "Upon dying, become Invulnerable and gain 20% Movement Speed for 4 seconds. Upon expiration, explode, dealing 450(+4%) damage and reducing Tyrael's death timer by 10% per enemy Hero hit.\nArchangel's Wrath reduces nearby enemy Heroes' damage by \n50% while active and for \n3 seconds when it expires.",
+       "diff": "[[-Upon dying, become Invulnerable and explode for 550(+4%) damage after 3.5 seconds. Each enemy Hero hit by this effect reduces Tyrael's death timer by 10%.-]]{{+Upon dying, become Invulnerable and gain 20% Movement Speed for 4 seconds. Upon expiration, explode, dealing 450(+4%) damage and reducing Tyrael's death timer by 10% per enemy Hero hit.\nArchangel's Wrath reduces nearby enemy Heroes' damage by \n50% while active and for \n3 seconds when it expires.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TyraelSanctificationStationary|Heroic",
+     "name": "Sanctification",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-100-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelArdentRestoration",
+     "name": "Ardent Restoration",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.",
+       "after": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.\nQuest: Every Regeneration Globe gathered increases this heal amount by 1%.",
+       "diff": "Dealing damage to a Hero heals Tyrael for 20(+4%) Health over 5 seconds. Dealing damage resets this timer, and the heal amount stacks up to 10 times.{{+\nQuest: Every Regeneration Globe gathered increases this heal amount by 1%.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelDivineVigor",
+     "name": "Divine Vigor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for 75% of the damage dealt.",
+       "after": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for 70% of the damage dealt.",
+       "diff": "If Smite hits an enemy, Tyrael's Basic Attacks within the next 4 seconds heal for [[-75%-]]{{+70%+}} of the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelElDruinsMightBoundByLaw",
+     "name": "Bound by Law",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase El'druin's Might's Slow by 10%. Tyrael's Basic Attacks against enemies Slowed by El'druin's Might increase the Slow duration by 1 second, up to 4 seconds.",
+       "after": "Heroes hit by El'druin's Might heal Tyrael for 3% of his maximum Health. Tyrael's Basic Attacks against enemies Slowed by El'druin's Might increase the Slow duration by 1 second, up to 4 seconds.",
+       "diff": "[[-Increase-]]{{+Heroes hit by+}} El'druin's [[-Might's-]]{{+Might+}} [[-Slow-]]{{+heal+}} [[-by-]]{{+Tyrael+}} [[-10%.-]]{{+for 3% of his maximum Health.+}} Tyrael's Basic Attacks against enemies Slowed by El'druin's Might increase the Slow duration by 1 second, up to 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelHeroicAbilitySanctification",
+     "name": "Sanctification",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 100 seconds",
+       "after": "Cooldown: 90 seconds",
+       "diff": "Cooldown: [[-100-]]{{+90+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelHoradricReforging",
+     "name": "Horadric Reforging",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Tyrael's Basic Attacks reduce the cooldown of El'druin's Might by 1.5 seconds.",
+       "after": "Tyrael's Basic Attacks reduce the cooldown of El'druin's Might by 2 seconds.",
+       "diff": "Tyrael's Basic Attacks reduce the cooldown of El'druin's Might by [[-1.5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelJusticeForAll",
+     "name": "Justice for All",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Shield applied to allies by Righteousness to 75% of the Shield gained by Tyrael.",
+       "after": "Increase the Shield applied to allies by Righteousness to 80% of the Shield gained by Tyrael.",
+       "diff": "Increase the Shield applied to allies by Righteousness to [[-75%-]]{{+80%+}} of the Shield gained by Tyrael."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelMasteryRighteousnessReciprocate",
+     "name": "Reciprocate",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 170(+4%) damage to nearby enemies.",
+       "after": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby enemies.",
+       "diff": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals [[-170(+4%)-]]{{+190(+4%)+}} damage to nearby enemies."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelStalwartAngel",
+     "name": "Stalwart Angel",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 25 Armor while El'druin's Might is active, and for 2 seconds after teleporting.",
+       "after": "Gain 25 Armor while El'druin's Might is active, and for 3 seconds after teleporting.",
+       "diff": "Gain 25 Armor while El'druin's Might is active, and for [[-2-]]{{+3+}} seconds after teleporting."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WhitemaneScarletAegis|Heroic",
+     "name": "Scarlet Aegis",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bolster the spirits of nearby allied Heroes, healing them for 250(+4%) and granting them 40 Armor for 4 seconds.",
+       "after": "Bolster the spirits of nearby allied Heroes, healing them for 300(+4%) and granting them 40 Armor for 4 seconds.",
+       "diff": "Bolster the spirits of nearby allied Heroes, healing them for [[-250(+4%)-]]{{+300(+4%)+}} and granting them 40 Armor for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaRadiance",
+     "name": "Radiance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by 10 instead of reducing it.",
+       "after": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by 15 instead of reducing it.",
+       "diff": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by [[-10-]]{{+15+}} instead of reducing it."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaUnwaveringFaith",
+     "name": "Unwavering Faith",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Whitemane's Basic Attack range by 1.1. Whitemane gains 15% increased Basic Attack damage for each active Zeal buff.",
+       "after": "Increase Whitemane's Basic Attack range by 1.1. Whitemane gains 20% increased Basic Attack damage for each active Zeal buff.",
+       "diff": "Increase Whitemane's Basic Attack range by 1.1. Whitemane gains [[-15%-]]{{+20%+}} increased Basic Attack damage for each active Zeal buff."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneScarletAegis",
+     "name": "Scarlet Aegis",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bolster the spirits of nearby allied Heroes, healing them for 250(+4%) and granting them 40 Armor for 4 seconds.",
+       "after": "Bolster the spirits of nearby allied Heroes, healing them for 300(+4%) and granting them 40 Armor for 4 seconds.",
+       "diff": "Bolster the spirits of nearby allied Heroes, healing them for [[-250(+4%)-]]{{+300(+4%)+}} and granting them 40 Armor for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashRighteousFlame",
+     "name": "Righteous Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Searing Lash deals 25% more damage to enemies. If the second strike hits an enemy Hero, they take an additional 25% damage and Whitemane gains 25% Attack Speed for 4 seconds.",
+       "after": "Searing Lash deals 25% more damage to enemies. If the second strike hits an enemy Hero, they take an additional 25% damage and Whitemane gains 40% Attack Speed for 3 seconds.",
+       "diff": "Searing Lash deals 25% more damage to enemies. If the second strike hits an enemy Hero, they take an additional 25% damage and Whitemane gains [[-25%-]]{{+40%+}} Attack Speed for [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneZealScarletWrath",
+     "name": "Scarlet Wrath",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.5 seconds and lower the cooldown of Zeals activation by 1 second.",
+       "after": "Basic Attacks against Heroes increase the duration of all active Zeals by 0.75 seconds and lower the cooldown of Zeals activation by 4 seconds.",
+       "diff": "Basic Attacks against Heroes increase the duration of all active Zeals by [[-0.5-]]{{+0.75+}} seconds and lower the cooldown of Zeals activation by [[-1-]]{{+4+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 17,
+  "changes": 122,
+  "replaced": 1,
+  "moved": 15,
+  "subs": 2
+ },
+ "lang": "en"
+}

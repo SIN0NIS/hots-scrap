@@ -1,0 +1,1159 @@
+{
+ "from": "2.55.15.96477",
+ "to": "2.55.16.96790",
+ "fromBuild": 96477,
+ "toBuild": 96790,
+ "fromDate": "2026-02-19",
+ "toDate": "2026-04-20",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2980,
+      "scale": 0.04,
+      "regenRate": 6.207,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2625,
+      "scale": 0.04,
+      "regenRate": 5.469,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 1,
+       "damage": 95,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 1.1,
+       "damage": 95,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasArmyOfTheDead|Heroic",
+     "name": "Army of the Dead",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon 6 Ghouls with 1200(+4%) Health that decays over 20 seconds. Ghouls follow Arthas and attack nearby enemies for 20(+4%) damage.\nReactivate to sacrifice 1 Ghoul to heal Arthas for 267(+4%) Health. This has a 2 second cooldown.",
+       "after": "Consume all charges to summon an equal number of Ghouls that last -1 seconds and attack for 20(+4%) damage. Reactivate to sacrifice a ghoul, healing Arthas for 240(+4%) Health. Stores up to 6 charges.\nEverytime a nearby enemy Minion dies, reduce the charge cooldown of this Ability by 1 second. Takedowns reduce the charge cooldown of this Ability by 6 seconds.",
+       "diff": "[[-Summon 6 Ghouls with 1200(+4%) Health that decays over 20 seconds. Ghouls follow Arthas and attack nearby enemies for 20(+4%) damage.\nReactivate to sacrifice 1 Ghoul to heal Arthas for 267(+4%) Health. This has a 2 second cooldown.-]]{{+Consume all charges to summon an equal number of Ghouls that last -1 seconds and attack for 20(+4%) damage. Reactivate to sacrifice a ghoul, healing Arthas for 240(+4%) Health. Stores up to 6 charges.\nEverytime a nearby enemy Minion dies, reduce the charge cooldown of this Ability by 1 second. Takedowns reduce the charge cooldown of this Ability by 6 seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 18 seconds",
+       "diff": "Cooldown: [[-80-]]{{+18+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 80",
+       "after": "",
+       "diff": "[[-Mana: 80-]]{{++}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasDeathCoil|Q",
+     "name": "Death Coil",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for 290(+4%) Health.",
+       "after": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for 262(+4%) Health.",
+       "diff": "Deals 164(+4%) damage to target enemy.\nCan be self-cast to heal for [[-290(+4%)-]]{{+262(+4%)+}} Health."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 50",
+       "after": "Mana: 40",
+       "diff": "Mana: [[-50-]]{{+40+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasFrostmourneHungers|Trait",
+     "name": "Frostmourne Hungers",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make Arthas's next Basic Attack strike immediately and deal 99(+4%) increased damage. Dealing damage restores 30 Mana.",
+       "after": "Activate to make Arthas's next Basic Attack strike immediately and deal 71(+4%) bonus damage. Dealing damage restores 40 Mana.\nQuest: Killing a Minion or hitting a Hero with Frostmourne Hungers permanently increases its bonus damage and Arthas's Basic Attack damage by 1.",
+       "diff": "[[-Activate to make Arthas's next Basic Attack strike immediately and deal 99(+4%) increased damage. Dealing damage restores 30 Mana.-]]{{+Activate to make Arthas's next Basic Attack strike immediately and deal 71(+4%) bonus damage. Dealing damage restores 40 Mana.\nQuest: Killing a Minion or hitting a Hero with Frostmourne Hungers permanently increases its bonus damage and Arthas's Basic Attack damage by 1.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 10 seconds",
+       "after": "Cooldown: 12 seconds",
+       "diff": "Cooldown: [[-10-]]{{+12+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasFrozenTempest|E",
+     "name": "Frozen Tempest",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 40(+4%) damage per second to nearby enemies and Slow their Movement Speed by 10% per second, stacking up to 40%. Heroes hit also have their Attack Speed Slowed by 10% per second, stacking up to 40%. Frozen Tempest's effects last for 1.5 seconds.",
+       "after": "Deal 36(+4%) damage per second to nearby enemies and Slow them by 10% per second, stacking up to 40%. Heroes hit also have their Attack Speed reduced by 10% per second, stacking up to 40%. Frozen Tempest's effects last for 1.5 seconds.",
+       "diff": "Deal [[-40(+4%)-]]{{+36(+4%)+}} damage per second to nearby enemies and Slow [[-their Movement Speed-]]{{+them+}} by 10% per second, stacking up to 40%. Heroes hit also have their Attack Speed [[-Slowed-]]{{+reduced+}} by 10% per second, stacking up to 40%. Frozen Tempest's effects last for 1.5 seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 11 per second",
+       "after": "Mana: 13 per second",
+       "diff": "Mana: [[-11-]]{{+13+}} per second"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ArthasHowlingBlast|W",
+     "name": "Howling Blast",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasAntiMagicShell",
+     "name": "Anti-Magic Shell",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 20,
+       "after": 16
+      }
+     ],
+     "moved": {
+      "from": 20,
+      "to": 16,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ArthasDeathlord",
+     "name": "Deathlord",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Increase the range of Death Coil by 25%, reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded.",
+       "after": "If Death Coil is used on an enemy Hero, launch an additional Death Coil at a nearby enemy Hero.\nPassive: Death Coil deals more damage the lower Arthas's current Health is, up to a maximum of 50% bonus damage.",
+       "diff": "[[-Increase the range of Death Coil by 25%, reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded.-]]{{+If Death Coil is used on an enemy Hero, launch an additional Death Coil at a nearby enemy Hero.\nPassive: Death Coil deals more damage the lower Arthas's current Health is, up to a maximum of 50% bonus damage.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ArthasHeroicAbilityArmyoftheDead",
+     "name": "Army of the Dead",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon 6 Ghouls with 1200(+4%) Health that decays over 20 seconds. Ghouls follow Arthas and attack nearby enemies for 20(+4%) damage.\nReactivate to sacrifice 1 Ghoul to heal Arthas for 267(+4%) Health. This has a 2 second cooldown.",
+       "after": "Consume all charges to summon an equal number of Ghouls that last -1 seconds and attack for 20(+4%) damage. Reactivate to sacrifice a ghoul, healing Arthas for 240(+4%) Health. Stores up to 6 charges.\nEverytime a nearby enemy Minion dies, reduce the charge cooldown of this Ability by 1 second. Takedowns reduce the charge cooldown of this Ability by 6 seconds.",
+       "diff": "[[-Summon 6 Ghouls with 1200(+4%) Health that decays over 20 seconds. Ghouls follow Arthas and attack nearby enemies for 20(+4%) damage.\nReactivate to sacrifice 1 Ghoul to heal Arthas for 267(+4%) Health. This has a 2 second cooldown.-]]{{+Consume all charges to summon an equal number of Ghouls that last -1 seconds and attack for 20(+4%) damage. Reactivate to sacrifice a ghoul, healing Arthas for 240(+4%) Health. Stores up to 6 charges.\nEverytime a nearby enemy Minion dies, reduce the charge cooldown of this Ability by 1 second. Takedowns reduce the charge cooldown of this Ability by 6 seconds.+}}"
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 80 seconds",
+       "after": "Cooldown: 18 seconds",
+       "diff": "Cooldown: [[-80-]]{{+18+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasIceboundFortitude",
+     "name": "Icebound Fortitude",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 25 Armor, reducing damage taken by 25%, and reduce the duration of Stuns, Slows, and Roots against Arthas by 75% for 3 seconds.",
+       "after": "Activate to gain 25 Armor and reduce the duration of Stuns, Slows, and Roots against Arthas by 75% for 3 seconds.\nEach Hero Rooted by Howling Blast reduces the cooldown of this ability by 2 seconds.",
+       "diff": "Activate to gain 25 [[-Armor, reducing damage taken by 25%,-]]{{+Armor+}} and reduce the duration of Stuns, Slows, and Roots against Arthas by 75% for 3 seconds.{{+\nEach Hero Rooted by Howling Blast reduces the cooldown of this ability by 2 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasIcyTalons",
+     "name": "Icy Talons",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 3% Attack Speed for 1.5 seconds every time a Hero is damaged by Frozen Tempest, to a maximum of 60%.",
+       "after": "Gain 3% Attack Speed for 2 seconds every time a Hero is damaged by Frozen Tempest, up to a maximum of 60%.",
+       "diff": "Gain 3% Attack Speed for [[-1.5-]]{{+2+}} seconds every time a Hero is damaged by Frozen Tempest, {{+up +}}to a maximum of 60%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryBitingColdFrozenTempest",
+     "name": "Biting Cold",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each second an enemy is damaged by Frozen Tempest, it deals 12.5% bonus damage, up to a 50% bonus.",
+       "after": "Each second an enemy is damaged by Frozen Tempest, it deals 15% bonus damage, up to a 75% bonus.",
+       "diff": "Each second an enemy is damaged by Frozen Tempest, it deals [[-12.5%-]]{{+15%+}} bonus damage, up to a [[-50%-]]{{+75%+}} bonus."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostPresenceHowlingBlast",
+     "name": "Frost Presence",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Root enemy Heroes with Howling Blast.\nReward: After Rooting 5 Heroes, Howling Blast's cooldown is reduced by 2 seconds.\nReward: After Rooting 10 Heroes, Howling Blast's range is increased by 20%.\nReward: After Rooting 20 Heroes, Howling Blast also Roots enemies in its path.",
+       "after": "Increase the area of Howling Blast by 20%.\nQuest: Hit enemy Heroes with Howling Blast.\nReward: After Hitting 15 Heroes, Howling Blast's range is increased by 20% and it hits enemies in its path.\nReward: After Hitting 30 Heroes, Death Coil Slows Heroes hit by 50% for 0.75 seconds.",
+       "diff": "[[-Quest: Root enemy Heroes with Howling Blast.\nReward: After Rooting 5 Heroes, Howling Blast's cooldown is reduced by 2 seconds.\nReward: After Rooting 10 Heroes, Howling Blast's range is increased by 20%.\nReward: After Rooting 20 Heroes, Howling Blast also Roots enemies in its path.-]]{{+Increase the area of Howling Blast by 20%.\nQuest: Hit enemy Heroes with Howling Blast.\nReward: After Hitting 15 Heroes, Howling Blast's range is increased by 20% and it hits enemies in its path.\nReward: After Hitting 30 Heroes, Death Coil Slows Heroes hit by 50% for 0.75 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostStrikeFrostmourneHungers",
+     "name": "Frost Strike",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Frostmourne Hungers also Slows the target by 50% for 1.5 seconds. Hitting that target with Death Coil while they are Slowed also Silences them for 1 second.",
+       "after": "Frostmourne Hungers deals an additional 115(+4%) Spell Damage in an area and Slows enemy Heroes hit by 20% for 2 seconds.",
+       "diff": "[[-Frostmourne Hungers also Slows the target by 50% for 1.5 seconds. Hitting that target with Death Coil while they are Slowed also Silences them for 1 second.-]]{{+Frostmourne Hungers deals an additional 115(+4%) Spell Damage in an area and Slows enemy Heroes hit by 20% for 2 seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryFrostmourneFeedsFrostmourneHungers",
+     "name": "Frostmourne Feeds",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Frostmourne Hungers activates it a second time for free, expiring after 4 seconds. This cannot benefit from Frostmourne Feeds.",
+       "after": "Reduce the cooldown of Frostmourne Hungers by 6 seconds. Arthas heals for 75% of the Basic Attack damage dealt by Frostmourne Hungers.",
+       "diff": "[[-Hitting an enemy Hero with Frostmourne Hungers activates it a second time for free, expiring after 4 seconds. This cannot benefit from Frostmourne Feeds.-]]{{+Reduce the cooldown of Frostmourne Hungers by 6 seconds. Arthas heals for 75% of the Basic Attack damage dealt by Frostmourne Hungers.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryImmortalCoilDeathCoil",
+     "name": "Immortal Coil",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain the healing effect of Death Coil even when used on enemies. If Death Coil is used on Arthas, it heals for an additional 50% bonus healing.",
+       "after": "Gain the healing effect of Death Coil even when used on enemies. If Death Coil is used on Arthas, it heals for an additional 75% bonus healing and its cooldown is reduced by 3 seconds.",
+       "diff": "Gain the healing effect of Death Coil even when used on enemies. If Death Coil is used on Arthas, it heals for an additional [[-50%-]]{{+75%+}} bonus [[-healing.-]]{{+healing and its cooldown is reduced by 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryLegionOfNorthrendArmyoftheDead",
+     "name": "Legion of Northrend",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "3 additional Ghouls are created. Ghouls deal 50% more damage, heal for an additional 50%, and lose 35% less Health per second.",
+       "after": "Reduce Army of the Dead's charge cooldown by 5 seconds.\nEach charge consumed spawns an additional Ghoul to attack nearby enemies. These Ghouls cannot be sacrificed.",
+       "diff": "[[-3 additional Ghouls are created. Ghouls deal 50% more damage, heal for an additional 50%, and lose 35% less Health per second.-]]{{+Reduce Army of the Dead's charge cooldown by 5 seconds.\nEach charge consumed spawns an additional Ghoul to attack nearby enemies. These Ghouls cannot be sacrificed.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryRemorselessWinterFrozenTempest",
+     "name": "Remorseless Winter",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes that remain within Frozen Tempest for 3 seconds are Rooted for 1.25 seconds. This effect can only happen once every 10 seconds.",
+       "after": "Enemy Heroes that remain within Frozen Tempest for 2.5 seconds are Rooted for 1.25 seconds and heal Arthas for 3% of his maximum Health. This effect has an 8 second cooldown per target.",
+       "diff": "Enemy Heroes that remain within Frozen Tempest for [[-3-]]{{+2.5+}} seconds are Rooted for 1.25 [[-seconds.-]]{{+seconds and heal Arthas for 3% of his maximum Health.+}} This effect [[-can-]]{{+has+}} [[-only-]]{{+an+}} [[-happen-]]{{+8+}} [[-once-]]{{+second+}} [[-every-]]{{+cooldown+}} [[-10-]]{{+per+}} [[-seconds.-]]{{+target.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasRime",
+     "name": "Rime",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 5 seconds, gain 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%. Stores up to 3 charges.",
+       "after": "Every 5 seconds, gain 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%. Stores up to 3 charges.\nPassive: Arthas heals for 24(+4%) Health per second while Slowed, Rooted, or Stunned.",
+       "diff": "Every 5 seconds, gain 75 Physical Armor against the next enemy Hero Basic Attack, reducing the damage taken by 75%. Stores up to 3 charges.{{+\nPassive: Arthas heals for 24(+4%) Health per second while Slowed, Rooted, or Stunned.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasRuneTap",
+     "name": "Rune Tap",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack heals Arthas for 5% of his max Health.",
+       "after": "Every 3rd Basic Attack heals Arthas for 5% of his max Health.\nPassive: Each stack of Frostmourne Hungers increases Arthas's maximum Health by 10.",
+       "diff": "Every 3rd Basic Attack heals Arthas for 5% of his max Health.{{+\nPassive: Each stack of Frostmourne Hungers increases Arthas's maximum Health by 10.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasShatteredArmor",
+     "name": "Shattered Armor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent_replaced",
+     "level": 1,
+     "idFrom": "ArthasMasteryEternalHungerFrostmourneHungers",
+     "idTo": "ArthasBoreanWinds",
+     "nameFrom": "Eternal Hunger",
+     "nameTo": "Borean Winds",
+     "fullBefore": "Quest: Use Frostmourne Hungers on an enemy Hero.\nReward: Increases the Mana it restores by 4, to a maximum of 40, and its damage by 4.",
+     "fullAfter": "After Frozen Tempest has been active for 2 seconds, Arthas gains 10% Movement Speed.\nPassive: Frozen Tempest's Slowing effects last an additional 0.5 seconds and its Mana cost is reduced by 4 per second.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "ArthasMasteryFrozenWastesFrozenTempest",
+     "name": "Frozen Wastes",
+     "level": 4,
+     "full": "Frozen Tempest Mana cost reduced by 2 per second.\nQuest: Damage enemy Heroes with Frozen Tempest.\nReward: After damaging enemy Heroes 150 times with Frozen Tempest, the Movement and Attack Speed Slows of Frozen Tempest last an extra 1.5 seconds against enemy Heroes.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_arthas_frosentempest.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "ArthasMasteryEmbraceDeathDeathCoil",
+     "name": "Embrace Death",
+     "level": 16,
+     "full": "Death Coil deals more damage and heals more the lower Arthas's current Health is, to a maximum of 100% bonus damage and healing.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_arthas_deathcoil.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "ArthasDeathsAdvance",
+     "name": "Death's Advance",
+     "level": 20,
+     "full": "Increases Movement Speed by 10%. Frozen Tempest's maximum Movement Speed Slow and Attack Speed Slow increased from 40% to 60%",
+     "cooldown": "",
+     "icon": "storm_ui_icon_arthas_frosentempest.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ArthasDeathchill",
+     "name": "Deathchill",
+     "level": 13,
+     "full": "Howling Blast's damage is increased by 2 for each stack of Frostmourne Hungers. \nHowling Blast deals 100% additional damage and Roots for an additional 0.25 seconds against Heroes under 50% Health.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_arthas_howlingblast.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ArthasDeathPact",
+     "name": "Death Pact",
+     "level": 20,
+     "full": "Instantly double your stacks of Frostmourne Hungers, but it no longer gains stacks from hitting Heroes or killing Minions.\nPassive: Takedowns grant 2 stacks of Frostmourne Hungers.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_arthas_frostmournehungers_off.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "ArthasPathofFrost",
+     "name": "Path of Frost",
+     "level": 20,
+     "full": "Activate to instantly mount with 10% additional Movement Speed. Taking damage does not dismount Arthas from this Mount. Lasts up to 5 seconds.\nWhen Arthas dismounts, Slow all nearby enemies by 30% for 2 seconds and deal 66(+4%) damage.",
+     "cooldown": "Cooldown: 60 seconds",
+     "icon": "storm_ui_icon_malthael_onpalehorse.png"
+    },
+    {
+     "type": "ability",
+     "id": "ArthasArmyOfTheDeadSacrifice|Heroic",
+     "name": "Sacrifice",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sacrifice a Ghoul to restore 267(+4%) Health.",
+       "after": "Sacrifice a Ghoul to restore 240(+4%) Health.",
+       "diff": "Sacrifice a Ghoul to restore [[-267(+4%)-]]{{+240(+4%)+}} Health."
+      },
+      {
+       "field": "energy",
+       "before": "",
+       "after": "Mana: 15",
+       "diff": "[[--]]{{+Mana: 15+}}"
+      }
+     ],
+     "parent": "Army of the Dead"
+    },
+    {
+     "type": "ability",
+     "id": "ArthasFrostmourneHungersPrimed|Trait",
+     "name": "Frostmourne Hungers Primed",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "The next basic attack deals 99(+4%) increased damage and restores 30 Mana.",
+       "after": "The next Basic Attack deals 71(+4%) bonus damage. Dealing damage restores 40 Mana.\nQuest: Killing a Minion or hitting a Hero with Frostmourne Hungers permanently increases its bonus damage and Arthas' Basic Attack damage by 1.",
+       "diff": "[[-The next basic attack deals 99(+4%) increased damage and restores 30 Mana.-]]{{+The next Basic Attack deals 71(+4%) bonus damage. Dealing damage restores 40 Mana.\nQuest: Killing a Minion or hitting a Hero with Frostmourne Hungers permanently increases its bonus damage and Arthas' Basic Attack damage by 1.+}}"
+      }
+     ],
+     "parent": "Frostmourne Hungers"
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChenKegSmash|W",
+     "name": "Keg Smash",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 50(+4%) damage and soak enemies in Brew for 3 seconds, Slowing them by 10%. After 1.25 seconds, the Slow is increased to 40%.\nAfter being used, this ability becomes Breath of Fire.\nBreath of Fire\nDeal damage and Ignite Brew-soaked enemies.",
+       "after": "Deal 50(+4%) damage and soak enemies in Brew for 3 seconds, Slowing them by 10%. After 1.25 seconds, the Slow is increased to 40%.\nAfter being used, this Ability becomes Breath of Fire.\nBreath of Fire\nDeal damage and Ignite Brew-soaked enemies.",
+       "diff": "Deal 50(+4%) damage and soak enemies in Brew for 3 seconds, Slowing them by 10%. After 1.25 seconds, the Slow is increased to 40%.\nAfter being used, this [[-ability-]]{{+Ability+}} becomes Breath of Fire.\nBreath of Fire\nDeal damage and Ignite Brew-soaked enemies."
+      },
+      {
+       "field": "energy",
+       "before": "Brew: 30",
+       "after": "Brew: 35",
+       "diff": "Brew: [[-30-]]{{+35+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ChenWanderingKeg|Heroic",
+     "name": "Wandering Keg",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-50-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenAccumulatingFlame",
+     "name": "Accumulating Flame",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Increase Ignited damage by 30%. Basic Attacks against enemy Heroes who are Ignited increase its duration by 0.75 seconds.",
+       "after": "Reward: Damage Heroes with Breath of Fire to permanently increase periodic damage by 0.25. Kills grant 2.\nReward: After gaining 20 Damage, increase the range of Keg Smash.\nMythic Reward: Upon gaining 75 Damage, Breath of Fire reduces enemy armor by 20 and its duration is increased by 0.75 Seconds each time Chen attacks the Hero.",
+       "diff": "[[-Increase Ignited damage by 30%. Basic Attacks against enemy Heroes who are Ignited increase its duration by 0.75 seconds.-]]{{+Reward: Damage Heroes with Breath of Fire to permanently increase periodic damage by 0.25. Kills grant 2.\nReward: After gaining 20 Damage, increase the range of Keg Smash.\nMythic Reward: Upon gaining 75 Damage, Breath of Fire reduces enemy armor by 20 and its duration is increased by 0.75 Seconds each time Chen attacks the Hero.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ChenElusiveBrawler",
+     "name": "Elusive Brawler",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 30% Movement Speed and Evade enemy Basic Attacks for 2 seconds. Chen's Basic Attacks reduce this cooldown by 2 seconds.",
+       "after": "Activate to gain 20% Movement Speed and Evade enemy Basic Attacks for 2 seconds. Chen's Basic Attacks reduce this cooldown by 2 seconds.",
+       "diff": "Activate to gain [[-30%-]]{{+20%+}} Movement Speed and Evade enemy Basic Attacks for 2 seconds. Chen's Basic Attacks reduce this cooldown by 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenEyeOfTheTiger",
+     "name": "Eye of the Tiger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ChenHeroicAbilityWanderingKeg",
+     "name": "Wandering Keg",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-50-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenPressurePoint",
+     "name": "Pressure Point",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Flying Kick Slows the target enemy by 40% for 1 second, or by 80% if Chen has Shields from Fortifying Brew.",
+       "after": "Flying Kick Slows the target enemy by 40% for 1.5 seconds, or by 80% if Chen has Shields from Fortifying Brew.",
+       "diff": "Flying Kick Slows the target enemy by 40% for [[-1-]]{{+1.5+}} [[-second,-]]{{+seconds,+}} or by 80% if Chen has Shields from Fortifying Brew."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ChenBreathOfFire|W",
+     "name": "Breath of Fire",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Breathe a cone of flames, dealing 85(+4%) damage. Enemies that are soaked in Brew are Ignited, dealing 171(+4%) additional damage over 3 seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies.",
+       "after": "Breathe a cone of flames, dealing 40(+4%) damage. Enemies that are soaked in Brew are Ignited, dealing 342(+4%) additional damage over 6 seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies.",
+       "diff": "Breathe a cone of flames, dealing [[-85(+4%)-]]{{+40(+4%)+}} damage. Enemies that are soaked in Brew are Ignited, dealing [[-171(+4%)-]]{{+342(+4%)+}} additional damage over [[-3-]]{{+6+}} seconds and adding 1.5 seconds to the duration of the Slow from Keg Smash. \nAfter being used or after 6 seconds, this ability becomes Keg Smash.\nKeg Smash\nDamage and Slow enemies."
+      },
+      {
+       "field": "energy",
+       "before": "Brew: 10",
+       "after": "",
+       "diff": "[[-Brew: 10-]]{{++}}"
+      }
+     ],
+     "parent": "Keg Smash"
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DeathwingOnslaught|E",
+     "name": "Onslaught",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 5 seconds",
+       "after": "Cooldown: 6 seconds",
+       "diff": "Cooldown: [[-5-]]{{+6+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingGazeOntoDestruction",
+     "name": "Gaze Onto Destruction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting Heroes with Destroyer or World Breaker's landing causes their damage to be reduced by 75% and Slows them by 40% for 5 seconds.",
+       "after": "Hitting Heroes with Destroyer or World Breaker's landing causes their damage to be reduced by 75% and Slows them by 40% for 3.5 Seconds.",
+       "diff": "Hitting Heroes with Destroyer or World Breaker's landing causes their damage to be reduced by 75% and Slows them by 40% for [[-5-]]{{+3.5+}} [[-seconds.-]]{{+Seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Garrosh": {
+   "name": "Garrosh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GarroshWreckingBallUnrivaledStrength",
+     "name": "Unrivaled Strength",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Wrecking Ball's throw range by 20% and its damage by 125%.",
+       "after": "Increase Wrecking Ball's throw range by 15% and its damage by 125%.",
+       "diff": "Increase Wrecking Ball's throw range by [[-20%-]]{{+15%+}} and its damage by 125%."
+      }
+     ]
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalGanisNecroticEmbrace|W",
+     "name": "Necrotic Embrace",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Desecrate the air, dealing 110(+4%) damage to nearby enemies and gaining 25 Armor for 3 seconds.",
+       "after": "Desecrate the air, dealing 121(+4%) damage to nearby enemies and gaining 15 Spell Armor for 3 Seconds.\nThis ability's base damage provides double healing from Vampiric Touch.",
+       "diff": "Desecrate the air, dealing [[-110(+4%)-]]{{+121(+4%)+}} damage to nearby enemies and gaining [[-25-]]{{+15 Spell+}} Armor for 3 [[-seconds.-]]{{+Seconds.\nThis ability's base damage provides double healing from Vampiric Touch.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisFelClawsWillOfTichondrius",
+     "name": "Will of Tichondrius",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.5 seconds.",
+       "after": "Quest: Hit Heroes with Fel Claws to permanently increase Fel Claw's damage by 0.5.\nQuest: Hit 4 Heroes in the first 2 slashes to cause the final strike to increase damage by 2.\nReward: Upon gaining 40 bonus Damage, the final Stun is increased by 0.5 Seconds and the final strike steals 4% of enemy Hero Health.",
+       "diff": "[[-Each enemy Hero hit by the first 2 slashes of Fel Claws causes the final slash to steal 1% of maximum Health from enemy Heroes, up to 4%.\nIf at least 4 enemy Heroes are hit with the first 2 slashes of Fel Claws, then the final slash Stuns enemies for an additional 0.5 seconds.-]]{{+Quest: Hit Heroes with Fel Claws to permanently increase Fel Claw's damage by 0.5.\nQuest: Hit 4 Heroes in the first 2 slashes to cause the final strike to increase damage by 2.\nReward: Upon gaining 40 bonus Damage, the final Stun is increased by 0.5 Seconds and the final strike steals 4% of enemy Hero Health.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceFueledByTorment",
+     "name": "Fueled by Torment",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "While Necrotic Embrace is active, Mal'Ganis heals for 12(+4%) when damage is taken and Vampiric Touch converts 20% more Hero damage into healing.",
+       "after": "Necrotic Embrace now Slows nearby enemies by 25% for 3 seconds.",
+       "diff": "[[-While Necrotic Embrace is active, Mal'Ganis heals for 12(+4%) when damage is taken and Vampiric Touch converts 20% more Hero damage into healing.-]]{{+Necrotic Embrace now Slows nearby enemies by 25% for 3 seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceMightOfSargeras",
+     "name": "Might of Sargeras",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Necrotic Embrace's Armor is increased to 50.",
+       "after": "Necrotic Embrace now provides 35 Armor for 3 seconds.",
+       "diff": "[[-Necrotic Embrace's Armor is increased to 50.-]]{{+Necrotic Embrace now provides 35 Armor for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisVampiricTouchVampiricAura",
+     "name": "Vampiric Aura",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Mal'Ganis heals for 30% of Physical Damage dealt, and nearby allied Heroes heal for 15% of Physical Damage dealt.",
+       "after": "Mal'Ganis heals for 40% of Physical Damage dealt, and nearby allied Heroes heal for 20% of Physical Damage dealt.",
+       "diff": "Mal'Ganis heals for [[-30%-]]{{+40%+}} of Physical Damage dealt, and nearby allied Heroes heal for [[-15%-]]{{+20%+}} of Physical Damage dealt."
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "tweak"
+     }
+    }
+   ]
+  },
+  "Medivh": {
+   "name": "Medivh",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MedivhArcaneRiftGuardianOfTirisfal",
+     "name": "Guardian of Tirisfal",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Minions and Catapults hit by Arcane Rift are instantly killed.",
+       "after": "Minions and Catapults hit by Arcane Rift are instantly killed. Range is increased by 50%.",
+       "diff": "Minions and Catapults hit by Arcane Rift are instantly killed.{{+ Range is increased by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhForceOfWillCircleOfProtection",
+     "name": "Circle of Protection",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Force of Will also applies to allies near the target, but its cooldown is increased by 2 seconds.",
+       "after": "Force of Will also applies to allies near the target.",
+       "diff": "Force of Will also applies to allies near the [[-target, but its cooldown is increased by 2 seconds.-]]{{+target.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhForceofMagic",
+     "name": "Force of Magic",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Preventing at least 268(+4%) damage with a single cast of Force of Will grants 30% Spell Power for 15 seconds. Stacks up to 2 times.",
+       "after": "Preventing at least 268(+4%) damage with a single cast of Force of Will grants 35% Spell Power for 15 seconds. Stacks up to 2 times.",
+       "diff": "Preventing at least 268(+4%) damage with a single cast of Force of Will grants [[-30%-]]{{+35%+}} Spell Power for 15 seconds. Stacks up to 2 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhPortalRavenFamiliar",
+     "name": "Raven Familiar",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "A Raven Familiar joins allies each time they use a Portal. The Raven will dive at the ally's next Basic Attack against a Hero within 5 seconds, dealing 114(+4%) damage and Slowing them by 30% for 2.5 seconds.",
+       "after": "A Raven Familiar joins allies each time they use a Portal. The Raven will dive at the ally's next Basic Attack against a Hero within 5 seconds, dealing 114(+4%) damage and Slowing them by 20% for 2.5 seconds.",
+       "diff": "A Raven Familiar joins allies each time they use a Portal. The Raven will dive at the ally's next Basic Attack against a Hero within 5 seconds, dealing 114(+4%) damage and Slowing them by [[-30%-]]{{+20%+}} for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhTransformRavenRavensIntellect",
+     "name": "Raven’s Intellect",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Raven Form increases Medivh's Mana and Health Regeneration by 75%.",
+       "after": "Raven Form increases Medivh's Mana and Health Regeneration by 200%.",
+       "diff": "Raven Form increases Medivh's Mana and Health Regeneration by [[-75%.-]]{{+200%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MedivhTransformRavenWindsOfCelerity",
+     "name": "Winds of Celerity",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Raven Form's Movement Speed bonus by 50%.",
+       "after": "Increases Raven Form's Movement Speed bonus by 100%.",
+       "diff": "Increases Raven Form's Movement Speed bonus by [[-50%.-]]{{+100%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MuradinStormbolt|Q",
+     "name": "Storm Bolt",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack enemies affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks.\nReward: Upon hitting 40 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "after": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack Heroes affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks. If the Hero dies within 3 seconds, gain 5 stacks.\nReward: Upon hitting 45 targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets.",
+       "diff": "Throw a hammer, dealing 110(+4%) damage to the first enemy hit and Stunning them for 1.25 seconds\nQuest: Basic Attack [[-enemies-]]{{+Heroes+}} affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant 1 stack. Stunned enemies provide 2 stacks.{{+ If the Hero dies within 3 seconds, gain 5 stacks.+}}\nReward: Upon hitting [[-40-]]{{+45+}} targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by 0.5 seconds.\nMythic Reward: Upon hitting 160 targets, Storm Bolt's range is increased by 50%, width increased by 100%, and now pierces all targets."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryDwarfTossDwarfLaunch",
+     "name": "Dwarf Launch",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Dwarf Toss by 30%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by 2 seconds.",
+       "after": "Increase the range of Dwarf Toss by 30%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by 1 seconds.",
+       "diff": "Increase the range of Dwarf Toss by 30%. Hitting an enemy Hero with Dwarf Toss reduces its cooldown by [[-2-]]{{+1+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerHyperCoolingEngines",
+     "name": "Hyper-Cooling Engines",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While in Siege Mode, hitting Heroes with Basic Attacks reduces the cooldown of Thrusters by 5 seconds.",
+       "after": "While in Siege Mode, hitting Heroes or Structures with Basic Attacks reduces the cooldown of Thrusters by 5 seconds.",
+       "diff": "While in Siege Mode, hitting Heroes{{+ or Structures+}} with Basic Attacks reduces the cooldown of Thrusters by 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerMasteryAdvancedLavaStrikeNapalmStrike",
+     "name": "Advanced Lava Strike",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cast range of Napalm Strike by 75%, and its impact deals 50% more damage.",
+       "after": "Increase the cast range of Napalm Strike by 75%, and its impact deals 65% more damage.",
+       "diff": "Increase the cast range of Napalm Strike by 75%, and its impact deals [[-50%-]]{{+65%+}} more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeMaelstromRounds",
+     "name": "Maelstrom Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Basic Attack damage dealt by 30% for 5 seconds. Hitting enemy Heroes or Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges.",
+       "after": "Activate to increase Basic Attack damage dealt by 40% for 5 seconds. Hitting enemy Heroes or Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges.",
+       "diff": "Activate to increase Basic Attack damage dealt by [[-30%-]]{{+40%+}} for 5 seconds. Hitting enemy Heroes or Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeUltraCapacitors",
+     "name": "Ultra Capacitors",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting enemy Heroes with Basic Attacks while in Siege Mode grants 10% Attack Speed for 5 seconds, up to 60%.",
+       "after": "Hitting enemy Heroes or Structures with Basic Attacks while in Siege Mode grants 10% Attack Speed for 5 seconds, up to 60%.",
+       "diff": "Hitting enemy Heroes{{+ or Structures+}} with Basic Attacks while in Siege Mode grants 10% Attack Speed for 5 seconds, up to 60%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSpiderMinesPulseDetonationCore",
+     "name": "Pulse Detonation Core",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1.5 seconds. Increase this bonus to 2.5 seconds while in Siege Mode.",
+       "after": "Spider Mines detonate 3 times over 3 seconds. All damage from Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1.5 seconds. Increase this bonus to 2.5 seconds while in Siege Mode.",
+       "diff": "Spider Mines detonate 3 times over 3 seconds.{{+ All damage from+}} Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1.5 seconds. Increase this bonus to 2.5 seconds while in Siege Mode."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallCrashLightning",
+     "name": "Crash Lightning",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose 6 stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\nMythic Reward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes.",
+       "after": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose 4 stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\nMythic Reward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes.",
+       "diff": "Quest: Hit at least 2 Heroes with a single use of Chain Lightning. Upon dying, lose [[-6-]]{{+4+}} stacks. Gained rewards cannot be lost.\nReward: After hitting multiple Heroes 15 times, Chain Lightning deals 270 additional damage on its bounces after the initial strike.\nMythic Reward: After hitting multiple Heroes 30 times, Chain Lightning deals 325 additional damage on its bounces, and prioritizes bouncing to enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallEchooftheElements",
+     "name": "Echo of the Elements",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Kill Minions or Heroes within 1.5 seconds of hitting them with Chain Lightning.\nReward: After killing 20 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing 40 enemies, Chain Lightning bounces an additional time and gains an extra charge.\nMythic Reward: After killing 100 enemies, Chain Lightning can now strike the same target multiple times, and also strikes 1 additional target per bounce.",
+       "after": "Quest: Kill Minions or Heroes within 2 seconds of hitting them with Chain Lightning.\nReward: After killing 20 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing 50 enemies, Chain Lightning gains an extra charge.\nMythic Reward: After killing 125 enemies, Chain Lightning can now strike the same target multiple times, and also strikes 1 additional target per bounce.",
+       "diff": "Quest: Kill Minions or Heroes within [[-1.5-]]{{+2+}} seconds of hitting them with Chain Lightning.\nReward: After killing 20 enemies, reduce the Mana cost of Chain Lightning from 40 to 20.\nReward: After killing [[-40-]]{{+50+}} enemies, Chain Lightning[[- bounces an additional time and-]] gains an extra charge.\nMythic Reward: After killing [[-100-]]{{+125+}} enemies, Chain Lightning can now strike the same target multiple times, and also strikes 1 additional target per bounce."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMasteryRollingThunder",
+     "name": "Rolling Thunder",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.",
+       "after": "Passive: Chain Lightning bounces an additional time.\nFor 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount.",
+       "diff": "{{+Passive: Chain Lightning bounces an additional time.\n+}}For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount."
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TinkerRoboGoblinPassive|Heroic",
+     "name": "Robo-Goblin",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 90(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "after": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 100(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "diff": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal [[-90(+4%)-]]{{+100(+4%)+}} bonus damage over 5 seconds, stacking up to 3 times."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerRockItTurret|Q",
+     "name": "Rock-It! Turret",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a turret that deals 36(+4%) damage. Loses Health over 17 seconds. \nTurrets prioritize the nearest enemy Hero when first created.",
+       "after": "Create a turret that deals 36(+4%) damage. Loses Health over 20 seconds. \nTurrets prioritize the nearest enemy Hero when first created.",
+       "diff": "Create a turret that deals 36(+4%) damage. Loses Health over [[-17-]]{{+20+}} seconds. \nTurrets prioritize the nearest enemy Hero when first created."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerHeroicAbilityRoboGoblin",
+     "name": "Robo-Goblin",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 90(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "after": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal 100(+4%) bonus damage over 5 seconds, stacking up to 3 times.",
+       "diff": "Activate to become Unstoppable for 1.5 seconds. \nPassive: Basic Attacks deal [[-90(+4%)-]]{{+100(+4%)+}} bonus damage over 5 seconds, stacking up to 3 times."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TyrandeLunarFlare|E",
+     "name": "Lunar Flare",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 Mana per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 4%, up to 160%.\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting 40 Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing Heroes.",
+       "after": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 Mana per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 3%, up to 120%. Double this bonus if the Hero dies within 3 seconds.\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting 40 Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing Heroes. Attack Range increased by 1.",
+       "diff": "After 0.75 seconds, deal 150(+4%) damage and Stun enemies in the target area for 0.75 seconds. Restores 25 Mana per enemy hit.\nQuest: Hitting a Hero with Lunar Flare increases its damage by [[-4%,-]]{{+3%,+}} up to [[-160%.-]]{{+120%. Double this bonus if the Hero dies within 3 seconds.+}}\nReward: After hitting 10 Heroes, increase Lunar Flare's range by 30%.\nReward: After hitting 20 Heroes, Sentinel now pierces the first Hero hit.\nMythic Reward: After hitting 40 Heroes, Every 8th Basic Attacks fires a Lunar Flare, prioritizing Heroes.{{+ Attack Range increased by 1.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeEyesOfTheHuntress",
+     "name": "Eyes of the Huntress",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for 75% more.",
+       "after": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for 100% more.",
+       "diff": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for [[-75%-]]{{+100%+}} more."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMasteryLightofEluneQuickeningBlessing",
+     "name": "Quickening Blessing",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 5% Movement Speed. Light of Elune increases the target's Movement Speed by 20% for 3 seconds.",
+       "after": "Gain 5% Movement Speed. Light of Elune increases the target's Movement Speed by 25% for 3 seconds.",
+       "diff": "Gain 5% Movement Speed. Light of Elune increases the target's Movement Speed by [[-20%-]]{{+25%+}} for 3 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 11,
+  "changes": 69,
+  "replaced": 1,
+  "moved": 9,
+  "subs": 3
+ },
+ "lang": "en"
+}

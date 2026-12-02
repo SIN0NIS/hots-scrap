@@ -1,0 +1,662 @@
+{
+ "from": "2.55.8.93382",
+ "to": "2.55.9.93613",
+ "fromBuild": 93382,
+ "toBuild": 93613,
+ "fromDate": "2024-12-12",
+ "toDate": "2025-01-28",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AurielBestowHope|Trait",
+     "name": "Bestow Hope",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: 60% of the damage Auriel deals to Heroes and 20% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "after": "Passive: 80% of the damage Auriel deals to Heroes and 50% dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy.",
+       "diff": "Passive: [[-60%-]]{{+80%+}} of the damage Auriel deals to Heroes and [[-20%-]]{{+50%+}} dealt to non-Heroes is stored as energy.\nBestow an allied Hero with Hope. While they remain near Auriel, 30% of their damage to Heroes and 10% of their damage to non-Heroes is converted to energy. Auriel can only have Bestow Hope on 1 ally at a time.\nAuriel can store up to 475(+4%) energy."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AurielResurrect|Heroic",
+     "name": "Resurrect",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 1 second. After a 5 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for 1 second. After a [[-5-]]{{+3+}} second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielEnergizedCordRayOfHeavenTalent",
+     "name": "Energized Cord",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the energy stored from Auriel's Basic Attacks to 120% of the damage against Heroes and 55% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.",
+       "after": "Increases the energy stored from Auriel's Basic Attacks to 140% of the damage against Heroes and 85% of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.\nPassive: Increase Basic Attack Range by 1.1.",
+       "diff": "Increases the energy stored from Auriel's Basic Attacks to [[-120%-]]{{+140%+}} of the damage against Heroes and [[-55%-]]{{+85%+}} of the damage against non-Heroes.\nDoes not affect Auriel's Bestow Hope ally.{{+\nPassive: Increase Basic Attack Range by 1.1.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielHeroicResurrect",
+     "name": "Resurrect",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 1 second. After a 5 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for 1 second. After a [[-5-]]{{+3+}} second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielReservoirofHopeRayOfHeavenTalent",
+     "name": "Reservoir of Hope",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Each maximum energy Ray of Heaven Auriel casts increases the maximum amount of energy that can be stored by 75.",
+       "after": "Quest: Each maximum energy Ray of Heaven Auriel casts increases the maximum amount of energy that can be stored by 55.",
+       "diff": "Quest: Each maximum energy Ray of Heaven Auriel casts increases the maximum amount of energy that can be stored by [[-75.-]]{{+55.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielSearingLightRayOfHeavenTalent",
+     "name": "Searing Light",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ray of Heaven also deals damage to enemies in the area equal to 30% of the energy consumed.",
+       "after": "Ray of Heaven also deals damage to enemy Heroes in the area equal to 30% of the energy consumed.",
+       "diff": "Ray of Heaven also deals damage to [[-enemies-]]{{+enemy Heroes+}} in the area equal to 30% of the energy consumed."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielWrathofHeavenBestowHopeTalent",
+     "name": "Wrath of Heaven",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies with Bestow Hope gain 10% Spell Power.\nEnemy Heroes hit by the center area of Sacred Sweep or the terrain collision of Detainment Strike have their Spell Armor reduced by 10 for 3 seconds.",
+       "after": "Allies with Bestow Hope gain 15% Spell Power.\nEnemy Heroes hit by the center area of Sacred Sweep or the terrain collision of Detainment Strike have their Spell Armor reduced by 20 for 3 seconds.",
+       "diff": "Allies with Bestow Hope gain [[-10%-]]{{+15%+}} Spell Power.\nEnemy Heroes hit by the center area of Sacred Sweep or the terrain collision of Detainment Strike have their Spell Armor reduced by [[-10-]]{{+20+}} for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AurielResurrectSelf|Heroic",
+     "name": "Resurrect",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 5 second delay, you are brought back to life with 100% of maximum Health at the location where you died.",
+       "after": "After a 3 second delay, you are brought back to life with 100% of maximum Health at the location where you died.",
+       "diff": "After a [[-5-]]{{+3+}} second delay, you are brought back to life with 100% of maximum Health at the location where you died."
+      }
+     ],
+     "parent": "Resurrect"
+    }
+   ]
+  },
+  "Butcher": {
+   "name": "The Butcher",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ButcherHamstring|Q",
+     "name": "Hamstring",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 110(+4%) damage and slow enemies by 50% fading over 2 seconds. The Butcher's next Basic Attack will strike immediately.",
+       "after": "Deal 110(+4%) damage and Slow enemies by 50%, decaying over 2 seconds. The Butcher's next Basic Attack will strike immediately.",
+       "diff": "Deal 110(+4%) damage and [[-slow-]]{{+Slow+}} enemies by [[-50%-]]{{+50%,+}} [[-fading-]]{{+decaying+}} over 2 seconds. The Butcher's next Basic Attack will strike immediately."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ButcherMasteryHamstringCripplingSlam",
+     "name": "Crippling Slam",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hamstring's slow no longer fades out, and the duration is increased by 30%.",
+       "after": "Hamstring's Slow no longer decays, and its duration is increased by 30%.",
+       "diff": "Hamstring's [[-slow-]]{{+Slow+}} no longer [[-fades out,-]]{{+decays,+}} and [[-the-]]{{+its+}} duration is increased by 30%."
+      }
+     ]
+    }
+   ]
+  },
+  "Chromie": {
+   "name": "Chromie",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChromieDragonsBreathMobiusLoop",
+     "name": "Mobius Loop",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Dragon's Breath deals 30% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 60% for 0.75 seconds.",
+       "after": "Dragon's Breath deals 30% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by 40% for 0.75 seconds.",
+       "diff": "Dragon's Breath deals 30% bonus damage to enemies hit by its center. Enemy Heroes hit by its center are Slowed by [[-60%-]]{{+40%+}} for 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChromieTimewalkersPursuit",
+     "name": "Timewalker's Pursuit",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 10% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds.",
+       "after": "Gain 15% Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds.",
+       "diff": "Gain [[-10%-]]{{+15%+}} Spell Power and reduce the arming time of Time Traps by 0.75 seconds. Activate to reveal the targeted area for 4 seconds. Enemies seen are revealed for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderPunish|Q",
+     "name": "Punish",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Step forward dealing 113(+4%) damage and Slowing enemies by 60% decaying over 2 seconds.",
+       "after": "Step forward dealing 113(+4%) damage and Slowing enemies by 60%, decaying over 2 seconds.",
+       "diff": "Step forward dealing 113(+4%) damage and Slowing enemies by [[-60%-]]{{+60%,+}} decaying over 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "CrusaderShieldGlare|E",
+     "name": "Shield Glare",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 45",
+       "after": "Mana: 55",
+       "diff": "Mana: [[-45-]]{{+55+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderBlessedHammer",
+     "name": "Blessed Hammer",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to create 2 hammers that spiral outward from Johanna, dealing 74(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "after": "Activate to create 2 hammers that spiral outward from Johanna, dealing 65(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "diff": "Activate to create 2 hammers that spiral outward from Johanna, dealing [[-74(+4%)-]]{{+65(+4%)+}} damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderCondemnShrinkingVacuum",
+     "name": "Shrinking Vacuum",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Condemn reduces enemy Heroes damage by 25% and Slows by 25% for 2 seconds.",
+       "after": "Condemn reduces enemy Heroes damage by 30% and Slows by 30% for 3 seconds.",
+       "diff": "Condemn reduces enemy Heroes damage by [[-25%-]]{{+30%+}} and Slows by [[-25%-]]{{+30%+}} for [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderIronSkinSteedCharge",
+     "name": "Steed Charge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly Mount for 3 seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by 2 second.",
+       "after": "Activate to instantly Mount for 4 seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by 2 second.",
+       "diff": "Activate to instantly Mount for [[-3-]]{{+4+}} seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by 2 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryShieldGlareHolyRenewal",
+     "name": "Holy Renewal",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting enemy Heroes with Shield Glare reduce its cooldown by 1.5 seconds and heals for 5% of Johanna's maximum Health.",
+       "after": "Hitting enemy Heroes with Shield Glare reduce its cooldown by 1 second and heals for 5% of Johanna's maximum Health.",
+       "diff": "Hitting enemy Heroes with Shield Glare reduce its cooldown by [[-1.5-]]{{+1+}} [[-seconds-]]{{+second+}} and heals for 5% of Johanna's maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderPassiveDivineFortress",
+     "name": "Divine Fortress",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks grant 10 Physical Armor for 4 seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%.",
+       "after": "Basic Attacks grant 10 Physical Armor for 4 seconds, stacking up to 40.\nGambit: Gain 25% bonus maximum Health. Every death reduces this bonus by 5%.",
+       "diff": "Basic Attacks grant 10 Physical Armor for 4 seconds, stacking up to 40.\nGambit: Gain [[-20%-]]{{+25%+}} bonus maximum Health. Every death reduces this bonus by 5%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderZealousGlare",
+     "name": "Zealous Glare",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shield Glare gains 1 additional charge, and deals 75% more damage.",
+       "after": "Shield Glare gains 1 additional charge, and deals 70% more damage.",
+       "diff": "Shield Glare gains 1 additional charge, and deals [[-75%-]]{{+70%+}} more damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DryadCripplingSpores|W",
+     "name": "Crippling Spores",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies currently afflicted by Nature's Toxin have its duration increased by 3 seconds and are Slowed by 40% decaying over 3 seconds.",
+       "after": "Enemies currently afflicted by Nature's Toxin have its duration increased by 3 seconds and are Slowed by 40%, decaying over 3 seconds.",
+       "diff": "Enemies currently afflicted by Nature's Toxin have its duration increased by 3 seconds and are Slowed by [[-40%-]]{{+40%,+}} decaying over 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FalstadMightyGust|Heroic",
+     "name": "Mighty Gust",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Push enemies away, and slow their Movement Speed by 40% decaying over 4 seconds.",
+       "after": "Push enemies away, and Slow them by 40%, decaying over 4 seconds.",
+       "diff": "Push enemies away, and [[-slow-]]{{+Slow+}} [[-their Movement Speed-]]{{+them+}} by [[-40%-]]{{+40%,+}} decaying over 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHeroicAbilityMightyGust",
+     "name": "Mighty Gust",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Push enemies away, and slow their Movement Speed by 40% decaying over 4 seconds.",
+       "after": "Push enemies away, and Slow them by 40%, decaying over 4 seconds.",
+       "diff": "Push enemies away, and [[-slow-]]{{+Slow+}} [[-their Movement Speed-]]{{+them+}} by [[-40%-]]{{+40%,+}} decaying over 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Fenix": {
+   "name": "Fenix",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "FenixInhibitingEnergy",
+     "name": "Inhibiting Energy",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 10 seconds, Fenix's next Basic Attack with Phase Bomb active Slows all enemies hit by 60%, decaying in strength over 1.5 seconds.",
+       "after": "Every 10 seconds, Fenix's next Basic Attack with Phase Bomb active Slows all enemies hit by 60%, decaying over 1.5 seconds.",
+       "diff": "Every 10 seconds, Fenix's next Basic Attack with Phase Bomb active Slows all enemies hit by 60%, decaying [[-in strength -]]over 1.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ETCMasteryFaceSmelt",
+     "name": "Face Smelt",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt Slows enemies by 50% fading over 2 seconds.",
+       "after": "Face Melt Slows enemies by 50%, decaying over 2 seconds.",
+       "diff": "Face Melt Slows enemies by [[-50%-]]{{+50%,+}} [[-fading-]]{{+decaying+}} over 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "L90ETCMasteryFaceMeltPinballWizard",
+     "name": "Pinball Wizard",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Face Melt does 300% more damage to enemies recently affected by Powerslide.",
+       "after": "Hitting an enemy with Powerslide causes the next Face Melt against them within 2 seconds to deal 300% more damage.",
+       "diff": "[[-Face Melt does 300% more damage to enemies recently affected by Powerslide.-]]{{+Hitting an enemy with Powerslide causes the next Face Melt against them within 2 seconds to deal 300% more damage.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Muradin": {
+   "name": "Muradin",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MuradinMasteryThunderburn",
+     "name": "Thunder Burn",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Thunder Clap triggers a second explosion 2 seconds later in the same location that deals 75% damage.",
+       "after": "Hitting an enemy Hero with Thunder Clap triggers a second Thunder Clap explosion 2 seconds later in the same location that deals 72(+4%) damage.",
+       "diff": "Hitting an enemy Hero with Thunder Clap triggers a second{{+ Thunder Clap+}} explosion 2 seconds later in the same location that deals [[-75%-]]{{+72(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MuradinMasteryThunderclapThunderstrike",
+     "name": "Thunder Strike",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Thunder Clap deals 300% damage if only one target is hit.\nPassive: Increase the duration of Dwarf Toss's Armor by 2 seconds.",
+       "after": "Thunder Clap deals 200% more damage if only one target is hit.\nPassive: Increase the duration of Dwarf Toss's Armor by 2 seconds.",
+       "diff": "Thunder Clap deals [[-300%-]]{{+200% more+}} damage if only one target is hit.\nPassive: Increase the duration of Dwarf Toss's Armor by 2 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TracerIsThataHealthPack",
+     "name": "Is That a Health Pack?!",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Collecting a Regeneration Globe instantly heals Tracer for 10% of her maximum Health and reduces the cooldown of Healing Fountain by 15 seconds.\nDrinking from a Healing Fountain instantly heals for 20% of Tracer's maximum Health.",
+       "after": "Collecting a Regeneration Globe instantly heals Tracer for 15% of her maximum Health and reduces the cooldown of Healing Fountain by 15 seconds.\nDrinking from a Healing Fountain instantly heals for 20% of Tracer's maximum Health.",
+       "diff": "Collecting a Regeneration Globe instantly heals Tracer for [[-10%-]]{{+15%+}} of her maximum Health and reduces the cooldown of Healing Fountain by 15 seconds.\nDrinking from a Healing Fountain instantly heals for 20% of Tracer's maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerJumper",
+     "name": "Jumper",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: When Blink has no charges remaining, its cooldown refreshes 150% faster.\nCasting Blink grants Tracer a Shield equal to 6.5% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "after": "Passive: When Blink has no charges remaining, its cooldown refreshes 100% faster.\nCasting Blink grants Tracer a Shield equal to 6% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "diff": "Passive: When Blink has no charges remaining, its cooldown refreshes [[-150%-]]{{+100%+}} faster.\nCasting Blink grants Tracer a Shield equal to [[-6.5%-]]{{+6%+}} of her maximum Health for 3 seconds. This Shield stacks up to 3 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerPulseGenerator",
+     "name": "Pulse Generator",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for 18% of her maximum Health over 1.5 seconds and refunds a charge of Blink.",
+       "after": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for 12% of her maximum Health over 1.5 seconds and refunds a charge of Blink.",
+       "diff": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for [[-18%-]]{{+12%+}} of her maximum Health over 1.5 seconds and refunds a charge of Blink."
+      }
+     ]
+    }
+   ]
+  },
+  "Zuljin": {
+   "name": "Zul'jin",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 94,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 5.5,
+       "period": 0.8,
+       "damage": 96,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinBerserker|Trait",
+     "name": "Berserker",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "after": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1, up to 50.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "diff": "Activate to increase Basic Attack damage by 25% but consume 2% maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by [[-1.-]]{{+1, up to 50.+}}\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "suspect": true
+      }
+     ],
+     "suspect": true
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinGuillotine|Heroic",
+     "name": "Guillotine",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-40-]]{{+30+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-70-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinTazdingo|Heroic",
+     "name": "Taz'dingo!",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-90-]]{{+100+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-75-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZuljinGuillotine",
+     "name": "Guillotine",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 40 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "Cooldown: [[-40-]]{{+30+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 70",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-70-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZuljinRecklessness",
+     "name": "Recklessness",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Zul'jin is below 75% Health, he gains 10% Spell Power. While he is below 50% Health, his Basic Attack damage is increased by 15% and Basic Attacks against Heroes grant an additional stack of You Want Axe?.",
+       "after": "While Zul'jin is below 75% Health, he gains 10% Spell Power. While he is below 50% Health, his Basic Attack damage is increased by 10% and Basic Attacks against Heroes grant an additional stack of You Want Axe?.",
+       "diff": "While Zul'jin is below 75% Health, he gains 10% Spell Power. While he is below 50% Health, his Basic Attack damage is increased by [[-15%-]]{{+10%+}} and Basic Attacks against Heroes grant an additional stack of You Want Axe?.",
+       "carried": [
+        4
+       ],
+       "suspect": true
+      }
+     ],
+     "suspect": true
+    },
+    {
+     "type": "talent",
+     "id": "ZuljinTazdingo",
+     "name": "Taz'dingo!",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 90 seconds",
+       "after": "Cooldown: 100 seconds",
+       "diff": "Cooldown: [[-90-]]{{+100+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-75-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ZuljinCancelBerserker|Trait",
+     "name": "Cancel Berserker",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "after": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by 1, up to 50.\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "diff": "Activate to leave the berserker frenzy, reducing Zul'jin's Basic Attack damage by 25% and no longer consuming 2% of his maximum Health per attack.\nPassive: Zul'jin attacks 1% faster for every 1% of maximum Health missing.\nYou Want Axe?\nQuest: Every 5 Basic Attacks against Heroes permanently increases Basic Attack damage by [[-1.-]]{{+1, up to 50.+}}\nReward: After attacking Heroes 75 times, Basic Attack range is increased by 1.1.\nReward: After attacking Heroes 150 times, Twin Cleave now revolves twice.",
+       "suspect": true
+      }
+     ],
+     "parent": "Berserker",
+     "suspect": true
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 11,
+  "changes": 39,
+  "subs": 2,
+  "suspect": 3
+ },
+ "lang": "en"
+}

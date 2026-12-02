@@ -1,0 +1,1167 @@
+{
+ "from": "2.55.0.86938",
+ "to": "2.55.1.87306",
+ "fromBuild": 86938,
+ "toBuild": 87306,
+ "fromDate": "2021-12-07",
+ "toDate": "2022-02-20",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AzmodanDemonicInvasion|Heroic",
+     "name": "Demonic Invasion",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 88(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "after": "Rain a small army of Demonic Grunts down on enemies, dealing 85(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 40(+4%) damage to nearby enemies, doubled against enemy Heroes.\nUsable while Channeling All Shall Burn.",
+       "diff": "Rain a small army of Demonic Grunts down on enemies, dealing [[-65(+4%)-]]{{+85(+4%)+}} damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing [[-88(+4%)-]]{{+40(+4%)+}} damage to nearby [[-enemies.-]]{{+enemies, doubled against enemy Heroes.+}}\nUsable while Channeling All Shall Burn."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AzmodanGlobeOfAnnihilation|Q",
+     "name": "Globe of Annihilation",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shoot a globe of destruction, dealing 184(+4%) damage on impact.\nQuest: Hitting a Hero or killing a Minion within 1.5 seconds of being hit by Globe of Annihilation grants 2 Annihilation.\nReward: Each stack of Annihilation increases the damage of Globe of Annihilation by 1, up to 400.",
+       "after": "Shoot a globe of destruction, dealing 176(+4%) damage on impact.\nQuest: Hitting a Hero or killing a Minion within 1.5 seconds of being hit by Globe of Annihilation grants 2 Annihilation.\nReward: Each stack of Annihilation increases the damage of Globe of Annihilation by 1, up to 400.",
+       "diff": "Shoot a globe of destruction, dealing [[-184(+4%)-]]{{+176(+4%)+}} damage on impact.\nQuest: Hitting a Hero or killing a Minion within 1.5 seconds of being hit by Globe of Annihilation grants 2 Annihilation.\nReward: Each stack of Annihilation increases the damage of Globe of Annihilation by 1, up to 400."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanBombardment",
+     "name": "Bombardment",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next 4 seconds have an additional 1.5 range and can hit 2 additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation.",
+       "after": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next 4 seconds have an additional 1.5 range and can hit 3 additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation.",
+       "diff": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next 4 seconds have an additional 1.5 range and can hit [[-2-]]{{+3+}} additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanHeroicAbilityDemonicInvasion",
+     "name": "Demonic Invasion",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rain a small army of Demonic Grunts down on enemies, dealing 65(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 88(+4%) damage to nearby enemies.\nUsable while Channeling All Shall Burn.",
+       "after": "Rain a small army of Demonic Grunts down on enemies, dealing 85(+4%) damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing 40(+4%) damage to nearby enemies, doubled against enemy Heroes.\nUsable while Channeling All Shall Burn.",
+       "diff": "Rain a small army of Demonic Grunts down on enemies, dealing [[-65(+4%)-]]{{+85(+4%)+}} damage per impact. Grunts deal 39(+4%) damage, have 750(+4%) Health and last up to 10 seconds. When Grunts die they explode, dealing [[-88(+4%)-]]{{+40(+4%)+}} damage to nearby [[-enemies.-]]{{+enemies, doubled against enemy Heroes.+}}\nUsable while Channeling All Shall Burn."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanWrath",
+     "name": "Wrath",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Heroes under 75% Health grant 1 Annihilation. \nQuest: After gaining 200 Annihilation, hitting a Hero with Globe of Annihilation increases the damage of Azmodan's next Basic Attack against them within 3 seconds by 75% the amount of Annihilation he has.",
+       "after": "Basic Attacks against Heroes under 75% Health grant 1 Annihilation. \nQuest: After gaining 200 Annihilation, hitting a Hero with Globe of Annihilation increases the damage of Azmodan's next Basic Attack against them within 3 seconds by 85% the amount of Annihilation he has.",
+       "diff": "Basic Attacks against Heroes under 75% Health grant 1 Annihilation. \nQuest: After gaining 200 Annihilation, hitting a Hero with Globe of Annihilation increases the damage of Azmodan's next Basic Attack against them within 3 seconds by [[-75%-]]{{+85%+}} the amount of Annihilation he has."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DiabloBlackSoulstone|Trait",
+     "name": "Black Soulstone",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain 0.3% maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls.",
+       "after": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain 0.3% maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls.\nAfter reaching level 10, Diablo only consumes 75 Souls when resurrecting.",
+       "diff": "Repeatable Quest: Gain 10 Souls per Hero killed and 1 Soul per Minion, up to 100. For each Soul, gain 0.3% maximum Health. If Diablo has 100 Souls upon dying, he will resurrect in 5 seconds but lose 100 Souls.{{+\nAfter reaching level 10, Diablo only consumes 75 Souls when resurrecting.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloDevastatingCharge",
+     "name": "Devastating Charge",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Shadow Charge's terrain collision damage by 50%.\nQuest: Hit an enemy Hero against terrain 5 times.\nReward: Hitting enemy Heroes against terrain reduces their Armor by 15 for 4 seconds.",
+       "after": "Increase Shadow Charge's terrain collision damage by 50%.\nQuest: Hit an enemy Hero against terrain 5 times.\nReward: Hitting enemy Heroes against terrain reduces their Armor by 20 for 4 seconds.",
+       "diff": "Increase Shadow Charge's terrain collision damage by 50%.\nQuest: Hit an enemy Hero against terrain 5 times.\nReward: Hitting enemy Heroes against terrain reduces their Armor by [[-15-]]{{+20+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloHellfire",
+     "name": "Hellfire",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 30(+4%) damage per second to nearby enemies.",
+       "after": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals 33(+4%) damage per second to nearby enemies.",
+       "diff": "Each enemy Hero hit by Fire Stomp grants 3% Spell Power for 10 seconds, up to 30%. While at maximum stacks, Diablo deals [[-30(+4%)-]]{{+33(+4%)+}} damage per second to nearby enemies."
+      }
+     ]
+    }
+   ]
+  },
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityAgileDismount",
+     "name": "Agile Dismount",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While mounted, the range of Cyber Agility is increased by 70% and its cooldown is reduced by 14 seconds.",
+       "after": "While mounted the range of Cyber Agility is increased by 70%, its cooldown is reduced by 14 seconds, and it Slows enemy Heroes in its landing area by 30% for 2 seconds.",
+       "diff": "While [[-mounted,-]]{{+mounted+}} the range of Cyber Agility is increased by [[-70% and-]]{{+70%,+}} its cooldown is reduced by 14 {{+seconds, and it Slows enemy Heroes in its landing area by 30% for 2 +}}seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityCyberShield",
+     "name": "Cyber Shield",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Cyber Agility grants 50 Spell Armor for 4 seconds.",
+       "after": "Using Cyber Agility grants 50 Spell Armor for 4 seconds.\nPassive: Genji dodges 1 Heroic Basic Attack every 5 seconds.",
+       "diff": "Using Cyber Agility grants 50 Spell Armor for 4 seconds.{{+\nPassive: Genji dodges 1 Heroic Basic Attack every 5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityPathfinder",
+     "name": "Pathfinder",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jumping over terrain with Cyber Agility increases Genji's Movement Speed by 25% for 6 seconds.",
+       "after": "Jumping over terrain with Cyber Agility increases Movement Speed by 25%, and grants Stealth, for 4 seconds.",
+       "diff": "Jumping over terrain with Cyber Agility increases [[-Genji's -]]Movement Speed by [[-25%-]]{{+25%, and grants Stealth,+}} for [[-6-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiShurikenSharpenedStars",
+     "name": "Sharpened Stars",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shuriken now pierce all enemies hit.",
+       "after": "Shuriken now pierce all enemies hit. Swift Strike's refund grants 1 charge of Shuriken.",
+       "diff": "[[-Shuriken now pierce all enemies hit.-]]{{+Shuriken now pierce all enemies hit. Swift Strike's refund grants 1 charge of Shuriken.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiShurikenShurikenMastery",
+     "name": "Shuriken Mastery",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit enemy Heroes with Shuriken.\nReward: After hitting 35 Heroes, Shuriken damage is increased by 25.\nReward: After hitting 75 Heroes, Cyber Agility now refunds 2 charges of Shuriken.",
+       "after": "Quest: Hit enemy Heroes with Shuriken.\nReward: After hitting 30 Heroes, Shuriken damage is increased by 25.\nReward: After hitting 60 Heroes, Cyber Agility now refunds 3 charges of Shuriken.",
+       "diff": "Quest: Hit enemy Heroes with Shuriken.\nReward: After hitting [[-35-]]{{+30+}} Heroes, Shuriken damage is increased by 25.\nReward: After hitting [[-75-]]{{+60+}} Heroes, Cyber Agility now refunds [[-2-]]{{+3+}} charges of Shuriken."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiSwiftStrikeSteadyBlade",
+     "name": "Steady Blade",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Swift Strike increases the damage of the next Swift Strike by 20%. This bonus stacks up to 3 times.",
+       "after": "Each enemy Hero hit by Swift Strike increases the damage of the next Swift Strike by 30%. This bonus stacks up to 3 times.",
+       "diff": "Each enemy Hero hit by Swift Strike increases the damage of the next Swift Strike by [[-20%.-]]{{+30%.+}} This bonus stacks up to 3 times."
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenjiDodge",
+     "name": "Dodge",
+     "level": 7,
+     "full": "Genji dodges 1 Heroic Basic Attack every 7 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_genji_dodge.png"
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GreymaneCursedBulletGilneanRoulette",
+     "name": "Gilnean Roulette",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Cursed Bullet's damage is reduced to 30% of current health but its cooldown is reduced by 20 seconds.",
+       "after": "Cursed Bullet's damage is reduced to 30% of current health but its cooldown is reduced by 24 seconds.",
+       "diff": "Cursed Bullet's damage is reduced to 30% of current health but its cooldown is reduced by [[-20-]]{{+24+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GreymaneDarkflightDisengageRunningWild",
+     "name": "Running Wild",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Darkflight and Disengage's range by 35%.",
+       "after": "Increases Darkflight and Disengage's range by 35%, and reduce their cooldowns by 1 second.",
+       "diff": "Increases Darkflight and Disengage's range by [[-35%.-]]{{+35%, and reduce their cooldowns by 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GreymaneGilneanCocktailIncendiaryElixir",
+     "name": "Incendiary Elixir",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by 20, up to 300.\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional 2 seconds.",
+       "after": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by 25, up to 375.\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional 3 seconds.",
+       "diff": "Quest: Reduce the cooldown of Gilnean Cocktail by 2 seconds. Every time Greymane hits an enemy Hero with the explosion damage from Gilnean Cocktail, increase its explosion damage by [[-20,-]]{{+25,+}} up to [[-300.-]]{{+375.+}}\nReward: After hitting 15 Heroes, the cooldown is reduced by an additional [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GreymaneInnerBeastInsatiable",
+     "name": "Insatiable",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Inner Beast causes Basic Attacks to restore 10 Mana.",
+       "after": "Inner Beast causes Basic Attacks to restore 10 Mana, and reduce the cooldown of Healing Fountain by 0.5 seconds.",
+       "diff": "[[-Inner Beast causes Basic Attacks to restore 10 Mana.-]]{{+Inner Beast causes Basic Attacks to restore 10 Mana, and reduce the cooldown of Healing Fountain by 0.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GreymaneInnerBeastWolfheart",
+     "name": "Wolfheart",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cooldown reduction from Basic Attacks during Inner Beast from 0.5 to 1 second.",
+       "after": "Increase the cooldown reduction from Basic Attacks during Inner Beast from 0.5 to 1.2 seconds.",
+       "diff": "Increase the cooldown reduction from Basic Attacks during Inner Beast from 0.5 to [[-1-]]{{+1.2+}} [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2250,
+      "scale": 0.04,
+      "regenRate": 4.688,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2280,
+      "scale": 0.04,
+      "regenRate": 4.75,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "L90ETCPowerslide|Q",
+     "name": "Powerslide",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Slide to a location dealing 91(+4%) damage and stunning enemies hit for 1.25 second.",
+       "after": "Slide to a location dealing 105(+4%) damage and Stunning enemies hit for 1.25 seconds.",
+       "diff": "Slide to a location dealing [[-91(+4%)-]]{{+105(+4%)+}} damage and [[-stunning-]]{{+Stunning+}} enemies hit for 1.25 [[-second.-]]{{+seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Malfurion": {
+   "name": "Malfurion",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalfurionCelestialAlignment",
+     "name": "Celestial Alignment",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Moonfire's reveal duration by 3 seconds. Malfurion's Basic Attacks against Heroes revealed by Moonfire deal 75% more damage.",
+       "after": "Increase Moonfire's reveal duration by 3 seconds. Malfurion's Basic Attacks against Heroes revealed by Moonfire deal 85% more damage.",
+       "diff": "Increase Moonfire's reveal duration by 3 seconds. Malfurion's Basic Attacks against Heroes revealed by Moonfire deal [[-75%-]]{{+85%+}} more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionEntanglingRootsDeepRootsTalent",
+     "name": "Deep Roots",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.\nRepeatable Quest: Every time an enemy Hero becomes Rooted, gain 10 Mana permanently.",
+       "after": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.\nRepeatable Quest: Every time an enemy Hero becomes Rooted, gain 14 Mana permanently.",
+       "diff": "Entangling Roots grows 25% larger, and persist on the ground 40% longer.\nRepeatable Quest: Every time an enemy Hero becomes Rooted, gain [[-10-]]{{+14+}} Mana permanently."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionMasteryAstralCommunion",
+     "name": "Astral Communion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to Channel for 1 second, and then instantly teleport and cast Twilight Dream at the targeted location. Cooldown is shared with Twilight Dream.\nPassive: Increase Twilight Dream's Silence duration to 4 seconds.",
+       "after": "Activate to Channel for 1 second, and then instantly teleport and cast Twilight Dream at the targeted location. Cooldown is shared with Twilight Dream.\nPassive: Increase Twilight Dream's Silence duration to 5 seconds.",
+       "diff": "Activate to Channel for 1 second, and then instantly teleport and cast Twilight Dream at the targeted location. Cooldown is shared with Twilight Dream.\nPassive: Increase Twilight Dream's Silence duration to [[-4-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionMoonfireMoonlitHarmonyTalent",
+     "name": "Moonlit Harmony",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Moonfire's heal by 15% per ally affected by Regrowth.",
+       "after": "Increase Moonfire's heal by 20%, and 15% per ally affected by Regrowth.",
+       "diff": "Increase Moonfire's heal by{{+ 20%, and+}} 15% per ally affected by Regrowth."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionRegrowthNaturesBalance",
+     "name": "Nature's Balance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Moonfire's area by 25% and Regrowth's duration by 3 seconds.",
+       "after": "Increase Moonfire's area by 25% and Regrowth's duration by 5 seconds.",
+       "diff": "Increase Moonfire's area by 25% and Regrowth's duration by [[-3-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionRevitalizeInnervateTalent",
+     "name": "Revitalize",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Innervate also grants Malfurion 80 Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds.",
+       "after": "Using Innervate also grants Malfurion 15% of his max Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds.",
+       "diff": "Using Innervate also grants Malfurion [[-80-]]{{+15% of his max+}} Mana and causes his Basic Ability cooldowns to refresh 50% faster for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalfurionYserasGift",
+     "name": "Ysera's Gift",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Malfurion is above 75% Health, Regrowth's healing-over-time is increased by 60%.",
+       "after": "While Malfurion is above 75% Health, Regrowth's healing-over-time is increased by 75%.",
+       "diff": "While Malfurion is above 75% Health, Regrowth's healing-over-time is increased by [[-60%.-]]{{+75%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Malthael": {
+   "name": "Malthael",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MalthaelReapersMark|Trait",
+     "name": "Reaper's Mark",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks cleave in an area in front of Malthael and afflict non-Structure targets with Reaper's Mark for 4 seconds. Marked enemies are revealed and take damage equal to 1.75% of their maximum Health every 1 second.",
+       "after": "Basic Attacks cleave in an area in front of Malthael and afflict non-Structure targets with Reaper's Mark for 4 seconds. Marked enemies are revealed and take damage equal to 2% of their maximum Health every 1 second.",
+       "diff": "Basic Attacks cleave in an area in front of Malthael and afflict non-Structure targets with Reaper's Mark for 4 seconds. Marked enemies are revealed and take damage equal to [[-1.75%-]]{{+2%+}} of their maximum Health every 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelMementoMori",
+     "name": "Memento Mori",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reaper's Mark deals 90% increased damage after afflicting an enemy for more than 4 seconds.",
+       "after": "Reaper's Mark deals 60% increased damage after afflicting an enemy for more than 4 seconds.",
+       "diff": "Reaper's Mark deals [[-90%-]]{{+60%+}} increased damage after afflicting an enemy for more than 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelShroudOfWisdom",
+     "name": "Shroud of Wisdom",
+     "level": 13,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-30-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelTouchOfDeath",
+     "name": "Touch of Death",
+     "level": 7,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-25-]]{{+20+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Nova": {
+   "name": "Nova",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NovaPrecisionStrike|Heroic",
+     "name": "Precision Strike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-60-]]{{+50+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaAdvancedCloaking",
+     "name": "Advanced Cloaking",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After being Stealthed for 2 seconds, gain an additional 10% Movement Speed. While Stealthed, regenerate 2 Mana per second.",
+       "after": "After being Stealthed for 1 second, gain an additional 10% Movement Speed. While Stealthed, regenerate 3 Mana per second.",
+       "diff": "After being Stealthed for [[-2-]]{{+1+}} [[-seconds,-]]{{+second,+}} gain an additional 10% Movement Speed. While Stealthed, regenerate [[-2-]]{{+3+}} Mana per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaCombatStyleOneintheChamber",
+     "name": "One in the Chamber",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After using an Ability, Nova's next Basic Attack within 3 seconds deals 60% additional damage.",
+       "after": "After using an Ability, Nova's next Basic Attack within 3 seconds deals 65% additional damage.",
+       "diff": "After using an Ability, Nova's next Basic Attack within 3 seconds deals [[-60%-]]{{+65%+}} additional damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaCovertOps",
+     "name": "Covert Ops",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After being Stealthed for 4 seconds, Pinning Shot's Slow is increased to 55% and costs no Mana. Bonus is lost after losing Stealth for 1 second.",
+       "after": "After being Stealthed for 2 seconds, Pinning Shot's Slow is increased to 60% and costs no Mana. Bonus is lost after losing Stealth for 1 second.",
+       "diff": "After being Stealthed for [[-4-]]{{+2+}} seconds, Pinning Shot's Slow is increased to [[-55%-]]{{+60%+}} and costs no Mana. Bonus is lost after losing Stealth for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaHeroicAbilityPrecisionStrike",
+     "name": "Precision Strike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-60-]]{{+50+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaHoloStability",
+     "name": "Holo Stability",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the cast range of Holo Decoy by 100% and its duration by 120%.",
+       "after": "Increase the cast range of Holo Decoy by 100% and its duration by 120%.\nPassive: Reduce the cooldown of Ghost Protocol by 15 seconds.",
+       "diff": "Increase the cast range of Holo Decoy by 100% and its duration by 120%.{{+\nPassive: Reduce the cooldown of Ghost Protocol by 15 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaMasteryPerfectShotSnipe",
+     "name": "Perfect Shot",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Snipe reduces its cooldown by 4 seconds and refunds its Mana cost.",
+       "after": "Hitting an enemy with Snipe reduces its cooldown by 2 seconds and refunds half its Mana cost, doubled against enemy Heroes.",
+       "diff": "Hitting an enemy[[- Hero-]] with Snipe reduces its cooldown by [[-4-]]{{+2+}} seconds and refunds {{+half +}}its Mana [[-cost.-]]{{+cost, doubled against enemy Heroes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaMasteryPrecisionBarrage",
+     "name": "Precision Barrage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Precision Strike gains a 2nd charge and its cooldown is reduced by 30 seconds.",
+       "after": "Precision Strike gains a 2nd charge and its cooldown is reduced by 25 seconds.",
+       "diff": "Precision Strike gains a 2nd charge and its cooldown is reduced by [[-30-]]{{+25+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NovaRapidProjection",
+     "name": "Rapid Projection",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Holo Decoy's cooldown and Mana cost by 50%.",
+       "after": "Reduces Holo Decoy's cooldown and Mana cost by 60%.",
+       "diff": "Reduces Holo Decoy's cooldown and Mana cost by [[-50%.-]]{{+60%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Probius": {
+   "name": "Probius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ProbiusNullGate|Heroic",
+     "name": "Null Gate",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take 68(+4%) damage per second and are Slowed by 80% for as long as they remain in contact with it.",
+       "after": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take 76(+4%) damage per second and are Slowed by 80% for as long as they remain in contact with it.",
+       "diff": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take [[-68(+4%)-]]{{+76(+4%)+}} damage per second and are Slowed by 80% for as long as they remain in contact with it."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ProbiusWarpInPylon|Trait",
+     "name": "Warp In Pylon",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Warp in a Pylon that generates a Power Field and grants vision of the surrounding area. Probius only regenerates mana while inside a Power Field.\nUp to 2 Pylons can be active at a time.",
+       "after": "Warp in a Pylon that generates a Power Field and grants vision of the surrounding area. Probius only regenerates mana while inside a Power Field. Enemy Heroes and Minions drop Minerals when killed. Gather Minerals to reduce the cooldown of Warp In Pylon by 0.75 seconds.\nUp to 2 Pylons can be active at a time.",
+       "diff": "Warp in a Pylon that generates a Power Field and grants vision of the surrounding area. Probius only regenerates mana while inside a Power Field.{{+ Enemy Heroes and Minions drop Minerals when killed. Gather Minerals to reduce the cooldown of Warp In Pylon by 0.75 seconds.+}}\nUp to 2 Pylons can be active at a time."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 12 seconds",
+       "after": "Cooldown: 14 seconds",
+       "diff": "Cooldown: [[-12-]]{{+14+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusGatherMineralsPhotonCannonQuest",
+     "name": "Gather Minerals",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Enemy Heroes and Minions drop Minerals when killed. Collect them to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more damage.",
+       "after": "Quest: Gather Minerals to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more damage.",
+       "diff": "Quest: [[-Enemy Heroes and Minions drop-]]{{+Gather+}} Minerals[[- when killed. Collect them-]] to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusNullGateHeroic",
+     "name": "Null Gate",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take 68(+4%) damage per second and are Slowed by 80% for as long as they remain in contact with it.",
+       "after": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take 76(+4%) damage per second and are Slowed by 80% for as long as they remain in contact with it.",
+       "diff": "Vector Targeting\nProject a barrier of negative energy in the target direction that lasts 4 seconds. Enemies who touch the barrier take [[-68(+4%)-]]{{+76(+4%)+}} damage per second and are Slowed by 80% for as long as they remain in contact with it."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusParticleAcceleratorDisruptionPulse",
+     "name": "Particle Accelerator",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After hitting 4 Heroes with Disruption Pulse, the next Warp Rift detonated by a Disruption Pulse fires 4 additional pulses that deal 71(+5%) damage from the impact location in different directions.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.",
+       "after": "After hitting 3 Heroes with Disruption Pulse, the next Warp Rift detonated by a Disruption Pulse fires 4 additional pulses that deal 78(+5%) damage from the impact location in different directions.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.",
+       "diff": "After hitting [[-4-]]{{+3+}} Heroes with Disruption Pulse, the next Warp Rift detonated by a Disruption Pulse fires 4 additional pulses that deal [[-71(+5%)-]]{{+78(+5%)+}} damage from the impact location in different directions.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusRiftShockWarpRift",
+     "name": "Rift Shock",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Warp Rift with Disruption Pulse within 1 second of it arming deals 90(+5%) damage over 3 seconds.",
+       "after": "Hitting a Warp Rift with Disruption Pulse within 1 second of it arming deals 105(+5%) damage over 3 seconds.",
+       "diff": "Hitting a Warp Rift with Disruption Pulse within 1 second of it arming deals [[-90(+5%)-]]{{+105(+5%)+}} damage over 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusTowerDefensePhotonCannon",
+     "name": "Tower Defense",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Photon Cannon's cooldown by 4 seconds when Disruption Pulse or Warp Rift damages an enemy Hero.",
+       "after": "Reduce Photon Cannon's cooldown by 3.5 seconds when Disruption Pulse or Warp Rift damages an enemy Hero.",
+       "diff": "Reduce Photon Cannon's cooldown by [[-4-]]{{+3.5+}} seconds when Disruption Pulse or Warp Rift damages an enemy Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusTurboChargedWorkerRush",
+     "name": "Turbo Charged",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Worker Rush grants an additional 10% passive Movement Speed while in a Power Field, and its cooldown is reduced by 10 seconds.",
+       "after": "Worker Rush grants an additional 10% passive Movement Speed while in a Power Field, and its cooldown is reduced by 14 seconds.",
+       "diff": "Worker Rush grants an additional 10% passive Movement Speed while in a Power Field, and its cooldown is reduced by [[-10-]]{{+14+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusWarpResonanceWarpRiftQuest",
+     "name": "Warp Resonance",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit Heroes with Warp Rift explosions.\nReward: After hitting 8 Heroes with Warp Rift explosions, increase the explosion damage by 100.\nReward: After hitting 16 Heroes with Warp Rift explosions, Warp Rift gains 1 additional charge.",
+       "after": "Quest: Hit Heroes with Warp Rift explosions.\nReward: After hitting 8 Heroes with Warp Rift explosions, increase the explosion damage by 120.\nReward: After hitting 16 Heroes with Warp Rift explosions, Warp Rift gains 1 additional charge.",
+       "diff": "Quest: Hit Heroes with Warp Rift explosions.\nReward: After hitting 8 Heroes with Warp Rift explosions, increase the explosion damage by [[-100.-]]{{+120.+}}\nReward: After hitting 16 Heroes with Warp Rift explosions, Warp Rift gains 1 additional charge."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1935,
+      "scale": 0.04,
+      "regenRate": 4.031,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "RehgarChainHeal|Q",
+     "name": "Chain Heal",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 55",
+       "after": "Mana: 60",
+       "diff": "Mana: [[-55-]]{{+60+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RehgarEarthbindTotem|E",
+     "name": "Earthbind Totem",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a totem that Slows nearby enemies by 35%. The totem has 326(+4%) Health and lasts for 8 seconds.",
+       "after": "Create a totem that Slows nearby enemies by 35%. The totem has 260(+4%) Health and lasts for 6 seconds.",
+       "diff": "Create a totem that Slows nearby enemies by 35%. The totem has [[-326(+4%)-]]{{+260(+4%)+}} Health and lasts for [[-8-]]{{+6+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemColossalTotem",
+     "name": "Colossal Totem",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 1
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 1,
+      "kind": "moved"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemGroundedTotem",
+     "name": "Grounded Totem",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 40% and their Spell Power reduced by 20%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "after": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 30% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "diff": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by [[-40%-]]{{+30%+}} and their Spell Power reduced by [[-20%.-]]{{+15%.+}}\nPassive: Increase Earthbind Totem's range by 50%."
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 7,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthlivingEnchant",
+     "name": "Earthliving Enchant",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 250(+4%) Health over 5 seconds.",
+       "after": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 200(+4%) Health over 4 seconds.",
+       "diff": "When Chain Heal heals a Hero below 50% Health, they are healed an additional [[-250(+4%)-]]{{+200(+4%)+}} Health over [[-5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarFeralHeart",
+     "name": "Feral Heart",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ghost Wolf's Movement Speed bonus is increased to 40% for the first second, then falls to 30%. Entering or exiting Ghost Wolf form grants 20 Armor for 2 seconds.",
+       "after": "Ghost Wolf's Movement Speed bonus is increased to 40% for the first second, then falls to 30%. Entering or exiting Ghost Wolf form grants 15 Armor for 1 second.",
+       "diff": "Ghost Wolf's Movement Speed bonus is increased to 40% for the first second, then falls to 30%. Entering or exiting Ghost Wolf form grants [[-20-]]{{+15+}} Armor for [[-2-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarHealingTotem",
+     "name": "Healing Totem",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to place a Totem that heals allied Heroes in an area for 2.5% of their maximum Health every second. This Totem has 175(+4%) Health and lasts for 7 seconds.",
+       "after": "Activate to place a Totem that heals allied Heroes in an area for 2% of their maximum Health every second. This Totem has 125(+4%) Health and lasts for 10 seconds.",
+       "diff": "Activate to place a Totem that heals allied Heroes in an area for [[-2.5%-]]{{+2%+}} of their maximum Health every second. This Totem has [[-175(+4%)-]]{{+125(+4%)+}} Health and lasts for [[-7-]]{{+10+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarMasteryTidalWaves",
+     "name": "Tidal Waves",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Chain Heal's cooldown by 1 second for each Hero healed, and reduces its Mana cost from 55 to 35.",
+       "after": "Reduces Chain Heal's cooldown by 1 second for each Hero healed, and reduces its Mana cost from 60 to 40.",
+       "diff": "Reduces Chain Heal's cooldown by 1 second for each Hero healed, and reduces its Mana cost from [[-55-]]{{+60+}} to [[-35.-]]{{+40.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarPitFighter",
+     "name": "Pit Fighter",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 10% increased Attack Damage and 4 Spell Power. Each nearby ally Hero grants an additional stack of this effect, up to 5 stacks. \nWhile at 2 or more stacks, Purge's cooldown refreshes 50% faster.",
+       "after": "Gain 10% increased Attack Damage and 3 Spell Power. Each nearby ally Hero grants an additional stack of this effect, up to 5 stacks. \nWhile at 2 or more stacks, Purge's cooldown refreshes 50% faster.",
+       "diff": "Gain 10% increased Attack Damage and [[-4-]]{{+3+}} Spell Power. Each nearby ally Hero grants an additional stack of this effect, up to 5 stacks. \nWhile at 2 or more stacks, Purge's cooldown refreshes 50% faster."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarPurification",
+     "name": "Purification",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 260(+4%) and refund 40% of its cooldown. \nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 3 seconds.",
+       "after": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 220(+4%).\nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 2 seconds.\nPassive: Reduce Purge's cooldown by 10 seconds.",
+       "diff": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for [[-260(+4%) and refund 40% of its cooldown. \n-]]{{+220(+4%).\n+}}Using Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for [[-3-]]{{+2+}} seconds.{{+\nPassive: Reduce Purge's cooldown by 10 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovFetidTouch",
+     "name": "Fetid Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 40% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 20 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "after": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 35% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "diff": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal [[-40%-]]{{+35%+}} less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting [[-20-]]{{+15+}} Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovGrowingInfestation",
+     "name": "Growing Infestation",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lurking Arm's area expands by 50% over 2.5 seconds, but it cannot be Channeled for longer than 4 seconds.",
+       "after": "Lurking Arm's area expands by 50% over 2.5 seconds, but it cannot be Channeled for longer than 3 seconds.",
+       "diff": "Lurking Arm's area expands by 50% over 2.5 seconds, but it cannot be Channeled for longer than [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovItHungers",
+     "name": "It Hungers",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Lurking Arm by 30%. If Lurking Arm damages enemy Heroes 6 times, its cooldown is reset and its Mana cost is refunded.",
+       "after": "Increase the range of Lurking Arm by 30%. If Lurking Arm damages enemy Heroes 8 times, its cooldown is reset and its Mana cost is refunded.",
+       "diff": "Increase the range of Lurking Arm by 30%. If Lurking Arm damages enemy Heroes [[-6-]]{{+8+}} times, its cooldown is reset and its Mana cost is refunded."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovLongPitch",
+     "name": "The Long Pitch",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Weighted Pustule by 50%. Detonating 2 or more Weighted Pustules causes Stukov's Bio-Kill Switch and Basic Ability cooldowns to recharge 100% faster for 3 seconds.",
+       "after": "Increase the range of Weighted Pustule by 50%. Detonating 2 or more Weighted Pustules causes Stukov's Bio-Kill Switch and Basic Ability cooldowns to recharge 100% faster for 4 seconds.",
+       "diff": "Increase the range of Weighted Pustule by 50%. Detonating 2 or more Weighted Pustules causes Stukov's Bio-Kill Switch and Basic Ability cooldowns to recharge 100% faster for [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovLowBlow",
+     "name": "Low Blow",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lurking Arm deals 125% more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled.",
+       "after": "Lurking Arm deals 100% more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled.",
+       "diff": "Lurking Arm deals [[-125%-]]{{+100%+}} more damage to enemy Heroes below 50% Health and persists for 1 second after it is canceled."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "StukovTargetedExcision",
+     "name": "Targeted Excision",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to 8 seconds and other Basic Abilities by 1.5 seconds.",
+       "after": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to 7 seconds and other Basic Abilities by 1.5 seconds.",
+       "diff": "Detonating exactly 1 Weighted Pustule (but any number of Healing Pathogens) with Bio-Kill Switch reduces the cooldown of Bio-Kill Switch to [[-8-]]{{+7+}} seconds and other Basic Abilities by 1.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TracerJumper",
+     "name": "Jumper",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: When Blink has no charges remaining, its cooldown refreshes 150% faster.\nCasting Blink grants Tracer a Shield equal to 8% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "after": "Passive: When Blink has no charges remaining, its cooldown refreshes 150% faster.\nCasting Blink grants Tracer a Shield equal to 6.5% of her maximum Health for 3 seconds. This Shield stacks up to 3 times.",
+       "diff": "Passive: When Blink has no charges remaining, its cooldown refreshes 150% faster.\nCasting Blink grants Tracer a Shield equal to [[-8%-]]{{+6.5%+}} of her maximum Health for 3 seconds. This Shield stacks up to 3 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerPulseGenerator",
+     "name": "Pulse Generator",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for 25% of her maximum Health over 1.5 seconds and refunds a charge of Blink.",
+       "after": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for 18% of her maximum Health over 1.5 seconds and refunds a charge of Blink.",
+       "diff": "Successfully sticking a Pulse Bomb to an enemy Hero heals Tracer for [[-25%-]]{{+18%+}} of her maximum Health over 1.5 seconds and refunds a charge of Blink."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TracerUntouchable",
+     "name": "Untouchable",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: After Blinking, gain 20% Movement Speed for 1.5 seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 25%. These bonuses are lost on death.",
+       "after": "Passive: After Blinking, gain 20% Movement Speed for 1.25 seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 25%. These bonuses are lost on death.",
+       "diff": "Passive: After Blinking, gain 20% Movement Speed for [[-1.5-]]{{+1.25+}} seconds.\nQuest: Takedowns increase Tracer's Basic Attack damage by 5%, up to 25%. These bonuses are lost on death."
+      }
+     ]
+    }
+   ]
+  },
+  "Yrel": {
+   "name": "Yrel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "YrelDivinePurpose|Trait",
+     "name": "Divine Purpose",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly charge Yrel's next Basic Ability at no mana cost.\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%.",
+       "after": "Activate to instantly charge Yrel's next Basic Ability at no mana cost. Divine Purpose's cooldown is reset when Yrel casts a Heroic ability.\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%.",
+       "diff": "Activate to instantly charge Yrel's next Basic Ability at no mana cost.{{+ Divine Purpose's cooldown is reset when Yrel casts a Heroic ability.+}}\nPassive: Yrel's Basic Abilities charge up over 1.5 seconds, increasing in effectiveness, but reducing Yrel's Movement Speed by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelAvengingWrathAegisOfLight",
+     "name": "Aegis of Light",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon landing, Avenging Wrath grants other nearby allied Heroes 25 Armor for 4 seconds.",
+       "after": "Upon landing, Avenging Wrath grants other nearby allied Heroes 30 Armor for 4 seconds.",
+       "diff": "Upon landing, Avenging Wrath grants other nearby allied Heroes [[-25-]]{{+30+}} Armor for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelDivinePurposeDivineFavor",
+     "name": "Divine Favor",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting a Basic Ability reduces the cooldown of Divine Purpose by 2 seconds.",
+       "after": "Casting a Basic Ability reduces the cooldown of Divine Purpose by 2.5 seconds.",
+       "diff": "Casting a Basic Ability reduces the cooldown of Divine Purpose by [[-2-]]{{+2.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelHolyWrath",
+     "name": "Holy Wrath",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After casting a Basic Ability, Yrel's next Basic Attack splashes for 30% increased damage around the target.",
+       "after": "After casting a Basic Ability, Yrel's next Basic Attack splashes for 35% increased damage around the target.",
+       "diff": "After casting a Basic Ability, Yrel's next Basic Attack splashes for [[-30%-]]{{+35%+}} increased damage around the target."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "YrelMaraadsInsight",
+     "name": "Maraad's Insight",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 135(+4%).",
+       "after": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for 140(+4%).",
+       "diff": "After damaging an enemy Hero with a Basic Ability, Yrel's next Basic Attack heals her for [[-135(+4%).-]]{{+140(+4%).+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 13,
+  "changes": 76,
+  "moved": 2
+ },
+ "lang": "en"
+}

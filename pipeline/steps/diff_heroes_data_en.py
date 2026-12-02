@@ -11,19 +11,35 @@ OUT = ROOT / "site/data/patchnotes/diff_en"; OUT.mkdir(exist_ok=True)
 builds = json.loads((ROOT / "site/data/patchnotes/builds.json").read_text(encoding="utf-8"))
 by = {(b["build"], b["isPtr"]): b for b in builds}
 cache = {}
+def en_path(b):
+    """옛 저장소(heroes-data, 빌드마다 전체 JSON)의 영어 게임 글 — 한국어 글 옆 같은 이름의 _enus"""
+    return ROOT / b["kokr"].replace("_kokr", "_enus")
+
+
+def have(b):
+    if b.get("repo") == "heroes-data":
+        return (ROOT / b["herodata"]).exists() and en_path(b).exists()
+    return (HD / (b["version"] + ("_ptr" if b["isPtr"] else ""))).exists()
+
+
 def norm(b):
     ver = b["version"] + ("_ptr" if b["isPtr"] else "")
     if ver not in cache:
-        hero, en = B.resolve(ver, "enus")
+        if b.get("repo") == "heroes-data":
+            hero, en = D.load(ROOT / b["herodata"]), D.load(en_path(b))
+        else:
+            hero, en = B.resolve(ver, "enus")
         cache[ver] = D.normalize(hero, en)
     return cache[ver]
 done = 0
-for f in sorted((ROOT / "site/data/patchnotes/diff").glob("*.json")):
+# 빌드 차례대로(앞 빌드에서 이어 쓴 값이 다음 비교로 넘어가게)
+for f in sorted((ROOT / "site/data/patchnotes/diff").glob("*.json"), key=lambda p: [int(x.replace("_ptr", "")) for x in p.stem.split("-")]):
     a, bb = f.stem.split("-")
     ptr = bb.endswith("_ptr"); fa = by.get((int(a), False)); fb = by.get((int(bb.replace("_ptr", "")), ptr))
     if not fa or not fb: continue
     va = fa["version"]; vb = fb["version"] + ("_ptr" if ptr else "")
-    if not (HD / va).exists() or not (HD / vb).exists(): continue
+    if not have(fa) or not have(fb): continue
+    if (OUT / f.name).exists() and "--force" not in sys.argv: continue
     ko = json.loads(f.read_text(encoding="utf-8"))
     heroes = D.diff_builds(norm(fa), norm(fb), D.gen_of(fa) == D.gen_of(fb), D.Fills())
     doc = dict(ko); doc["heroes"] = heroes; doc["summary"] = D.summarize(heroes); doc["lang"] = "en"

@@ -1,0 +1,402 @@
+{
+ "from": "2.48.4.77406",
+ "to": "2.49.0.77525",
+ "fromBuild": 77406,
+ "toBuild": 77525,
+ "fromDate": "2019-11-22",
+ "toDate": "2019-12-03",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnaAimDownSightsActivate|Trait",
+     "name": "Shrike",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks apply a Dose to enemies, dealing an additional 40(+4%) damage over 5 seconds, and stacking up to 5 times. Every 0.5 seconds, Ana is healed for 60% of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled.",
+       "after": "Basic Attacks apply a Dose to enemies, dealing 40(+4%) damage over 5 seconds, plus additional damage equal to the current number of stacks on the target, stacking up to 5 times. Every 0.5 seconds, Ana is healed for 60% of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled.",
+       "diff": "Basic Attacks apply a Dose to enemies, dealing [[-an additional -]]40(+4%) damage over 5 seconds, [[-and-]]{{+plus additional damage equal to the current number of stacks on the target,+}} stacking up to 5 times. Every 0.5 seconds, Ana is healed for 60% of the damage dealt by Shrike.\nAim Down Sights\nActivating Shrike reduces your Movement Speed by 25%, but increases the Range of Healing Dart and Sleep Dart by 25% while also allowing them to pierce one Hero. Lasts until canceled."
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "added": true,
+   "changes": []
+  },
+  "LostVikings": {
+   "name": "The Lost Vikings",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LostVikingsLongboatRaid|Heroic",
+     "name": "Longboat Raid!",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals 205(+4%) damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are stunned for 1.5 seconds. Lasts 15 seconds.\nRequires all surviving Vikings to be nearby.",
+       "after": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals 228(+4%) damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are Stunned for 1 second. Lasts 15 seconds.\nRequires all surviving Vikings to be nearby.",
+       "diff": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals [[-205(+4%)-]]{{+228(+4%)+}} damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are [[-stunned-]]{{+Stunned+}} for [[-1.5-]]{{+1+}} [[-seconds.-]]{{+second.+}} Lasts 15 seconds.\nRequires all surviving Vikings to be nearby."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LostVikingsHeroicAbilityLongboatRaid",
+     "name": "Longboat Raid!",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals 205(+4%) damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are stunned for 1.5 seconds. Lasts 15 seconds.\nRequires all surviving Vikings to be nearby.",
+       "after": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals 228(+4%) damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are Stunned for 1 second. Lasts 15 seconds.\nRequires all surviving Vikings to be nearby.",
+       "diff": "Hop into an Unstoppable Longboat that fires at nearby enemies for 112(+4%) damage per second and can fire a mortar that deals [[-205(+4%)-]]{{+228(+4%)+}} damage in an area. The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are [[-stunned-]]{{+Stunned+}} for [[-1.5-]]{{+1+}} [[-seconds.-]]{{+second.+}} Lasts 15 seconds.\nRequires all surviving Vikings to be nearby."
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1095,
+      "scale": 0.04,
+      "regenRate": 2.281,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1180,
+      "scale": 0.04,
+      "regenRate": 2.457,
+      "regenScale": 0.04
+     },
+     "unit": "Baleog"
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 4,
+       "period": 0.9,
+       "damage": 73,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1.25,
+       "period": 0.9,
+       "damage": 73,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 4,
+       "period": 0.9,
+       "damage": 78,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1.25,
+       "period": 0.9,
+       "damage": 78,
+       "damageScale": 0.04
+      }
+     ],
+     "unit": "Baleog"
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsMortar|Q",
+     "name": "Mortar",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fires a mortar at the targeted location, dealing 205(+4%) damage in a large area.",
+       "after": "Fires a mortar at the targeted location, dealing 228(+4%) damage in a large area.",
+       "diff": "Fires a mortar at the targeted location, dealing [[-205(+4%)-]]{{+228(+4%)+}} damage in a large area."
+      }
+     ],
+     "unit": "Baleog"
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 767,
+      "scale": 0.04,
+      "regenRate": 1.598,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 840,
+      "scale": 0.04,
+      "regenRate": 1.75,
+      "regenScale": 0.04
+     },
+     "unit": "Erik"
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 6.5,
+       "period": 0.7,
+       "damage": 60,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 6.5,
+       "period": 0.7,
+       "damage": 65,
+       "damageScale": 0.04
+      }
+     ],
+     "unit": "Erik"
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsMortar|Q",
+     "name": "Mortar",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fires a mortar at the targeted location, dealing 205(+4%) damage in a large area.",
+       "after": "Fires a mortar at the targeted location, dealing 228(+4%) damage in a large area.",
+       "diff": "Fires a mortar at the targeted location, dealing [[-205(+4%)-]]{{+228(+4%)+}} damage in a large area."
+      }
+     ],
+     "unit": "Erik"
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1424,
+      "scale": 0.04,
+      "regenRate": 2.965,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1540,
+      "scale": 0.04,
+      "regenRate": 3.207,
+      "regenScale": 0.04
+     },
+     "unit": "Olaf"
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.25,
+       "period": 1,
+       "damage": 52,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.25,
+       "period": 1,
+       "damage": 57,
+       "damageScale": 0.04
+      }
+     ],
+     "unit": "Olaf"
+    },
+    {
+     "type": "ability",
+     "id": "LostVikingsMortar|Q",
+     "name": "Mortar",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fires a mortar at the targeted location, dealing 205(+4%) damage in a large area.",
+       "after": "Fires a mortar at the targeted location, dealing 228(+4%) damage in a large area.",
+       "diff": "Fires a mortar at the targeted location, dealing [[-205(+4%)-]]{{+228(+4%)+}} damage in a large area."
+      }
+     ],
+     "unit": "Olaf"
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MephistoAnimosity",
+     "name": "Animosity",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to extend the duration of Lightning Nova by 2.5 seconds.\nPassive: Basic Attacks while Lightning Nova is active cause an immediate pulse of Lightning Nova damage.",
+       "after": "Increase the duration of Lightning Nova by 0.5 seconds. Basic Attacks against enemy Heroes while Lightning Nova is active increase its duration by 0.25 seconds.",
+       "diff": "[[-Activate to extend-]]{{+Increase+}} the duration of Lightning Nova by [[-2.5-]]{{+0.5+}} seconds.[[-\nPassive:-]] Basic Attacks{{+ against enemy Heroes+}} while Lightning Nova is active [[-cause-]]{{+increase+}} [[-an-]]{{+its+}} [[-immediate-]]{{+duration+}} [[-pulse-]]{{+by+}} [[-of-]]{{+0.25+}} [[-Lightning Nova damage.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoLightningNovaFuriousSpark",
+     "name": "Furious Spark",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 5th hit from Lightning Nova against the same target deals 95(+4%) bonus damage.",
+       "after": "Every 3rd hit from Lightning Nova against the same target deals 72(+4%) bonus damage and grants Mephisto 2 Mana.",
+       "diff": "Every [[-5th-]]{{+3rd+}} hit from Lightning Nova against the same target deals [[-95(+4%)-]]{{+72(+4%)+}} bonus [[-damage.-]]{{+damage and grants Mephisto 2 Mana.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoLordOfHatredHysteria",
+     "name": "Hysteria",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lord of Hatred also reduces the cooldown of Mephisto's Heroic Ability.",
+       "after": "Lord of Hatred also reduces the cooldown of Mephisto's Heroic Ability. Mephisto is healed for 15% of his maximum Health and Mana when he casts his Heroic Ability.",
+       "diff": "[[-Lord of Hatred also reduces the cooldown of Mephisto's Heroic Ability.-]]{{+Lord of Hatred also reduces the cooldown of Mephisto's Heroic Ability. Mephisto is healed for 15% of his maximum Health and Mana when he casts his Heroic Ability.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoFrostStorm",
+     "name": "Frost Storm",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies near Shade of Mephisto are Slowed by 50% for 2 seconds. Hitting enemies with Skull Missile while Shade of Mephisto is active increases its Slow to 50%.",
+       "after": "While Shade of Mephisto is active, enemies who are hit by Lightning Nova are Slowed by 15% for 1 second and the Slow from Skull Missile is increased to 50%.",
+       "diff": "[[-Enemies near Shade of Mephisto are Slowed by 50% for 2 seconds. Hitting enemies with Skull Missile while Shade of Mephisto is active increases its Slow to 50%.-]]{{+While Shade of Mephisto is active, enemies who are hit by Lightning Nova are Slowed by 15% for 1 second and the Slow from Skull Missile is increased to 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoMaliciousIntent",
+     "name": "Malicious Intent",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 20% Spell Power while active and for 2.5 seconds after ending.",
+       "after": "Shade of Mephisto grants 20% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "diff": "[[-Shade of Mephisto grants 20% Spell Power while active and for 2.5 seconds after ending.-]]{{+Shade of Mephisto grants 20% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoTrickery",
+     "name": "Trickery",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends. After Shade of Mephisto expires, all Slows and Roots are removed from Mephisto.",
+       "after": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then reset the cooldown of Shade of Mephisto.",
+       "diff": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends.{{+\nIf+}} [[-After-]]{{+Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while+}} Shade of Mephisto [[-expires,-]]{{+is+}} [[-all-]]{{+active,+}} [[-Slows-]]{{+then+}} [[-and-]]{{+reset+}} [[-Roots-]]{{+the+}} [[-are-]]{{+cooldown+}} [[-removed-]]{{+of+}} [[-from-]]{{+Shade of+}} Mephisto."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoSpite",
+     "name": "Spite",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Regeneration Globe healing duration by 125%. Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by 0.75 seconds.",
+       "after": "Increase Regeneration Globe healing duration by 150%. Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by 1 second.",
+       "diff": "Increase Regeneration Globe healing duration by [[-125%.-]]{{+150%.+}} Every tick of Regeneration Globe healing activates Lord of Hatred, reducing Basic Ability cooldowns by [[-0.75-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RehgarEarthbindTotem|E",
+     "name": "Earthbind Totem",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a totem that slows nearby enemies by 35%. The totem has 217(+4%) Health and lasts for 8 seconds.",
+       "after": "Create a totem that Slows nearby enemies by 35%. The totem has 217(+4%) Health and lasts for 8 seconds.",
+       "diff": "Create a totem that [[-slows-]]{{+Slows+}} nearby enemies by 35%. The totem has 217(+4%) Health and lasts for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemEarthgraspTotem",
+     "name": "Earthgrasp Totem",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Earthbind Totem is first cast, it slows nearby enemies by 90% for 1 second.",
+       "after": "When Earthbind Totem is first cast, it Slows nearby enemies by 90% for 1 second.",
+       "diff": "When Earthbind Totem is first cast, it [[-slows-]]{{+Slows+}} nearby enemies by 90% for 1 second."
+      }
+     ]
+    }
+   ]
+  },
+  "Tassadar": {
+   "name": "Tassadar",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TassadarResonation",
+     "name": "Resonation",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Distortion Beam slows enemies affected by Psionic Storm by 60%.",
+       "after": "Distortion Beam Slows enemies affected by Psionic Storm by 60%.",
+       "diff": "Distortion Beam [[-slows-]]{{+Slows+}} enemies affected by Psionic Storm by 60%."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 6,
+  "changes": 22,
+  "units": 9
+ },
+ "lang": "en"
+}

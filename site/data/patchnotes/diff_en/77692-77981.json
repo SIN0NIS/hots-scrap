@@ -1,0 +1,1128 @@
+{
+ "from": "2.49.1.77692",
+ "to": "2.49.2.77981",
+ "fromBuild": 77692,
+ "toBuild": 77981,
+ "fromDate": "2019-12-17",
+ "toDate": "2020-01-22",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Abathur": {
+   "name": "Abathur",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AbathurLocustStrain|Trait",
+     "name": "Locust Strain",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 316(+4%) health and deal 46(+4%) damage with each Basic Attack.",
+       "after": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have 350(+4%) health and deal 46(+4%) damage with each Basic Attack, dealing 50% bonus damage to enemy Structures.",
+       "diff": "Spawns a Locust to attack down the nearest lane every 15 seconds. Locusts last for 16 seconds, have [[-316(+4%)-]]{{+350(+4%)+}} health and deal 46(+4%) damage with each Basic [[-Attack.-]]{{+Attack, dealing 50% bonus damage to enemy Structures.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurMasteryEnvenomedNestsToxicNest",
+     "name": "Envenomed Nest",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Toxic Nests deal 75% more damage over 3 seconds.",
+       "after": "Toxic Nests deal 75% more damage over 3 seconds and reduce the Armor of enemy Heroes hit by 10 for 4 seconds.",
+       "diff": "[[-Toxic Nests deal 75% more damage over 3 seconds.-]]{{+Toxic Nests deal 75% more damage over 3 seconds and reduce the Armor of enemy Heroes hit by 10 for 4 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurReinforcedCarapace",
+     "name": "Reinforced Carapace",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Shield amount of Carapace by 30%.",
+       "after": "Increase the Shield amount of Carapace by 40%.",
+       "diff": "Increase the Shield amount of Carapace by [[-30%.-]]{{+40%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurUltimateEvolutionEvolutionaryLink",
+     "name": "Evolutionary Link",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Ultimate Evolution by 50%. As long as the Ultimate Evolution is alive, the original target of the clone gains a Shield equal to 25% of their maximum Health. Refreshes every 5 seconds.",
+       "after": "Increase the duration of Ultimate Evolution by 50%. As long as the Ultimate Evolution is alive, the original target of the clone gains a Shield equal to 35% of their maximum Health. Refreshes every 5 seconds.",
+       "diff": "Increase the duration of Ultimate Evolution by 50%. As long as the Ultimate Evolution is alive, the original target of the clone gains a Shield equal to [[-25%-]]{{+35%+}} of their maximum Health. Refreshes every 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AbathurVolatileMutation",
+     "name": "Volatile Mutation",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ultimate Evolution clones and Monstrosities deal 137(+4%) damage to nearby enemies every 3 seconds and when they die. Enemy Heroes hit heal the clone or Monstrosity for 75% of the damage dealt.",
+       "after": "Ultimate Evolution clones and Monstrosities deal 137(+4%) damage to nearby enemies every 3 seconds and when they die. Enemy Heroes hit heal the clone or Monstrosity for 100% of the damage dealt.",
+       "diff": "Ultimate Evolution clones and Monstrosities deal 137(+4%) damage to nearby enemies every 3 seconds and when they die. Enemy Heroes hit heal the clone or Monstrosity for [[-75%-]]{{+100%+}} of the damage dealt."
+      }
+     ]
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnubarakCocoonCryptweave",
+     "name": "Cryptweave",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 4 seconds per Cocoon.",
+       "after": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon.",
+       "diff": "Staying near the Cocoon allows Anub'arak to extend the duration by up to [[-4-]]{{+6+}} seconds per Cocoon."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakLocustSwarmHiveMaster",
+     "name": "Hive Master",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals 153(+4%) damage and returns to heal Anub'arak for 37(+4%) health.",
+       "after": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals 153(+4%) damage and returns to heal Anub'arak for 50(+4%) health.",
+       "diff": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals 153(+4%) damage and returns to heal Anub'arak for [[-37(+4%)-]]{{+50(+4%)+}} health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakScarabHostBeetleJuiced",
+     "name": "Beetle, Juiced",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Beetles gain 20% increased health.\nEvery 3rd Basic Attack against enemy Heroes spawns a Beetle.",
+       "after": "Passive: Beetles gain 40% increased health.\nEvery 3rd Basic Attack against enemy Heroes spawns a Beetle.",
+       "diff": "Passive: Beetles gain [[-20%-]]{{+40%+}} increased health.\nEvery 3rd Basic Attack against enemy Heroes spawns a Beetle."
+      }
+     ]
+    }
+   ]
+  },
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ArthasDeathlord",
+     "name": "Deathlord",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Death Coil's cooldown by 3 seconds. If Death Coil is used on an enemy Hero, its Mana cost is refunded.",
+       "after": "Increase the range of Death Coil by 30%, reduce its cooldown by 3 seconds, and if Death Coil is used on an enemy Hero, its Mana cost is refunded.",
+       "diff": "[[-Reduces-]]{{+Increase the range of+}} Death [[-Coil's-]]{{+Coil by 30%, reduce its+}} cooldown by 3 [[-seconds.-]]{{+seconds,+}} [[-If-]]{{+and if+}} Death Coil is used on an enemy Hero, its Mana cost is refunded."
+      }
+     ]
+    }
+   ]
+  },
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AurielResurrect|Heroic",
+     "name": "Resurrect",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 0.5 seconds. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for [[-0.5-]]{{+1+}} [[-seconds.-]]{{+second.+}} After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielHeroicResurrect",
+     "name": "Resurrect",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel on the spirit of a dead ally for 0.5 seconds. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "after": "Channel on the spirit of a dead ally for 1 second. After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself.",
+       "diff": "Channel on the spirit of a dead ally for [[-0.5-]]{{+1+}} [[-seconds.-]]{{+second.+}} After a 3 second delay, they are brought back to life with 100% of their maximum Health at the location where they died.\nAuriel can use this ability while dead to resurrect herself."
+      }
+     ]
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AzmodanAllShallBurn|E",
+     "name": "All Shall Burn",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a beam of death on an enemy, dealing 120(+4%) damage per second for 2.5 seconds. If the Channel lasts its full duration, deal an extra 320(+4%) damage to the target.\nAzmodan's Movement Speed is reduced by 30% while Channeling.",
+       "after": "Channel a beam of death on an enemy, dealing 128(+4%) damage per second for 2.5 seconds. If the Channel lasts its full duration, deal an extra 340(+4%) damage to the target.\nAzmodan's Movement Speed is reduced by 30% while Channeling.",
+       "diff": "Channel a beam of death on an enemy, dealing [[-120(+4%)-]]{{+128(+4%)+}} damage per second for 2.5 seconds. If the Channel lasts its full duration, deal an extra [[-320(+4%)-]]{{+340(+4%)+}} damage to the target.\nAzmodan's Movement Speed is reduced by 30% while Channeling."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AzmodanSummonDemonWarrior|W",
+     "name": "Summon Demon Warrior",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spawn a Demon Warrior that marches forward. Warriors deal 30(+4%) damage per Attack and 16(+4%) damage to nearby enemies every second. Lasts for 10 seconds.\nUsable while Channeling All Shall Burn.",
+       "after": "Spawn a Demon Warrior that marches forward. Warriors deal 35(+4%) damage per Attack and 18(+4%) damage to nearby enemies every second. Lasts for 10 seconds.\nUsable while Channeling All Shall Burn.",
+       "diff": "Spawn a Demon Warrior that marches forward. Warriors deal [[-30(+4%)-]]{{+35(+4%)+}} damage per Attack and [[-16(+4%)-]]{{+18(+4%)+}} damage to nearby enemies every second. Lasts for 10 seconds.\nUsable while Channeling All Shall Burn."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanBattleborn",
+     "name": "Battleborn",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by 0.75 seconds and Demon Lieutenant by 1.5 seconds.",
+       "after": "Reduce the Mana cost of Summon Demon Warrior from 25 to 20. Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by 0.75 seconds and Demon Lieutenant by 1.5 seconds.",
+       "diff": "{{+Reduce the Mana cost of Summon Demon Warrior from 25 to 20. +}}Azmodan's Basic Attacks reduce the cooldown of Summon Demon Warrior by 0.75 seconds and Demon Lieutenant by 1.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanBombardment",
+     "name": "Bombardment",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next 3 seconds have an additional 1.5 range and can hit 2 additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation.",
+       "after": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next 4 seconds have an additional 1.5 range and can hit 2 additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation.",
+       "diff": "After casting Globe of Annihilation, Azmodan's Basic Attacks within the next [[-3-]]{{+4+}} seconds have an additional 1.5 range and can hit 2 additional targets. Hitting Heroes with Basic Attacks empowered by Bombardment grant 1 Annihilation."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanMasterofDestruction",
+     "name": "Master of Destruction",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "All Shall Burn's final damage applies to all enemies in an area around the target and grants 3 Annihilation per Hero hit.",
+       "after": "All Shall Burn's final damage applies to all enemies in an area around the target and grants 4 Annihilation per Hero hit.",
+       "diff": "All Shall Burn's final damage applies to all enemies in an area around the target and grants [[-3-]]{{+4+}} Annihilation per Hero hit."
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ChenWanderingKeg|Heroic",
+     "name": "Wandering Keg",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-60-]]{{+50+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenGiftOfTheOxStagger",
+     "name": "Gift of the Ox",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Stagger's damage prevention by 1 second, and reduce the amount of damage taken over time to 60% of damage taken.",
+       "after": "Increase the duration of Stagger's damage prevention by 1.5 seconds, and reduce the amount of damage taken over time to 60% of damage taken.",
+       "diff": "Increase the duration of Stagger's damage prevention by [[-1-]]{{+1.5+}} [[-second,-]]{{+seconds,+}} and reduce the amount of damage taken over time to 60% of damage taken."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenHeroicAbilityWanderingKeg",
+     "name": "Wandering Keg",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 50 seconds",
+       "diff": "Cooldown: [[-60-]]{{+50+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenMasteryKegSmashATouchOfHoney",
+     "name": "A Touch of Honey",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Slows from Keg Smash by 15% and its duration by 0.5 seconds.",
+       "after": "Increase the Slows from Keg Smash by 20% and its duration by 0.5 seconds.",
+       "diff": "Increase the Slows from Keg Smash by [[-15%-]]{{+20%+}} and its duration by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenPressurePoint",
+     "name": "Pressure Point",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Flying Kick Slows the target enemy by 35% for 1 second, or by 70% if Chen has Shields from Fortifying Brew.",
+       "after": "Flying Kick Slows the target enemy by 40% for 1 second, or by 80% if Chen has Shields from Fortifying Brew.",
+       "diff": "Flying Kick Slows the target enemy by [[-35%-]]{{+40%+}} for 1 second, or by [[-70%-]]{{+80%+}} if Chen has Shields from Fortifying Brew."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenStormstoutSecretRecipe",
+     "name": "Stormstout Secret Recipe",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Chen heals for 3% of his maximum Health when his Basic Abilities hit an enemy Hero.",
+       "after": "Chen heals for 3.5% of his maximum Health when his Basic Abilities hit an enemy Hero.",
+       "diff": "Chen heals for [[-3%-]]{{+3.5%+}} of his maximum Health when his Basic Abilities hit an enemy Hero."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenWitheringFlames",
+     "name": "Withering Flames",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Igniting an enemy Hero reduces their Spell Power by 50% for 4 seconds.",
+       "after": "Igniting an enemy Hero reduces their Spell Power by 60% for 4 seconds.",
+       "diff": "Igniting an enemy Hero reduces their Spell Power by [[-50%-]]{{+60%+}} for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Cho": {
+   "name": "Cho",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2850,
+      "scale": 0.045,
+      "regenRate": 5.941,
+      "regenScale": 0.045
+     },
+     "after": {
+      "amount": 2950,
+      "scale": 0.045,
+      "regenRate": 6.144,
+      "regenScale": 0.045
+     }
+    },
+    {
+     "type": "ability",
+     "id": "ChoUpheaval|Heroic",
+     "name": "Upheaval",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-60-]]{{+40+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoFavorOfTheOldGods",
+     "name": "Favor of the Old Gods",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upheaval Roots enemy Heroes for 1.5 seconds.",
+       "after": "Upheaval Roots enemy Heroes for 2 seconds.",
+       "diff": "Upheaval Roots enemy Heroes for [[-1.5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChoHeroicAbilityUpheaval",
+     "name": "Upheaval",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-60-]]{{+40+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Deathwing": {
+   "name": "Deathwing",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2920,
+      "scale": 0.04,
+      "regenRate": 6.078,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2850,
+      "scale": 0.04,
+      "regenRate": 5.938,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingIncinerate|W",
+     "name": "Incinerate",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.75 seconds, Deathwing flaps his wings, dealing 80(+4%) damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows",
+       "after": "After 0.75 seconds, Deathwing flaps his wings, dealing 75(+4%) damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows",
+       "diff": "After 0.75 seconds, Deathwing flaps his wings, dealing [[-80(+4%)-]]{{+75(+4%)+}} damage to nearby enemies.\nWorld Breaker: Lava Burst\nCreate a lava pool that damages and Slows"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingOnslaught|E",
+     "name": "Onslaught",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, Deathwing lunges in a direction dealing 40(+4%) damage to enemies and Slowing them by 35% for 2 seconds. Deathwing bites enemies at the end of the lunge, dealing an additional 75(+4%) damage.\nWorld Breaker: Earth Shatter\nDamage and Stun enemies in two lines",
+       "after": "After 0.5 seconds, Deathwing lunges in a direction dealing 38(+4%) damage to enemies and Slowing them by 35% for 2 seconds. Deathwing bites enemies at the end of the lunge, dealing an additional 72(+4%) damage.\nWorld Breaker: Earth Shatter\nDamage and Stun enemies in two lines",
+       "diff": "After 0.5 seconds, Deathwing lunges in a direction dealing [[-40(+4%)-]]{{+38(+4%)+}} damage to enemies and Slowing them by 35% for 2 seconds. Deathwing bites enemies at the end of the lunge, dealing an additional [[-75(+4%)-]]{{+72(+4%)+}} damage.\nWorld Breaker: Earth Shatter\nDamage and Stun enemies in two lines"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingBurnBeneathMyShadow",
+     "name": "Burn Beneath My Shadow",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When an enemy Fort or Keep is destroyed the cooldown of Cataclysm is reset. Cataclysm's periodic damage is increased by 100%.",
+       "after": "When an enemy Fort or Keep is destroyed the cooldown of Cataclysm is reset. Cataclysm's periodic damage is increased by 80%.",
+       "diff": "When an enemy Fort or Keep is destroyed the cooldown of Cataclysm is reset. Cataclysm's periodic damage is increased by [[-100%.-]]{{+80%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingDraconicMight",
+     "name": "Draconic Might",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deathwing's Basic Attacks against enemy Heroes heal him for 30% of the damage dealt. Upon losing an Armor Plate, Deathwing becomes Protected for 0.75 seconds.",
+       "after": "Deathwing's Basic Attacks against enemy Heroes heal him for 25% of the damage dealt. Upon losing an Armor Plate, Deathwing becomes Protected for 0.75 seconds.",
+       "diff": "Deathwing's Basic Attacks against enemy Heroes heal him for [[-30%-]]{{+25%+}} of the damage dealt. Upon losing an Armor Plate, Deathwing becomes Protected for 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingDragonsIre",
+     "name": "Dragon's Ire",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Deathwing has 3 or fewer Armor Plates, his damage is increased by 30%.",
+       "after": "While Deathwing has 3 or fewer Armor Plates, his damage is increased by 25%.",
+       "diff": "While Deathwing has 3 or fewer Armor Plates, his damage is increased by [[-30%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingFirestorm",
+     "name": "Firestorm",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Deathwing lands, he drops 7 meteors near the landing area, dealing 65(+4%) damage to enemies hit. Heroes hit by the meteors reduce Dragonflight's cooldown by 12 seconds.\nMeteors prioritize landing on Heroes, otherwise they fall randomly in the area.",
+       "after": "When Deathwing lands, he drops 7 meteors near the landing area, dealing 65(+4%) damage to enemies hit. Heroes hit by the meteors reduce Dragonflight's cooldown by 25 seconds.\nMeteors prioritize landing on Heroes, otherwise they fall randomly in the area.",
+       "diff": "When Deathwing lands, he drops 7 meteors near the landing area, dealing 65(+4%) damage to enemies hit. Heroes hit by the meteors reduce Dragonflight's cooldown by [[-12-]]{{+25+}} seconds.\nMeteors prioritize landing on Heroes, otherwise they fall randomly in the area."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingHeatWave",
+     "name": "Heat Wave",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Destroyer: After hitting an enemy Hero with Incinerate, Deathwing deals 16(+4%) damage per second to all nearby enemies for the next 8 seconds. Stacks up to 4 times.\nWorld Breaker: Increase the explosion damage of Lava Burst by 125%.",
+       "after": "Destroyer: After hitting an enemy Hero with Incinerate, Deathwing deals 14(+4%) damage per second to all nearby enemies for the next 8 seconds. Stacks up to 4 times.\nWorld Breaker: Increase the explosion damage of Lava Burst by 125%.",
+       "diff": "Destroyer: After hitting an enemy Hero with Incinerate, Deathwing deals [[-16(+4%)-]]{{+14(+4%)+}} damage per second to all nearby enemies for the next 8 seconds. Stacks up to 4 times.\nWorld Breaker: Increase the explosion damage of Lava Burst by 125%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingMoltenBlood",
+     "name": "Molten Blood",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Deathwing has 3 or more Armor Plates, he heals for 0.4% of his maximum Health per second.",
+       "after": "While Deathwing has 3 or more Armor Plates, he heals for 0.5% of his maximum Health per second.",
+       "diff": "While Deathwing has 3 or more Armor Plates, he heals for [[-0.4%-]]{{+0.5%+}} of his maximum Health per second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DeathwingSkyfall",
+     "name": "Skyfall",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1.5 seconds.",
+       "after": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1 second.",
+       "diff": "After using Dragonflight, Deathwing can drop meteors anywhere within vision dealing 58(+4%) damage to enemies in the area. Has 3 charges.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by [[-1.5-]]{{+1+}} [[-seconds.-]]{{+second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingEarthShatter|E",
+     "name": "Earth Shatter",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a fissure of earth that deals 80(+4%) damage to enemies hit and Stuns them for 0.75 seconds.\nDestroyer: Onslaught\nLunge in a direction",
+       "after": "Create a fissure of earth that deals 90(+4%) damage to enemies hit and Stuns them for 0.75 seconds.\nDestroyer: Onslaught\nLunge in a direction",
+       "diff": "Create a fissure of earth that deals [[-80(+4%)-]]{{+90(+4%)+}} damage to enemies hit and Stuns them for 0.75 seconds.\nDestroyer: Onslaught\nLunge in a direction"
+      }
+     ],
+     "parent": "Form Switch"
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingLavaBurst|W",
+     "name": "Lava Burst",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 1 second delay, deal 30(+4%) damage to all enemies in an area and create a pool of magma that deals 16(+4%) damage per second and Slows enemies by 35%. Lasts 6 seconds.\nDestroyer: Incinerate\nDamage enemies near Deathwing",
+       "after": "After a 1 second delay, deal 30(+4%) damage to all enemies in an area and create a pool of magma that deals 20(+4%) damage per second and Slows enemies by 35%. Lasts 6 seconds.\nDestroyer: Incinerate\nDamage enemies near Deathwing",
+       "diff": "After a 1 second delay, deal 30(+4%) damage to all enemies in an area and create a pool of magma that deals [[-16(+4%)-]]{{+20(+4%)+}} damage per second and Slows enemies by 35%. Lasts 6 seconds.\nDestroyer: Incinerate\nDamage enemies near Deathwing"
+      }
+     ],
+     "parent": "Form Switch"
+    },
+    {
+     "type": "ability",
+     "id": "DeathwingSkyfallActive|E",
+     "name": "Skyfall",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1.5 seconds.",
+       "after": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by 1 seconds.",
+       "diff": "After 0.8 seconds, a meteor falls from the sky, dealing 58(+4%) damage to enemies in the area.\nIf a Hero is hit, Deathwing heals for 3% of his maximum Health and reduces his landing cooldowns by [[-1.5-]]{{+1+}} seconds."
+      }
+     ],
+     "parent": "Skyfall"
+    }
+   ]
+  },
+  "Greymane": {
+   "name": "Greymane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GreymaneGoForTheThroatUnleashed",
+     "name": "Unleashed",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Go For The Throat's damage is increased by 25%.\nIf Go for the Throat kills its target, reset the cooldowns of Greymane's Abilities.",
+       "after": "Passive: Go For The Throat's damage is increased by 25%.\nIf Go for the Throat kills its target, refund its Mana cost and reset the cooldowns of Greymane's Abilities.",
+       "diff": "Passive: Go For The Throat's damage is increased by 25%.\nIf Go for the Throat kills its target, {{+refund its Mana cost and +}}reset the cooldowns of Greymane's Abilities."
+      }
+     ]
+    }
+   ]
+  },
+  "Maiev": {
+   "name": "Maiev",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MaievSpiritOfVengeanceVengefulKnives",
+     "name": "Vengeful Knives",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For each enemy Hero Spirit of Vengeance hits, Maiev's next Fan of Knives deals 1.5% maximum Health as bonus damage to enemy Heroes.",
+       "after": "For 5 seconds after teleporting with Spirit of Vengeance, Fan of Knives will deal 1% maximum Health as bonus damage to enemy Heroes. Increase this damage bonus by an additional 1% for each enemy Hero hit by Spirit of Vengeance.",
+       "diff": "[[-For each enemy Hero Spirit of Vengeance hits, Maiev's next Fan of Knives deals 1.5% maximum Health as bonus damage to enemy Heroes.-]]{{+For 5 seconds after teleporting with Spirit of Vengeance, Fan of Knives will deal 1% maximum Health as bonus damage to enemy Heroes. Increase this damage bonus by an additional 1% for each enemy Hero hit by Spirit of Vengeance.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MaievUmbralBindCruelChain",
+     "name": "Cruel Chain",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Umbral Bind grants 25% Movement Speed for 2.5 seconds. In addition, each time Maiev deals damage to tethered targets, Umbral Bind's pull damage to all targets is increased by 30%, up to 150%.",
+       "after": "Umbral Bind grants 25% Movement Speed for 2.5 seconds, and its pull damage is increased by 30% for each tethered target beyond the first, up to 120%.",
+       "diff": "[[-Umbral Bind grants 25% Movement Speed for 2.5 seconds. In addition, each time Maiev deals damage to tethered targets, Umbral Bind's pull damage to all targets is increased by 30%, up to 150%.-]]{{+Umbral Bind grants 25% Movement Speed for 2.5 seconds, and its pull damage is increased by 30% for each tethered target beyond the first, up to 120%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MephistoAnimosity",
+     "name": "Animosity",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Lightning Nova by 0.5 seconds. Basic Attacks against enemy Heroes while Lightning Nova is active increase its duration by 0.25 seconds.",
+       "after": "Increase the duration of Lightning Nova by 1 second and the maximum amount of bonus damage it can deal from 30% to 36%.",
+       "diff": "Increase the duration of Lightning Nova by [[-0.5-]]{{+1+}} [[-seconds.-]]{{+second+}} [[-Basic-]]{{+and+}} [[-Attacks-]]{{+the+}} [[-against-]]{{+maximum+}} [[-enemy-]]{{+amount+}} [[-Heroes-]]{{+of+}} [[-while-]]{{+bonus+}} [[-Lightning-]]{{+damage+}} [[-Nova-]]{{+it+}} [[-is-]]{{+can+}} [[-active-]]{{+deal+}} [[-increase-]]{{+from+}} [[-its-]]{{+30%+}} [[-duration-]]{{+to+}} [[-by 0.25 seconds.-]]{{+36%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoMaliciousIntent",
+     "name": "Malicious Intent",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 20% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "after": "Shade of Mephisto grants 25% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "diff": "Shade of Mephisto grants [[-20%-]]{{+25%+}} Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends."
+      }
+     ]
+    }
+   ]
+  },
+  "Monk": {
+   "name": "Kharazim",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.75,
+       "period": 0.5,
+       "damage": 60,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.75,
+       "period": 0.5,
+       "damage": 64,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkAirAlly",
+     "name": "Air Ally",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Place an Air Ally that grants vision and reveals a large area around it. Has 75(+4%) Health and lasts 40 seconds. Kharazim can Radiant Dash to Air Allies.\nStores up to 2 charges.",
+       "after": "Place an Air Ally that gives allied Heroes 15% Spell Power, grants vision, and reveals a large area around it. Has 200(+4%) Health and lasts 10 seconds. Kharazim can Radiant Dash to Air Allies.",
+       "diff": "Place an Air Ally that {{+gives allied Heroes 15% Spell Power, +}}grants [[-vision-]]{{+vision,+}} and reveals a large area around it. Has [[-75(+4%)-]]{{+200(+4%)+}} Health and lasts [[-40-]]{{+10+}} seconds. Kharazim can Radiant Dash to Air Allies.[[-\nStores up to 2 charges.-]]"
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 20 seconds",
+       "after": "Cooldown: 30 seconds",
+       "diff": "[[-Charge -]]Cooldown: [[-20-]]{{+30+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkInsight",
+     "name": "Insight",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every 3rd Basic Attack restores 14(+4%) Mana, grants a stack of Insight, and gives 25% increased Movement Speed for 2 seconds.\nReward: Upon getting 100 stacks of Insight, every 3rd attack also reduces Basic Ability cooldowns by 1.75 seconds.",
+       "after": "Quest: Every 3rd Basic Attack restores 14(+4%) Mana, grants a stack of Insight, and gives 25% increased Movement Speed for 2.5 seconds.\nReward: Upon getting 100 stacks of Insight, every 3rd attack also reduces Basic Ability cooldowns by 1.75 seconds.",
+       "diff": "Quest: Every 3rd Basic Attack restores 14(+4%) Mana, grants a stack of Insight, and gives 25% increased Movement Speed for [[-2-]]{{+2.5+}} seconds.\nReward: Upon getting 100 stacks of Insight, every 3rd attack also reduces Basic Ability cooldowns by 1.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkIronFists",
+     "name": "Iron Fists",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack deals 110% bonus damage and gives 25% increased Move Speed for 2 seconds.",
+       "after": "Every 3rd Basic Attack deals 110% bonus damage and gives 25% increased Move Speed for 2.5 seconds.",
+       "diff": "Every 3rd Basic Attack deals 110% bonus damage and gives 25% increased Move Speed for [[-2-]]{{+2.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MonkTranscendence",
+     "name": "Transcendence",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack heals the lowest nearby allied Hero for 104(+4%) and gives 25% increased Move Speed for 2 seconds.",
+       "after": "Every 3rd Basic Attack heals the lowest nearby allied Hero for 104(+4%) and gives 25% increased Move Speed for 2.5 seconds.",
+       "diff": "Every 3rd Basic Attack heals the lowest nearby allied Hero for 104(+4%) and gives 25% increased Move Speed for [[-2-]]{{+2.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Orphea": {
+   "name": "Orphea",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "OrpheaAncestralStrength",
+     "name": "Ancestral Strength",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Non-Heroic Abilities deal 20% more damage to Stunned, Rooted, Silenced or Slowed enemies and grant 1 additional Chaos when hitting Heroes.",
+       "after": "Non-Heroic Abilities deal 20% more damage to Stunned, Rooted, Silenced or Slowed enemies. Enemy Heroes who are hit with Overflowing Chaos are Slowed by 20% for 2.5 seconds.",
+       "diff": "Non-Heroic Abilities deal 20% more damage to Stunned, Rooted, Silenced or Slowed [[-enemies-]]{{+enemies.+}} [[-and-]]{{+Enemy+}} [[-grant-]]{{+Heroes+}} [[-1-]]{{+who+}} [[-additional-]]{{+are hit with Overflowing+}} Chaos [[-when-]]{{+are+}} [[-hitting-]]{{+Slowed+}} [[-Heroes.-]]{{+by 20% for 2.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaGrowingNightmare",
+     "name": "Growing Nightmare",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When the wave of Dread hits 2 or more enemy Heroes, its eruption damage is increased by 60%.",
+       "after": "Passive: Increase Dread's eruption damage by 25%.\nWhen the wave of Dread hits 2 or more enemy Heroes, its eruption damage is increased by 60%.",
+       "diff": "{{+Passive: Increase Dread's eruption damage by 25%.\n+}}When the wave of Dread hits 2 or more enemy Heroes, its eruption damage is increased by 60%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaLurkingTerror",
+     "name": "Lurking Terror",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After Dread erupts and for 2 seconds after, activate to cast Chomp from the eruption area.",
+       "after": "After Dread erupts and for 2 seconds after, activate to cast Chomp from the eruption area. Enemy Heroes hit by this Chomp are Slowed by 70% for 1 second.",
+       "diff": "After Dread erupts and for 2 seconds after, activate to cast Chomp from the eruption area.{{+ Enemy Heroes hit by this Chomp are Slowed by 70% for 1 second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 4,
+     "idFrom": "OrpheaFright",
+     "idTo": "OrpheaChaoticAssault",
+     "nameFrom": "Fright",
+     "nameTo": "Chaotic Assault",
+     "fullBefore": "Dread's Slow also applies to enemies in Dread's path.",
+     "fullAfter": "Basic Attacks against enemy Heroes while having 3 stacks of Chaos deal an additional 50% bonus damage.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Probius": {
+   "name": "Probius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ProbiusInterferenceWarpRift",
+     "name": "Interference",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Warp Rift detonations have their Spell Power reduced by 35% for 5 seconds.",
+       "after": "Enemy Heroes hit by Warp Rift explosions have their Spell Power reduced by 35% for 5 seconds. Additionally, enemies hit by Warp Rift explosions are knocked away from the center.",
+       "diff": "Enemy Heroes hit by Warp Rift [[-detonations-]]{{+explosions+}} have their Spell Power reduced by 35% for 5 seconds.{{+ Additionally, enemies hit by Warp Rift explosions are knocked away from the center.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusParticleAcceleratorDisruptionPulse",
+     "name": "Particle Accelerator",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Disruption Pulse deals 10% more damage for each enemy or Warp Rift hit, up to 50%.",
+       "after": "Disruption Pulse deals 10% more damage for each enemy or Warp Rift hit, up to 40%. Reduce the cooldown of Disruption Pulse by 0.5 seconds, plus an additional 0.5 seconds whenever a Warp Rift explodes.",
+       "diff": "Disruption Pulse deals 10% more damage for each enemy or Warp Rift hit, up to [[-50%.-]]{{+40%. Reduce the cooldown of Disruption Pulse by 0.5 seconds, plus an additional 0.5 seconds whenever a Warp Rift explodes.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusTowerDefensePhotonCannon",
+     "name": "Tower Defense",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Photon Cannon damages an enemy Hero, its cooldown is reduced by 1.25 seconds.",
+       "after": "Reduce Photon Cannon's cooldown by 4 seconds when Disruption Pulse or Warp Rift damages an enemy Hero.",
+       "diff": "[[-When Photon Cannon damages an enemy Hero, its cooldown is reduced by 1.25 seconds.-]]{{+Reduce Photon Cannon's cooldown by 4 seconds when Disruption Pulse or Warp Rift damages an enemy Hero.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "ProbiusRepulsorWarpRift",
+     "name": "Repulsor",
+     "level": 16,
+     "full": "Enemies hit by a Warp Rift explosion are knocked away from the center.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_probius_warprift_b.png"
+    }
+   ]
+  },
+  "Samuro": {
+   "name": "Samuro",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SamuroWindwalk|E",
+     "name": "Wind Walk",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 1% of his maximum health every second, his Movement Speed is increased by 25% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "after": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 1% of his maximum Health every second, his Movement Speed is increased by 25% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "diff": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 1% of his maximum [[-health-]]{{+Health+}} every second, his Movement Speed is increased by 25% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroAdvancingStrikesDeflection",
+     "name": "Deflection",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Advancing Strikes grants Samuro and his Mirror Images 30 Physical Armor.",
+       "after": "Advancing Strikes grants Samuro and his Mirror Images 35 Physical Armor.",
+       "diff": "Advancing Strikes grants Samuro and his Mirror Images [[-30-]]{{+35+}} Physical Armor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroMirage",
+     "name": "Mirage",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mirror Image grants Samuro and his Images 40 Spell Armor against the next 2 sources of Spell damage, reducing their damage by 40%.",
+       "after": "Mirror Image grants Samuro and his Images 40 Spell Armor against the next 2 sources of Spell Damage, reducing their damage by 40%.",
+       "diff": "Mirror Image grants Samuro and his Images 40 Spell Armor against the next 2 sources of Spell [[-damage,-]]{{+Damage,+}} reducing their damage by 40%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroThreeBladeStyle",
+     "name": "Three Blade Style",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Samuro's Mirror Images no longer take additional damage, effecively increasing their health by 50% and their duration is increased to 16 seconds.",
+       "after": "Samuro's Mirror Images no longer take additional damage, effecively increasing their Health by 50% and their duration is increased to 16 seconds.",
+       "diff": "Samuro's Mirror Images no longer take additional damage, effecively increasing their [[-health-]]{{+Health+}} by 50% and their duration is increased to 16 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWayOfIllusion",
+     "name": "Way of Illusion",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time a Mirror Image Critically Strikes a Hero, Samuro gains 0.25 Attack Damage, up to 10.\nReward: After hitting 40 Heroes, Samuro gains an additional 20 Attack Damage.",
+       "after": "Quest: Every time a Mirror Image Critically Strikes a Hero, Samuro gains 0.25 Attack Damage, up to 10.\nReward: After hitting 40 Heroes, Samuro gains an additional 30 Attack Damage.",
+       "diff": "Quest: Every time a Mirror Image Critically Strikes a Hero, Samuro gains 0.25 Attack Damage, up to 10.\nReward: After hitting 40 Heroes, Samuro gains an additional [[-20-]]{{+30+}} Attack Damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWindwalkOneWithTheWind",
+     "name": "One With The Wind",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Samuro has Wind Walk and for 3 seconds after breaking it, both he and his Mirror Images gain 30 Armor, taking 30% reduced damage from all sources.",
+       "after": "While Samuro has Wind Walk active and for 3 seconds after breaking it, both he and his Mirror Images gain 30 Armor, taking 30% reduced damage from all sources.",
+       "diff": "While Samuro has Wind Walk{{+ active+}} and for 3 seconds after breaking it, both he and his Mirror Images gain 30 Armor, taking 30% reduced damage from all sources."
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerMasteryFlakCannons",
+     "name": "Barricade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Concussive Blast creates an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "after": "Reduce Concussive Blast's cooldown by 3 seconds and it creates an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "diff": "{{+Reduce +}}Concussive [[-Blast-]]{{+Blast's cooldown by 3 seconds and it+}} creates an impassable wall in front of Sgt. Hammer for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSpiderMinesPulseDetonationCore",
+     "name": "Pulse Detonation Core",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spider Mines detonate 3 times over 3 seconds.",
+       "after": "Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1 second. Increase this bonus to 1.5 seconds while in Siege Mode.",
+       "diff": "[[-Spider Mines detonate 3 times over 3 seconds.-]]{{+Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1 second. Increase this bonus to 1.5 seconds while in Siege Mode.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovBioExplosionSwitch",
+     "name": "Bio-Explosion Switch",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Bio-Kill Switch now also detonates Lurking Arm, applying a Weighted Pustule to enemy Heroes inside and Silencing them for 2 seconds.",
+       "after": "Bio-Kill Switch now also detonates Lurking Arm, dealing 230(+4%) damage, applying a Weighted Pustule, and Silencing enemy Heroes inside for 2.5 seconds.",
+       "diff": "Bio-Kill Switch now also detonates Lurking Arm, {{+dealing 230(+4%) damage, +}}applying a Weighted [[-Pustule-]]{{+Pustule,+}} [[-to-]]{{+and Silencing+}} enemy Heroes inside [[-and Silencing them -]]for [[-2-]]{{+2.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallMasteryRollingThunder",
+     "name": "Rolling Thunder",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 2% of their maximum Health and healing for the same amount\nPassive: Increase the number of Chain Lightning bounces by 1.",
+       "after": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to 3% of their maximum Health and healing for the same amount\nPassive: Increase the number of Chain Lightning bounces by 1.",
+       "diff": "For 8 seconds after hitting an enemy with Chain Lightning, Thrall's next Basic Attack against them grants a stack of Frostwolf Resilience. If the target is an enemy Hero, then he also deals damage to them equal to [[-2%-]]{{+3%+}} of their maximum Health and healing for the same amount\nPassive: Increase the number of Chain Lightning bounces by 1."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WhitemaneSaintlyGreatstaff",
+     "name": "Saintly Greatstaff",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Searing Lash are marked for 3 seconds. Basic Attacks against them deal an additional 50(+4%) Spell damage and remove the mark.",
+       "after": "Enemy Heroes hit by Searing Lash are marked for 3 seconds. Basic Attacks against them deal an additional 55(+4%) Spell damage and remove the mark.",
+       "diff": "Enemy Heroes hit by Searing Lash are marked for 3 seconds. Basic Attacks against them deal an additional [[-50(+4%)-]]{{+55(+4%)+}} Spell damage and remove the mark."
+      }
+     ]
+    }
+   ]
+  },
+  "WitchDoctor": {
+   "name": "Nazeebo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WitchDoctorRavenousSpirit|Heroic",
+     "name": "Ravenous Spirit",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a Ravenous Spirit that deals 216(+4%) damage per second. Cannot move while channeling. Lasts for 8 seconds.",
+       "after": "Channel a Ravenous Spirit that deals 230(+4%) damage per second. Cannot move while channeling. Lasts for 8 seconds.",
+       "diff": "Channel a Ravenous Spirit that deals [[-216(+4%)-]]{{+230(+4%)+}} damage per second. Cannot move while channeling. Lasts for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WitchDoctorHeroicAbilityRavenousSpirits",
+     "name": "Ravenous Spirit",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Channel a Ravenous Spirit that deals 216(+4%) damage per second. Cannot move while channeling. Lasts for 8 seconds.",
+       "after": "Channel a Ravenous Spirit that deals 230(+4%) damage per second. Cannot move while channeling. Lasts for 8 seconds.",
+       "diff": "Channel a Ravenous Spirit that deals [[-216(+4%)-]]{{+230(+4%)+}} damage per second. Cannot move while channeling. Lasts for 8 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 20,
+  "changes": 71,
+  "replaced": 1,
+  "subs": 3
+ },
+ "lang": "en"
+}

@@ -1,0 +1,960 @@
+{
+ "from": "2.55.1.87306",
+ "to": "2.55.2.87774",
+ "fromBuild": 87306,
+ "toBuild": 87774,
+ "fromDate": "2022-02-20",
+ "toDate": "2022-03-29",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alarak": {
+   "name": "Alarak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AlarakLightningBarrage",
+     "name": "Lightning Barrage",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with the center of Lightning Surge allows it to be cast again for free on a different primary target within the next 2 seconds. This free cast cannot benefit from Lightning Barrage.",
+       "after": "Hitting an enemy Hero with the center of Lightning Surge allows it to be cast again for free on a different primary target within the next 3 seconds. This free cast cannot benefit from Lightning Barrage.",
+       "diff": "Hitting an enemy Hero with the center of Lightning Surge allows it to be cast again for free on a different primary target within the next [[-2-]]{{+3+}} seconds. This free cast cannot benefit from Lightning Barrage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlarakNegativelyCharged",
+     "name": "Negatively Charged",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to 175%.\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by 4%.",
+       "after": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to 175%.\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by 5%.",
+       "diff": "Increase the Lightning Surge damage bonus to enemies between Alarak and his victim to 175%.\nRepeatable Quest: Each Hero hit by the center of Lightning Surge permanently increases the damage bonus by [[-4%.-]]{{+5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlarakRuthlessMomentum",
+     "name": "Ruthless Momentum",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Telekinesis from 30 to 20. Telekinesis's cooldown recharges 75% faster while above 80% Health.",
+       "after": "Reduce the Mana cost of Telekinesis from 30 to 20. Telekinesis's cooldown recharges 100% faster while above 80% Health.",
+       "diff": "Reduce the Mana cost of Telekinesis from 30 to 20. Telekinesis's cooldown recharges [[-75%-]]{{+100%+}} faster while above 80% Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Alexstrasza": {
+   "name": "Alexstrasza",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1698,
+      "scale": 0.04,
+      "regenRate": 3.539,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1698,
+      "scale": 0.04,
+      "regenRate": 8.844,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "AlexstraszaGiftOfLife|Q",
+     "name": "Gift of Life",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sacrifice 15% of Alexstrasza's current Health, healing an allied Hero for 150% of that amount.\nDragonqueen: Breath of Life\nCooldown greatly reduced and does not cost Health.",
+       "after": "Sacrifice 15% of Alexstrasza's current Health, healing an allied Hero for 150% of that amount.\nPassive: Increase Alexstrasza's Health regeneration by 150%.\nDragonqueen: Breath of Life\nCooldown greatly reduced and does not cost Health.",
+       "diff": "Sacrifice 15% of Alexstrasza's current Health, healing an allied Hero for 150% of that amount.\n{{+Passive: Increase Alexstrasza's Health regeneration by 150%.\n+}}Dragonqueen: Breath of Life\nCooldown greatly reduced and does not cost Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaDraconicDisciplineDragonqueen",
+     "name": "Draconic Discipline",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Dragonqueen's duration by 6 seconds.",
+       "after": "Increase Dragonqueen's duration by 6 seconds, and Basic Attack healing by 50%.",
+       "diff": "[[-Increase Dragonqueen's duration by 6 seconds.-]]{{+Increase Dragonqueen's duration by 6 seconds, and Basic Attack healing by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaOverprotectiveAbundance",
+     "name": "Overprotective",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes healed by Abundance gain a Shield for 3 seconds equal to 70% of the amount healed.",
+       "after": "Heroes healed by Abundance gain a Shield for 6 seconds equal to 70% of the amount healed.",
+       "diff": "Heroes healed by Abundance gain a Shield for [[-3-]]{{+6+}} seconds equal to 70% of the amount healed."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlexstraszaToughLoveGiftOfLife",
+     "name": "Tough Love",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Alexstrasza is above 75% Health, Gift of Life grants its target 30 Armor for 2.5 seconds.",
+       "after": "Gift of Life grants its target 10 Armor for 2.5 seconds, increased to 30 while Alexstrasza is above 75% Health.",
+       "diff": "[[-While Alexstrasza is above 75% Health, Gift of Life grants its target 30 Armor for 2.5 seconds.-]]{{+Gift of Life grants its target 10 Armor for 2.5 seconds, increased to 30 while Alexstrasza is above 75% Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1698,
+      "scale": 0.04,
+      "regenRate": 3.539,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1698,
+      "scale": 0.04,
+      "regenRate": 8.844,
+      "regenScale": 0.04
+     },
+     "unit": "용 형태(용의 여왕)"
+    }
+   ]
+  },
+  "Amazon": {
+   "name": "Cassia",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 120,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 120,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 0.9,
+       "damage": 122,
+       "damageScale": 0.04
+      },
+      {
+       "range": 4.5,
+       "period": 0.9,
+       "damage": 122,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonChargedStrikes",
+     "name": "Charged Strikes",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 15% Attack Speed. Every 3rd Basic Attack deals 15% bonus damage and bounces to nearby enemy Heroes.",
+       "after": "Gain 15% Attack Speed. Every 3rd Basic Attack deals 20% bonus damage and bounces to nearby enemy Heroes.",
+       "diff": "Gain 15% Attack Speed. Every 3rd Basic Attack deals [[-15%-]]{{+20%+}} bonus damage and bounces to nearby enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonMartialLaw",
+     "name": "Martial Law",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Increase this to 3% if they are Stunned, Rooted or Slowed.",
+       "after": "Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Increase this to 3% if they are Stunned, Rooted, Slowed, or Blinded.",
+       "diff": "Basic Attacks against enemy Heroes deal bonus damage equal to 1% of their maximum Health. Increase this to 3% if they are Stunned, [[-Rooted-]]{{+Rooted, Slowed,+}} or [[-Slowed.-]]{{+Blinded.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonRingoftheLeech",
+     "name": "Ring of the Leech",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against your primary target heal for 15% of their damage. If an enemy is Blinded, this also affects Lightning Fury and Fend.",
+       "after": "Basic Attacks against your primary target heal for 20% of their damage. If an enemy is Blinded, this also affects Lightning Fury and Fend.",
+       "diff": "Basic Attacks against your primary target heal for [[-15%-]]{{+20%+}} of their damage. If an enemy is Blinded, this also affects Lightning Fury and Fend."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AmazonSeraphsHymn",
+     "name": "Seraph's Hymn",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by 1.5 seconds.\nPassive: Increase the passive damage bonus of Blinding Light from 15% to 30%.",
+       "after": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by 2 seconds.\nPassive: Increase the passive damage bonus of Blinding Light from 15% to 30%.",
+       "diff": "Basic Attacks against your primary enemy Hero grant 10 Mana and reduce the cooldown of Blinding Light by [[-1.5-]]{{+2+}} seconds.\nPassive: Increase the passive damage bonus of Blinding Light from 15% to 30%."
+      }
+     ]
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnubarakAcidDrenchedMandibles",
+     "name": "Acid Drenched Mandibles",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Attacking a Hero that is slowed, rooted, or stunned increases Anub'arak's Basic Attack damage by 70% for 3 seconds.",
+       "after": "Attacking a Hero that is slowed, rooted, or stunned increases Anub'arak's Basic Attack damage by 80% for 4 seconds.",
+       "diff": "Attacking a Hero that is slowed, rooted, or stunned increases Anub'arak's Basic Attack damage by [[-70%-]]{{+80%+}} for [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakCocoonCryptweave",
+     "name": "Cryptweave",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon. Upon exiting the Cocoon, enemies take 50(+4%) damage over 4 seconds. This damage is increased by 100% for each second that they were inside.",
+       "after": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon. Upon exiting the Cocoon, enemies take 60(+4%) damage over 4 seconds. This damage is increased by 100% for each second that they were inside.",
+       "diff": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon. Upon exiting the Cocoon, enemies take [[-50(+4%)-]]{{+60(+4%)+}} damage over 4 seconds. This damage is increased by 100% for each second that they were inside."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakMasteryUrticatingSpines",
+     "name": "Urticating Spines",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Harden Carapace will also deal 80(+4%) damage to nearby enemies. Deals double damage against Heroes.",
+       "after": "Casting Harden Carapace will also deal 90(+4%) damage to nearby enemies. Deals double damage against Heroes.",
+       "diff": "Casting Harden Carapace will also deal [[-80(+4%)-]]{{+90(+4%)+}} damage to nearby enemies. Deals double damage against Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakNerubianArmor",
+     "name": "Nerubian Armor",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Hardened Carapace's Spell Armor by 20.",
+       "after": "Increase Hardened Carapace's Spell Armor by 25.",
+       "diff": "Increase Hardened Carapace's Spell Armor by [[-20.-]]{{+25.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakSubterraneanShield",
+     "name": "Subterranean Shield",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Burrow Charge also grants a 345(+4%) point Shield for 5 seconds.",
+       "after": "Burrow Charge also grants a 400(+4%) point Shield for 5 seconds.",
+       "diff": "Burrow Charge also grants a [[-345(+4%)-]]{{+400(+4%)+}} point Shield for 5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Artanis": {
+   "name": "Artanis",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2525,
+      "scale": 0.04,
+      "regenRate": 5.262,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2490,
+      "scale": 0.04,
+      "regenRate": 5.188,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "ArtanisShieldOverloadTrait|Trait",
+     "name": "Shield Overload",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After taking damage while below 75% Health, Artanis gains a 385(+4%) Shield for 5 seconds. Basic Attacks lower the cooldown of Shield Overload by 4 seconds.",
+       "after": "After taking damage while below 75% Health, Artanis gains a 365(+4%) Shield for 5 seconds. Basic Attacks lower the cooldown of Shield Overload by 4 seconds.",
+       "diff": "After taking damage while below 75% Health, Artanis gains a [[-385(+4%)-]]{{+365(+4%)+}} Shield for 5 seconds. Basic Attacks lower the cooldown of Shield Overload by 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArtanisShieldOverloadShieldSurge",
+     "name": "Shield Surge",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Shield Overload's Shields by 75% while below 25% Health.",
+       "after": "Increases Shield Overload's Shields by 80% while below 25% Health.",
+       "diff": "Increases Shield Overload's Shields by [[-75%-]]{{+80%+}} while below 25% Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "CrusaderBlessedHammer",
+     "name": "Blessed Hammer",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to create 2 hammers that spiral outward from Johanna, dealing 74(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 3 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "after": "Activate to create 2 hammers that spiral outward from Johanna, dealing 74(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "diff": "Activate to create 2 hammers that spiral outward from Johanna, dealing 74(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by [[-3-]]{{+2+}} seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryFallingSwordHeavensFury",
+     "name": "Heaven's Fury",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Falling Sword rains down holy bolts, dealing 68(+4%) damage to enemies, healing allied Heroes for 68(+4%), and reducing its cooldown by 2 seconds for each Hero hit.",
+       "after": "Falling Sword rains down holy bolts, dealing 50(+4%) damage to enemies, healing allied Heroes for 68(+4%), and reducing its cooldown by 1 second for each Hero hit.",
+       "diff": "Falling Sword rains down holy bolts, dealing [[-68(+4%)-]]{{+50(+4%)+}} damage to enemies, healing allied Heroes for 68(+4%), and reducing its cooldown by [[-2-]]{{+1+}} [[-seconds-]]{{+second+}} for each Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryPunishRoar",
+     "name": "Roar",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Punish's damage by 50%. This bonus is increased to 175% whenever Punish hits 2 or more Heroes.",
+       "after": "Increase Punish's damage by 50%. This bonus is increased to 150% whenever Punish hits 2 or more Heroes.",
+       "diff": "Increase Punish's damage by 50%. This bonus is increased to [[-175%-]]{{+150%+}} whenever Punish hits 2 or more Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderZealousGlare",
+     "name": "Zealous Glare",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shield Glare gains 1 additional charge, and deals 125% more damage.",
+       "after": "Shield Glare gains 1 additional charge, and deals 75% more damage.",
+       "diff": "Shield Glare gains 1 additional charge, and deals [[-125%-]]{{+75%+}} more damage."
+      }
+     ]
+    }
+   ]
+  },
+  "Guldan": {
+   "name": "Gul'dan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GuldanConsumeSoul",
+     "name": "Consume Soul",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Instantly kill an enemy Minion and heal for 365(+4%) Health.\nStores up to 2 charges.",
+       "after": "Instantly kill an enemy Minion and heal for 365(+4%) Health.\nStores up to 3 charges.",
+       "diff": "Instantly kill an enemy Minion and heal for 365(+4%) Health.\nStores up to [[-2-]]{{+3+}} charges."
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 30 seconds",
+       "after": "Charge Cooldown: 25 seconds",
+       "diff": "Charge Cooldown: [[-30-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanCorruptionRuinousAffliction",
+     "name": "Ruinous Affliction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Corruption deals an additional 78(+4%) damage on impact. If the enemy is hit by all three strikes, the third strike deals 233(+4%) damage.",
+       "after": "Corruption deals an additional 78(+4%) damage on impact. If the enemy is hit by all three strikes, the third strike deals 268(+4%) damage.",
+       "diff": "Corruption deals an additional 78(+4%) damage on impact. If the enemy is hit by all three strikes, the third strike deals [[-233(+4%)-]]{{+268(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanDarkBargain",
+     "name": "Dark Bargain",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gul'dan's maximum Health is permanently increased by 30% but his respawn time is increased by 10 seconds.",
+       "after": "Gul'dan's maximum Health is permanently increased by 40% but his respawn time is increased by 10 seconds.",
+       "diff": "Gul'dan's maximum Health is permanently increased by [[-30%-]]{{+40%+}} but his respawn time is increased by 10 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanFelFlameBoundByShadow",
+     "name": "Bound by Shadow",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit with Fel Flame reduces the cooldown of Corruption by 1.5 seconds.",
+       "after": "Each enemy Hero hit with Fel Flame reduces the cooldown of Corruption by 1.75 seconds.",
+       "diff": "Each enemy Hero hit with Fel Flame reduces the cooldown of Corruption by [[-1.5-]]{{+1.75+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanFelFlameFelArmor",
+     "name": "Fel Armor",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Fel Flame grants 40 Spell Armor for 2.5 seconds, reducing Ability Damage taken by 40%.",
+       "after": "Hitting an enemy Hero with Fel Flame grants 50 Spell Armor for 2.5 seconds, reducing Ability Damage taken by 50%.",
+       "diff": "Hitting an enemy Hero with Fel Flame grants [[-40-]]{{+50+}} Spell Armor for 2.5 seconds, reducing Ability Damage taken by [[-40%.-]]{{+50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanFelFlameRampantHellfire",
+     "name": "Rampant Hellfire",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Fel Flame's damage is increased by 10% for 5 seconds when hitting an enemy Hero. This can stack up to 5 times.",
+       "after": "Fel Flame's damage is increased by 12% for 5 seconds when hitting an enemy Hero. This can stack up to 5 times.",
+       "diff": "Fel Flame's damage is increased by [[-10%-]]{{+12%+}} for 5 seconds when hitting an enemy Hero. This can stack up to 5 times."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanHealthstone",
+     "name": "Healthstone",
+     "level": 13,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 60 seconds",
+       "after": "Cooldown: 45 seconds",
+       "diff": "Cooldown: [[-60-]]{{+45+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GuldanLifeTapImprovedLifeTap",
+     "name": "Improved Life Tap",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Mana restored by Life Tap to 35%.",
+       "after": "Increase the Mana restored by Life Tap to 40%.",
+       "diff": "Increase the Mana restored by Life Tap to [[-35%.-]]{{+40%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1935,
+      "scale": 0.04,
+      "regenRate": 4.031,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1900,
+      "scale": 0.04,
+      "regenRate": 3.957,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "RehgarPurge|Trait",
+     "name": "Purge",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 45 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-45-]]{{+60+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemColossalTotem",
+     "name": "Colossal Totem",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reactivate Earthbind Totem to move an existing totem to a new location. This can be used once per cast.\nPassive: Increase the Health, area, and duration of Earthbind Totem by 50%.",
+       "after": "Reactivate Earthbind Totem to move an existing totem to a new location. This can be used once per cast.\nPassive: Increase Earthbind Totem's area and duration by 50%, and Health by 25%.",
+       "diff": "Reactivate Earthbind Totem to move an existing totem to a new location. This can be used once per cast.\nPassive: Increase [[-the-]]{{+Earthbind+}} [[-Health,-]]{{+Totem's+}} [[-area,-]]{{+area+}} and duration [[-of-]]{{+by+}} [[-Earthbind-]]{{+50%,+}} [[-Totem-]]{{+and Health+}} by [[-50%.-]]{{+25%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemEarthgraspTotem",
+     "name": "Earthgrasp Totem",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Earthbind Totem is first cast, it deals 145(+4%) damage and Slows nearby enemies by 90% for 1 second.",
+       "after": "When Earthbind Totem is first cast, it deals 115(+4%) damage and Slows nearby enemies by 90% for 1 second.",
+       "diff": "When Earthbind Totem is first cast, it deals [[-145(+4%)-]]{{+115(+4%)+}} damage and Slows nearby enemies by 90% for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemGroundedTotem",
+     "name": "Grounded Totem",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 30% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "after": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 25% and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "diff": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by [[-30%-]]{{+25%+}} and their Spell Power reduced by 15%.\nPassive: Increase Earthbind Totem's range by 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthlivingEnchant",
+     "name": "Earthliving Enchant",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 200(+4%) Health over 4 seconds.",
+       "after": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 160(+4%) Health over 4 seconds.",
+       "diff": "When Chain Heal heals a Hero below 50% Health, they are healed an additional [[-200(+4%)-]]{{+160(+4%)+}} Health over 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarPurification",
+     "name": "Purification",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 220(+4%).\nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 2 seconds.\nPassive: Reduce Purge's cooldown by 10 seconds.",
+       "after": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 220(+4%).\nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 2 seconds.\nPassive: Reduce Purge's cooldown by 15 seconds.",
+       "diff": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 220(+4%).\nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 2 seconds.\nPassive: Reduce Purge's cooldown by [[-10-]]{{+15+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerAmbush",
+     "name": "Ambush",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain Stealth when entering Siege Mode or after not taking or dealing damage for 3 seconds while in Siege Mode. Basic Attacks while Stealthed deal 100% more damage.\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible.",
+       "after": "Gain Stealth when entering Siege Mode or after not taking or dealing damage for 3 seconds while in Siege Mode. Basic Attacks while Stealthed deal 125% more damage.\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible.",
+       "diff": "Gain Stealth when entering Siege Mode or after not taking or dealing damage for 3 seconds while in Siege Mode. Basic Attacks while Stealthed deal [[-100%-]]{{+125%+}} more damage.\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerGraduatingRange",
+     "name": "Graduating Range",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While in Siege Mode, Basic Attack range is increased by 1 every 2 seconds, up to 3.",
+       "after": "While in Siege Mode, Basic Attack range is increased by 1 every 1.5 seconds, up to 3.",
+       "diff": "While in Siege Mode, Basic Attack range is increased by 1 every [[-2-]]{{+1.5+}} seconds, up to 3."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerMasteryHoverSiegeMode",
+     "name": "Hover Siege Mode",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sgt. Hammer can move at 40% Movement Speed while in Siege Mode.",
+       "after": "Sgt. Hammer can move at 50% Movement Speed while in Siege Mode.",
+       "diff": "Sgt. Hammer can move at [[-40%-]]{{+50%+}} Movement Speed while in Siege Mode."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeAdvancedArtillery",
+     "name": "Advanced Artillery",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Siege Mode's splash damage to 50% of Basic Attack damage, and increase its splash radius by 25%.",
+       "after": "Increase Siege Mode's splash damage to 60% of Basic Attack damage, and increase its splash radius by 25%.",
+       "diff": "Increase Siege Mode's splash damage to [[-50%-]]{{+60%+}} of Basic Attack damage, and increase its splash radius by 25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeMaelstromRounds",
+     "name": "Maelstrom Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 100 seconds",
+       "after": "Charge Cooldown: 80 seconds",
+       "diff": "Charge Cooldown: [[-100-]]{{+80+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeUltraCapacitors",
+     "name": "Ultra Capacitors",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting enemy Heroes with Basic Attacks while in Siege Mode grants 5% Attack Speed for 5 seconds, up to 40%.",
+       "after": "Hitting enemy Heroes with Basic Attacks while in Siege Mode grants 10% Attack Speed for 5 seconds, up to 60%.",
+       "diff": "Hitting enemy Heroes with Basic Attacks while in Siege Mode grants [[-5%-]]{{+10%+}} Attack Speed for 5 seconds, up to [[-40%.-]]{{+60%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSpiderMinesShrapnelMines",
+     "name": "Shrapnel Mines",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon detonating, Spider Mines reduce the armor of enemy Heroes hit by 10, up to 30, for 4 seconds.",
+       "after": "Upon detonating, Spider Mines reduce the Armor of enemy Heroes hit by 10, up to 50, for 4 seconds.",
+       "diff": "Upon detonating, Spider Mines reduce the [[-armor-]]{{+Armor+}} of enemy Heroes hit by 10, up to [[-30,-]]{{+50,+}} for 4 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1876,
+      "scale": 0.04,
+      "regenRate": 3.906,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1896,
+      "scale": 0.04,
+      "regenRate": 3.949,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ThrallElementalMomentum",
+     "name": "Elemental Momentum",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Thrall's Basic and Heroic Ability cooldowns by 0.25 seconds, doubled against Heroes.",
+       "after": "Basic Attacks reduce Thrall's Basic and Heroic Ability cooldowns by 0.25 seconds, tripled against Heroes.",
+       "diff": "Basic Attacks reduce Thrall's Basic and Heroic Ability cooldowns by 0.25 seconds, [[-doubled-]]{{+tripled+}} against Heroes."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "VarianColossusSmash|Heroic",
+     "name": "Colossus Smash",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Smash a target enemy, dealing 160(+4%) damage and lowering their Armor by 20 for 3 seconds, causing them to take 20% increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%.",
+       "after": "Smash a target enemy, dealing 185(+4%) damage and lowering their Armor by 25 for 3 seconds, causing them to take 25% increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%.",
+       "diff": "Smash a target enemy, dealing [[-160(+4%)-]]{{+185(+4%)+}} damage and lowering their Armor by [[-20-]]{{+25+}} for 3 seconds, causing them to take [[-20%-]]{{+25%+}} increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "VarianHeroicStrike|Trait",
+     "name": "Heroic Strike",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 18 seconds, Varian's next Basic Attack deals 125(+4%) bonus Spell Damage. Basic Attacks reduce this cooldown by 2 seconds.",
+       "after": "Every 18 seconds, Varian's next Basic Attack deals 125(+4%) bonus Spell Damage. Basic Attacks reduce this cooldown by 3 seconds.",
+       "diff": "Every 18 seconds, Varian's next Basic Attack deals 125(+4%) bonus Spell Damage. Basic Attacks reduce this cooldown by [[-2-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianColossusSmash",
+     "name": "Colossus Smash",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Smash a target enemy, dealing 160(+4%) damage and lowering their Armor by 20 for 3 seconds, causing them to take 20% increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%.",
+       "after": "Smash a target enemy, dealing 185(+4%) damage and lowering their Armor by 25 for 3 seconds, causing them to take 25% increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%.",
+       "diff": "Smash a target enemy, dealing [[-160(+4%)-]]{{+185(+4%)+}} damage and lowering their Armor by [[-20-]]{{+25+}} for 3 seconds, causing them to take [[-20%-]]{{+25%+}} increased damage.\nPassive: Base Attack Damage increased by 100%.\nPassive: Maximum Health and Health Regeneration reduced by 10%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianLionsFangLionsMawQuest",
+     "name": "Lion's Maw",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Lion's Fang hits a Hero, increase its damage by 6, up to 150.\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds.",
+       "after": "Quest: Every time Lion's Fang hits a Hero, increase its damage by 7, up to 175.\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds.",
+       "diff": "Quest: Every time Lion's Fang hits a Hero, increase its damage by [[-6,-]]{{+7,+}} up to [[-150.-]]{{+175.+}}\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Whitemane": {
+   "name": "Whitemane",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "WhitemaneDesperatePlea|Q",
+     "name": "Desperate Plea",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 45, and stacks up to 3 times.\nCurrent Mana Cost: 45",
+       "after": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by 40, and stacks up to 3 times.\nCurrent Mana Cost: 40",
+       "diff": "Heal an allied Hero for 140(+4%) and gain Desperation for 4 seconds.\nDesperation increases Desperate Plea's Mana cost by [[-45,-]]{{+40,+}} and stacks up to 3 times.\nCurrent Mana Cost: [[-45-]]{{+40+}}"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 45",
+       "after": "Mana: 40",
+       "diff": "Mana: [[-45-]]{{+40+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "WhitemaneTraitZeal|Trait",
+     "name": "Zeal",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whitemane's healing Abilities apply Zeal for 8 seconds. Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.\nActivate to gain 25% Spell Power and lose 25 Armor for 5 seconds. Can be cast while channeling abilities.",
+       "after": "Whitemane's healing Abilities apply Zeal for 8 seconds. Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.\nActivate to gain 25% Spell Power and lose 15 Armor for 5 seconds. Can be cast while channeling abilities.",
+       "diff": "Whitemane's healing Abilities apply Zeal for 8 seconds. Allies with Zeal are healed for 100% of the damage Whitemane deals to Heroes.\nActivate to gain 25% Spell Power and lose [[-25-]]{{+15+}} Armor for 5 seconds. Can be cast while channeling abilities."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneDesperatePleaRadiance",
+     "name": "Radiance",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by 15 instead of reducing it.",
+       "after": "Reaching 3 stacks of Desperation heals for 175(+4%) and reapplies Zeal to allies with Zeal.",
+       "diff": "[[-Upon reaching 3 stacks of Desperation, all allies with Zeal are healed for 175(+4%). Activating Zeal while at 3 stacks of Desperation now increases Armor by 15 instead of reducing it.-]]{{+Reaching 3 stacks of Desperation heals for 175(+4%) and reapplies Zeal to allies with Zeal.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneInquisitionSharedPunishment",
+     "name": "Shared Punishment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing 35(+4%) damage every 0.5 seconds. Affected enemies lose 10 Armor.",
+       "after": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing 50(+4%) damage every 0.5 seconds. Affected enemies lose 10 Armor.",
+       "diff": "Upon casting, Inquisition can chain to an additional enemy Hero near its target, dealing [[-35(+4%)-]]{{+50(+4%)+}} damage every 0.5 seconds. Affected enemies lose 10 Armor."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneIntercession",
+     "name": "Intercession",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make an ally Unstoppable for 1 second and gain 1 stack of Desperation.",
+       "after": "Activate to make an ally Unstoppable for 1 second.",
+       "diff": "Activate to make an ally Unstoppable for 1 [[-second and gain 1 stack of Desperation.-]]{{+second.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "WhitemaneSearingLashHarshDiscipline",
+     "name": "Harsh Discipline",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Searing Lash while they are being targeted by Inquisition Roots them for 1.5 seconds.",
+       "after": "Hitting a Hero with Searing Lash while they are being targeted by Inquisition Roots them for 1.5 seconds.\nPassive: Reduce Inquisition's cooldown by 2 seconds.",
+       "diff": "Hitting a Hero with Searing Lash while they are being targeted by Inquisition Roots them for 1.5 seconds.{{+\nPassive: Reduce Inquisition's cooldown by 2 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 12,
+  "changes": 60,
+  "units": 1
+ },
+ "lang": "en"
+}

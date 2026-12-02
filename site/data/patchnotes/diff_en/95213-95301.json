@@ -1,0 +1,103 @@
+{
+ "from": "2.55.13.95213",
+ "to": "2.55.13.95301",
+ "fromBuild": 95213,
+ "toBuild": 95301,
+ "fromDate": "2025-10-01",
+ "toDate": "2025-10-07",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "DemonHunter": {
+   "name": "Valla",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DemonHunterMultishotFireAtWill",
+     "name": "Fire At Will",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hitting a Hero with Multishot grants 1 Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.",
+       "after": "Quest: Hitting a Hero with Multishot grants 2 Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40.",
+       "diff": "Quest: Hitting a Hero with Multishot grants [[-1-]]{{+2+}} Hatred and permanently increases its damage by 2.\nReward: After hitting 20 Heroes with Multishot, increase its damage by 40."
+      }
+     ]
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "UtherHandOfProtection",
+     "name": "Hand of Protection",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by -1 seconds.",
+       "after": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by 5 seconds.",
+       "diff": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on Uther. Basic Attacks reduce Hand of Protection's cooldown by [[--1-]]{{+5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "UtherMasteryBenediction",
+     "name": "Benediction",
+     "level": 16,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 1 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-1-]]{{+60+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ZagaraHunterKiller|W",
+     "name": "Hunter Killer",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. Lasts 8 seconds.",
+       "after": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. The Hydralisk lasts 8 seconds, and has 450(+4.5%) Health.",
+       "diff": "Summon a Hydralisk to attack a single target, dealing 71(+5%) damage per second. [[-Lasts-]]{{+The Hydralisk lasts+}} 8 [[-seconds.-]]{{+seconds, and has 450(+4.5%) Health.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryMutalisk",
+     "name": "Mutalisk",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce attack and last for 30 seconds.",
+       "after": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce attack, last for 30 seconds, and have 420(+4.5%) Health.",
+       "diff": "Reduce the cooldown of Hunter Killer by 4 seconds. Hunter Killer now spawns a Mutalisk. Mutalisks have a bounce [[-attack and-]]{{+attack,+}} last for 30 [[-seconds.-]]{{+seconds, and have 420(+4.5%) Health.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 3,
+  "changes": 5
+ },
+ "lang": "en"
+}

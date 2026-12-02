@@ -1,0 +1,56 @@
+{
+ "from": "2.55.12.94714",
+ "to": "2.55.12.94786",
+ "fromBuild": 94714,
+ "toBuild": 94786,
+ "fromDate": "2025-07-30",
+ "toDate": "2025-08-04",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LucioSoundwaveSubwoofer",
+     "name": "Subwoofer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies within the first half of Soundwave's range are knocked back -100% further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%.",
+       "after": "Enemies within the first half of Soundwave's range are knocked back 75% further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%.",
+       "diff": "Enemies within the first half of Soundwave's range are knocked back [[--100%-]]{{+75%+}} further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyraelMasteryRighteousnessReciprocate",
+     "name": "Reciprocate",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyreal heals for 3% of his maximum Health.",
+       "after": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyrael heals for 3% of his maximum Health.",
+       "diff": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, [[-Tyreal-]]{{+Tyrael+}} heals for 3% of his maximum Health."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 2,
+  "changes": 2
+ },
+ "lang": "en"
+}

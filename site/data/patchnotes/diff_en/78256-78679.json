@@ -1,0 +1,929 @@
+{
+ "from": "2.49.3.78256",
+ "to": "2.49.4.78679",
+ "fromBuild": 78256,
+ "toBuild": 78679,
+ "fromDate": "2020-02-12",
+ "toDate": "2020-03-11",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Anduin": {
+   "name": "Anduin",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "AnduinChastise|E",
+     "name": "Chastise",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shove a swell of light forward, dealing 145(+4%) damage to the first enemy Hero hit and Rooting them for 1.25 seconds.",
+       "after": "Shove a swell of light forward, dealing 155(+4%) damage to the first enemy Hero hit and Rooting them for 1.25 seconds.",
+       "diff": "Shove a swell of light forward, dealing [[-145(+4%)-]]{{+155(+4%)+}} damage to the first enemy Hero hit and Rooting them for 1.25 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinDivineStarPowerWordShield",
+     "name": "Power Word: Shield",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Divine Star hits an enemy Hero, gain a Shield that absorbs 172(+4%) damage for 4 seconds.",
+       "after": "If Divine Star hits an enemy Hero, gain a Shield that absorbs 185(+4%) damage for 4 seconds.",
+       "diff": "If Divine Star hits an enemy Hero, gain a Shield that absorbs [[-172(+4%)-]]{{+185(+4%)+}} damage for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealBindingHeal",
+     "name": "Binding Heal",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Flash Heal on an ally heals Anduin for 104(+4%).",
+       "after": "Casting Flash Heal on an ally heals Anduin for 115(+4%).",
+       "diff": "Casting Flash Heal on an ally heals Anduin for [[-104(+4%).-]]{{+115(+4%).+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinFlashHealEvenhandedBlessings",
+     "name": "Evenhanded Blessings",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Flash Heal is cast on a different target from its last, refund 50% of its cooldown.",
+       "after": "If Flash Heal is cast on a different target from its last, increase its healing by 20% and refund 50% of its cooldown.",
+       "diff": "If Flash Heal is cast on a different target from its last, {{+increase its healing by 20% and +}}refund 50% of its cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinHolyWordSalvationLightOfStormwind",
+     "name": "Light of Stormwind",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Holy Word: Salvation healing is increased to up to 30% of maximum Health and upon ending, allied Heroes gain 40% Movement Speed for 3 seconds.",
+       "after": "Holy Word: Salvation grants allied Heroes Invulnerability instead of Protected. This does not affect Anduin.",
+       "diff": "[[-Holy Word: Salvation healing is increased to up to 30% of maximum Health and upon ending, allied Heroes gain 40% Movement Speed for 3 seconds.-]]{{+Holy Word: Salvation grants allied Heroes Invulnerability instead of Protected. This does not affect Anduin.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnduinPursuedByGrace",
+     "name": "Pursued by Grace",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damaging an enemy Hero heals the lowest Health allied Hero near Anduin for 33(+4%).",
+       "after": "Damaging an enemy Hero heals the lowest Health allied Hero near Anduin for 35(+4%).",
+       "diff": "Damaging an enemy Hero heals the lowest Health allied Hero near Anduin for [[-33(+4%).-]]{{+35(+4%).+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Arthas": {
+   "name": "Arthas",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2782,
+      "scale": 0.04,
+      "regenRate": 5.801,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2860,
+      "scale": 0.04,
+      "regenRate": 5.957,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "ArthasArmyOfTheDead|Heroic",
+     "name": "Army of the Dead",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summons Ghouls that last 15 seconds. Sacrifice Ghouls to heal for 267(+4%) Health.",
+       "after": "Summons Ghouls that last 15 seconds and atttack for 20(+4%) damage. Sacrifice Ghouls to heal for 267(+4%) Health.",
+       "diff": "Summons Ghouls that last 15 [[-seconds.-]]{{+seconds and atttack for 20(+4%) damage.+}} Sacrifice Ghouls to heal for 267(+4%) Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasAntiMagicShell",
+     "name": "Anti-Magic Shell",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to make Arthas immune to Spell Damage for 3 seconds and heal Arthas for 25% of the damage prevented.",
+       "after": "Activate to make Arthas immune to Spell Damage for 4 seconds and heal Arthas for 25% of the damage prevented.",
+       "diff": "Activate to make Arthas immune to Spell Damage for [[-3-]]{{+4+}} seconds and heal Arthas for 25% of the damage prevented."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasDeathsAdvance",
+     "name": "Death's Advance",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Movement Speed by 30% for 3 seconds.\nPassive: Increases Movement Speed by 10%.",
+       "after": "Activate to increase Movement Speed by 30% for 5 seconds.\nPassive: Increases Movement Speed by 10%.",
+       "diff": "Activate to increase Movement Speed by 30% for [[-3-]]{{+5+}} seconds.\nPassive: Increases Movement Speed by 10%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasHeroicAbilityArmyoftheDead",
+     "name": "Army of the Dead",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summons Ghouls that last 15 seconds. Sacrifice Ghouls to heal for 267(+4%) Health.",
+       "after": "Summons Ghouls that last 15 seconds and atttack for 20(+4%) damage. Sacrifice Ghouls to heal for 267(+4%) Health.",
+       "diff": "Summons Ghouls that last 15 [[-seconds.-]]{{+seconds and atttack for 20(+4%) damage.+}} Sacrifice Ghouls to heal for 267(+4%) Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryAbsoluteZeroSummonSindragosa",
+     "name": "Absolute Zero",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sindragosa flies twice as far. Enemy Heroes are Rooted for 2 seconds, and then Slowed by 60% for 3.5 seconds.",
+       "after": "Sindragosa flies twice as far. Enemy Heroes are Rooted for 2.5 seconds, and then Slowed by 60% for 4 seconds.",
+       "diff": "Sindragosa flies twice as far. Enemy Heroes are Rooted for [[-2-]]{{+2.5+}} seconds, and then Slowed by 60% for [[-3.5-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasMasteryLegionOfNorthrendArmyoftheDead",
+     "name": "Legion of Northrend",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "3 additional Ghouls are created. Ghouls heal for an additional 50% and last 5 seconds longer.",
+       "after": "3 additional Ghouls are created. Ghouls deal 50% more damage, heal for an additional 50%, and last 5 seconds longer.",
+       "diff": "3 additional Ghouls are created. Ghouls {{+deal 50% more damage, +}}heal for an additional [[-50%-]]{{+50%,+}} and last 5 seconds longer."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ArthasRuneTap",
+     "name": "Rune Tap",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 3rd Basic Attack heals Arthas for 4% of his max Health.",
+       "after": "Every 3rd Basic Attack heals Arthas for 5% of his max Health.",
+       "diff": "Every 3rd Basic Attack heals Arthas for [[-4%-]]{{+5%+}} of his max Health."
+      }
+     ]
+    }
+   ]
+  },
+  "Diablo": {
+   "name": "Diablo",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DiabloShadowCharge|Q",
+     "name": "Shadow Charge",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Charge an enemy, knocking them back, dealing 40(+4%) damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional 120(+4%) damage.",
+       "after": "Charge an enemy, knocking them back, dealing 40(+4%) damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional 130(+4%) damage.",
+       "diff": "Charge an enemy, knocking them back, dealing 40(+4%) damage and gaining 15% Movement Speed for 2 seconds. If the enemy hits terrain, they are Stunned for 1 second and take an additional [[-120(+4%)-]]{{+130(+4%)+}} damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DiabloDiabolicalMomentum",
+     "name": "Diabolical Momentum",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of his Basic Abilities by 1.25 seconds.",
+       "after": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of his Basic Abilities by 1.5 seconds.",
+       "diff": "When Diablo's Basic Attacks damage enemies, reduce the cooldown of his Basic Abilities by [[-1.25-]]{{+1.5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargeImpalingLight",
+     "name": "Impaling Light",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Celestial Charge's final damage is increased by 100% and cooldown is reduced by 1.25 seconds for each Valorous Brand on the target when the Stun completes.",
+       "after": "Celestial Charge's final damage is increased by 125% and its cooldown is reduced by 1.25 seconds for each Valorous Brand on the target when the Stun completes.",
+       "diff": "Celestial Charge's final damage is increased by [[-100%-]]{{+125%+}} and{{+ its+}} cooldown is reduced by 1.25 seconds for each Valorous Brand on the target when the Stun completes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusCelestialChargePatheticMortals",
+     "name": "Pathetic Mortals",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Stunning enemy Heroes with Celestial Charge reduces their damage by 40% for 4 seconds.",
+       "after": "Stunning enemy Heroes with Celestial Charge reduces their damage by 50% for 4 seconds.",
+       "diff": "Stunning enemy Heroes with Celestial Charge reduces their damage by [[-40%-]]{{+50%+}} for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusPressForward",
+     "name": "Press Forward",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Damaging an enemy Hero sets the duration of an active Regeneration Globe on Imperius to 8 seconds (unless it is already higher).",
+       "after": "Gain 10 Armor while being healed by a Regeneration Globe. Damaging an enemy Hero sets the duration of an active Regeneration Globe on Imperius to 8 seconds (unless it is already higher).",
+       "diff": "{{+Gain 10 Armor while being healed by a Regeneration Globe. +}}Damaging an enemy Hero sets the duration of an active Regeneration Globe on Imperius to 8 seconds (unless it is already higher)."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 125(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 135(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing [[-125(+4%)-]]{{+135(+4%)+}} damage. This explosion benefits from and consumes Valorous Brand marks."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusValorousBrandBattleHunger",
+     "name": "Battle Hunger",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the healing of Valorous Brand by 60%.",
+       "after": "Increase the healing of Valorous Brand by 70%.",
+       "diff": "Increase the healing of Valorous Brand by [[-60%.-]]{{+70%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusValorousBrandBrandOfSolarion",
+     "name": "Brand of Solarion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the duration of Valorous Brand to 3 seconds, but it is no longer consumed when triggered.",
+       "after": "Reduce the duration of Valorous Brand to 5 seconds, but it is no longer consumed when triggered.",
+       "diff": "Reduce the duration of Valorous Brand to [[-3-]]{{+5+}} seconds, but it is no longer consumed when triggered."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusWrathOfTheAngirisUnrelentingDescent",
+     "name": "Unrelenting Descent",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by 5 seconds.",
+       "after": "Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by 10 seconds.",
+       "diff": "Consuming a Valorous Brand reduces the cooldown of Wrath of the Angiris by [[-5-]]{{+10+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "Kerrigan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "KerriganPrimalGraspPsionicBarrier",
+     "name": "Psionic Barrier",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy Hero hit by Primal Grasp grants 20 Spell Armor for 4 seconds.",
+       "after": "Each enemy Hero hit by Primal Grasp grants 20 Spell Armor and 4% Movement Speed for 4 seconds, stacking up to 20% Movement Speed.",
+       "diff": "Each enemy Hero hit by Primal Grasp grants 20 Spell Armor {{+and 4% Movement Speed +}}for 4 [[-seconds.-]]{{+seconds, stacking up to 20% Movement Speed.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Mephisto": {
+   "name": "Mephisto",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoMaliciousIntent",
+     "name": "Malicious Intent",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 25% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "after": "Shade of Mephisto grants 25% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least 18 times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends.",
+       "diff": "Shade of Mephisto grants 25% Spell Power while active and for 2.5 seconds after ending.\nIf Mephisto hits enemy Heroes at least [[-20-]]{{+18+}} times with his Basic Abilities while Shade of Mephisto is active, then increase the duration of the Spell Power bonus to 10 seconds after it ends."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MephistoShadeOfMephistoTrickery",
+     "name": "Trickery",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends.\nIf Mephisto hits enemy Heroes at least 20 times with his Basic Abilities while Shade of Mephisto is active, then reset the cooldown of Shade of Mephisto.",
+       "after": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends.\nIf Mephisto hits enemy Heroes at least 18 times with his Basic Abilities while Shade of Mephisto is active, then reset the cooldown of Shade of Mephisto.",
+       "diff": "Shade of Mephisto grants 20% Movement Speed while active and for 2.5 seconds after it ends.\nIf Mephisto hits enemy Heroes at least [[-20-]]{{+18+}} times with his Basic Abilities while Shade of Mephisto is active, then reset the cooldown of Shade of Mephisto."
+      }
+     ]
+    }
+   ]
+  },
+  "Monk": {
+   "name": "Kharazim",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MonkPeacefulReposeDivinePalm",
+     "name": "Peaceful Repose",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Divine Palm's cooldown is set to 5 seconds if the Hero does not die.",
+       "after": "Divine Palm's healing amount is increased by75% and its cooldown is set to 5 seconds if the Hero does not die.",
+       "diff": "Divine Palm's{{+ healing amount is increased by75% and its+}} cooldown is set to 5 seconds if the Hero does not die."
+      }
+     ]
+    }
+   ]
+  },
+  "Necromancer": {
+   "name": "Xul",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2000,
+      "scale": 0.04,
+      "regenRate": 4.168,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2200,
+      "scale": 0.04,
+      "regenRate": 4.582,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 0.8332,
+       "damage": 110,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 0.8332,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NecromancerPoisonNova|Heroic",
+     "name": "Poison Nova",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, release poisonous missiles that deal 570(+4%) damage to all enemies hit over 10 seconds.",
+       "after": "After 0.5 seconds, release poisonous missiles that deal 630(+4%) damage to all enemies hit over 10 seconds.",
+       "diff": "After 0.5 seconds, release poisonous missiles that deal [[-570(+4%)-]]{{+630(+4%)+}} damage to all enemies hit over 10 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NecromancerRaiseSkeleton|Trait",
+     "name": "Raise Skeleton",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with 225(+4%) Health that attacks for 21(+4%) damage and last up to 15 seconds. Up to 4 Skeletal Warriors can be active at once.",
+       "after": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with 240(+4%) Health that attacks for 21(+4%) damage and lasts up to 12 seconds. Upon death, Skeletal Warriors deal 50(+4%) damage to nearby enemies. Up to 3 Skeletal Warriors can be active at once when spawned in this way.",
+       "diff": "When a nearby enemy Minion dies, it becomes a Skeletal Warrior with [[-225(+4%)-]]{{+240(+4%)+}} Health that attacks for 21(+4%) damage and [[-last-]]{{+lasts+}} up to [[-15-]]{{+12+}} seconds.{{+ Upon death, Skeletal Warriors deal 50(+4%) damage to nearby enemies.+}} Up to [[-4-]]{{+3+}} Skeletal Warriors can be active at [[-once.-]]{{+once when spawned in this way.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NecromancerSpectralScythe|Q",
+     "name": "Spectral Scythe",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Summon a scythe that travels to Xul after 1 second, dealing 240(+4%) damage to enemies.",
+       "after": "Summon a scythe that travels to Xul after 1 second, dealing 210(+4%) damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes. These do not count towards Xul's Raise Skeleton maximum.",
+       "diff": "[[-Summon a scythe that travels to Xul after 1 second, dealing 240(+4%) damage to enemies.-]]{{+Summon a scythe that travels to Xul after 1 second, dealing 210(+4%) damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes. These do not count towards Xul's Raise Skeleton maximum.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerHeroicAbilityPoisonNova",
+     "name": "Poison Nova",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.5 seconds, release poisonous missiles that deal 570(+4%) damage to all enemies hit over 10 seconds.",
+       "after": "After 0.5 seconds, release poisonous missiles that deal 630(+4%) damage to all enemies hit over 10 seconds.",
+       "diff": "After 0.5 seconds, release poisonous missiles that deal [[-570(+4%)-]]{{+630(+4%)+}} damage to all enemies hit over 10 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentAmplifyDamage",
+     "name": "Amplify Damage",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 13
+      },
+      {
+       "field": "full",
+       "before": "Enemies Rooted by Bone Prison lose 25 Armor for 1.75 seconds.",
+       "after": "Increase the Root duration of Bone Prison by 0.25 seconds. Enemies Rooted by Bone Prison lose 25 Armor for 2 seconds.",
+       "diff": "{{+Increase the Root duration of Bone Prison by 0.25 seconds. +}}Enemies Rooted by Bone Prison lose 25 Armor for [[-1.75-]]{{+2+}} seconds."
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 13,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentAndarielsVisage",
+     "name": "Andariel's Visage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Poison Nova heals for 50% of the damage dealt.\nPassive: Skeletal Warriors deal 50% increased damage.",
+       "after": "Poison Nova heals for 50% of the damage dealt and its duration is increased by 50%.",
+       "diff": "Poison Nova heals for 50% of the damage [[-dealt.\nPassive:-]]{{+dealt+}} [[-Skeletal-]]{{+and+}} [[-Warriors-]]{{+its+}} [[-deal-]]{{+duration+}} [[-50%-]]{{+is+}} increased [[-damage.-]]{{+by 50%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentBoneArmorShade",
+     "name": "Shade",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Bone Armor is active, Xul evades all Basic Attacks, but increases the cooldown of Bone Armor by 20 seconds.",
+       "after": "While Bone Armor is active, Xul evades all Basic Attacks, but increases the cooldown of Bone Armor by 10 seconds.",
+       "diff": "While Bone Armor is active, Xul evades all Basic Attacks, but increases the cooldown of Bone Armor by [[-20-]]{{+10+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentColdHandOfDeath",
+     "name": "Cold Hand of Death",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Slow of Frost Mages by 20%.\nPassive: Skeletal Warrior attacks Slow enemies by 30% for 2 seconds.",
+       "after": "Increase the Slow of Frost Mages by 20%. \nEvery 5th Spectral Scythe that hits enemy Heroes spawns a Frost Mage instead of a Skeletal Warrior at their location.",
+       "diff": "[[-Increase the Slow of Frost Mages by 20%.\nPassive: Skeletal Warrior attacks Slow enemies by 30% for 2 seconds.-]]{{+Increase the Slow of Frost Mages by 20%. \nEvery 5th Spectral Scythe that hits enemy Heroes spawns a Frost Mage instead of a Skeletal Warrior at their location.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentGrimScythe",
+     "name": "Grim Scythe",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Each enemy hit by Cursed Strikes reduces its cooldown by 1 second, up to 12 seconds.",
+       "after": "Increase Xul's Basic Attack damage by 15%. Each enemy hit by Cursed Strikes reduces its cooldown by 1 second, up to 12 seconds.",
+       "diff": "{{+Increase Xul's Basic Attack damage by 15%. +}}Each enemy hit by Cursed Strikes reduces its cooldown by 1 second, up to 12 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentKalansEdict",
+     "name": "Kalan's Edict",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Skeletal Warrior attacks reduce the cooldown of Xul's Heroic Ability by 1%.",
+       "after": "Each time Skeletal Warriors deal damage, reduce the cooldown of Bone Armor and Xul's Heroic Ability by 1.5%.",
+       "diff": "{{+Each time +}}Skeletal [[-Warrior-]]{{+Warriors+}} [[-attacks-]]{{+deal damage,+}} reduce the cooldown of {{+Bone Armor and +}}Xul's Heroic Ability by [[-1%.-]]{{+1.5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentReapersToll",
+     "name": "Reaper's Toll",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 16 Heroes with Spectral Scythe.\nReward: Reduce the cooldown of Spectral Scythe by 3 seconds and its Mana cost by 20.",
+       "after": "Reduce the cooldown of Spectral Scythe by 2 seconds and its Mana cost by 15.",
+       "diff": "[[-Quest: Hit 16 Heroes with Spectral Scythe.\nReward: -]]Reduce the cooldown of Spectral Scythe by [[-3-]]{{+2+}} seconds and its Mana cost by [[-20.-]]{{+15.+}}"
+      },
+      {
+       "field": "quest",
+       "before": true,
+       "after": false
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NecromancerTalentWeaken",
+     "name": "Weaken",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "Increase the Attack Speed reduction of Cursed Strikes by 35% and the duration by 1 second.",
+       "after": "Enemy Heroes who are damaged by Cursed Strikes or Skeletal Warriors deal 40% less damage for 3 seconds.",
+       "diff": "[[-Increase the Attack Speed reduction of Cursed Strikes by 35% and the duration by 1 second.-]]{{+Enemy Heroes who are damaged by Cursed Strikes or Skeletal Warriors deal 40% less damage for 3 seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 16,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent_replaced",
+     "level": 16,
+     "idFrom": "NecromancerTalentCorpseExplosion",
+     "idTo": "NecromancerTalentDecrepify",
+     "nameFrom": "Corpse Explosion",
+     "nameTo": "Decrepify",
+     "fullBefore": "When Skeletal Warriors die they explode for 55(+4%) damage in a small area. Deals 100% increased damage to non-Heroic enemies.",
+     "fullAfter": "Enemy Heroes that are damaged by Spectral Scythe or Skeletal Warriors are Slowed by 40% for 2.5 seconds.",
+     "cooldownBefore": "",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "HeroGenericExecutionerPassive",
+     "name": "Executioner",
+     "level": 13,
+     "full": "Attacking a Hero that is slowed, rooted, or stunned increases your Basic Attack damage by 30% for 3 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_talent_autoattack_damage.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "NecromancerBoneArmorWallOfBonesTalent",
+     "name": "Wall Of Bones",
+     "level": 7,
+     "full": "Increase the Shield amount of Bone Armor to 35% of Xul's maximum Health, and Xul gains 20 Spell Armor for its duration.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_necromancer_bonearmor.png"
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RaynorAceInTheHole",
+     "name": "Ace In The Hole",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Deal 15% more damage to Stunned or Slowed Heroes. \nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "after": "Passive: Deal 10% more damage to Stunned or Slowed Heroes. \nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "diff": "Passive: Deal [[-15%-]]{{+10%+}} more damage to Stunned or Slowed Heroes. \nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "RehgarBloodlust|Heroic",
+     "name": "Bloodlust",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 30% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "after": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 40% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "diff": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for [[-30%-]]{{+40%+}} of the Basic Attack damage to their primary target. Lasts for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarBloodlust",
+     "name": "Bloodlust",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 30% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "after": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for 40% of the Basic Attack damage to their primary target. Lasts for 8 seconds.",
+       "diff": "Grant nearby allied Heroes 40% Attack Speed and 35% Movement Speed and causes them to heal for [[-30%-]]{{+40%+}} of the Basic Attack damage to their primary target. Lasts for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarFeralHeart",
+     "name": "Feral Heart",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Rehgar's Health Regeneration by 75% while in Ghost Wolf form. Ghost Wolf attacks also restore 1% of Rehgar's maximum Mana, increased to 4% against Heroes.",
+       "after": "Increases Rehgar's Health Regeneration by 75% while in Ghost Wolf form. Ghost Wolf attacks also restore 1% of Rehgar's maximum Mana, increased to 5% against Heroes.",
+       "diff": "Increases Rehgar's Health Regeneration by 75% while in Ghost Wolf form. Ghost Wolf attacks also restore 1% of Rehgar's maximum Mana, increased to [[-4%-]]{{+5%+}} against Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarGladiatorsWarShout",
+     "name": "Gladiator's War Shout",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Bloodlust's healing from 30% to 60% of Basic Attack damage done.",
+       "after": "Increase the duration and range of Bloodlust by 100%.",
+       "diff": "[[-Increases Bloodlust's healing from 30% to 60% of Basic Attack damage done.-]]{{+Increase the duration and range of Bloodlust by 100%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Rexxar": {
+   "name": "Rexxar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 1.15,
+       "damage": 125,
+       "damageScale": 0.04
+      },
+      {
+       "range": 5.5,
+       "period": 1.15,
+       "damage": 125,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 1.15,
+       "damage": 134,
+       "damageScale": 0.04
+      },
+      {
+       "range": 5.5,
+       "period": 1.15,
+       "damage": 134,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RexxarMendPet|E",
+     "name": "Mend Pet",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 70",
+       "diff": "Mana: [[-60-]]{{+70+}}"
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1620,
+      "scale": 0.0475,
+      "regenRate": 3.375,
+      "regenScale": 0.048
+     },
+     "after": {
+      "amount": 1520,
+      "scale": 0.0475,
+      "regenRate": 3.172,
+      "regenScale": 0.048
+     },
+     "unit": "Misha"
+    }
+   ]
+  },
+  "Samuro": {
+   "name": "Samuro",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SamuroDanceOfDeath",
+     "name": "Dance Of Death",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mirror Images use Bladestorm when Samuro does, but for 30% damage. If Samuro hits at least 25 enemy Heroes with Bladestorm, then reset its cooldown.",
+       "after": "Mirror Images use Bladestorm when Samuro does, but for 30% damage. If Samuro hits at least 20 enemy Heroes with Bladestorm, then reset its cooldown.",
+       "diff": "Mirror Images use Bladestorm when Samuro does, but for 30% damage. If Samuro hits at least [[-25-]]{{+20+}} enemy Heroes with Bladestorm, then reset its cooldown."
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1765,
+      "scale": 0.04,
+      "regenRate": 3.676,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1850,
+      "scale": 0.04,
+      "regenRate": 3.855,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "StukovWeightedPustule|W",
+     "name": "Weighted Pustule",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hurl a pustule that impacts all enemy Heroes in its path, dealing 20(+4%) damage and Slowing by 5%, increasing to 50% over 3 seconds. Deals an additional 80(+4%) damage upon expiring or being removed.",
+       "after": "Hurl a pustule that impacts all enemy Heroes in its path, dealing 20(+4%) damage and Slowing by 5%, increasing to 50% over 3 seconds. Deals an additional 88(+4%) damage upon expiring or being removed.",
+       "diff": "Hurl a pustule that impacts all enemy Heroes in its path, dealing 20(+4%) damage and Slowing by 5%, increasing to 50% over 3 seconds. Deals an additional [[-80(+4%)-]]{{+88(+4%)+}} damage upon expiring or being removed."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyraelDefenseOfTheAngels",
+     "name": "Defense of the Angels",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to gain 50 Armor for 5 seconds.\nEach time Tyrael damages an enemy Hero with a Basic Attack or Basic Ability, increase the duration of this Armor bonus by 0.5 seconds.",
+       "after": "Activate to gain 50 Armor for 3 seconds.\nEach time Tyrael damages an enemy Hero with a Basic Attack or Basic Ability, increase the duration of this Armor bonus by 0.5 seconds.",
+       "diff": "Activate to gain 50 Armor for [[-5-]]{{+3+}} seconds.\nEach time Tyrael damages an enemy Hero with a Basic Attack or Basic Ability, increase the duration of this Armor bonus by 0.5 seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 120 seconds",
+       "after": "Cooldown: 60 seconds",
+       "diff": "Cooldown: [[-120-]]{{+60+}} seconds"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 14,
+  "changes": 56,
+  "replaced": 1,
+  "moved": 2,
+  "units": 1
+ },
+ "lang": "en"
+}

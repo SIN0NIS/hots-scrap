@@ -1,0 +1,209 @@
+{
+ "from": "2.52.2.82624",
+ "to": "2.53.0.82902",
+ "fromBuild": 82624,
+ "toBuild": 82902,
+ "fromDate": "2020-11-06",
+ "toDate": "2020-12-01",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Barbarian": {
+   "name": "Sonya",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "BarbarianGiantSlammer",
+     "name": "Giant Slammer",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks and Seismic Slam deal an additional 1.25% of Heroes' maximum Health as damage and heal Sonya for the damage dealt.",
+       "after": "Basic Attacks and Seismic Slam deal an additional 1.5% of Heroes' maximum Health as damage and heal Sonya for the damage dealt.",
+       "diff": "Basic Attacks and Seismic Slam deal an additional [[-1.25%-]]{{+1.5%+}} of Heroes' maximum Health as damage and heal Sonya for the damage dealt."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BarbarianRuthless",
+     "name": "Ruthless",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Whirlwind deals an additional 50(+4%) damage per second to Heroes below 33% Health. Does not generate additional healing.",
+       "after": "Whirlwind deals an additional 50(+4%) damage per second to Heroes below 50% Health. Does not generate additional healing.",
+       "diff": "Whirlwind deals an additional 50(+4%) damage per second to Heroes below [[-33%-]]{{+50%+}} Health. Does not generate additional healing."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BarbarianShatteredGround",
+     "name": "Shattered Ground",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the length of Seismic Slam's splash by 66% and increase its splash damage to 100% of its base damage.",
+       "after": "Increase the length of Seismic Slam's splash by 66% and increase its splash damage to 125% of its base damage.",
+       "diff": "Increase the length of Seismic Slam's splash by 66% and increase its splash damage to [[-100%-]]{{+125%+}} of its base damage."
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "BrightwingPhaseShiftHyperShift",
+     "name": "Hyper Shift",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Phase Shift's healing by an additional 10% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1.5 seconds.",
+       "after": "Increase Phase Shift's healing by an additional 8% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1.5 seconds.",
+       "diff": "Increase Phase Shift's healing by an additional [[-10%-]]{{+8%+}} of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Hogger": {
+   "name": "Hogger",
+   "added": true,
+   "changes": []
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2450,
+      "scale": 0.04,
+      "regenRate": 5.105,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2375,
+      "scale": 0.04,
+      "regenRate": 4.949,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 135(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 150(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing [[-135(+4%)-]]{{+150(+4%)+}} damage. This explosion benefits from and consumes Valorous Brand marks."
+      }
+     ]
+    }
+   ]
+  },
+  "Jaina": {
+   "name": "Jaina",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "JainaIcefuryWand",
+     "name": "Icefury Wand",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Chilled Heroes deal 100% more damage and lower the cooldown of Blizzard by 2.5 seconds.",
+       "after": "Basic Attacks against Chilled enemies deal 50% more damage and lower the cooldown of Blizzard by 1.25 seconds. Doubled against enemy Heroes.",
+       "diff": "Basic Attacks against Chilled [[-Heroes-]]{{+enemies+}} deal [[-100%-]]{{+50%+}} more damage and lower the cooldown of Blizzard by [[-2.5-]]{{+1.25+}} seconds.{{+ Doubled against enemy Heroes.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Thrall": {
+   "name": "Thrall",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ThrallFeralResilience",
+     "name": "Feral Resilience",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes damaged by Feral Spirit grant 3 stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting 50 Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit.",
+       "after": "Heroes damaged by Feral Spirit grant 3 stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting 75 Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit.",
+       "diff": "Heroes damaged by Feral Spirit grant 3 stacks of Frostwolf Resilience and 2 stacks of Feral Resilience, granting [[-50-]]{{+75+}} Physical Armor against the next incoming Hero Basic Attack.\nStacks are consumed on the next cast of Feral Spirit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallMasteryWorldbreaker",
+     "name": "Worldbreaker",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lower the cooldown of Sundering by 20 seconds. After Sundering impacts, it leaves behind an impassable rift, blocking unit movement for 3 seconds.",
+       "after": "Lower the cooldown of Sundering by 40 seconds. After Sundering impacts, it leaves behind an impassable rift, blocking unit movement for 3 seconds.",
+       "diff": "Lower the cooldown of Sundering by [[-20-]]{{+40+}} seconds. After Sundering impacts, it leaves behind an impassable rift, blocking unit movement for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ThrallSpiritShield",
+     "name": "Spirit Shield",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for 1.5 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "after": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for 2.5 seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically.",
+       "diff": "Every 45 seconds, gain 50 Spell Armor against the next enemy Ability and subsequent Abilities for [[-1.5-]]{{+2.5+}} seconds. Frostwolf Resilience reduces this cooldown by 10 seconds.\nCan be toggled to allow or prevent this talent from triggering automatically."
+      }
+     ]
+    }
+   ]
+  },
+  "Tracer": {
+   "name": "Tracer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TracerFocusFire",
+     "name": "Focus Fire",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If an entire ammo magazine is unloaded on an enemy, the last bullet will deal 84(+4%) bonus damage. This is equal to 37% of the total magazine.",
+       "after": "If an entire ammo magazine is unloaded on an enemy, the last bullet will deal 80(+4%) bonus damage. This is equal to 35% of the total magazine.",
+       "diff": "If an entire ammo magazine is unloaded on an enemy, the last bullet will deal [[-84(+4%)-]]{{+80(+4%)+}} bonus damage. This is equal to [[-37%-]]{{+35%+}} of the total magazine."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 7,
+  "changes": 11
+ },
+ "lang": "en"
+}

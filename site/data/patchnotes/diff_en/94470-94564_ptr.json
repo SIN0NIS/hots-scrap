@@ -1,0 +1,619 @@
+{
+ "from": "2.55.11.94470",
+ "to": "2.55.12.94564",
+ "fromBuild": 94470,
+ "toBuild": 94564,
+ "fromDate": "2025-06-15",
+ "toDate": "2025-07-30",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alarak": {
+   "name": "Alarak",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 0.8332,
+       "damage": 150,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 0.8332,
+       "damage": 160,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "AlarakLightningSurge|E",
+     "name": "Lightning Surge",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 62(+4%) damage to an enemy and an additional 100% damage to enemies between Alarak and the target. Restore 70(+4%) health for each Hero hit.",
+       "after": "Deal 62(+4%) damage to an enemy and an additional 100% damage to enemies between Alarak and the target. Restore 75(+4%) health for each Hero hit.",
+       "diff": "Deal 62(+4%) damage to an enemy and an additional 100% damage to enemies between Alarak and the target. Restore [[-70(+4%)-]]{{+75(+4%)+}} health for each Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlarakAppliedForce",
+     "name": "Applied Force",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Sadism by 10%, but Telekinesis pushes 20% further and has 20% increased range.",
+       "after": "Reduce Sadism by 10%, but Telekinesis pushes 15% further and has 20% increased range.",
+       "diff": "Reduce Sadism by 10%, but Telekinesis pushes [[-20%-]]{{+15%+}} further and has 20% increased range.",
+       "carried": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AlarakOverwhelmingPowerDiscordStrike",
+     "name": "Overwhelming Power",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Discord Strike grants 40% Attack Speed and causes Basic Attacks to heal for 50% of the damage dealt for 4 seconds.",
+       "after": "Hitting an enemy Hero with Discord Strike grants 40% Attack Speed and causes Basic Attacks to heal for 15% of the damage dealt for 4 seconds.",
+       "diff": "Hitting an enemy Hero with Discord Strike grants 40% Attack Speed and causes Basic Attacks to heal for [[-50%-]]{{+15%+}} of the damage dealt for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "AlarakCounterStrikeItem",
+     "name": "Counter-Strike",
+     "level": 20,
+     "full": "Alarak targets an area and channels for 1 second, becoming Protected and Unstoppable. After, if he took damage from an enemy Hero, he sends a shockwave that deals 275(+4%) damage.\nThis ability will take over Alarak's Trait button.",
+     "cooldown": "Cooldown: 30 seconds",
+     "icon": "storm_ui_icon_alarak_counterstrike.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "AlarakDeadlyChargeSecondHeroic",
+     "name": "Deadly Charge",
+     "level": 20,
+     "full": "After channeling, Alarak charges forward dealing 200(+4%) damage to all enemies in his path. Distance is increased based on the amount of time channeled, up to 1.5 seconds.\nIssuing a Move order while this is channeling will cancel it at no cost. Taking damage will interrupt the channeling.",
+     "cooldown": "Cooldown: 45 seconds",
+     "icon": "storm_ui_icon_alarak_recklesscharge.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "AlarakWrathOfTheHighlord",
+     "name": "Wrath of the Highlord",
+     "level": 20,
+     "full": "If Deadly Charge was the selected Heroic, it reduces the Armor of enemy Heroes by 50 for 4 seconds.\nIf Counter-Strike was the selected Heroic, its cooldown is reduced by 3 seconds for each enemy Hero hit by Alarak's Basic Abilities.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_alarak_sadism.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "AlarakMightOfTheHighlord",
+     "name": "Might of the Highlord",
+     "level": 20,
+     "full": "Alarak gains access to both of his Heroic Abilities. This can be activated to change which Ability occupies the Heroic slot, with the other Ability using the Trait slot.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_alarak_sadism_b.png"
+    }
+   ]
+  },
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AurielRepeatedOffenseDetainmentStrikeTalent",
+     "name": "Repeated Offense",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies hit by Detainment Strike are knocked back 25% farther.\nQuest: Every time Detainment Strike stuns a Hero, increase the stun damage by 10, up to 60.\nReward: After stunning 6 Heroes, increase this damage bonus to 250.",
+       "after": "Enemies hit by Detainment Strike are knocked back 30% farther.\nQuest: Every time Detainment Strike stuns a Hero, increase the stun damage by 10, up to 60.\nReward: After stunning 6 Heroes, increase this damage bonus to 250.",
+       "diff": "Enemies hit by Detainment Strike are knocked back [[-25%-]]{{+30%+}} farther.\nQuest: Every time Detainment Strike stuns a Hero, increase the stun damage by 10, up to 60.\nReward: After stunning 6 Heroes, increase this damage bonus to 250."
+      }
+     ]
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "CrusaderBlessedHammer",
+     "name": "Blessed Hammer",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to create 2 hammers that spiral outward from Johanna, dealing 65(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "after": "Activate to create 2 hammers that spiral outward from Johanna, dealing 65(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by 2.5 seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer.",
+       "diff": "Activate to create 2 hammers that spiral outward from Johanna, dealing 65(+4%) damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by [[-2-]]{{+2.5+}} seconds.\nPassive: Every 3rd Basic Attack against enemy Heroes releases a hammer."
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentParalyzingEnzymes",
+     "name": "Paralyzing Enzymes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Drag Slows the target by 40% and reduces their healing received by 40% while active and for 2 seconds after ending.",
+       "after": "Drag Slows the target by 40% and reduces their healing received by 50% while active and for 2 seconds after ending. Dehaka's Basic Attacks increase the duration of the healing reduction to 2 seconds.",
+       "diff": "Drag Slows the target by 40% and reduces their healing received by [[-40%-]]{{+50%+}} while active and for 2 seconds after ending.{{+ Dehaka's Basic Attacks increase the duration of the healing reduction to 2 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ImperiusMoltenArmor|E",
+     "name": "Molten Armor",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes. Strikes 2 additional targets if no Heroes are in range.",
+       "after": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes. Strikes 2 additional targets if no Heroes are in range, and restores 1 Mana for each strike on expiration.",
+       "diff": "Shroud Imperius in flames for 3 seconds, striking a nearby enemy for 19(+4%) damage every 0.25 seconds. Imperius heals for 50% of the damage dealt, increased to 100% against Heroes. Strikes 2 additional targets if no Heroes are in [[-range.-]]{{+range, and restores 1 Mana for each strike on expiration.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusMoltenArmorSovereignArmor",
+     "name": "Sovereign Armor",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Molten Armor grants 20 Armor for 1.5 seconds. Damaging an enemy Hero with Molten Armor increases the duration of the Armor by 0.5 seconds.",
+       "after": "Molten Armor grants 20 Armor for 1.5 seconds. Hitting an enemy Hero with Molten Armor extends the duration of this Armor by 0.5 seconds.",
+       "diff": "Molten Armor grants 20 Armor for 1.5 seconds. [[-Damaging-]]{{+Hitting+}} an enemy Hero with Molten Armor [[-increases-]]{{+extends+}} the duration of [[-the-]]{{+this+}} Armor by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusMoltenWrath",
+     "name": "Molten Wrath",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Molten Armor always strikes 2 additional targets, even if there are Heroes in range.",
+       "after": "Molten Armor's radius is increased by 25%, and it always strikes 2 additional targets, even if there are Heroes in range.",
+       "diff": "Molten [[-Armor-]]{{+Armor's radius is increased by 25%, and it+}} always strikes 2 additional targets, even if there are Heroes in range."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 1.75 seconds for 205(+4%) damage, dealing bonus damage with Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 1.75 seconds for 212(+4%) damage, dealing bonus damage with Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 1.75 seconds for [[-205(+4%)-]]{{+212(+4%)+}} damage, dealing bonus damage with Valorous Brand marks."
+      }
+     ]
+    }
+   ]
+  },
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "JunkratRIPTireExtraOomph",
+     "name": "Extra Oomph",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase RIP-Tire's knockback distance by 50%, and its cooldown is reduced by 25 seconds for each enemy Hero hit.",
+       "after": "Increase RIP-Tire's knockback distance by 80%, and its cooldown is reduced by 25 seconds for each enemy Hero hit.",
+       "diff": "Increase RIP-Tire's knockback distance by [[-50%,-]]{{+80%,+}} and its cooldown is reduced by 25 seconds for each enemy Hero hit."
+      }
+     ]
+    }
+   ]
+  },
+  "LiLi": {
+   "name": "Li Li",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "LiLiHealingBrew|Q",
+     "name": "Healing Brew",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heal the lowest Health allied Hero within 6 range for 175(+4%) Health.",
+       "after": "Heal the lowest Health allied Hero within 6 range for 230(+4%) Health.",
+       "diff": "Heal the lowest Health allied Hero within 6 range for [[-175(+4%)-]]{{+230(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryBlindingWindMassVortex",
+     "name": "Mass Vortex",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the number of enemies hit by Blinding Wind from 2 to 3. Blinding Wind deals 75% additional damage if all 3 enemies hit are Heroes.",
+       "after": "Increase the number of enemies hit by Blinding Wind from 2 to 3. Blinding Wind deals 75% more damage when it targets 3 Heroes.",
+       "diff": "Increase the number of enemies hit by Blinding Wind from 2 to 3. Blinding Wind deals 75% [[-additional-]]{{+more+}} damage [[-if-]]{{+when+}} [[-all-]]{{+it targets+}} 3 [[-enemies hit are -]]Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LiLiMasteryBlindingWindSurgingWinds",
+     "name": "Surging Winds",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Blinding Wind hits 2 Heroes, its cooldown is reduced by 2 seconds and Li Li gains 10% Spell Power for 10 seconds.",
+       "after": "If Blinding Wind targets 2 or more Heroes, its cooldown is instantly reduced by 2 seconds and Li Li gains 10% Spell Power for 10 seconds.",
+       "diff": "If Blinding Wind [[-hits-]]{{+targets+}} 2{{+ or more+}} Heroes, its cooldown is{{+ instantly+}} reduced by 2 seconds and Li Li gains 10% Spell Power for 10 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Lucio": {
+   "name": "Lúcio",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "LucioAmpItUpUpToEleven",
+     "name": "Up To Eleven",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Soundwave or Push Off increases the duration of Amp It Up.\nSoundwave grants 0.25 seconds and Push Off grants 0.5 seconds. If Amp It Up is not active, these bonuses are granted to its next activation, up to 1.5 seconds.\nPassive: Increase the duration of Amp It Up by 1 second.",
+       "after": "Hitting an enemy Hero with Soundwave or Push Off increases the duration of Amp It Up.\nSoundwave grants 0.5 seconds and Push Off grants 1 second. If Amp It Up is not active, these bonuses are granted to its next activation, up to 3 seconds.\nPassive: Increase the duration of Amp It Up by 1 second.",
+       "diff": "Hitting an enemy Hero with Soundwave or Push Off increases the duration of Amp It Up.\nSoundwave grants [[-0.25-]]{{+0.5+}} seconds and Push Off grants [[-0.5-]]{{+1+}} [[-seconds.-]]{{+second.+}} If Amp It Up is not active, these bonuses are granted to its next activation, up to [[-1.5-]]{{+3+}} seconds.\nPassive: Increase the duration of Amp It Up by 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LucioSoundwaveSubwoofer",
+     "name": "Subwoofer",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemies within the first half of Soundwave's range are knocked back 75% further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%.",
+       "after": "Enemies within the first half of Soundwave's range are knocked back -100% further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%.",
+       "diff": "Enemies within the first half of Soundwave's range are knocked back [[-75%-]]{{+-100%+}} further.\nQuest: Hit 3 enemy Heroes with a single Soundwave.\nReward: Increase Soundwave's arc by 50% and its range by 20%.",
+       "suspect": true
+      }
+     ],
+     "suspect": true
+    }
+   ]
+  },
+  "Murky": {
+   "name": "Murky",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MurkyFishEye",
+     "name": "Fish Eye",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Egg's Health is increased by 100%, its sight radius is increased by 300% and it can see Stealthed enemies. \nPassive: Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.",
+       "after": "Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.\nPassive: Increase the Egg's Health and Shields by 100%, its sight radius by 300%, and it reveals all enemies in its sight radius.",
+       "diff": "[[-Egg's Health is increased by 100%, its sight radius is increased by 300% and it can see Stealthed enemies. \nPassive: Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.-]]{{+Spawning from his Egg increases Murky's mount speed to 45% for 5 seconds.\nPassive: Increase the Egg's Health and Shields by 100%, its sight radius by 300%, and it reveals all enemies in its sight radius.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "TinkerGravOBomb3000|Heroic",
+     "name": "Grav-O-Bomb 3000",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 1.5 second delay, pull enemies toward the center of an area and deal 220(+4%) damage. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "after": "After a 1.5 second delay, pull enemies toward the center of an area, dealing 220(+4%) damage and Stunning them for 0.5 seconds. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "diff": "After a 1.5 second delay, pull enemies toward the center of an [[-area-]]{{+area, dealing 220(+4%) damage+}} and [[-deal-]]{{+Stunning+}} [[-220(+4%)-]]{{+them+}} [[-damage.-]]{{+for 0.5 seconds.+}} Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TinkerHeroicAbilityGravOBomb3000",
+     "name": "Grav-O-Bomb 3000",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After a 1.5 second delay, pull enemies toward the center of an area and deal 220(+4%) damage. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "after": "After a 1.5 second delay, pull enemies toward the center of an area, dealing 220(+4%) damage and Stunning them for 0.5 seconds. Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000.",
+       "diff": "After a 1.5 second delay, pull enemies toward the center of an [[-area-]]{{+area, dealing 220(+4%) damage+}} and [[-deal-]]{{+Stunning+}} [[-220(+4%)-]]{{+them+}} [[-damage.-]]{{+for 0.5 seconds.+}} Basic Abilities deal 30% more damage for 5 seconds after casting Grav-O-Bomb 3000."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrael": {
+   "name": "Tyrael",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2517,
+      "scale": 0.04,
+      "regenRate": 5.238,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2517,
+      "scale": 0.04,
+      "regenRate": 5.244,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 0.8,
+       "damage": 78,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 0.8,
+       "damage": 82,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TyraelElDruinsMight|Q",
+     "name": "El'druin's Might",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Throw El'druin to the target area, dealing 110(+4%) damage to nearby enemies and Slowing them by 25% for 2.5 seconds. It can be reactivated within 5 seconds to teleport Tyrael to El'druin and Slow nearby enemies again.",
+       "after": "Throw El'druin to the target area, dealing 110(+4%) damage to nearby enemies and Slowing them by 30% for 2.5 seconds. It can be reactivated within 5 seconds to teleport Tyrael to El'druin and Slow nearby enemies again.",
+       "diff": "Throw El'druin to the target area, dealing 110(+4%) damage to nearby enemies and Slowing them by [[-25%-]]{{+30%+}} for 2.5 seconds. It can be reactivated within 5 seconds to teleport Tyrael to El'druin and Slow nearby enemies again."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TyraelRighteousness|W",
+     "name": "Righteousness",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shields Tyrael for 336(+4%) damage and nearby allied Heroes and Minions for 40% as much for 4 seconds.",
+       "after": "Shields Tyrael for 350(+4%) damage and nearby allied Heroes and Minions for 40% as much for 4 seconds.",
+       "diff": "Shields Tyrael for [[-336(+4%)-]]{{+350(+4%)+}} damage and nearby allied Heroes and Minions for 40% as much for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TyraelSmite|E",
+     "name": "Smite",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rake target area for 150(+4%) damage. Allies moving through the targeted area gain 25% increased Movement Speed for 2 seconds.",
+       "after": "Rake target area, dealing 150(+4%) damage. For the next 3 seconds, allies moving through the targeted area gain 25% increased Movement Speed for 2 seconds.",
+       "diff": "Rake target [[-area-]]{{+area,+}} [[-for-]]{{+dealing+}} 150(+4%) damage. [[-Allies-]]{{+For the next 3 seconds, allies+}} moving through the targeted area gain 25% increased Movement Speed for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyraelBurningHalo",
+     "name": "Burning Halo",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 16,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Both Tyrael and El'druin deal 18(+4%) damage per second to nearby enemies. Teleporting increases this damage from Tyrael by 150% for 2 seconds.",
+       "after": "Both Tyrael and El'druin deal 15(+4%) damage per second to nearby enemies. Teleporting increases this damage from Tyrael by 125% for 2 seconds.",
+       "diff": "Both Tyrael and El'druin deal [[-18(+4%)-]]{{+15(+4%)+}} damage per second to nearby enemies. Teleporting increases this damage from Tyrael by [[-150%-]]{{+125%+}} for 2 seconds."
+      }
+     ],
+     "moved": {
+      "from": 16,
+      "to": 7,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyraelElDruinsMightBoundByLaw",
+     "name": "Bound by Law",
+     "level": 16,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 16
+      },
+      {
+       "field": "full",
+       "before": "Heroes hit by El'druin's Might heal Tyrael for 3% of his maximum Health. Tyrael's Basic Attacks against enemies Slowed by El'druin's Might increase the Slow duration by 1 second, up to 4 seconds.",
+       "after": "El'Druin's Might's Slow is increased to 80% for 1 second, decaying to 30% over the remaining duration.",
+       "diff": "[[-Heroes hit by El'druin's Might heal Tyrael for 3% of his maximum Health. Tyrael's Basic Attacks against enemies Slowed by El'druin's Might increase the Slow duration by 1 second, up to 4 seconds.-]]{{+El'Druin's Might's Slow is increased to 80% for 1 second, decaying to 30% over the remaining duration.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 16,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyraelMasteryRighteousnessReciprocate",
+     "name": "Reciprocate",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby enemies.",
+       "after": "When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyreal heals for 3% of his maximum Health.Add commentMore actions",
+       "diff": "[[-When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby enemies.-]]{{+When Tyrael's Shield from Righteousness expires or is destroyed, it deals 190(+4%) damage to nearby Heroes and Summons.\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyreal heals for 3% of his maximum Health.Add commentMore actions+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "TyraelSalvation",
+     "name": "Salvation",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Shield amount Tyrael gains from Righteousness by 40% and heal Tyrael for 140(+4%) Health if his Shield is destroyed. Does not increase the Shield amount gained by allies.",
+       "after": "Increase the Shield amount Tyrael gains from Righteousness by 35% and heal Tyrael for 150(+4%) Health if his Shield is destroyed. Does not increase the Shield amount gained by allies.",
+       "diff": "Increase the Shield amount Tyrael gains from Righteousness by [[-40%-]]{{+35%+}} and heal Tyrael for [[-140(+4%)-]]{{+150(+4%)+}} Health if his Shield is destroyed. Does not increase the Shield amount gained by allies."
+      }
+     ]
+    },
+    {
+     "type": "talent_added",
+     "id": "TyraelAspectofJustice",
+     "name": "Aspect of Justice",
+     "level": 20,
+     "full": "After 1.5 seconds, gain the effects of Archangel's Wrath without dying. Cooldown is reduced by 10% for each enemy Hero hit by the explosion.",
+     "cooldown": "Cooldown: 90 seconds",
+     "icon": "storm_ui_icon_tyrael_archangelswrath.png"
+    },
+    {
+     "type": "ability",
+     "id": "TyraelElDruinsMightEldruinsFlash|Q",
+     "name": "El'druin's Flash",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Teleport to El'druin, slowing nearby enemies by 25% for 2 seconds.",
+       "after": "Teleport to El'druin, slowing nearby enemies by 30% for 2 seconds.",
+       "diff": "Teleport to El'druin, slowing nearby enemies by [[-25%-]]{{+30%+}} for 2 seconds."
+      }
+     ],
+     "parent": "El'druin's Might"
+    },
+    {
+     "type": "ability_added",
+     "id": "TyraelArchangelsWrathActive|Trait",
+     "name": "Archangel's Wrath",
+     "abilityType": "Trait",
+     "full": "Upon dying, become Invulnerable and gain 20% Movement Speed for 4 seconds. Upon expiration, explode, dealing 450(+4%) damage and reducing Tyrael's death timer by 10% per enemy Hero hit.\nArchangel's Wrath reduces nearby enemy Heroes' damage by \n50% while active and for \n3 seconds when it expires.",
+     "cooldown": "Cooldown: 90 seconds",
+     "parent": "Aspect of Justice"
+    }
+   ]
+  },
+  "Wizard": {
+   "name": "Li-Ming",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "WizardWaveOfForceRepulsion",
+     "name": "Repulsion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Wave of Force knockback distance by 150% and increases its cast range by 100%.",
+       "after": "Increases Wave of Force knockback distance by 175% and increases its cast range by 100%.",
+       "diff": "Increases Wave of Force knockback distance by [[-150%-]]{{+175%+}} and increases its cast range by 100%."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 12,
+  "changes": 37,
+  "moved": 3,
+  "subs": 2,
+  "suspect": 1
+ },
+ "lang": "en"
+}

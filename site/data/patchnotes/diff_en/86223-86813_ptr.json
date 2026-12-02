@@ -1,0 +1,1299 @@
+{
+ "from": "2.54.4.86223",
+ "to": "2.55.0.86813",
+ "fromBuild": 86223,
+ "toBuild": 86813,
+ "fromDate": "2021-10-04",
+ "toDate": "2021-12-06",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Auriel": {
+   "name": "Auriel",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AurielHeavyBurdenDetainmentStrikeTalent",
+     "name": "Heavy Burden",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Detainment Strike Slows enemy Heroes by 20% for 2.5 seconds. Slow and duration doubled on enemies it Stuns.",
+       "after": "Detainment Strike Slows enemy Heroes by 20% for 2.5 seconds. Slow amount and duration doubled on enemies it Stuns.\nPassive: Increase Detainment Strikes' Stun duration by 0.25 seconds.",
+       "diff": "Detainment Strike Slows enemy Heroes by 20% for 2.5 seconds. Slow {{+amount +}}and duration doubled on enemies it Stuns.{{+\nPassive: Increase Detainment Strikes' Stun duration by 0.25 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielWillofHeavenBestowHopeTalent",
+     "name": "Will of Heaven",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies with Bestow Hope gain 20% Attack Speed.",
+       "after": "Allies with Bestow Hope gain 20% Attack Speed.\nPassive: Auriel gains 10% increased Basic Attack Damage.",
+       "diff": "Allies with Bestow Hope gain 20% Attack Speed.{{+\nPassive: Auriel gains 10% increased Basic Attack Damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AurielWrathofHeavenBestowHopeTalent",
+     "name": "Wrath of Heaven",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Allies with Bestow Hope gain 10% Spell Power.",
+       "after": "Allies with Bestow Hope gain 10% Spell Power.\nEnemy Heroes hit by the center area of Sacred Sweep or the terrain collision of Detainment Strike have their Spell Armor reduced by 10 for 3 seconds.",
+       "diff": "[[-Allies with Bestow Hope gain 10% Spell Power.-]]{{+Allies with Bestow Hope gain 10% Spell Power.\nEnemy Heroes hit by the center area of Sacred Sweep or the terrain collision of Detainment Strike have their Spell Armor reduced by 10 for 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "AurielSwiftSweepSacredSweepTalent",
+     "name": "Swift Sweep",
+     "level": 1,
+     "full": "Increases the cast speed of Sacred Sweep by 50%.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_auriel_angelicsweep.png"
+    }
+   ]
+  },
+  "Crusader": {
+   "name": "Johanna",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "CrusaderIronSkin|Trait",
+     "name": "Iron Skin",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 22 seconds",
+       "diff": "Cooldown: [[-25-]]{{+22+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderIronSkinSteedCharge",
+     "name": "Steed Charge",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to instantly Mount for 3 seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by 1 second.",
+       "after": "Activate to instantly Mount for 3 seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by 2 second.",
+       "diff": "Activate to instantly Mount for 3 seconds, unhindered by damage.\nPassive: Increase the duration of Iron Skin by [[-1-]]{{+2+}} second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryFallingSwordHeavensFury",
+     "name": "Heaven's Fury",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Falling Sword rains down holy bolts, dealing 75(+4%) damage to enemies, healing allied Heroes for 75(+4%), and reducing its cooldown by 2 seconds for each Hero hit.",
+       "after": "Falling Sword rains down holy bolts, dealing 68(+4%) damage to enemies, healing allied Heroes for 68(+4%), and reducing its cooldown by 2 seconds for each Hero hit.",
+       "diff": "Falling Sword rains down holy bolts, dealing [[-75(+4%)-]]{{+68(+4%)+}} damage to enemies, healing allied Heroes for [[-75(+4%),-]]{{+68(+4%),+}} and reducing its cooldown by 2 seconds for each Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryIronSkinHoldYourGround",
+     "name": "Hold Your Ground",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Iron Skin's Shield by 40% and its cooldown is reduced by 5 seconds.",
+       "after": "Increases Iron Skin's Shield by 40% and its cooldown is reduced by 2 seconds.",
+       "diff": "Increases Iron Skin's Shield by 40% and its cooldown is reduced by [[-5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryPunishRoar",
+     "name": "Roar",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Punish's damage by 25%. This bonus is increased to 150% whenever Punish hits 2 or more Heroes.",
+       "after": "Increase Punish's damage by 50%. This bonus is increased to 175% whenever Punish hits 2 or more Heroes.",
+       "diff": "Increase Punish's damage by [[-25%.-]]{{+50%.+}} This bonus is increased to [[-150%-]]{{+175%+}} whenever Punish hits 2 or more Heroes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderMasteryShieldGlareSinsExposed",
+     "name": "Sins Exposed",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Punish reduces healing received by 35% for 2 seconds. Basic Attacks against them refresh this duration.",
+       "after": "Punish reduces healing received by 35% for 3 seconds. Basic Attacks against them refresh this duration.",
+       "diff": "Punish reduces healing received by 35% for [[-2-]]{{+3+}} seconds. Basic Attacks against them refresh this duration."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderPassiveDivineFortress",
+     "name": "Divine Fortress",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against enemy Heroes grant 8 Physical Armor for 2.5 seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%",
+       "after": "Basic Attacks grant 10 Physical Armor for 4 seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by 5%.",
+       "diff": "Basic Attacks [[-against enemy Heroes -]]grant [[-8-]]{{+10+}} Physical Armor for [[-2.5-]]{{+4+}} seconds, stacking up to 40.\nGambit: Gain 20% bonus maximum Health. Every death reduces this bonus by [[-5%-]]{{+5%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "CrusaderZealousGlare",
+     "name": "Zealous Glare",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shield Glare gains 1 additional charge.",
+       "after": "Shield Glare gains 1 additional charge, and deals 125% more damage.",
+       "diff": "Shield Glare gains 1 additional [[-charge.-]]{{+charge, and deals 125% more damage.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2434,
+      "scale": 0.04,
+      "regenRate": 5.07,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2385,
+      "scale": 0.04,
+      "regenRate": 4.969,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 100,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 95,
+       "damageScale": 0.04
+      },
+      {
+       "range": 1,
+       "period": 0.8,
+       "damage": 95,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBurrowTalentLurkerStrain",
+     "name": "Lurker Strain",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by 6 seconds.",
+       "after": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by 3 seconds.",
+       "diff": "Emerging from Burrow grants Dehaka Stealth for 3 seconds and knocks nearby enemies back, dealing 125(+4%) damage and Slowing them by 30% for 3 seconds.\nPassive: Reduce the cooldown of Burrow by [[-6-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentFeedingFrenzy",
+     "name": "Feeding Frenzy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks reduce Drag's cooldown by 1.75 seconds.\nPassive: Increase Drag's duration by 0.5 seconds.",
+       "after": "Basic Attacks reduce Drag's cooldown by 1.5 seconds.\nPassive: Increase Drag's duration by 0.5 seconds.",
+       "diff": "Basic Attacks reduce Drag's cooldown by [[-1.75-]]{{+1.5+}} seconds.\nPassive: Increase Drag's duration by 0.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DryadNaturesToxin|Trait",
+     "name": "Nature's Toxin",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lunara's Basic Attacks and damaging Abilities poison their target, dealing 36(+4%) damage a second for 3 seconds. Every additional application increases the duration by 3 seconds, up to a maximum of 9 seconds.",
+       "after": "Lunara's Basic Attacks and damaging Abilities poison their target, dealing 33(+4%) damage a second for 3 seconds. Every additional application increases the duration by 3 seconds, up to a maximum of 9 seconds.",
+       "diff": "Lunara's Basic Attacks and damaging Abilities poison their target, dealing [[-36(+4%)-]]{{+33(+4%)+}} damage a second for 3 seconds. Every additional application increases the duration by 3 seconds, up to a maximum of 9 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadChokingPollen",
+     "name": "Choking Pollen",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to 200% against enemies with 3 stacks.",
+       "after": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to 175% against enemies with 3 stacks.",
+       "diff": "Noxious Blossom deals 100% more damage to enemies afflicted by Nature's Toxin, increased to [[-200%-]]{{+175%+}} against enemies with 3 stacks."
+      }
+     ]
+    }
+   ]
+  },
+  "FaerieDragon": {
+   "name": "Brightwing",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "BrightwingInvisibleFriends",
+     "name": "Invisible Friends",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Blink Heal grants Stealth to Brightwing. If Blink Heal is cast on a Hero, they are also granted Stealth. While Stealthed by Invisible Friends, Heroes heal for 20(+4%) Health per second and are Unrevealable for the first 0.5 seconds.\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible.",
+       "after": "Blink Heal grants Stealth to Brightwing and her Heroic targets for 9 seconds, and they are Unrevealable for the first 0.5 seconds. While Stealthed by Invisible Friends, Heroes heal for 25(+4%) health per second.\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible.",
+       "diff": "Blink Heal grants Stealth to [[-Brightwing.-]]{{+Brightwing+}} [[-If-]]{{+and+}} [[-Blink-]]{{+her+}} [[-Heal-]]{{+Heroic+}} [[-is-]]{{+targets+}} [[-cast-]]{{+for+}} [[-on-]]{{+9+}} [[-a-]]{{+seconds,+}} [[-Hero,-]]{{+and+}} they are [[-also-]]{{+Unrevealable+}} [[-granted-]]{{+for+}} [[-Stealth.-]]{{+the first 0.5 seconds.+}} While Stealthed by Invisible Friends, Heroes heal for [[-20(+4%)-]]{{+25(+4%)+}} [[-Health-]]{{+health+}} per [[-second and are Unrevealable for the first 0.5 seconds.-]]{{+second.+}}\nRemaining stationary for at least 1.5 seconds while Stealthed grants Invisible."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingMagicSpit",
+     "name": "Magic Spit",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Basic Attack range by 1.1. Basic Attacks against Heroes reduce the cooldown of Soothing Mist by 6 seconds.",
+       "after": "Increase Basic Attack range by 1.1. Basic Attacks against Heroes reduce the cooldown of Soothing Mist by 4 seconds.",
+       "diff": "Increase Basic Attack range by 1.1. Basic Attacks against Heroes reduce the cooldown of Soothing Mist by [[-6-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "BrightwingPhaseShiftHyperShift",
+     "name": "Hyper Shift",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Phase Shift's healing by an additional 8% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1 second.",
+       "after": "Increase Phase Shift's healing by an additional 6% of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1 second.",
+       "diff": "Increase Phase Shift's healing by an additional [[-8%-]]{{+6%+}} of the target's maximum Health. Nearby enemy Minion deaths reduce Phase Shift's cooldown by 1 second."
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FalstadTailwind|Trait",
+     "name": "Tailwind",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 15% increased Movement Speed after not taking damage for 6 seconds.",
+       "after": "Gain 15% increased Movement Speed after not taking damage for 5 seconds.",
+       "diff": "Gain 15% increased Movement Speed after not taking damage for [[-6-]]{{+5+}} seconds."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 6 seconds",
+       "after": "Cooldown: 5 seconds",
+       "diff": "Cooldown: [[-6-]]{{+5+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadLightningRodDishonorableDischarge",
+     "name": "Dishonorable Discharge",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 0.75%, up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward:After 100 subsequent strikes, Takedowns reset Lightning Rod's cooldown.",
+       "after": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by 1%, up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\nReward: After 75 subsequent strikes, Takedowns reset Lightning Rod's cooldown.",
+       "diff": "Reduce Lightning Rod's cooldown by 2 seconds.\nQuest: After 3 Lightning Rod strikes, subsequent strikes on enemy Heroes increases its damage by [[-0.75%,-]]{{+1%,+}} up to 75%.\nReward: After 30 subsequent strikes, further reduce Lightning Rod's cooldown by 2 seconds.\n[[-Reward:After-]]{{+Reward:+}} [[-100-]]{{+After 75+}} subsequent strikes, Takedowns reset Lightning Rod's cooldown."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryAerieGustsTailwind",
+     "name": "Aerie Gusts",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces the activation time for Tailwind from 6 to 3 seconds, and increases the Movement Speed bonus from 15% to 25%.",
+       "after": "Reduces the activation time for Tailwind from 5 to 3 seconds, and increases the Movement Speed bonus from 15% to 25%.",
+       "diff": "Reduces the activation time for Tailwind from [[-6-]]{{+5+}} to 3 seconds, and increases the Movement Speed bonus from 15% to 25%."
+      }
+     ]
+    }
+   ]
+  },
+  "Imperius": {
+   "name": "Imperius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ImperiusCelestialCharge|Q",
+     "name": "Celestial Charge",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lunge towards a targeted direction and stab, dealing 35(+4%) damage. If an enemy Hero is hit, Channel to Stun for 1 second and deal 70(+4%) additional damage when it fully finishes.",
+       "after": "Lunge towards a targeted direction and stab, dealing 35(+4%) damage. If an enemy Hero is hit, Channel to Stun for 1 second and deal 80(+4%) additional damage when it fully finishes.",
+       "diff": "Lunge towards a targeted direction and stab, dealing 35(+4%) damage. If an enemy Hero is hit, Channel to Stun for 1 second and deal [[-70(+4%)-]]{{+80(+4%)+}} additional damage when it fully finishes."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ImperiusSolarionsFireBlazeOfGlory",
+     "name": "Blaze of Glory",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Solarion's Fire leaves a line of scorched earth along its center, exploding after 2 seconds and dealing 185(+4%) damage. This explosion benefits from and consumes Valorous Brand marks.",
+       "after": "Solarion's Fire leaves a line of scorched earth along its center that explodes after 2 seconds for 205(+4%) damage, dealing bonus damage with Valorous Brand marks.",
+       "diff": "Solarion's Fire leaves a line of scorched earth along its [[-center,-]]{{+center+}} [[-exploding-]]{{+that explodes+}} after 2 seconds [[-and-]]{{+for 205(+4%) damage,+}} dealing [[-185(+4%)-]]{{+bonus+}} [[-damage.-]]{{+damage+}} [[-This explosion benefits from and consumes-]]{{+with+}} Valorous Brand marks."
+      }
+     ]
+    }
+   ]
+  },
+  "Jaina": {
+   "name": "Jaina",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "JainaTraitFrostbite|Trait",
+     "name": "Frostbite",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal 15,000 Ability damage to Chilled Heroes.\nReward: Unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.",
+       "after": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal 12000 Ability damage to Chilled Heroes.\nReward: Unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.",
+       "diff": "Jaina's Abilities Chill targets, Slowing them by 25% and amplifying damage taken from her Abilities by 50%. Lasts 4 seconds.\nQuest: Deal [[-15,000-]]{{+12000+}} Ability damage to Chilled Heroes.\nReward: Unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JainaFrostboltWintersReach",
+     "name": "Winter's Reach",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the range of Frostbolt by 30%.",
+       "after": "Increase the range and travel speed of Frostbolt by 30%.",
+       "diff": "Increase the range{{+ and travel speed+}} of Frostbolt by 30%."
+      }
+     ]
+    }
+   ]
+  },
+  "Junkrat": {
+   "name": "Junkrat",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "JunkratRocketRidePuckishScamp",
+     "name": "Puckish Scamp",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Junkrat also gains the Ability RIP-Tire. Each time he uses his Heroic, it swaps to the alternate ability. Each Heroic has its own separate cooldown.",
+       "after": "Junkrat also gains the Ability RIP-Tire. Each time he uses his Heroic, it swaps to the alternate ability.\nPassive: Reduce both Heroic cooldowns by 20 seconds.",
+       "diff": "Junkrat also gains the Ability RIP-Tire. Each time he uses his Heroic, it swaps to the alternate ability.{{+\nPassive:+}} [[-Each-]]{{+Reduce both+}} Heroic [[-has-]]{{+cooldowns+}} [[-its-]]{{+by+}} [[-own-]]{{+20+}} [[-separate cooldown.-]]{{+seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "JunkratSteelTrapBigAs",
+     "name": "Big As",
+     "level": 13,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 13
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 13,
+      "kind": "moved"
+     }
+    }
+   ]
+  },
+  "L90ETC": {
+   "name": "E.T.C.",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "L90ETCMasteryMoshPitTourBus",
+     "name": "Tour Bus",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Mosh Pit refreshes the cooldown of Powerslide. E.T.C. can Powerslide during Mosh Pit, which also increases its duration by 2 seconds.",
+       "after": "Channeling Mosh Pit refreshes Powerslide's cooldown, and it can be cast to increase Mosh Pit's duration by 2 seconds.",
+       "diff": "{{+Channeling +}}Mosh Pit refreshes [[-the-]]{{+Powerslide's+}} [[-cooldown-]]{{+cooldown,+}} [[-of-]]{{+and+}} [[-Powerslide. E.T.C.-]]{{+it+}} can [[-Powerslide-]]{{+be+}} [[-during-]]{{+cast to increase+}} Mosh [[-Pit, which also increases its-]]{{+Pit's+}} duration by 2 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Probius": {
+   "name": "Probius",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ProbiusPhotonCannon|E",
+     "name": "Photon Cannon",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Warp in a Photon Cannon that deals 105(+4%) damage per second. Lasts for 13 seconds.\nMust be placed within a Pylon's Power Field. Deactivates if it doesn't have a Pylon powering it.",
+       "after": "Warp in a Photon Cannon that deals 105(+4%) damage per second. Lasts for 13 seconds.\nWhile within a Pylon's Power Field, Photon Cannons gain 40% Attack Speed over 4 seconds and reveal nearby enemies.",
+       "diff": "Warp in a Photon Cannon that deals 105(+4%) damage per second. Lasts for 13 seconds.\n[[-Must be placed-]]{{+While+}} within a Pylon's Power [[-Field.-]]{{+Field,+}} [[-Deactivates-]]{{+Photon+}} [[-if-]]{{+Cannons+}} [[-it-]]{{+gain+}} [[-doesn't-]]{{+40%+}} [[-have-]]{{+Attack+}} [[-a-]]{{+Speed+}} [[-Pylon-]]{{+over+}} [[-powering-]]{{+4+}} [[-it.-]]{{+seconds and reveal nearby enemies.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ProbiusPylonOvercharge|Heroic",
+     "name": "Pylon Overcharge",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the size of Pylon power fields and allow them to attack enemies within it for 96(+4%) damage per second. Lasts 10 seconds.",
+       "after": "For 8 seconds, increase the size of Pylon power fields and allow them to attack enemy Heroes within it for 96(+4%) damage per second. Pylons are Invulnerable for the duration.",
+       "diff": "[[-Increase-]]{{+For 8 seconds, increase+}} the size of Pylon power fields and allow them to attack [[-enemies-]]{{+enemy Heroes+}} within it for 96(+4%) damage per second. [[-Lasts-]]{{+Pylons+}} [[-10-]]{{+are+}} [[-seconds.-]]{{+Invulnerable for the duration.+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "ProbiusWarpRift|W",
+     "name": "Warp Rift",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Open an unstable Warp Rift at a location that takes 1.25 seconds to arm, which then slows nearby enemies by 25% lasting 9 seconds.\nArmed Warp Rifts explode when hit by Disruption Pulse, dealing 261(+5%) damage to nearby enemies.\nStores up to 2 charges.",
+       "after": "Open an unstable Warp Rift at a location that takes 1.25 seconds to arm, which then Slows nearby enemies by 25% lasting 3 seconds.\nArmed Warp Rifts explode when they expire or when hit by Disruption Pulse, dealing 261(+5%) damage to nearby enemies.",
+       "diff": "Open an unstable Warp Rift at a location that takes 1.25 seconds to arm, which then [[-slows-]]{{+Slows+}} nearby enemies by 25% lasting [[-9-]]{{+3+}} seconds.\nArmed Warp Rifts explode{{+ when they expire or+}} when hit by Disruption Pulse, dealing 261(+5%) damage to nearby enemies.[[-\nStores up to 2 charges.-]]"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusEchoPulseDisruptionPulse",
+     "name": "Echo Pulse",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Disruption Pulse now returns to Probius 1.25 seconds after reaching its target, dealing 75% damage on the return trip.",
+       "after": "Disruption Pulse now returns to Probius 1.25 seconds after reaching its target, dealing 100% damage on the return trip.",
+       "diff": "Disruption Pulse now returns to Probius 1.25 seconds after reaching its target, dealing [[-75%-]]{{+100%+}} damage on the return trip."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusGatherMineralsPhotonCannonQuest",
+     "name": "Gather Minerals",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Enemy Heroes and Minions drop Minerals when killed. Collect them to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more damage, can see over obstacles, and reveal nearby Cloaked units.",
+       "after": "Quest: Enemy Heroes and Minions drop Minerals when killed. Collect them to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more damage.",
+       "diff": "Quest: Enemy Heroes and Minions drop Minerals when killed. Collect them to increase the Health of Photon Cannons by 8, up to 560. \nReward: After collecting 70 Minerals, Photon Cannons deal 35% more [[-damage, can see over obstacles, and reveal nearby Cloaked units.-]]{{+damage.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusParticleAcceleratorDisruptionPulse",
+     "name": "Particle Accelerator",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Disruption Pulse deals 15% more damage for each enemy or Warp Rift hit, up to 60%. Reduce the cooldown of Disruption Pulse by 0.5 seconds, plus an additional 0.5 seconds whenever a Warp Rift explodes.",
+       "after": "After hitting 4 Heroes with Disruption Pulse, the next Warp Rift detonated by a Disruption Pulse fires 4 additional pulses that deal 71(+5%) damage from the impact location in different directions.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.",
+       "diff": "[[-Disruption Pulse deals 15% more damage for each enemy or Warp Rift hit, up to 60%. Reduce the cooldown of Disruption Pulse by 0.5 seconds, plus an additional 0.5 seconds whenever a Warp Rift explodes.-]]{{+After hitting 4 Heroes with Disruption Pulse, the next Warp Rift detonated by a Disruption Pulse fires 4 additional pulses that deal 71(+5%) damage from the impact location in different directions.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusPylonOverchargeHeroic",
+     "name": "Pylon Overcharge",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the size of Pylon power fields and allow them to attack enemies within it for 96(+4%) damage per second. Lasts 10 seconds.",
+       "after": "For 8 seconds, increase the size of Pylon power fields and allow them to attack enemy Heroes within it for 96(+4%) damage per second. Pylons are Invulnerable for the duration.",
+       "diff": "[[-Increase-]]{{+For 8 seconds, increase+}} the size of Pylon power fields and allow them to attack [[-enemies-]]{{+enemy Heroes+}} within it for 96(+4%) damage per second. [[-Lasts-]]{{+Pylons+}} [[-10-]]{{+are+}} [[-seconds.-]]{{+Invulnerable for the duration.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusRiftShockWarpRift",
+     "name": "Rift Shock",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy Hero with Warp Rift explosion increases Probius's damage against them by 20% for 10 seconds.",
+       "after": "Hitting a Warp Rift with Disruption Pulse within 1 second of it arming deals 90(+5%) damage over 3 seconds.",
+       "diff": "[[-Hitting an enemy Hero with Warp Rift explosion increases Probius's damage against them by 20% for 10 seconds.-]]{{+Hitting a Warp Rift with Disruption Pulse within 1 second of it arming deals 90(+5%) damage over 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ProbiusShootEmUptoRiftsDisruptionPulse",
+     "name": "Shoot 'Em Up",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Warp Rift with Disruption Pulse causes 4 additional pulses that deal 50% damage to be fired from the impact location in different directions. \nAdditional Pulses do not benefit from Echo Pulse or Particle Accelerator.",
+       "after": "Enemy Heroes hit by Disruption Pulse take a bonus 2.5% of their maximum Health as damage.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.",
+       "diff": "[[-Hitting a Warp Rift with Disruption Pulse causes 4 additional pulses that deal 50% damage to be fired from the impact location in different directions. \nAdditional Pulses do not benefit from Echo Pulse or Particle Accelerator.-]]{{+Enemy Heroes hit by Disruption Pulse take a bonus 2.5% of their maximum Health as damage.\nPassive: Reduce the cooldown of Disruption Pulse by 0.5 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RaynorAceInTheHole",
+     "name": "Ace In The Hole",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 10% more damage to Stunned or Slowed Heroes.\nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "after": "Deal 12% more damage to Stunned or Slowed Heroes.\nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds.",
+       "diff": "Deal [[-10%-]]{{+12%+}} more damage to Stunned or Slowed Heroes.\nEnemy Heroes hit by Give 'Em Some Pepper are Slowed by 10% for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorDuskWing",
+     "name": "Dusk Wing",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Health and leash range of Raynor's Raider by 100%. Its Basic Attack lowers enemy Hero Armor by 2 for 1 second, stacking up to 25.",
+       "after": "Increase the Health and leash range of Raynor's Raider by 100%. Its Basic Attack lowers enemy Hero Armor by 3 for 1 second, stacking up to 30.",
+       "diff": "Increase the Health and leash range of Raynor's Raider by 100%. Its Basic Attack lowers enemy Hero Armor by [[-2-]]{{+3+}} for 1 second, stacking up to [[-25.-]]{{+30.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorHyperionCavalrysArrived",
+     "name": "Cavalry's Arrived",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Give 'Em Some Pepper lowers the cooldown of Hyperion by 5 seconds if the primary target is a Hero. These Heroes are targeted by the Hyperion for 100% increased damage.",
+       "after": "Give 'Em Some Pepper lowers the cooldown of Hyperion by 5 seconds if the primary target is a Hero. These Heroes are targeted by the Hyperion for 100% increased damage for 6 seconds.",
+       "diff": "Give 'Em Some Pepper lowers the cooldown of Hyperion by 5 seconds if the primary target is a Hero. These Heroes are targeted by the Hyperion for 100% increased [[-damage.-]]{{+damage for 6 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RaynorPenetratingRoundHeavySlugs",
+     "name": "Heavy Slugs",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Penetrating Round's Slow by 15% and its duration by 1.5 seconds.",
+       "after": "Increase Penetrating Round's Slow by 15% and its duration by 2 seconds.",
+       "diff": "Increase Penetrating Round's Slow by 15% and its duration by [[-1.5-]]{{+2+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Rehgar": {
+   "name": "Rehgar",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 1.5,
+       "period": 0.8,
+       "damage": 106,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 1.5,
+       "period": 0.9,
+       "damage": 115,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RehgarEarthbindTotem|E",
+     "name": "Earthbind Totem",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a totem that Slows nearby enemies by 35%. The totem has 217(+4%) Health and lasts for 8 seconds.",
+       "after": "Create a totem that Slows nearby enemies by 35%. The totem has 326(+4%) Health and lasts for 8 seconds.",
+       "diff": "Create a totem that Slows nearby enemies by 35%. The totem has [[-217(+4%)-]]{{+326(+4%)+}} Health and lasts for 8 seconds."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "RehgarLightningShield|W",
+     "name": "Lightning Shield",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. Lasts 5 seconds.",
+       "after": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. Each enemy hit restores 2 Mana to Rehgar. Lasts 5 seconds.",
+       "diff": "Imbue an ally with lightning dealing 64(+4%) damage a second to nearby enemies. {{+Each enemy hit restores 2 Mana to Rehgar. +}}Lasts 5 seconds."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 60",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-60-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "ability_replaced",
+     "abilityType": "Trait",
+     "idFrom": "RehgarGhostWolf|Trait",
+     "idTo": "RehgarPurge|Trait",
+     "nameFrom": "Ghost Wolf",
+     "nameTo": "Purge",
+     "fullBefore": "Instead of using a mount, Rehgar transforms into a Ghost Wolf with 20% increased Movement Speed. Basic Attacks in Ghost Wolf form cause him to lunge at his target and deal 75% bonus damage. Dealing damage, using Abilities, and channeling cancels Ghost Wolf form.",
+     "fullAfter": "When used on an allied Hero, make them Unstoppable for 0.5 seconds. When used on an enemy Hero, Slow them by 80%, decaying over 2 seconds.\nCannot be cast on yourself.",
+     "cooldownBefore": "",
+     "cooldownAfter": "Cooldown: 30 seconds",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent",
+     "id": "RehgarBloodAndThunder",
+     "name": "Blood and Thunder",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ghost Wolf attacks reduce Basic Ability cooldowns by 2 seconds.",
+       "after": "Ghost Wolf attacks reduce Basic Ability cooldowns by 1.5 seconds and restore 5% of Rehgar's maximum Mana.",
+       "diff": "Ghost Wolf attacks reduce Basic Ability cooldowns by [[-2-]]{{+1.5+}} [[-seconds.-]]{{+seconds and restore 5% of Rehgar's maximum Mana.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemColossalTotem",
+     "name": "Colossal Totem",
+     "level": 7,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 7
+      },
+      {
+       "field": "full",
+       "before": "Increases the area and range of Earthbind Totem by 50% and it can be reactivated to move an existing totem to a new location once.",
+       "after": "Reactivate Earthbind Totem to move an existing totem to a new location. This can be used once per cast.\nPassive: Increase the Health, area, and duration of Earthbind Totem by 50%.",
+       "diff": "[[-Increases the area and range of Earthbind Totem by 50% and it can be reactivated to move an existing totem to a new location once.-]]{{+Reactivate Earthbind Totem to move an existing totem to a new location. This can be used once per cast.\nPassive: Increase the Health, area, and duration of Earthbind Totem by 50%.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 7,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemEarthgraspTotem",
+     "name": "Earthgrasp Totem",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Earthbind Totem is first cast, it Slows nearby enemies by 90% for 1 second.",
+       "after": "When Earthbind Totem is first cast, it deals 145(+4%) damage and Slows nearby enemies by 90% for 1 second.",
+       "diff": "When Earthbind Totem is first cast, it{{+ deals 145(+4%) damage and+}} Slows nearby enemies by 90% for 1 second."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthbindTotemGroundedTotem",
+     "name": "Grounded Totem",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 7,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Increase the Health of Earthbind Totem by 100%.  Enemy Heroes who are Slowed by Earthbind Totem also have their Attack Speed Slowed by 40%.",
+       "after": "Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 40% and their Spellpower reduced by 25%.\nPassive: Increase Earthbind Totem's range by 50%.",
+       "diff": "[[-Increase the Health of Earthbind Totem by 100%.  Enemy Heroes who are Slowed by Earthbind Totem also have their Attack Speed Slowed by 40%.-]]{{+Enemy Heroes in Earthbind Totem's area also have their Attack Speed Slowed by 40% and their Spellpower reduced by 25%.\nPassive: Increase Earthbind Totem's range by 50%.+}}"
+      }
+     ],
+     "moved": {
+      "from": 7,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarEarthlivingEnchant",
+     "name": "Earthliving Enchant",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 13,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 225(+4%) Health over 5 seconds.",
+       "after": "When Chain Heal heals a Hero below 50% Health, they are healed an additional 250(+4%) Health over 5 seconds.",
+       "diff": "When Chain Heal heals a Hero below 50% Health, they are healed an additional [[-225(+4%)-]]{{+250(+4%)+}} Health over 5 seconds."
+      }
+     ],
+     "moved": {
+      "from": 13,
+      "to": 4,
+      "kind": "tweak"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarFeralHeart",
+     "name": "Feral Heart",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "Increases Rehgar's Health Regeneration by 75% while in Ghost Wolf form. Ghost Wolf attacks also restore 1% of Rehgar's maximum Mana, increased to 5% against Heroes.",
+       "after": "Ghost Wolf's Movement Speed bonus is increased to 40% for the first second, then falls to 30%. Entering or exiting Ghost Wolf form grants 20 Armor for 2 seconds.",
+       "diff": "[[-Increases Rehgar's Health Regeneration by 75% while in Ghost Wolf form. Ghost Wolf attacks also restore 1% of Rehgar's maximum Mana, increased to 5% against Heroes.-]]{{+Ghost Wolf's Movement Speed bonus is increased to 40% for the first second, then falls to 30%. Entering or exiting Ghost Wolf form grants 20 Armor for 2 seconds.+}}"
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarHealingTotem",
+     "name": "Healing Totem",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to place a Totem that heals allied Heroes in an area for 2% of their maximum Health every second for 10 seconds.",
+       "after": "Activate to place a Totem that heals allied Heroes in an area for 3% of their maximum Health every second. This Totem has 175(+4%) Health and lasts for 7 seconds.",
+       "diff": "Activate to place a Totem that heals allied Heroes in an area for [[-2%-]]{{+3%+}} of their maximum Health every [[-second-]]{{+second. This Totem has 175(+4%) Health and lasts+}} for [[-10-]]{{+7+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarHungerOfTheWolf",
+     "name": "Hunger of the Wolf",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Ghost Wolf attacks against Heroes deal an additional 5% of the target's maximum Health and heal Rehgar for 5% of his maximum Health.",
+       "after": "Ghost Wolf attacks against Heroes deal an additional 6% of the target's maximum Health and heal Rehgar for 6% of his maximum Health.",
+       "diff": "Ghost Wolf attacks against Heroes deal an additional [[-5%-]]{{+6%+}} of the target's maximum Health and heal Rehgar for [[-5%-]]{{+6%+}} of his maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldEarthShield",
+     "name": "Earth Shield",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Lightning Shield gives Heroes a Shield that absorbs damage equal to 12% of their maximum Health for 3 seconds.",
+       "after": "Lightning Shield gives Heroes a Shield that absorbs damage equal to 14% of their maximum Health for 3 seconds.",
+       "diff": "Lightning Shield gives Heroes a Shield that absorbs damage equal to [[-12%-]]{{+14%+}} of their maximum Health for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldElectricCharge",
+     "name": "Electric Charge",
+     "level": 4,
+     "changes": [
+      {
+       "field": "level",
+       "before": 1,
+       "after": 4
+      },
+      {
+       "field": "full",
+       "before": "Increases the radius of Lightning Shield by 25%. Heal for 30% of the damage it deals to enemy Heroes.",
+       "after": "The bearer of Lightning Shield Heals for 20% of the damage it deals to enemy Heroes, doubled if the bearer is Rehgar.\nWhile Lightning Shield is damaging an enemy, its bearer gains 10% increased Movement Speed.",
+       "diff": "[[-Increases the radius of Lightning Shield by 25%. Heal for 30% of the damage it deals to enemy Heroes.-]]{{+The bearer of Lightning Shield Heals for 20% of the damage it deals to enemy Heroes, doubled if the bearer is Rehgar.\nWhile Lightning Shield is damaging an enemy, its bearer gains 10% increased Movement Speed.+}}"
+      }
+     ],
+     "moved": {
+      "from": 1,
+      "to": 4,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldRisingStorm",
+     "name": "Rising Storm",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Lightning Shield on an ally also casts an untalented version on Rehgar. Every time either Lighting Shield damages an enemy Hero, increase the damage of both Lightning Shields by 10%. Stacks up to 15 times.",
+       "after": "Every time a Lighting Shield damages an enemy Hero, increase its damage by 10%. Stacks up to 15 times.\nPassive: Increase the duration of Lightning Shield by 3 seconds.",
+       "diff": "[[-Casting Lightning Shield on an ally also casts an untalented version on Rehgar. Every time either Lighting Shield damages an enemy Hero, increase the damage of both Lightning Shields by 10%. Stacks up to 15 times.-]]{{+Every time a Lighting Shield damages an enemy Hero, increase its damage by 10%. Stacks up to 15 times.\nPassive: Increase the duration of Lightning Shield by 3 seconds.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "RehgarLightningShieldStormcaller",
+     "name": "Stormcaller",
+     "level": 1,
+     "changes": [
+      {
+       "field": "level",
+       "before": 4,
+       "after": 1
+      },
+      {
+       "field": "full",
+       "before": "When Lightning Shield damages an enemy it restores 4 Mana, up to 100.",
+       "after": "Increase the radius of Lightning Shield by 25%. \nQuest: Each time Lightning Shield damages an enemy Hero, permanently increase Rehgar's Health by 2 and Mana by 1, stacking up to 300 times.",
+       "diff": "[[-When Lightning Shield damages an enemy it restores 4 Mana, up to 100.-]]{{+Increase the radius of Lightning Shield by 25%. \nQuest: Each time Lightning Shield damages an enemy Hero, permanently increase Rehgar's Health by 2 and Mana by 1, stacking up to 300 times.+}}"
+      },
+      {
+       "field": "quest",
+       "before": false,
+       "after": true
+      }
+     ],
+     "moved": {
+      "from": 4,
+      "to": 1,
+      "kind": "redesign"
+     }
+    },
+    {
+     "type": "talent",
+     "id": "RehgarMasteryTidalWaves",
+     "name": "Tidal Waves",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Chain Heal's cooldown by .75 seconds for each Hero healed, and reduces its Mana cost from 55 to 40.",
+       "after": "Reduces Chain Heal's cooldown by 1 second for each Hero healed, and reduces its Mana cost from 55 to 35.",
+       "diff": "Reduces Chain Heal's cooldown by [[-.75-]]{{+1+}} [[-seconds-]]{{+second+}} for each Hero healed, and reduces its Mana cost from 55 to [[-40.-]]{{+35.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 7,
+     "idFrom": "GenericTalentCleanse",
+     "idTo": "RehgarPurification",
+     "nameFrom": "Cleanse",
+     "nameTo": "Purification",
+     "fullBefore": "Activate to make target ally Unstoppable for 1 second. Cannot be cast on yourself.",
+     "fullAfter": "If Purge removes a Slow, Stun, Root, or Silence effect from an ally, heal them for 260(+4%) and refund 50% of its cooldown. \nUsing Purge on an enemy Hero deals up to 330(+4%) damage to Shields and reduces healing received by 40% for 3 seconds.",
+     "cooldownBefore": "Cooldown: 60 seconds",
+     "cooldownAfter": "",
+     "match": "slot",
+     "confidence": "low"
+    },
+    {
+     "type": "talent_removed",
+     "id": "RehgarWolfRun",
+     "name": "Wolf Run",
+     "level": 1,
+     "full": "Increases the Movement Speed of Ghost Wolf from 20% to 30%. If an enemy Hero is hit by Ghost Wolf's Basic Attack, reduce its cooldown by 1 second.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_rehgar_ghostwolf.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentRewind",
+     "name": "Rewind",
+     "level": 20,
+     "full": "Activate to reset the cooldowns of your Basic Abilities.",
+     "cooldown": "Cooldown: 60 seconds",
+     "icon": "storm_ui_icon_talent_rewind.png"
+    },
+    {
+     "type": "talent_removed",
+     "id": "GenericTalentStormShield",
+     "name": "Storm Shield",
+     "level": 20,
+     "full": "Activate to give all nearby allied Heroes a Shield for 20% of their max Health for 3 seconds.",
+     "cooldown": "Cooldown: 45 seconds",
+     "icon": "storm_ui_icon_talent_stormshield.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "RehgarWellspring",
+     "name": "Wellspring",
+     "level": 13,
+     "full": "Every 2 seconds, Earthbind Totem will cast an untalented Chain Heal at the nearest allied Hero with the lowest Health. This Chain Heal heals for 40% of its normal amount.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_rehgar_earthbindtotem.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "RehgarElementalConduit",
+     "name": "Elemental Conduit",
+     "level": 20,
+     "full": "Activate to gain Lightning Shield and grant all nearby allied Heroes a Shield equal to 10% of their maximum Health for 5 seconds. \nHitting an enemy Hero with this effects' Lightning Shield gives nearby allies a Shield equal to 1.5% of their maximum Health for 5 seconds.",
+     "cooldown": "Cooldown: 70 seconds",
+     "icon": "storm_ui_icon_talent_stormshield.png"
+    },
+    {
+     "type": "talent_added",
+     "id": "RehgarPitFighter",
+     "name": "Pit Fighter",
+     "level": 20,
+     "full": "Gain 10% increased Attack Damage and 5 Spell Power. Each nearby ally Hero grants an additional stack of this effect, up to 5 stacks. \nWhile at 2 or more stacks, Purge's cooldown refreshes 50% faster.",
+     "cooldown": "",
+     "icon": "storm_ui_ingame_heroselect_btn_rehgar.png"
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 1850,
+      "scale": 0.04,
+      "regenRate": 3.855,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 1835,
+      "scale": 0.04,
+      "regenRate": 3.824,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "ability",
+     "id": "StukovBioKillSwitch|Trait",
+     "name": "Bio-Kill Switch",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to detonate all of Stukov's Viruses. Each Healing Pathogen heals its target for 450(+4%) Health, and each Weighted Pustule does 100(+4%) damage and Slows its target by 70% for 2 seconds.\nCan be cast while Channeling Lurking Arm.",
+       "after": "Activate to detonate all of Stukov's Viruses. Each Healing Pathogen heals its target for 435(+4%) Health, and each Weighted Pustule does 100(+4%) damage and Slows its target by 70% for 2 seconds.\nCan be cast while Channeling Lurking Arm.",
+       "diff": "Activate to detonate all of Stukov's Viruses. Each Healing Pathogen heals its target for [[-450(+4%)-]]{{+435(+4%)+}} Health, and each Weighted Pustule does 100(+4%) damage and Slows its target by 70% for 2 seconds.\nCan be cast while Channeling Lurking Arm."
+      }
+     ]
+    }
+   ]
+  },
+  "Tyrande": {
+   "name": "Tyrande",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TyrandeEmpower",
+     "name": "Empower",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Sentinel's cooldown by 3 seconds. Heroes hit by Sentinel takes bonus damage equal to 7% of their maximum Health.",
+       "after": "Reduce Sentinel's cooldown by 3 seconds. Heroes hit by Sentinel takes bonus damage equal to 6% of their maximum Health.",
+       "diff": "Reduce Sentinel's cooldown by 3 seconds. Heroes hit by Sentinel takes bonus damage equal to [[-7%-]]{{+6%+}} of their maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeEyesOfTheHuntress",
+     "name": "Eyes of the Huntress",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for 50% more.",
+       "after": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for 75% more.",
+       "diff": "Shadowstalk reveals all enemy Heroes for 10 seconds and heals for [[-50%-]]{{+75%+}} more."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeHarshMoonlight",
+     "name": "Harsh Moonlight",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Sentinel Slows enemies hit by 35% and reduces their damage dealt by 35% for 4 seconds.",
+       "after": "Sentinel Slows enemies hit by 35% and reduces their damage dealt by 35% for 3 seconds.",
+       "diff": "Sentinel Slows enemies hit by 35% and reduces their damage dealt by 35% for [[-4-]]{{+3+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMarkofMending",
+     "name": "Mark of Mending",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Marked targets Heal all nearby allied Heroes for 4% of their maximum Health.",
+       "after": "Tyrande's Basic Attacks against Marked targets heal other allied Heroes near the enemy for 4% of their maximum Health.",
+       "diff": "{{+Tyrande's +}}Basic Attacks against Marked targets [[-Heal-]]{{+heal+}} [[-all nearby-]]{{+other+}} allied Heroes{{+ near the enemy+}} for 4% of their maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMasteryLunarBlaze",
+     "name": "Lunar Blaze",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Lunar Flare's range by 30%.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 5%, up to 100%.",
+       "after": "Increase Lunar Flare's range by 30%.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 5%, up to 150%.",
+       "diff": "Increase Lunar Flare's range by 30%.\nQuest: Hitting a Hero with Lunar Flare increases its damage by 5%, up to [[-100%.-]]{{+150%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeMasteryStarfallCelestialWrath",
+     "name": "Celestial Wrath",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the Slow of Starfall to 40% and cause it to apply Hunter's Mark to enemy Heroes while inside of its area of effect.",
+       "after": "Increase the Slow of Starfall to 60% and cause it to apply Hunter's Mark to enemy Heroes while inside of its area of effect.",
+       "diff": "Increase the Slow of Starfall to [[-40%-]]{{+60%+}} and cause it to apply Hunter's Mark to enemy Heroes while inside of its area of effect."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "TyrandeTrueshotAura",
+     "name": "Trueshot Aura",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attack damage increased by 30%.\nActivate to reset the cooldown of Hunter's Mark, increase the bonus of Trueshot Aura to 30%, and apply it to other nearby allied Heroes for 5 seconds.",
+       "after": "Activate to grant other nearby allied Heroes 40% increased Attack Damage for 5 seconds, and to reset the cooldown of Hunter's Mark.\nPassive: Basic Attack damage increased by 30%.",
+       "diff": "[[-Passive: Basic Attack damage increased by 30%.\nActivate to reset the cooldown of Hunter's Mark, increase the bonus of Trueshot Aura to 30%, and apply it to other nearby allied Heroes for 5 seconds.-]]{{+Activate to grant other nearby allied Heroes 40% increased Attack Damage for 5 seconds, and to reset the cooldown of Hunter's Mark.\nPassive: Basic Attack damage increased by 30%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Zagara": {
+   "name": "Zagara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZagaraMasteryHydraliskTransfusion",
+     "name": "Hydralisk Transfusion",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Zagara is healed for 60% of the damage dealt by Hunter Killers' Basic Attacks to Heroes.",
+       "after": "Zagara is healed for 4260% of the damage dealt by Hunter Killers' Basic Attacks to Heroes.",
+       "diff": "Zagara is healed for [[-60%-]]{{+4260%+}} of the damage dealt by Hunter Killers' Basic Attacks to Heroes."
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZaryaDeepBurn",
+     "name": "Deep Burn",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 1 Energy. Lasts 3 seconds.",
+       "after": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 2 Energy. Lasts 3 seconds.",
+       "diff": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate [[-1-]]{{+2+}} Energy. Lasts 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaShieldAllyTogetherWeAreStrong",
+     "name": "Together We Are Strong",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Every 5.35(+4%) damage done by allies while under Shield Ally contributes 1 Energy, up to 40 Energy per Shield.",
+       "after": "For 3 seconds after gaining Shield Ally, every 5.35(+4%) damage done by the bearer contributes 1 Energy to Zarya, up to 40 Energy per Shield.",
+       "diff": "[[-Every-]]{{+For 3 seconds after gaining Shield Ally, every+}} 5.35(+4%) damage done by [[-allies-]]{{+the+}} [[-while under Shield Ally-]]{{+bearer+}} contributes 1 [[-Energy,-]]{{+Energy to Zarya,+}} up to 40 Energy per Shield."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 17,
+  "changes": 80,
+  "replaced": 2,
+  "moved": 7
+ },
+ "lang": "en"
+}

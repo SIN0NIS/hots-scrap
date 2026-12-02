@@ -1,0 +1,51 @@
+{
+ "from": "2.48.2.76781",
+ "to": "2.48.2.76893",
+ "fromBuild": 76781,
+ "toBuild": 76893,
+ "fromDate": "2019-10-15",
+ "toDate": "2019-10-26",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Ana": {
+   "name": "Ana",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnaShrikeVampiricRounds",
+     "name": "Vampiric Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 0.75%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "after": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by 0.25%.\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%.",
+       "diff": "Quest: Stack 5 Doses on an enemy Hero or Basic Attack a Hero with 5 Doses.\nReward: Stack 5 Doses to increase Shrike's healing by [[-0.75%.-]]{{+0.25%.+}}\nReward: Basic Attack a Hero with 5 Doses to increase Shrike's healing by 0.25%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnaSleepDartNightTerrors",
+     "name": "Night Terrors",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 20% Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.",
+       "after": "Gain 25% Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage.",
+       "diff": "Gain [[-20%-]]{{+25%+}} Movement Speed for 2 seconds for every Hero hit by Sleeping Dart. Upon waking, enemy Heroes take 10% of their Maximum Health in damage."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 1,
+  "changes": 2
+ },
+ "lang": "en"
+}

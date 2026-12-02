@@ -1,0 +1,318 @@
+{
+ "from": "2.55.5.92264",
+ "to": "2.55.6.92550",
+ "fromBuild": 92264,
+ "toBuild": 92550,
+ "fromDate": "2024-05-21",
+ "toDate": "2024-07-15",
+ "toPtr": true,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Genji": {
+   "name": "Genji",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GenjiXStrike|Heroic",
+     "name": "X-Strike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Perform two slashes dealing 145(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 290(+4%) damage to enemies in their area.",
+       "after": "Perform two slashes dealing 135(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 275(+4%) damage to enemies in their area.",
+       "diff": "Perform two slashes dealing [[-145(+4%)-]]{{+135(+4%)+}} damage. The slashes detonate after 1.25 seconds causing an additional [[-290(+4%)-]]{{+275(+4%)+}} damage to enemies in their area."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityAgileDismount",
+     "name": "Agile Dismount",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While mounted the range of Cyber Agility is increased by 70%, its cooldown is reduced by 14 seconds, and it Slows enemy Heroes in its landing area by 30% for 2 seconds.",
+       "after": "While mounted the range of Cyber Agility is increased by 70%, its cooldown is reduced by 14 seconds, and it Slows enemy Heroes in its landing area by 25% for 2 seconds.",
+       "diff": "While mounted the range of Cyber Agility is increased by 70%, its cooldown is reduced by 14 seconds, and it Slows enemy Heroes in its landing area by [[-30%-]]{{+25%+}} for 2 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiCyberAgilityCyberShield",
+     "name": "Cyber Shield",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Cyber Agility grants 50 Spell Armor for 4 seconds.\nPassive: Genji dodges 1 Heroic Basic Attack every 5 seconds.",
+       "after": "Using Cyber Agility grants 40 Spell Armor for 4 seconds.\nPassive: Genji dodges 1 Heroic Basic Attack every 5 seconds.",
+       "diff": "Using Cyber Agility grants [[-50-]]{{+40+}} Spell Armor for 4 seconds.\nPassive: Genji dodges 1 Heroic Basic Attack every 5 seconds.",
+       "carried": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiHeroicXStrike",
+     "name": "X-Strike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Perform two slashes dealing 145(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 290(+4%) damage to enemies in their area.",
+       "after": "Perform two slashes dealing 135(+4%) damage. The slashes detonate after 1.25 seconds causing an additional 275(+4%) damage to enemies in their area.",
+       "diff": "Perform two slashes dealing [[-145(+4%)-]]{{+135(+4%)+}} damage. The slashes detonate after 1.25 seconds causing an additional [[-290(+4%)-]]{{+275(+4%)+}} damage to enemies in their area."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GenjiShurikenShingan",
+     "name": "Shingan",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting an enemy with all 3 Shuriken deals 115(+4%) bonus damage.",
+       "after": "Hitting an enemy with all 3 Shuriken deals 100(+4%) bonus damage.",
+       "diff": "Hitting an enemy with all 3 Shuriken deals [[-115(+4%)-]]{{+100(+4%)+}} bonus damage."
+      }
+     ]
+    }
+   ]
+  },
+  "NexusHunter": {
+   "name": "Qhira",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "NexusHunterBloodRage|W",
+     "name": "Blood Rage",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for 85(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.",
+       "after": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for 90(+4%) Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero.",
+       "diff": "Passive: Basic Attack and Ability damage cause enemies to bleed for 44(+4%) damage over 4 seconds. Stacks 5 times.\nQhira deals 32(+4%) damage and heals for [[-85(+4%)-]]{{+90(+4%)+}} Health per enemy Hero affected. Damage and healing is increased by 50% per each additional stack on that Hero."
+      },
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "Cooldown: 7 seconds",
+       "diff": "Cooldown: [[-8-]]{{+7+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NexusHunterFinalStrike|Heroic",
+     "name": "Final Strike",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, deal 395(+4%) damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health.",
+       "after": "After 1 second, deal 410(+4%) damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health.",
+       "diff": "After 1 second, deal [[-395(+4%)-]]{{+410(+4%)+}} damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "NexusHunterGrapplingHook|Trait",
+     "name": "Grappling Hook",
+     "abilityType": "Trait",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-25-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterBloodRageHealmonger",
+     "name": "Healmonger",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If Blood Rage damages an enemy Hero below 50% Health, it heals for an additional 190(+4%) Health.",
+       "after": "If Blood Rage damages an enemy Hero below 50% Health, it heals for an additional 210(+4%) Health.",
+       "diff": "If Blood Rage damages an enemy Hero below 50% Health, it heals for an additional [[-190(+4%)-]]{{+210(+4%)+}} Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterFinalStrike",
+     "name": "Final Strike",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, deal 395(+4%) damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health.",
+       "after": "After 1 second, deal 410(+4%) damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health.",
+       "diff": "After 1 second, deal [[-395(+4%)-]]{{+410(+4%)+}} damage to enemies in a line. This damage is increased by 25% against enemy Heroes who are below 50% Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "NexusHunterRevolvingSweepLingeringAilment",
+     "name": "Lingering Ailment",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 25 for 3 seconds.",
+       "after": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by 40 for 5 seconds.",
+       "diff": "Enemy Heroes hit by Revolving Sweep or by Grappling Hook have their Armor reduced by [[-25-]]{{+40+}} for [[-3-]]{{+5+}} seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Raynor": {
+   "name": "Raynor",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "RaynorHyperionExecuteOrders",
+     "name": "Execute Orders",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Raynor's death timer by 35 seconds. Upon death, the Hyperion is cast towards the closest enemy Hero.",
+       "after": "When Raynor is killed, the Hyperion is cast towards the closest enemy Hero, prioritizing those with the lowest Health\nPassive: Reduce Raynor's death timer by 35 seconds.",
+       "diff": "[[-Reduce Raynor's death timer by 35 seconds. Upon death, the Hyperion is cast towards the closest enemy Hero.-]]{{+When Raynor is killed, the Hyperion is cast towards the closest enemy Hero, prioritizing those with the lowest Health\nPassive: Reduce Raynor's death timer by 35 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Samuro": {
+   "name": "Samuro",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SamuroWindwalk|E",
+     "name": "Wind Walk",
+     "abilityType": "E",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 3% of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "after": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for 2% of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk.",
+       "diff": "Grant Samuro Stealth for up to 10 seconds or until he attacks, uses an Ability, or takes damage.\nWhile Stealthed, Samuro heals for [[-3%-]]{{+2%+}} of his maximum Health every second, his Movement Speed is increased by 20% and he can pass through other units. Remaining stationary for at least 1.5 seconds while Stealthed grants Invisible.\nSamuro is Unrevealable for the first 1 second of Wind Walk."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWayOfTheWind",
+     "name": "Way of the Wind",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for 4% of his maximum Health.",
+       "after": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for 3% of his maximum Health.",
+       "diff": "Gain 40% Movement Speed for 3 seconds after entering or exiting Wind Walk. Casting Wind Walk heals Samuro for [[-4%-]]{{+3%+}} of his maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SamuroWindwalkOneWithTheWind",
+     "name": "One With The Wind",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While Samuro has Wind Walk active and for 3 seconds after breaking it, both he and his Mirror Images gain 30 Armor, taking 30% reduced damage from all sources.",
+       "after": "While Samuro has Wind Walk active and for 3 seconds after breaking it, both he and his Mirror Images gain 25 Armor, taking 25% reduced damage from all sources.",
+       "diff": "While Samuro has Wind Walk active and for 3 seconds after breaking it, both he and his Mirror Images gain [[-30-]]{{+25+}} Armor, taking [[-30%-]]{{+25%+}} reduced damage from all sources."
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "ZaryaParticleGrenade|Q",
+     "name": "Particle Grenade",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a particle grenade that deals 75(+4%) damage to enemies within the area. Deals 50% damage to Structures.\nStores up to 4 charges.",
+       "after": "Launch a particle grenade that deals 80(+4%) damage to enemies within the area. Deals 50% damage to Structures.\nStores up to 4 charges.",
+       "diff": "Launch a particle grenade that deals [[-75(+4%)-]]{{+80(+4%)+}} damage to enemies within the area. Deals 50% damage to Structures.\nStores up to 4 charges."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaDeepBurn",
+     "name": "Deep Burn",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 2 Energy. Lasts 3 seconds.",
+       "after": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 2 Energy. Lasts 4 seconds.",
+       "diff": "Hitting a Hero with Particle Grenade causes Basic Attacks against them to generate 2 Energy. Lasts [[-3-]]{{+4+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaPainIsTemporary",
+     "name": "Pain is Temporary",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to consume all Energy and gain a Shield that absorbs 0.5% of Zarya's maximum Health per Energy consumed and lasts for 3 seconds. Zarya may only have one personal Shield active on herself at a time.",
+       "after": "Activate to consume all Energy and gain a Shield that absorbs 0.8% of Zarya's maximum Health per Energy consumed and lasts for 3 seconds. Zarya may only have one personal Shield active on herself at a time.",
+       "diff": "Activate to consume all Energy and gain a Shield that absorbs [[-0.5%-]]{{+0.8%+}} of Zarya's maximum Health per Energy consumed and lasts for 3 seconds. Zarya may only have one personal Shield active on herself at a time."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ZaryaParticleGrenadePinpointAccuracy",
+     "name": "Pinpoint Accuracy",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Particle Grenade deals 30(+4%) more damage and Slows Movement Speed by 25% for 2 seconds to enemies hit by the center of the blast.",
+       "after": "Particle Grenade deals 25(+4%) more damage and Slows Movement Speed by 25% for 2 seconds to enemies hit by the center of the blast.",
+       "diff": "Particle Grenade deals [[-30(+4%)-]]{{+25(+4%)+}} more damage and Slows Movement Speed by 25% for 2 seconds to enemies hit by the center of the blast."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 5,
+  "changes": 19
+ },
+ "lang": "en"
+}

@@ -1,0 +1,1012 @@
+{
+ "from": "2.52.1.82169",
+ "to": "2.52.2.82624",
+ "fromBuild": 82169,
+ "toBuild": 82624,
+ "fromDate": "2020-10-10",
+ "toDate": "2020-11-06",
+ "toPtr": false,
+ "fromRepo": "heroes-data",
+ "toRepo": "heroes-data",
+ "heroes": {
+  "Alarak": {
+   "name": "Alarak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AlarakMockingStrikes",
+     "name": "Mocking Strikes",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks against Stunned, Silenced, Slowed, or Rooted Heroes reduce the cooldown of Alarak's Basic Abilities by 3 seconds.",
+       "after": "Basic Attacks against enemy Heroes reduce the cooldown of Alarak's Basic Abilities by 1.5 seconds. This bonus is doubled against enemy Heroes who are Stunned, Silenced, Slowed, or Rooted.",
+       "diff": "[[-Basic Attacks against Stunned, Silenced, Slowed, or Rooted Heroes reduce the cooldown of Alarak's Basic Abilities by 3 seconds.-]]{{+Basic Attacks against enemy Heroes reduce the cooldown of Alarak's Basic Abilities by 1.5 seconds. This bonus is doubled against enemy Heroes who are Stunned, Silenced, Slowed, or Rooted.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Anubarak": {
+   "name": "Anub'arak",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AnubarakCocoonCryptweave",
+     "name": "Cryptweave",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon.",
+       "after": "Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon. Upon exiting the Cocoon, enemies take 50(+4%) damage over 4 seconds. This damage is increased by 100% for each second that they were inside.",
+       "diff": "[[-Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon.-]]{{+Staying near the Cocoon allows Anub'arak to extend the duration by up to 6 seconds per Cocoon. Upon exiting the Cocoon, enemies take 50(+4%) damage over 4 seconds. This damage is increased by 100% for each second that they were inside.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AnubarakLocustSwarmHiveMaster",
+     "name": "Hive Master",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals 153(+4%) damage and returns to heal Anub'arak for 50(+4%) health.",
+       "after": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals 165(+4%) damage and returns to heal Anub'arak for 80(+4%) health.",
+       "diff": "Gain a permanent Vampire Locust that attacks a nearby enemy every 3 seconds. The Vampire Locust deals [[-153(+4%)-]]{{+165(+4%)+}} damage and returns to heal Anub'arak for [[-50(+4%)-]]{{+80(+4%)+}} health."
+      }
+     ]
+    },
+    {
+     "type": "talent_replaced",
+     "level": 20,
+     "idFrom": "GenericTalentHardenedShield",
+     "idTo": "AnubarakTheTraitorKing",
+     "nameFrom": "Hardened Shield",
+     "nameTo": "The Traitor King",
+     "fullBefore": "Activate to gain 75 Armor for 4 seconds, taking 75% less damage.",
+     "fullAfter": "Gain 10% bonus maximum Health and 20 Spell Armor. Activate to gain 75 Armor for 4 seconds.",
+     "cooldownBefore": "Cooldown: 60 seconds",
+     "cooldownAfter": "Cooldown: 60 seconds",
+     "match": "slot",
+     "confidence": "low"
+    }
+   ]
+  },
+  "Azmodan": {
+   "name": "Azmodan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "AzmodanCydaeasKiss",
+     "name": "Cydaea's Kiss",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces the Channel time of All Shall Burn by 0.5 seconds. If All Shall Burn's Channel lasts its full duration against a Hero, Azmodan is healed for 8% of his maximum Health.",
+       "after": "Reduces the Channel time of All Shall Burn by 0.5 seconds. If All Shall Burn's Channel kills or lasts its full duration against a Hero, Azmodan is healed for 8% of his maximum Health.",
+       "diff": "Reduces the Channel time of All Shall Burn by 0.5 seconds. If All Shall Burn's Channel {{+kills or +}}lasts its full duration against a Hero, Azmodan is healed for 8% of his maximum Health."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanHellRift",
+     "name": "Hell Rift",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "If All Shall Burn Channels for its full duration, a Demon Warrior is summoned at the target's location and all Demon Warriors deal 100% increased damage for 5 seconds.",
+       "after": "If All Shall Burn Channels for its full duration or kills the target, a Demon Warrior is summoned at the target's location and all Demon Warriors deal 100% increased damage for 5 seconds.",
+       "diff": "If All Shall Burn Channels for its full [[-duration,-]]{{+duration or kills the target,+}} a Demon Warrior is summoned at the target's location and all Demon Warriors deal 100% increased damage for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanMasterofDestruction",
+     "name": "Master of Destruction",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "All Shall Burn's final damage applies to all enemies in an area around the target and grants 4 Annihilation per Hero hit.",
+       "after": "If All Shall Burn's Channel kills or lasts its full duration, All Shall Burn's final damage applies to all enemies in an area around the target and grants 4 Annihilation per Hero hit.",
+       "diff": "{{+If All Shall Burn's Channel kills or lasts its full duration, +}}All Shall Burn's final damage applies to all enemies in an area around the target and grants 4 Annihilation per Hero hit."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "AzmodanSinsGrasp",
+     "name": "Sin's Grasp",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration on an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds.",
+       "after": "All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration or kills an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds.",
+       "diff": "All Shall Burn Slows enemy Heroes by 15% during its Channel. If All Shall Burn Channels for its full duration [[-on-]]{{+or kills+}} an enemy Hero, its cooldown is reduced by 50%, and the target is Slowed by 50% for 2.5 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Chen": {
+   "name": "Chen",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ChenDeadlyStrike",
+     "name": "Deadly Strike",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Flying Kick no longer costs Brew. Additionally, its damage is increased by 100% while Chen has Shields from Fortifying Brew.",
+       "after": "Flying Kick no longer costs Brew. Additionally, its damage is increased by 125% while Chen has Shields from Fortifying Brew.",
+       "diff": "Flying Kick no longer costs Brew. Additionally, its damage is increased by [[-100%-]]{{+125%+}} while Chen has Shields from Fortifying Brew."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenFreshestIngredients",
+     "name": "Freshest Ingredients",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the healing duration of Regeneration Globes by 150%.\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by 1 second, and 50% of its Shield persists indefinitely after drinking.",
+       "after": "Increase the healing duration of Regeneration Globes by 150%.\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by 2 seconds, and 50% of its Shield persists indefinitely after drinking.",
+       "diff": "Increase the healing duration of Regeneration Globes by 150%.\nQuest: Gather 15 Regeneration Globes.\nReward: Reduce Fortifying Brew's cooldown by [[-1-]]{{+2+}} [[-second,-]]{{+seconds,+}} and 50% of its Shield persists indefinitely after drinking."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "ChenGiftOfTheOxStagger",
+     "name": "Gift of the Ox",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Stagger's damage prevention by 1.5 seconds, and reduce the amount of damage taken over time to 60% of damage taken.",
+       "after": "Increase the duration of Stagger's damage prevention by 1.5 seconds, and reduce the amount of damage taken over time to 50% of damage taken.",
+       "diff": "Increase the duration of Stagger's damage prevention by 1.5 seconds, and reduce the amount of damage taken over time to [[-60%-]]{{+50%+}} of damage taken."
+      }
+     ]
+    }
+   ]
+  },
+  "DVa": {
+   "name": "D.Va",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DVaBoostersRushdown",
+     "name": "Rush-down",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Boosters deals an additional 3% of maximum Health as damage to Heroes and heals D.Va's Mech for the damage dealt. Boosters deals 75% increased damage to non-Heroic enemies.",
+       "after": "Boosters deals an additional 2% of maximum Health as damage to Heroes and heals D.Va's Mech for the damage dealt. Boosters deals 70% increased damage to non-Heroic enemies.",
+       "diff": "Boosters deals an additional [[-3%-]]{{+2%+}} of maximum Health as damage to Heroes and heals D.Va's Mech for the damage dealt. Boosters deals [[-75%-]]{{+70%+}} increased damage to non-Heroic enemies."
+      }
+     ]
+    }
+   ]
+  },
+  "Dehaka": {
+   "name": "Dehaka",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "DehakaDarkSwarm|W",
+     "name": "Dark Swarm",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 49(+4%) damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow.",
+       "after": "Deal 52(+4%) damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow.",
+       "diff": "Deal [[-49(+4%)-]]{{+52(+4%)+}} damage every 0.5 seconds to nearby enemies for 3.5 seconds. While active, you are able to move through units. Can be cast during Drag and Burrow."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaAdaptationChangeIsSurvivalTalent",
+     "name": "Change Is Survival",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Adaptation healing to 200% of the damage received and reduces the cooldown by 30 seconds.",
+       "after": "Increases Adaptation healing to 200% of the damage received and reduces the cooldown by 40 seconds.",
+       "diff": "Increases Adaptation healing to 200% of the damage received and reduces the cooldown by [[-30-]]{{+40+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBrushstalkerApexPredator",
+     "name": "Apex Predator",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduces Brushstalker's cooldown by 35 seconds and the cast time by 0.5 seconds.",
+       "after": "Reduces Brushstalker's cooldown by 50 seconds and the cast time by 0.5 seconds.",
+       "diff": "Reduces Brushstalker's cooldown by [[-35-]]{{+50+}} seconds and the cast time by 0.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaBurrowTalentLurkerStrain",
+     "name": "Lurker Strain",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Burrow by 4 seconds. Emerging from Burrow grants Dehaka Stealth for 3 seconds and also knocks nearby enemies back, Slowing them by 30% for 3 seconds.",
+       "after": "Reduce the cooldown of Burrow by 6 seconds. Emerging from Burrow grants Dehaka Stealth for 3 seconds and also knocks nearby enemies back, Slowing them by 30% for 3 seconds.",
+       "diff": "Reduce the cooldown of Burrow by [[-4-]]{{+6+}} seconds. Emerging from Burrow grants Dehaka Stealth for 3 seconds and also knocks nearby enemies back, Slowing them by 30% for 3 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaDragTalentParalyzingEnzymes",
+     "name": "Paralyzing Enzymes",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase the duration of Drag by 0.5 seconds. Drag Slows enemies by 30% for 2 seconds after it ends.",
+       "after": "Increase the duration of Drag by 0.5 seconds. Drag Slows enemies by 35% for 2 seconds after it ends.",
+       "diff": "Increase the duration of Drag by 0.5 seconds. Drag Slows enemies by [[-30%-]]{{+35%+}} for 2 seconds after it ends."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DehakaPrimalRage",
+     "name": "Primal Rage",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Gain 1% increased Attack Damage per Essence stored.",
+       "after": "Gain 1.25% increased Attack Damage per Essence stored.",
+       "diff": "Gain [[-1%-]]{{+1.25%+}} increased Attack Damage per Essence stored."
+      }
+     ]
+    }
+   ]
+  },
+  "Dryad": {
+   "name": "Lunara",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "DryadAcceleratedContamination",
+     "name": "Accelerated Contamination",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the Mana cost of Noxious Blossom from 60 to 40. While at least 2 enemy Heroes are afflicted with Nature's Toxin, Noxious Blossom's cooldown recharges 100% faster.",
+       "after": "Reduce the Mana cost of Noxious Blossom from 60 to 40. While at least 1 enemy Hero is afflicted with Nature's Toxin, Noxious Blossom's cooldown recharges 75% faster.",
+       "diff": "Reduce the Mana cost of Noxious Blossom from 60 to 40. While at least [[-2-]]{{+1+}} enemy [[-Heroes-]]{{+Hero+}} [[-are-]]{{+is+}} afflicted with Nature's Toxin, Noxious Blossom's cooldown recharges [[-100%-]]{{+75%+}} faster."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadBlossomSwell",
+     "name": "Blossom Swell",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Noxious Blossom's range by 25% and its radius by 20%. Hitting an enemy Hero with Noxious Blossom increases Lunara's Movement Speed by 15% for 3 seconds. This stacks with other Movement Speed bonuses.",
+       "after": "Increases Noxious Blossom's range by 25% and its radius by 20%. Blossom Swell applies 2 stacks of Nature's Toxin to enemies hit.",
+       "diff": "Increases Noxious Blossom's range by 25% and its radius by 20%. [[-Hitting an enemy Hero with Noxious -]]Blossom [[-increases-]]{{+Swell+}} [[-Lunara's-]]{{+applies+}} [[-Movement Speed by 15% for 3 seconds. This-]]{{+2+}} stacks [[-with-]]{{+of+}} [[-other-]]{{+Nature's+}} [[-Movement-]]{{+Toxin+}} [[-Speed-]]{{+to+}} [[-bonuses.-]]{{+enemies hit.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "DryadStarWoodSpear",
+     "name": "Star Wood Spear",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Using Crippling Spores increases Lunara's Basic Attack range by 2.75 for 6 seconds.",
+       "after": "Increase Lunara's Basic Attack range by 0.5. Using Crippling Spores increases Lunara's Basic Attack range by an additional 2.25 for 6 seconds.",
+       "diff": "{{+Increase Lunara's Basic Attack range by 0.5. +}}Using Crippling Spores increases Lunara's Basic Attack range by [[-2.75-]]{{+an additional 2.25+}} for 6 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Falstad": {
+   "name": "Falstad",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "FalstadHinterlandBlast|Heroic",
+     "name": "Hinterland Blast",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by 25 seconds for every enemy Hero hit.",
+       "after": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by 30 seconds for every enemy Hero hit.",
+       "diff": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by [[-25-]]{{+30+}} seconds for every enemy Hero hit."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-100-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHammerangGatheringStorm",
+     "name": "Gathering Storm",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Each time a Hero is hit by Hammerang, its damage is permanently increased by 1.5 and it refunds 10 Mana.",
+       "after": "Quest: Each time a Hero is hit by Hammerang, its damage is permanently increased by 2 and it refunds 10 Mana.",
+       "diff": "Quest: Each time a Hero is hit by Hammerang, its damage is permanently increased by [[-1.5-]]{{+2+}} and it refunds 10 Mana."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadHeroicAbilityHinterlandBlast",
+     "name": "Hinterland Blast",
+     "level": 10,
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by 25 seconds for every enemy Hero hit.",
+       "after": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by 30 seconds for every enemy Hero hit.",
+       "diff": "After 1 second, deal 475(+4.75%) damage to enemies within a long line. The cooldown is reduced by [[-25-]]{{+30+}} seconds for every enemy Hero hit."
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 100",
+       "after": "Mana: 80",
+       "diff": "Mana: [[-100-]]{{+80+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryFlightEpicMount",
+     "name": "Epic Mount",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Flight by 40 seconds, reduce the cast time before flying to 0.5 seconds, and increase the speed by 50%.",
+       "after": "Reduce the cooldown of Flight by 50 seconds, reduce the cast time before flying to 0.5 seconds, and increase the speed by 50%.",
+       "diff": "Reduce the cooldown of Flight by [[-40-]]{{+50+}} seconds, reduce the cast time before flying to 0.5 seconds, and increase the speed by 50%."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryHammerangSecretWeapon",
+     "name": "Secret Weapon",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Hammerang's range by 30% and Basic Attacks deal 80% bonus damage while Hammerang is in flight.",
+       "after": "Increases Hammerang's range by 30% and Basic Attacks deal 90% bonus damage while Hammerang is in flight.",
+       "diff": "Increases Hammerang's range by 30% and Basic Attacks deal [[-80%-]]{{+90%+}} bonus damage while Hammerang is in flight."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "FalstadMasteryUpdraftBarrelRoll",
+     "name": "Updraft",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases Barrel Roll's range by 40% and Shield amount by 60%, and its Shield now lasts indefinitely.",
+       "after": "Increases Barrel Roll's range by 40% and Shield amount by 70%, and its Shield now lasts indefinitely.",
+       "diff": "Increases Barrel Roll's range by 40% and Shield amount by [[-60%,-]]{{+70%,+}} and its Shield now lasts indefinitely."
+      }
+     ]
+    }
+   ]
+  },
+  "Leoric": {
+   "name": "Leoric",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "weapons",
+     "before": [
+      {
+       "range": 2,
+       "period": 1.3,
+       "damage": 109,
+       "damageScale": 0.04
+      }
+     ],
+     "after": [
+      {
+       "range": 2,
+       "period": 1.3,
+       "damage": 115,
+       "damageScale": 0.04
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LeoricBurningDespairTalent",
+     "name": "Burning Despair",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Deal 40(+4%) damage per second to nearby enemies. The damage and area is increased by 100% while Drain Hope is active.",
+       "after": "Deal 40(+4%) damage per second to nearby enemies. \nWhile Drain Hope is active, gain 40 Armor and the damage and area is increased by 100%.",
+       "diff": "Deal 40(+4%) damage per second to nearby enemies.{{+ \nWhile+}} [[-The-]]{{+Drain Hope is active, gain 40 Armor and the+}} damage and area is increased by [[-100% while Drain Hope is active.-]]{{+100%.+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LeoricMasteryUnyieldingDespairDrainHope",
+     "name": "Unyielding Despair",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Drain Hope's cooldown is reduced by 0.5 seconds for every 1 second it is active. If Drain Hope lasts its full duration, its cooldown is reduced by an additional 3 seconds.",
+       "after": "Drain Hope's cooldown is reduced by 0.75 seconds for every 1 second it is active. If Drain Hope lasts its full duration, its cooldown is reduced by an additional 2 seconds.",
+       "diff": "Drain Hope's cooldown is reduced by [[-0.5-]]{{+0.75+}} seconds for every 1 second it is active. If Drain Hope lasts its full duration, its cooldown is reduced by an additional [[-3-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "LeoricShroudoftheDeadKingTalent",
+     "name": "Shroud of the Dead King",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 25 seconds",
+       "diff": "Cooldown: [[-30-]]{{+25+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent_removed",
+     "id": "LeoricDrainHopeHardenedBonesTalent",
+     "name": "Hardened Bones",
+     "level": 20,
+     "full": "Gain 50 Armor while Drain Hope is active. If Drain Hope lasts its full duration, retain the Armor bonus for 2 seconds.",
+     "cooldown": "",
+     "icon": "storm_ui_icon_leoric_drainhope_var1.png"
+    }
+   ]
+  },
+  "MalGanis": {
+   "name": "Mal'Ganis",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2450,
+      "scale": 0.04,
+      "regenRate": 5.105,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2550,
+      "scale": 0.04,
+      "regenRate": 5.312,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "MalGanisNecroticEmbraceEchoOfDoom",
+     "name": "Echo of Doom",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "When Necrotic Embrace expires, it explodes again for 60(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "after": "When Necrotic Embrace expires, it explodes again for 66(+4%) damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets.",
+       "diff": "When Necrotic Embrace expires, it explodes again for [[-60(+4%)-]]{{+66(+4%)+}} damage. For each enemy Hero hit, gain 5 Mana and reduce the cooldown of Necrotic Embrace by 0.75 seconds.\nDoes not wake Sleeping targets."
+      }
+     ]
+    }
+   ]
+  },
+  "Malthael": {
+   "name": "Malthael",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "MalthaelMementoMori",
+     "name": "Memento Mori",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reaper's Mark deals 80% increased damage after afflicting an enemy for more than 4 seconds.",
+       "after": "Reaper's Mark deals 90% increased damage after afflicting an enemy for more than 4 seconds.",
+       "diff": "Reaper's Mark deals [[-80%-]]{{+90%+}} increased damage after afflicting an enemy for more than 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "MalthaelThrowingShade",
+     "name": "Throwing Shade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase Death Shroud's range by 33%, reduce its cooldown by 3 seconds, and reduce its Mana cost from 50 to 30.",
+       "after": "Increase Death Shroud's range by 33%, reduce its cooldown by 3 seconds, and reduce its Mana cost from 50 to 30.\nDeath Shroud's initial impact deals 2% maximum Health as damage to non-Structure enemies.",
+       "diff": "Increase Death Shroud's range by 33%, reduce its cooldown by 3 seconds, and reduce its Mana cost from 50 to 30.{{+\nDeath Shroud's initial impact deals 2% maximum Health as damage to non-Structure enemies.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Orphea": {
+   "name": "Orphea",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "OrpheaAllegrissimo",
+     "name": "Allegrissimo",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting Heroes with the end of Shadow Waltz sets its cooldown to 0.75 seconds.",
+       "after": "Reduce the cooldown of Shadow Waltz by 1 second.\nHitting Heroes with the end of Shadow Waltz sets its cooldown to 0.75 seconds.",
+       "diff": "{{+Reduce the cooldown of Shadow Waltz by 1 second.\n+}}Hitting Heroes with the end of Shadow Waltz sets its cooldown to 0.75 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaEngulfingOblivion",
+     "name": "Engulfing Oblivion",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Crushing Jaws reduces the Armor of Heroes hit by 25 for 2 seconds. Takedowns set its cooldown to 5 seconds.",
+       "after": "Crushing Jaws reduces the Armor of Heroes hit by 25 for 3 seconds. Takedowns set its cooldown to 5 seconds.",
+       "diff": "Crushing Jaws reduces the Armor of Heroes hit by 25 for [[-2-]]{{+3+}} seconds. Takedowns set its cooldown to 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaFinalToccata",
+     "name": "Final Toccata",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 30 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-30-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaInsatiable",
+     "name": "Insatiable",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Hitting a Hero with Chomp sets its cooldown to 1.5 seconds.",
+       "after": "Hitting a Hero with Chomp sets its cooldown to 2 seconds.",
+       "diff": "Hitting a Hero with Chomp sets its cooldown to [[-1.5-]]{{+2+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "OrpheaMonsterWithin",
+     "name": "Monster Within",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is active, Orphea's Attack Speed is increased by 50%.",
+       "after": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is active, Orphea's Basic Abilities recharge 150% faster.",
+       "diff": "Eternal Feast grants 1 Chaos each time it hits a Hero. While Eternal Feast is active, Orphea's [[-Attack-]]{{+Basic+}} [[-Speed-]]{{+Abilities+}} [[-is-]]{{+recharge+}} [[-increased-]]{{+150%+}} [[-by 50%.-]]{{+faster.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "SgtHammer": {
+   "name": "Sgt. Hammer",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "SgtHammerBarricade",
+     "name": "Barricade",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce Concussive Blast's cooldown by 3 seconds, its Mana cost by 40, and when cast create an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "after": "Reduce Concussive Blast's cooldown by 4 seconds, its Mana cost by 40, and when cast create an impassable wall in front of Sgt. Hammer for 4 seconds.",
+       "diff": "Reduce Concussive Blast's cooldown by [[-3-]]{{+4+}} seconds, its Mana cost by 40, and when cast create an impassable wall in front of Sgt. Hammer for 4 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerGraduatingRange",
+     "name": "Graduating Range",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "While in Siege Mode, Basic Attack range is increased by 1 every 3 seconds, up to 3.",
+       "after": "While in Siege Mode, Basic Attack range is increased by 1 every 2 seconds, up to 3.",
+       "diff": "While in Siege Mode, Basic Attack range is increased by 1 every [[-3-]]{{+2+}} seconds, up to 3."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerNeosteelPlatingMechanicalKnowhow",
+     "name": "Mechanical Know-how",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Neosteel Plating grants 5% maximum Health as a Shield for 2 seconds. If this Shield is destroyed, Basic Attack damage is increased by 50% for 5 seconds.",
+       "after": "Neosteel Plating grants 20% maximum Health as a Shield for 2 seconds and increases Basic Attack damage by 30% for 5 seconds.",
+       "diff": "Neosteel Plating grants [[-5%-]]{{+20%+}} maximum Health as a Shield for 2 [[-seconds.-]]{{+seconds+}} [[-If-]]{{+and+}} [[-this Shield is destroyed,-]]{{+increases+}} Basic Attack damage [[-is increased -]]by [[-50%-]]{{+30%+}} for 5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSiegeModeMaelstromRounds",
+     "name": "Maelstrom Rounds",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Activate to increase Basic Attack damage dealt by 35% for 5 seconds. Hitting Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges.",
+       "after": "Activate to increase Basic Attack damage dealt by 30% for 5 seconds. Hitting enemy Heroes or Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges.",
+       "diff": "Activate to increase Basic Attack damage dealt by [[-35%-]]{{+30%+}} for 5 seconds. Hitting{{+ enemy Heroes or+}} Structures with Basic Attacks while in Siege Mode reduces the cooldown of Maelstrom Rounds by 5 seconds.\nStores up to 3 charges."
+      },
+      {
+       "field": "cooldown",
+       "before": "Charge Cooldown: 90 seconds",
+       "after": "Charge Cooldown: 100 seconds",
+       "diff": "Charge Cooldown: [[-90-]]{{+100+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SgtHammerSpiderMinesPulseDetonationCore",
+     "name": "Pulse Detonation Core",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1 second. Increase this bonus to 1.5 seconds while in Siege Mode.",
+       "after": "Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by 1.5 seconds. Increase this bonus to 2.5 seconds while in Siege Mode.",
+       "diff": "Spider Mines detonate 3 times over 3 seconds. Basic Attacks against enemy Heroes grant 5 Mana and reduce the cooldown of Spider Mines by [[-1-]]{{+1.5+}} [[-second.-]]{{+seconds.+}} Increase this bonus to [[-1.5-]]{{+2.5+}} seconds while in Siege Mode."
+      }
+     ]
+    }
+   ]
+  },
+  "Sylvanas": {
+   "name": "Sylvanas",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "SylvanasMindControlMissile|Heroic",
+     "name": "Mind Control",
+     "abilityType": "Heroic",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-50-]]{{+40+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-75-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasDarkLadysCall",
+     "name": "Dark Lady's Call",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Heroes hit by Mind Control have their vision radius greatly reduced for 5 seconds. Mind Control's cooldown is reduced by 30 seconds.",
+       "after": "Heroes hit by Mind Control have their vision radius greatly reduced for 5 seconds. Mind Control's cooldown is reduced by 25 seconds.",
+       "diff": "Heroes hit by Mind Control have their vision radius greatly reduced for 5 seconds. Mind Control's cooldown is reduced by [[-30-]]{{+25+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasMindControl",
+     "name": "Mind Control",
+     "level": 10,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 50 seconds",
+       "after": "Cooldown: 40 seconds",
+       "diff": "Cooldown: [[-50-]]{{+40+}} seconds"
+      },
+      {
+       "field": "energy",
+       "before": "Mana: 75",
+       "after": "Mana: 50",
+       "diff": "Mana: [[-75-]]{{+50+}}"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "SylvanasTalentWitheringBarrage",
+     "name": "Withering Barrage",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Enemy Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds.",
+       "after": "Withering Fire applies Banshee's Curse, and Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds.",
+       "diff": "[[-Enemy-]]{{+Withering Fire applies Banshee's Curse, and+}} Heroes hit by Withering Fire reduce its cooldown by 0.75 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "GazloweDethLazor|W",
+     "name": "Deth Lazor",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "full",
+       "before": "After 0.65 seconds, deal 184(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "after": "After 0.65 seconds, deal 180(+4%) damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes.",
+       "diff": "After 0.65 seconds, deal [[-184(+4%)-]]{{+180(+4%)+}} damage to enemies in a line. Heal for 25% of the damage dealt, increased to 75% against enemy Heroes."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "TinkerRockItTurret|Q",
+     "name": "Rock-It! Turret",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Create a turret that deals 40(+4%) damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created.",
+       "after": "Create a turret that deals 38(+4%) damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created.",
+       "diff": "Create a turret that deals [[-40(+4%)-]]{{+38(+4%)+}} damage. Lasts for 15 seconds.\nTurrets prioritize the nearest enemy Hero when first created."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweBigGameHunter",
+     "name": "Big Game Hunter",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increase maximum Scrap by 2. Basic Attacks against enemy Heroes, Mercenaries, or Monsters accelerates Reduce, Reuse, Recycle Scrap regeneration by 2 seconds.",
+       "after": "Increase maximum Scrap by 2. Basic Attacks against enemy Heroes, Mercenaries, or Monsters accelerates Reduce, Reuse, Recycle Scrap regeneration by 1.5 seconds.",
+       "diff": "Increase maximum Scrap by 2. Basic Attacks against enemy Heroes, Mercenaries, or Monsters accelerates Reduce, Reuse, Recycle Scrap regeneration by [[-2-]]{{+1.5+}} seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweRockItSockIt",
+     "name": "Rock It Sock It",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Casting Rock-It! Turret grants Gazlowe a Shield that absorbs up to 215(+4%) damage for 2.5 seconds.",
+       "after": "Casting Rock-It! Turret grants Gazlowe a Shield that absorbs up to 200(+4%) damage for 2.5 seconds.",
+       "diff": "Casting Rock-It! Turret grants Gazlowe a Shield that absorbs up to [[-215(+4%)-]]{{+200(+4%)+}} damage for 2.5 seconds."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweRockItTurretSuperiorSchematics",
+     "name": "Superior Schematics",
+     "level": 13,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Rock-It! Turrets attack up to 2 additional enemies for 75% damage and have 50% increased Basic Attack range.",
+       "after": "Rock-It! Turrets attack up to 2 additional enemies for 60% damage and have 50% increased Basic Attack range.",
+       "diff": "Rock-It! Turrets attack up to 2 additional enemies for [[-75%-]]{{+60%+}} damage and have 50% increased Basic Attack range."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "GazloweXplodiumChargeArkReaktor",
+     "name": "Ark Reaktor",
+     "level": 16,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Reduce the cooldown of Xplodium Charge by 3 seconds. Casting Xplodium Charge creates 3 miniature Rock-It! Turrets that last for 3 seconds.\nThese Turrets do not drop Scrap or benefit from other Talents.",
+       "after": "Reduce the cooldown of Xplodium Charge by 2 seconds. Casting Xplodium Charge creates 3 miniature Rock-It! Turrets that last for 3 seconds.\nThese Turrets do not drop Scrap or benefit from other Talents.",
+       "diff": "Reduce the cooldown of Xplodium Charge by [[-3-]]{{+2+}} seconds. Casting Xplodium Charge creates 3 miniature Rock-It! Turrets that last for 3 seconds.\nThese Turrets do not drop Scrap or benefit from other Talents."
+      }
+     ]
+    }
+   ]
+  },
+  "Tychus": {
+   "name": "Tychus",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "TychusMasteryQuarterback",
+     "name": "Quarterback",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Increases the range of Frag Grenade by 50%.",
+       "after": "Increases Frag Grenade's damage by 20% and its range by 50%.",
+       "diff": "[[-Increases the range of Frag Grenade by 50%.-]]{{+Increases Frag Grenade's damage by 20% and its range by 50%.+}}"
+      }
+     ]
+    }
+   ]
+  },
+  "Uther": {
+   "name": "Uther",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "UtherEternalDevotionGuardianOfAncientKings",
+     "name": "Guardian of Ancient Kings",
+     "level": 7,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Healing a Hero that is Stunned, Rooted, or Silenced grants them 50 Armor for 3 seconds.",
+       "after": "Healing a Hero with a Basic Ability that is Stunned, Rooted, or Silenced grants them 50 Armor for 3 seconds.",
+       "diff": "Healing a Hero{{+ with a Basic Ability+}} that is Stunned, Rooted, or Silenced grants them 50 Armor for 3 seconds."
+      }
+     ]
+    }
+   ]
+  },
+  "Varian": {
+   "name": "Varian",
+   "changes": [
+    {
+     "type": "stat",
+     "field": "life",
+     "before": {
+      "amount": 2116,
+      "scale": 0.04,
+      "regenRate": 4.406,
+      "regenScale": 0.04
+     },
+     "after": {
+      "amount": 2220,
+      "scale": 0.04,
+      "regenRate": 4.625,
+      "regenScale": 0.04
+     }
+    },
+    {
+     "type": "talent",
+     "id": "VarianDemoralizingShout",
+     "name": "Demoralizing Shout",
+     "level": 20,
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 25 seconds",
+       "after": "Cooldown: 20 seconds",
+       "diff": "Cooldown: [[-25-]]{{+20+}} seconds"
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianHighKingsQuestQuest",
+     "name": "High King's Quest",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Hit 50 Heroes with Basic Attacks.\nQuest: Participate in 5 Hero Takedowns.\nQuest: Gather 20 Regeneration Globes.\nReward: Completing a Quest grants 10 Base Attack Damage. Completing all 3 Quests grants an additional 30 Base Attack Damage.",
+       "after": "Quest: Hit 50 Heroes with Basic Attacks.\nQuest: Participate in 5 Hero Takedowns.\nQuest: Gather 15 Regeneration Globes.\nReward: Completing a Quest grants 10 Base Attack Damage. Completing all 3 Quests grants an additional 30 Base Attack Damage.",
+       "diff": "Quest: Hit 50 Heroes with Basic Attacks.\nQuest: Participate in 5 Hero Takedowns.\nQuest: Gather [[-20-]]{{+15+}} Regeneration Globes.\nReward: Completing a Quest grants 10 Base Attack Damage. Completing all 3 Quests grants an additional 30 Base Attack Damage."
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "VarianLionsFangLionsMawQuest",
+     "name": "Lion's Maw",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Quest: Every time Lion's Fang hits a Hero, increase its damage by 5, up to 125.\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds.",
+       "after": "Quest: Every time Lion's Fang hits a Hero, increase its damage by 6, up to 150.\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds.",
+       "diff": "Quest: Every time Lion's Fang hits a Hero, increase its damage by [[-5,-]]{{+6,+}} up to [[-125.-]]{{+150.+}}\nReward: After hitting 25 Heroes, the Slow is increased to 50% and its duration is increased to 2 seconds."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 18,
+  "changes": 62,
+  "replaced": 1
+ },
+ "lang": "en"
+}
