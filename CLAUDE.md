@@ -253,6 +253,10 @@
   - **읽는 순서 주의**: 앱의 시동 코드보다 먼저 실려야 한다(도감은 `<head>`, 리플레이는 `js/` 앞).
   - 검색창 접기 상태는 앱별 `localStorage`(`builds.searchHidden` 등). `/` 로 열고 `Esc` 로 지우거나 접는다.
   - 걸린 자리 강조색은 `--hit`(라이트 #8a6414 / 다크 #f0c46a). `--gold` 는 흰 바탕에서 3.7:1 이라 쓰면 안 된다.
+- `site/maps/book/` **그림 길잡이**(2026-12-02) — 15전장 길잡이를 자막마다 그림 한 장으로. **생성물 — 여기서 직접 고치지 마라.**
+  `C:\claude\HotS\히오스_3D_튜토리얼\만들기\그림책.py --site C:/claude/hots_scrap/site/maps/book` 이 만든다(그림 854×480 WebP 595장 · 약 21MB).
+  게임 화면 그림은 이 가벼운 판만 공개(사용자 결정) — 원본 화질·길잡이 영상은 올리지 않는다. 전장 도감 제목 옆 '그림 길잡이 →' 단추는
+  `raw/maps_art_src/make_site.py` 가 끼운다(다시 만들어도 남음).
 - `site/guide/` **사용법** — 앱마다 실제 화면 사진 + 번호 상자 + 설명. 허브 오른쪽 위 "? 사용법"에서 들어온다.
   글은 `guide/index.html` 에 손으로 쓰고, 사진과 번호 자리는 **`python tools/guide_shots.py [id…]`** 가 찍는다
   (개발 서버 8801 이 떠 있어야 함, `pip install playwright`, 브라우저는 PC 크롬). 결과는 `guide/shots/<id>.jpg` +
