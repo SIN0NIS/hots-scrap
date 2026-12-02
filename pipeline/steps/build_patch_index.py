@@ -246,7 +246,7 @@ def main():
                     row["diffEn"] = f"diff_en/{df.name}"   # 영어 게임 글로 비교한 판(영어판 화면용)
                 row["summary"] = dd["summary"]
                 row["heroes"] = sorted(set(row["heroes"]) | set(dd["heroes"].keys()))
-        if not row.get("en") and row.get("newsId") and str(row["newsId"]) in en_by_id:
+        if row.get("newsId") and str(row["newsId"]) in en_by_id:   # 같은 기사 번호의 영어 원문이 이긴다(파일 이름은 영어 날짜라 다를 수 있다)
             row["en"] = en_by_id[str(row["newsId"])]
         if row.get("newsId") and en_title.get(str(row["newsId"])):
             row["titleEn"] = en_title[str(row["newsId"])]   # 영어판 화면의 회차 제목
@@ -370,6 +370,11 @@ def main():
     print(f"영웅 이력 {len(hist_h)}개, 전장 이력 {len(hist_b)}개")
     (PN / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     write_notice(rows)
+    try:   # 영어판 영웅별·전장별 이력(heroes_en/) — 영어 원문·영어 변경점이 있는 만큼
+        import build_hero_history_en
+        build_hero_history_en.main()
+    except Exception as e:
+        print("  영어 이력은 건너뜀:", e)
     write_tips()
     n_off = sum(1 for r in rows if r["official"] and not r.get("translated"))
     n_tr = sum(1 for r in rows if r.get("translated"))

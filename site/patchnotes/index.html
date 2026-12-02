@@ -560,6 +560,8 @@
 <script src="../shared/scrap.js" defer></script>
 <script>
 /* 영어판(scrap.lang=en)이면 회차 제목을 블리자드 영어 원문 제목으로(index.json titleEn, 2026-11-28) */
+/* 영어판이면 영웅별·전장별 이력도 영어 원문으로 만든 것(heroes_en/·battlegrounds_en/) */
+var PN_EN = false; try { PN_EN = localStorage.getItem('scrap.lang') === 'en'; } catch (e) {}
 window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') === 'en' && r && r.titleEn) return r.titleEn; } catch (e) {} return r ? r.title : ''; };
 </script>
 <script>
@@ -1262,7 +1264,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     // 시계열(영웅마다 평균 90KB)은 그래프 보기에서만 받는다. 시계열이 없는 영웅은 아예 부르지 않는다(헛걸음 404 를 안 만든다).
     try {
       [doc, series] = await Promise.all([
-        getJSON(`heroes/${id}.json`),
+        getJSON(`${PN_EN ? "heroes_en" : "heroes"}/${id}.json`),
         hv === 'graph' && !HEROES[id].noSeries ? getJSON(`series/${id}.json`).catch(() => null) : null,
       ]);
     } catch (e) {}
@@ -2091,7 +2093,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     const p = q(), showBug = p.get('bug') === '1', yr = /^\d{4}$/.test(p.get('yr') || '') ? p.get('yr') : '';
     const link = over => '?' + new URLSearchParams(Object.entries({ view: 'bg', id, yr, bug: showBug ? '1' : '', ...over }).filter(([, v]) => v)).toString();
     let doc = null;
-    try { doc = await getJSON(`battlegrounds/${id}.json`); } catch (e) {}
+    try { doc = await getJSON(`${PN_EN ? "battlegrounds_en" : "battlegrounds"}/${id}.json`); } catch (e) {}
     if (q().get('id') !== id) return;
     const all = (doc ? doc.entries : []).map(e => {
       const secs = e.official.filter(o => showBug || secKind(o.section) !== 'bug');

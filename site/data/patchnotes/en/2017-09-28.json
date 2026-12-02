@@ -1,0 +1,2307 @@
+{
+ "date": "2017-09-28",
+ "kind": "patch",
+ "title": "HEROES OF THE STORM PATCH NOTES",
+ "source": "https://news.blizzard.com/en-us/article/21072294/heroes-of-the-storm-patch-notes-september-26-2017",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our latest update for the Heroes of the Storm brings a new Hero, balance changes, and more to the Nexus!</p>\n<p><span class=\"pn-new\"><strong>Note: * Orange Text and an Asterisk indicate a change or addition between PTR and live patch notes.</strong></span></p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<figure class=\"pull-right\">\n<img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/X98HS7YSEWET1505345323832.jpg\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/X98HS7YSEWET1505345323832.jpg?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/X98HS7YSEWET1505345323832.jpg?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/X98HS7YSEWET1505345323832.jpg?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/X98HS7YSEWET1505345323832.jpg?imwidth=1200 1200w\"/>\n</figure>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "General",
+   "key": "general",
+   "html": "<p><span class=\"pn-h\"><strong>New Special Event: Pachimari Mania</strong></span></p>\n<ul>\n<li>Open Loot Boxes and be the first team to find the Golden Pachimari! \n<ul>\n<li>At the beginning of a match, Loot Boxes will spawn around your starting area. Open as many as you can, and try to find the legendary Golden Pachimari! \n<ul>\n<li>Opening a Loot Box will grant you a movement speed boost, enabling you to open even more boxes.</li>\n<li>The player to open the most Loot Boxes on each team will be announced when the event ends, so be sure to always try your best!</li>\n</ul>\n </li>\n<li>The first team to find the Golden Pachimari will win the event and earn credit toward their Pachimari Mania quest progress!</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Quests and Rewards</strong></span> \n<ul>\n<li>Pachimari Mania is a four-part quest chain. All quests must be completed in order, and only one quest will be active at a time. \n<ul>\n<li><strong>Part 1:</strong> Finding 2 Golden Pachimaris will unlock the Pachimari Portrait</li>\n<li><strong>Part 2:</strong> Finding 5 Golden Pachimaris will unlock the Golden Pachimari spray</li>\n<li><strong>Part 3:</strong> Find 8 Golden Pachimaris to earn a Pachimari-themed Banner</li>\n<li><strong>Part 4:</strong> Find 10 Golden Pachimaris to earn a set of Pachimari in-game Emojis</li>\n</ul>\n </li>\n<li>Find Golden Pachimaris to earn your rewards until the event ends on <strong>October 17 PDT!</strong></li>\n</ul>\n </li>\n</ul>",
+   "nameKo": "일반"
+  },
+  {
+   "name": "New Hero: Ana",
+   "key": "new_hero",
+   "html": "<p>As a founding member of Overwatch and one of the world's best snipers, Ana Amari uses her skills to protect the innocent. Though she went MIA after losing her eye, Ana's sense of duty and responsibility has brought her back to the fight.</p>\n<p><span class=\"pn-h\"><strong>Trait </strong></span></p>\n<ul>\n<li><strong>Shrike</strong> \n<ul>\n<li>Basic Attacks apply a Dose to non-Structure enemies, dealing an additional 44 damage over 5 seconds, stacking up to 5 times.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Healing Dart (Q)</strong></span> \n<ul>\n<li>Fire a dart which heals the first allied Hero hit for 250 Health.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Biotic Grenade (W)</strong></span> \n<ul>\n<li>Toss a Grenade at the target area. Allied Heroes hit are healed for 175 Health and receive 25% increased healing for 3 seconds. Enemies hit take 60 damage and receive 100% less healing for 2 seconds.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Sleep Dart (E)</strong></span> \n<ul>\n<li>Fire a dart that Sleeps the first enemy Hero hit, rendering them unable to act for 3 seconds. Sleep’s effects end instantly if the target takes damage after the first 0.5 seconds.</li>\n<li>Cannot be used on Vehicles.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Nano Boost (R)</strong></span> \n<ul>\n<li>Instantly boost an allied Hero, restoring 200 Mana. For the next 8 seconds, they gain 30% Spell Power and their Basic Ability cooldowns recharge 150% faster.</li>\n<li>Cannot be used on Ana.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Eye of Horus (R)</strong></span> \n<ul>\n<li>Assume a sniping position, gaining the ability to fire up to 8 specialized rounds with unlimited range. Rounds hit the first allied or enemy Hero or enemy Structure in their path. Allies are healed for 300 and enemies are damaged for 175. Deals 50% damage to Structures.</li>\n<li>Ana is unable to move while Eye of Horus is active.</li>\n</ul>\n </li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Ana",
+     "heroId": "Ana",
+     "heroIds": [
+      "Ana"
+     ],
+     "changes": [
+      {
+       "name": "Shrike",
+       "key": null,
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attacks apply a Dose to non-Structure enemies, dealing an additional 44 damage over 5 seconds, stacking up to 5 times.",
+         "html": "Basic Attacks apply a Dose to non-Structure enemies, dealing an additional 44 damage over 5 seconds, stacking up to 5 times.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Healing Dart",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fire a dart which heals the first allied Hero hit for 250 Health.",
+         "html": "Fire a dart which heals the first allied Hero hit for 250 Health.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Biotic Grenade",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Toss a Grenade at the target area. Allied Heroes hit are healed for 175 Health and receive 25% increased healing for 3 seconds. Enemies hit take 60 damage and receive 100% less healing for 2 seconds.",
+         "html": "Toss a Grenade at the target area. Allied Heroes hit are healed for 175 Health and receive 25% increased healing for 3 seconds. Enemies hit take 60 damage and receive 100% less healing for 2 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Sleep Dart",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fire a dart that Sleeps the first enemy Hero hit, rendering them unable to act for 3 seconds. Sleep’s effects end instantly if the target takes damage after the first 0.5 seconds.",
+         "html": "Fire a dart that Sleeps the first enemy Hero hit, rendering them unable to act for 3 seconds. Sleep’s effects end instantly if the target takes damage after the first 0.5 seconds.",
+         "added": false
+        },
+        {
+         "text": "Cannot be used on Vehicles.",
+         "html": "Cannot be used on Vehicles.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Nano Boost",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Instantly boost an allied Hero, restoring 200 Mana. For the next 8 seconds, they gain 30% Spell Power and their Basic Ability cooldowns recharge 150% faster.",
+         "html": "Instantly boost an allied Hero, restoring 200 Mana. For the next 8 seconds, they gain 30% Spell Power and their Basic Ability cooldowns recharge 150% faster.",
+         "added": false
+        },
+        {
+         "text": "Cannot be used on Ana.",
+         "html": "Cannot be used on Ana.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Eye of Horus",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Assume a sniping position, gaining the ability to fire up to 8 specialized rounds with unlimited range. Rounds hit the first allied or enemy Hero or enemy Structure in their path. Allies are healed for 300 and enemies are damaged for 175. Deals 50% damage to Structures.",
+         "html": "Assume a sniping position, gaining the ability to fire up to 8 specialized rounds with unlimited range. Rounds hit the first allied or enemy Hero or enemy Structure in their path. Allies are healed for 300 and enemies are damaged for 175. Deals 50% damage to Structures.",
+         "added": false
+        },
+        {
+         "text": "Ana is unable to move while Eye of Horus is active.",
+         "html": "Ana is unable to move while Eye of Horus is active.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>As a founding member of Overwatch and one of the world's best snipers, Ana Amari uses her skills to protect the innocent. Though she went MIA after losing her eye, Ana's sense of duty and responsibility has brought her back to the fight.</p>\n<p><span class=\"pn-h\"><strong>Trait </strong></span></p>\n<ul>\n<li><strong>Shrike</strong> \n<ul>\n<li>Basic Attacks apply a Dose to non-Structure enemies, dealing an additional 44 damage over 5 seconds, stacking up to 5 times.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Healing Dart (Q)</strong></span> \n<ul>\n<li>Fire a dart which heals the first allied Hero hit for 250 Health.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Biotic Grenade (W)</strong></span> \n<ul>\n<li>Toss a Grenade at the target area. Allied Heroes hit are healed for 175 Health and receive 25% increased healing for 3 seconds. Enemies hit take 60 damage and receive 100% less healing for 2 seconds.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Sleep Dart (E)</strong></span> \n<ul>\n<li>Fire a dart that Sleeps the first enemy Hero hit, rendering them unable to act for 3 seconds. Sleep’s effects end instantly if the target takes damage after the first 0.5 seconds.</li>\n<li>Cannot be used on Vehicles.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Nano Boost (R)</strong></span> \n<ul>\n<li>Instantly boost an allied Hero, restoring 200 Mana. For the next 8 seconds, they gain 30% Spell Power and their Basic Ability cooldowns recharge 150% faster.</li>\n<li>Cannot be used on Ana.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Eye of Horus (R)</strong></span> \n<ul>\n<li>Assume a sniping position, gaining the ability to fire up to 8 specialized rounds with unlimited range. Rounds hit the first allied or enemy Hero or enemy Structure in their path. Allies are healed for 300 and enemies are damaged for 175. Deals 50% damage to Structures.</li>\n<li>Ana is unable to move while Eye of Horus is active.</li>\n</ul>\n </li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "Battlegrounds",
+   "key": "battlegrounds",
+   "html": "<p><strong class=\"pn-h\">Mercenaries</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Impaler and Trooper Camps</strong> (Siege Mercenaries found on Volskaya Foundry, Battlefield of Eternity, and Infernal Shrines)</span>\n<ul>\n<li><span class=\"pn-new\">Early game health has been slightly decreased.</span></li>\n<li><span class=\"pn-new\">Base damage and scaling values have been increased by roughly 50%</span></li>\n<li><span class=\"pn-new\">Defender Mercenaries can no longer be affected by displacements effects.</span></li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p><em><strong>Developer Comment:  </strong></em><span class=\"pn-new\">We’ve heard feedback on the lack of strength the Assault Trooper mercenaries possess. We hear and agree with this sentiment so we’ve increased their overall damage to make them more of a threat.</span></p>\n</blockquote>\n<ul>\n</ul>\n<p><strong class=\"pn-h\">Hanamura and Volskaya Foundry</strong></p>\n<ul>\n<li><span class=\"pn-new\">Mercenary item drops no longer require a short channel time to be picked up.</span></li>\n</ul>\n<blockquote><span class=\"pn-new\"><em><strong>Developer Comment:  </strong></em>This change is aimed at making the flow of picking up items from mercenary camps smoother and more intuitive. We found the flow of defeating a mercenary camp, capturing it, then channeling on the dropped item was disruptive to what players are accustomed to with typical mercenary camps.</span></blockquote>\n<ul>\n<li><span class=\"pn-new\">Support Camps can no longer be captured with \"Bribe\" talents.</span></li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em><span class=\"pn-new\">Thanks for all of the early responses on Volskaya Foundry. We’re making this change in response to consistent community feedback.</span></blockquote>\n<p><span class=\"pn-h\"><strong>New Battleground: Volskaya Foundry</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Objective</strong></span> \n<ul>\n<li><strong>Control Points</strong> \n<ul>\n<li>Throughout the match a Control Point will activate at one of three locations, beginning in a neutral capture state.</li>\n<li>Once a player stands on the control point without any enemies, they gain control progress for their team at a steady rate.</li>\n<li>If an enemy enters the point, the point becomes contested and will not gain or lose control progress.</li>\n<li>When a team's control progress hits 100, they gain control of the point.</li>\n<li>As long as a team has control of the point, they gain victory progress at a steady rate. \n<ul>\n<li>Victory progress does not decay for any reason.</li>\n</ul>\n </li>\n<li>Overtime: When a point is at 99% victory progress about to tick over to 100%, it will stay at 99% and enter the overtime state if there are any enemy heroes on the point or the point just flipped from the enemy's control.</li>\n<li>When a team's victory progress hits 100%, they win the event. The control point deactivates and a two-person Triglav Protector spawns on the point for the winning team after a short delay.</li>\n</ul>\n </li>\n<li><strong>Triglav Protector</strong> \n<ul>\n<li><strong>Pilot Abilities</strong> \n<ul>\n<li><strong>Charge (Q)</strong> \n<ul>\n<li>After .5 seconds, charge to the target unit's current location and deal damage in an area.  Deals double damage to structures and minions. 8 second cooldown</li>\n</ul>\n </li>\n<li><strong>Rocket Fist (W)</strong> \n<ul>\n<li>Launch a Rocket Fist that impacts the first Hero or Structure hit.  Roots Heroes for 1 second.  Disables Structures for 2 seconds.  Destroys all minions in its path. 14 second cooldown.</li>\n</ul>\n </li>\n<li><strong>Shield Emitter (E)</strong> \n<ul>\n<li>Grants 25 armor to vehicle and grants a Shield to all nearby allies equal to 25% of their maximum health. 16 second cooldown.</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><strong>Gunner Abilities</strong> \n<ul>\n<li><strong>Particle Cannon (Q)</strong> \n<ul>\n<li>Enables the Particle Cannon ability and increases its range over 3 seconds. Reactivate to launch an orb dealing damage in an area. 5 sec cooldown.</li>\n</ul>\n </li>\n<li><strong>Gatling Cannon (W)</strong> \n<ul>\n<li>Fires a barrage of cannon fire at the location of your cursor for 4 seconds. 11 second cooldown.</li>\n</ul>\n </li>\n<li><strong>Scorching Laser (E)</strong> \n<ul>\n<li>A laser quickly cuts a line across the terrain dealing light damage. A secondary explosion triggers 0.75 seconds later for heavy damage. 10 second cooldown.</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Sandbox Custom Game: Volskaya Foundry</strong></span></p>\n<ul>\n<li>A sandbox version of Volskaya Foundry has been added to Custom Games. \n<ul>\n<li>Much like Sandbox version of Cursed Hollow, this Battleground allows up to 10 players at once to use a variety of “cheats” to test the limits of their Heroes, and the Battleground.</li>\n<li>Sandbox Volskaya Foundry also features a “Triglav Protector” button, which allows a player to immediately spawn a Protector at their Hero’s location.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Vehicles</strong></span></p>\n<ul>\n<li>All vehicles, including the Dragon Knight, Garden Terror, and Triglav Protector are now Unstoppable.</li>\n<li><span class=\"pn-name\"><strong>Dragon Knight</strong></span>\n<ul>\n<li><span class=\"pn-new\">Movement Speed reduced by 20%</span></li>\n<li><span class=\"pn-new\">Starting Health reduced from 9300 to 8350</span></li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><em><strong>* Developer Comment:  </strong></em>Prior to this patch, crowd control effects on vehicles were reduced by 50%. Initially, displacement effects affecting vehicles were not reduced at all. Over time, we’ve made the decision to make some abilities unable to target vehicles. As our hero roster grew, so did the amount of special rules associated with vehicle interactions. Instead of continuing to maintain a list of special interactions, we’ve opted to simplify the behavior and make vehicles Unstoppable. To compensate for the increased vehicle strength, we’ve also looked at each vehicle’s balance numbers.</span></blockquote>\n<p><span class=\"pn-h\"><strong>Ranked Battleground Rotation Update</strong></span></p>\n<ul>\n<li>Added to Rotation \n<ul>\n<li><strong>Volskaya Foundry</strong></li>\n<li>Haunted Mines</li>\n<li>Towers of Doom</li>\n<li>Warhead Junction</li>\n</ul>\n </li>\n<li>Removed from Rotation \n<ul>\n<li>Blackheart’s Bay</li>\n<li>Braxis Holdout</li>\n<li>Sky Temple</li>\n</ul>\n </li>\n<li>The full Ranked Battleground Rotation is now as follows: \n<ul>\n<li>Battlefield of Eternity</li>\n<li>Cursed Hollow</li>\n<li>Dragon Shire</li>\n<li>Haunted Mines</li>\n<li>Infernal Shrines</li>\n<li>Tomb of the Spider Queen</li>\n<li>Towers of Doom</li>\n<li>Volskaya Foundry</li>\n<li>Warhead Junction</li>\n</ul>\n </li>\n</ul>",
+   "nameKo": "전장"
+  },
+  {
+   "name": "AI",
+   "key": "ai",
+   "html": "<p><span class=\"pn-h\"><strong>General</strong></span></p>\n<ul>\n<li>AI Heroes will now perform more dynamic strategies.</li>\n<li>Many Heroes have received tactical AI improvements, including: \n<ul>\n<li>Anubarak</li>\n<li>Arthas</li>\n<li>Azmodan</li>\n<li>Brightwing</li>\n<li>The Butcher</li>\n<li>Falstad</li>\n<li>Illidan</li>\n<li>Kael’Thas</li>\n<li>Kerrigan</li>\n<li>E.T.C.</li>\n<li>Li Li</li>\n<li>The Lost Vikings</li>\n<li>Malfurion</li>\n<li>Muradin</li>\n<li>Nazeebo</li>\n<li>Raynor</li>\n<li>Stitches</li>\n<li>Sylvanas</li>\n<li>Thrall</li>\n<li>Uther</li>\n<li>Valla</li>\n<li>Xul</li>\n<li>Zul’jin</li>\n</ul>\n </li>\n<li>Read our recent blog, “<a href=\"http://battle.net/heroes/blog/21033994\">Under the Hood: AI</a>” for an in-depth look at these and upcoming AI improvements.</li>\n</ul>",
+   "nameKo": ""
+  },
+  {
+   "name": "Sound",
+   "key": "sound",
+   "html": "<p><span class=\"pn-h\"><strong>Voice Lines</strong></span></p>\n<ul>\n<li>Voice lines that have been selected for use in players’ Loadouts have had their volume increased in-game.</li>\n<li>Now have a larger 3D falloff, increased sound exclusivity, and can interrupt other voice lines.</li>\n</ul>",
+   "nameKo": "사운드"
+  },
+  {
+   "name": "User Interface",
+   "key": "ui",
+   "html": "<p><span class=\"pn-h\"><strong>In-Game UI</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Banners</strong></span> \n<ul>\n<li>Banners that are placed after completing an objective, capturing Mercenaries, etc., will now display the name of the player who owns that Banner.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Healing Indicators</strong></span> \n<ul>\n<li>Increased and Decreased Healing indicators have been added and will now appear next to Heroes’ healthbars when they are affected by healing modifier effects, such as Ana’s Biotic Grenade.</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Minimap</strong></span> \n<ul>\n<li>Hero icons on the Minimap now indicate which direction that Hero is facing.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Daily Quests</strong></span></p>\n<ul>\n<li>A new “Play 2 Games as an Overwatch Hero” Daily Quest has been added.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Social</strong></span></p>\n<ul>\n<li>Players under level 5 can no longer whisper non-friends using chat channel player lists.</li>\n<li>However, players under level 5 who receive a whisper from a non-friend can whisper that player back.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Collection</strong></span></p>\n<ul>\n<li>It should now be easier to differentiate between Owned and Unowned Items in your Collection. \n<ul>\n<li>Additionally, item prices are now always displayed on unowned items.</li>\n</ul>\n </li>\n<li>Item backgrounds and borders have received visual improvements and rarity coloring to help players more easily distinguish between items of different rarities.</li>\n</ul>",
+   "nameKo": "사용자 인터페이스"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Chromie</h4>\n<p><img alt=\"Divider_Hero_Chromie_Crop.png\" data-id=\"20131266\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Time Trap (E)</strong></span> \n<ul>\n<li>Now has a unique minimap icon.</li>\n</ul>\n </li>\n</ul>\n<h4>Falstad</h4>\n<p><img alt=\"Divider_Hero_Falstad_Crop.png\" data-id=\"17042281\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Flight (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.</li>\n<li>Flight (Z) now has an allied chat announcement upon activation. </li>\n</ul>\n<h4>Nova</h4>\n<p><img alt=\"Divider_Hero_Nova_Crop.png\" data-id=\"17042294\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Holo Decoy (E)</strong></span> \n<ul>\n<li>Sight range increased from 6 to 12 (now matches Heroes)</li>\n</ul>\n </li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span> \n<ul>\n<li>Remote Delivery (E) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Holo Stability (E) \n<ul>\n<li>New functionality: \n<ul>\n<li>Increases the cast range and duration of Holo Decoy by 100%</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span> \n<ul>\n<li>Anti-Armor Shells (Passive) \n<ul>\n<li>Added functionality: \n<ul>\n<li>Basic Attacks also decrease the physical Armor of your target by 10 for 3 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span> \n<ul>\n<li>Psionic Efficiency (Q) \n<ul>\n<li>Range increase from 10 to 15%</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>We made a few changes to our resident Ghost - mostly targeted at fixing some under-performing talents. Alongside that, we figured that we may as well point Anti-Armor Shells, you know, into a direction more befitting its name.</blockquote>",
+   "heroes": [
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "changes": [
+      {
+       "name": "Time Trap",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Now has a unique minimap icon.",
+         "html": "Now has a unique minimap icon.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Chromie_Crop.png\" data-id=\"20131266\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/MFJDRBHR7RV11463704045342.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Time Trap (E)</strong></span> \n<ul>\n<li>Now has a unique minimap icon.</li>\n</ul>\n </li>\n</ul>"
+    },
+    {
+     "name": "Falstad",
+     "heroId": "Falstad",
+     "heroIds": [
+      "Falstad"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Flight (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.",
+         "html": "Flight (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Flight (Z) now has an allied chat announcement upon activation.",
+         "html": "Flight (Z) now has an allied chat announcement upon activation.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Falstad_Crop.png\" data-id=\"17042281\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XZ4PPH8K5IF51417483334088.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Flight (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.</li>\n<li>Flight (Z) now has an allied chat announcement upon activation. </li>\n</ul>"
+    },
+    {
+     "name": "Nova",
+     "heroId": "Nova",
+     "heroIds": [
+      "Nova"
+     ],
+     "changes": [
+      {
+       "name": "Holo Decoy",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sight range increased from 6 to 12 (now matches Heroes)",
+         "html": "Sight range increased from 6 to 12 (now matches Heroes)",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Remote Delivery",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Holo Stability",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Increases the cast range and duration of Holo Decoy by 100%",
+         "html": "Increases the cast range and duration of Holo Decoy by 100%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Anti-Armor Shells",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Basic Attacks also decrease the physical Armor of your target by 10 for 3 seconds",
+         "html": "Basic Attacks also decrease the physical Armor of your target by 10 for 3 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Psionic Efficiency",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Range increase from 10 to 15%",
+         "html": "Range increase from 10 to 15%",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Nova_Crop.png\" data-id=\"17042294\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Holo Decoy (E)</strong></span> \n<ul>\n<li>Sight range increased from 6 to 12 (now matches Heroes)</li>\n</ul>\n </li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span> \n<ul>\n<li>Remote Delivery (E) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Holo Stability (E) \n<ul>\n<li>New functionality: \n<ul>\n<li>Increases the cast range and duration of Holo Decoy by 100%</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span> \n<ul>\n<li>Anti-Armor Shells (Passive) \n<ul>\n<li>Added functionality: \n<ul>\n<li>Basic Attacks also decrease the physical Armor of your target by 10 for 3 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span> \n<ul>\n<li>Psionic Efficiency (Q) \n<ul>\n<li>Range increase from 10 to 15%</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>We made a few changes to our resident Ghost - mostly targeted at fixing some under-performing talents. Alongside that, we figured that we may as well point Anti-Armor Shells, you know, into a direction more befitting its name.</blockquote>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Specialist",
+   "key": "role_specialist",
+   "html": "<h4>Abathur</h4>\n<p><img alt=\"Divider_Hero_Abathur_Crop.png\" data-id=\"17041692\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Deep Tunnel (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.</li>\n<li>Deep Tunnel (Z) now has an allied chat announcement upon activation. </li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Abathur",
+     "heroId": "Abathur",
+     "heroIds": [
+      "Abathur"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deep Tunnel (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.",
+         "html": "Deep Tunnel (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deep Tunnel (Z) now has an allied chat announcement upon activation.",
+         "html": "Deep Tunnel (Z) now has an allied chat announcement upon activation.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Abathur_Crop.png\" data-id=\"17041692\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3PMD0Y6QQOHO1417483333660.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Deep Tunnel (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities, including self-cancelling.</li>\n<li>Deep Tunnel (Z) now has an allied chat announcement upon activation. </li>\n</ul>"
+    }
+   ],
+   "nameKo": "전문가"
+  },
+  {
+   "name": "Support",
+   "key": "role_support",
+   "html": "<h4>Brightwing</h4>\n<p><img alt=\"Divider_Hero_Brightwing_Crop.png\" data-id=\"17042280\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Phase Shift (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.</li>\n<li>Phase Shift (Z) now has an allied chat announcement upon activation. </li>\n</ul>\n<h4>Kharazim</h4>\n<p><img alt=\"Divider_Heroes_Kharazim_Cropped.png\" data-id=\"19828414\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Breath of Heaven (W)</strong></span> \n<ul>\n<li>Cooldown increased from 8 to 10 seconds</li>\n<li>Mana cost increased from 60 to 65</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span> \n<ul>\n<li>Transcendence (Passive) \n<ul>\n<li>Healing increased from 73 to 96 per 3 Basic Attacks</li>\n</ul>\n </li>\n<li>Insight (Passive) \n<ul>\n<li>Cooldown reduction increased from 1 to 1.5 seconds per 3 Basic Attacks</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span> \n<ul>\n<li>Dash of Light (Q + W) \n<ul>\n<li>Increased bonus healing from 50% to 75% for dashing to an ally</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>These changes are designed to increase the power of Insight and Transcendence by shifting more of Kharazim's healing power pie into them. We want to encourage the same active gameplay that Iron Fist Kharazim's have, but increasing healing and utility instead of damage when the other Talents are chosen.</blockquote>\n<h4>Rehgar</h4>\n<p><img alt=\"Divider_Hero_Rehgar_Crop.png\" data-id=\"17042296\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span> </p>\n<ul>\n<li><span class=\"pn-name\"><strong>Chain Heal (Q)</strong></span> \n<ul>\n<li>Cast range reduced from 8 to 6</li>\n<li>Bounce range reduced from 8 to 7</li>\n<li>Primary target healing reduced from 334 to 250</li>\n<li>Secondary bounce healing increased from 167 to 250</li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>We'd like to make positioning for Rehgar's Chain Heal matter more, so that we reward players and teams that can get the most of it. To do this we're reducing the range and radius of the heal, while also making the jumps a greater portion his overall healing.</blockquote>",
+   "heroes": [
+    {
+     "name": "Brightwing",
+     "heroId": "FaerieDragon",
+     "heroIds": [
+      "FaerieDragon"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Phase Shift (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.",
+         "html": "Phase Shift (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Phase Shift (Z) now has an allied chat announcement upon activation.",
+         "html": "Phase Shift (Z) now has an allied chat announcement upon activation.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Brightwing_Crop.png\" data-id=\"17042280\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/PI2CATL8H1IZ1417483333975.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Miscellaneous</strong></p>\n<ul>\n<li>Phase Shift (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.</li>\n<li>Phase Shift (Z) now has an allied chat announcement upon activation. </li>\n</ul>"
+    },
+    {
+     "name": "Kharazim",
+     "heroId": "Monk",
+     "heroIds": [
+      "Monk"
+     ],
+     "changes": [
+      {
+       "name": "Breath of Heaven",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown increased from 8 to 10 seconds",
+         "html": "Cooldown increased from 8 to 10 seconds",
+         "added": false
+        },
+        {
+         "text": "Mana cost increased from 60 to 65",
+         "html": "Mana cost increased from 60 to 65",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Transcendence",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Healing increased from 73 to 96 per 3 Basic Attacks",
+         "html": "Healing increased from 73 to 96 per 3 Basic Attacks",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Insight",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from 1 to 1.5 seconds per 3 Basic Attacks",
+         "html": "Cooldown reduction increased from 1 to 1.5 seconds per 3 Basic Attacks",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Dash of Light",
+       "key": "Q + W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Increased bonus healing from 50% to 75% for dashing to an ally",
+         "html": "Increased bonus healing from 50% to 75% for dashing to an ally",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Heroes_Kharazim_Cropped.png\" data-id=\"19828414\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/ZNF0FO7V6W8J1439221492354.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Breath of Heaven (W)</strong></span> \n<ul>\n<li>Cooldown increased from 8 to 10 seconds</li>\n<li>Mana cost increased from 60 to 65</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span> \n<ul>\n<li>Transcendence (Passive) \n<ul>\n<li>Healing increased from 73 to 96 per 3 Basic Attacks</li>\n</ul>\n </li>\n<li>Insight (Passive) \n<ul>\n<li>Cooldown reduction increased from 1 to 1.5 seconds per 3 Basic Attacks</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span> \n<ul>\n<li>Dash of Light (Q + W) \n<ul>\n<li>Increased bonus healing from 50% to 75% for dashing to an ally</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>These changes are designed to increase the power of Insight and Transcendence by shifting more of Kharazim's healing power pie into them. We want to encourage the same active gameplay that Iron Fist Kharazim's have, but increasing healing and utility instead of damage when the other Talents are chosen.</blockquote>"
+    },
+    {
+     "name": "Rehgar",
+     "heroId": "Rehgar",
+     "heroIds": [
+      "Rehgar"
+     ],
+     "changes": [
+      {
+       "name": "Chain Heal",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cast range reduced from 8 to 6",
+         "html": "Cast range reduced from 8 to 6",
+         "added": false
+        },
+        {
+         "text": "Bounce range reduced from 8 to 7",
+         "html": "Bounce range reduced from 8 to 7",
+         "added": false
+        },
+        {
+         "text": "Primary target healing reduced from 334 to 250",
+         "html": "Primary target healing reduced from 334 to 250",
+         "added": false
+        },
+        {
+         "text": "Secondary bounce healing increased from 167 to 250",
+         "html": "Secondary bounce healing increased from 167 to 250",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Rehgar_Crop.png\" data-id=\"17042296\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/HM0ECRA7F3U91417483335126.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span> </p>\n<ul>\n<li><span class=\"pn-name\"><strong>Chain Heal (Q)</strong></span> \n<ul>\n<li>Cast range reduced from 8 to 6</li>\n<li>Bounce range reduced from 8 to 7</li>\n<li>Primary target healing reduced from 334 to 250</li>\n<li>Secondary bounce healing increased from 167 to 250</li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>We'd like to make positioning for Rehgar's Chain Heal matter more, so that we reward players and teams that can get the most of it. To do this we're reducing the range and radius of the heal, while also making the jumps a greater portion his overall healing.</blockquote>"
+    }
+   ],
+   "nameKo": "지원가"
+  },
+  {
+   "name": "Warrior",
+   "key": "role_tank",
+   "html": "<h4>Dehaka</h4>\n<p><img alt=\"Divider_Hero_Dehaka_crop.png\" data-id=\"20168482\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=1200 1200w\"/></p>\n<p><b>Miscellaneous</b></p>\n<ul>\n<li>Brushstalker (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.</li>\n</ul>\n<h4>Johanna</h4>\n<p><img alt=\"Divider_Hero_Johanna_Crop.png\" data-id=\"20020920\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=1200 1200w\"/></p>\n<p><b>Abilities</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Falling Sword (R)</strong></span> \n<ul>\n<li>Mana cost reduced from 100 to 90</li>\n<li>Damage reduced from 365 to 183</li>\n<li>Added functionality: \n<ul>\n<li>Now applies a 50% slow for 2.5 seconds after enemies are knocked into the air.</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<p><b>Talents</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span> \n<ul>\n<li>Laws of Hope (Active) \n<ul>\n<li>Moved from Level 4 \n<ul>\n<li>Health Regeneration reduced from 10 &gt; 1.5</li>\n<li>Heal increased from 20% &gt; 30% Maximum Health</li>\n<li>Cooldown reduced from 60 &gt; 40 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li>Regeneration Master (Passive) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Righteous Smash (Q) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Hold Your Ground (D) \n<ul>\n<li>Moved from Level 13</li>\n<li>No longer requires Iron Skin’s shield to be broken for the 4-second cooldown reduction</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span> \n<ul>\n<li>Conviction (W) \n<ul>\n<li>Moved from Level 7</li>\n</ul>\n </li>\n<li>Sins Exposed (E) \n<ul>\n<li>Moved from Level 7</li>\n<li>Damage increased from 68 &gt; 90</li>\n</ul>\n </li>\n<li>Eternal Retaliation (W) \n<ul>\n<li>Cooldown reduction decreased from .75 seconds to .5 seconds </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span> \n<ul>\n<li>The Crusade Marches On (D) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li><strong>(New Talent) Zealous Glare (E)</strong> \n<ul>\n<li>Increases the Blind duration of Shield Glare by .5 seconds. Your auto-attacks against Blinded heroes increases their Blind duration by 1 second, up to a maximum of 3 seconds </li>\n</ul>\n </li>\n<li>Subdue (Q) \n<ul>\n<li>Moved from Level 13 \n<ul>\n<li>New functionality: \n<ul>\n<li>Hitting 2 enemy Heroes with Punish causes the slow to be increased to 80% and no longer decay.</li>\n<li>!Quest: Hit 4 enemy Heroes with a single cast of Punish. !Reward: Punish now always slows enemies by 80% and no longer decays.</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span> \n<ul>\n<li>Roar (Q) \n<ul>\n<li>Moved from Level 4</li>\n<li>Damage bonus reduced from 50% &gt; 25%</li>\n<li>Additional Functionality: \n<ul>\n<li>Punish deals 125% increased damage if it hits 2 or more enemy Heroes</li>\n</ul>\n </li>\n</ul>\n </li>\n<li>Burning Rage (Passive) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Blessed Hammer (Active) \n<ul>\n<li>Moved from Level 16 \n<ul>\n<li>New Functionality: Activate to create 2 hammers that spiral around Johanna. Hitting enemy Heroes with Shield Glare reduces the cooldown of this ability by 8 seconds. 30-second cooldown</li>\n<li>Damage increased from 41 to 80</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><strong>(New Talent) Holy Fury (W)</strong> \n<ul>\n<li>Deal damage to enemies around you. Each enemy Hero hit by Condemn increases the damage by 40% for 5 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span> \n<ul>\n<li>Fanaticism (D) \n<ul>\n<li>Additional Functionality: Now also increases the duration of Iron Skin by 2 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span> \n<ul>\n<li>Heaven’s Fury (R) \n<ul>\n<li>Cooldown reduction increased from 2 to 3 seconds</li>\n</ul>\n </li>\n<li>Indestructible (Passive) \n<ul>\n<li>Duration reduced from 5 to 4 seconds</li>\n</ul>\n </li>\n<li>Storm Shield (Active) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li><strong>(New Talent) Blinded by the Light (Active)</strong> \n<ul>\n<li>Activate to grant nearby allies a shield equal to 25% of their maximum Health for 3 seconds. Hitting enemy Heroes with Shield Glare reduces this cooldown by 8 seconds. 60-second cooldown</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>To her credit, Johanna has not needed many changes since she was first released into the Nexus. Her talent pick and win rates have been fair compared to most heroes, and she has almost always had a place in the meta. While she is not in dire need of changes, we saw an opportunity to spruce up her talent tree and give her some more interesting options to choose from on various tiers.</blockquote>",
+   "heroes": [
+    {
+     "name": "Dehaka",
+     "heroId": "Dehaka",
+     "heroIds": [
+      "Dehaka"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Brushstalker (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.",
+         "html": "Brushstalker (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Dehaka_crop.png\" data-id=\"20168482\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s5/S5T04ROESNVH1466787135735.png?imwidth=1200 1200w\"/></p>\n<p><b>Miscellaneous</b></p>\n<ul>\n<li>Brushstalker (Z) will now go on a 10 second cooldown when interrupted by enemy or allied abilities.</li>\n</ul>"
+    },
+    {
+     "name": "Johanna",
+     "heroId": "Crusader",
+     "heroIds": [
+      "Crusader"
+     ],
+     "changes": [
+      {
+       "name": "Falling Sword",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost reduced from 100 to 90",
+         "html": "Mana cost reduced from 100 to 90",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 365 to 183",
+         "html": "Damage reduced from 365 to 183",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Now applies a 50% slow for 2.5 seconds after enemies are knocked into the air.",
+         "html": "Now applies a 50% slow for 2.5 seconds after enemies are knocked into the air.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Laws of Hope",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "Moved from Level 4",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Health Regeneration reduced from 10 > 1.5",
+         "html": "Health Regeneration reduced from 10 &gt; 1.5",
+         "added": false
+        },
+        {
+         "text": "Heal increased from 20% > 30% Maximum Health",
+         "html": "Heal increased from 20% &gt; 30% Maximum Health",
+         "added": false
+        },
+        {
+         "text": "Cooldown reduced from 60 > 40 seconds",
+         "html": "Cooldown reduced from 60 &gt; 40 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Regeneration Master",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Righteous Smash",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Hold Your Ground",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Moved from Level 13",
+         "html": "Moved from Level 13",
+         "added": false
+        },
+        {
+         "text": "No longer requires Iron Skin’s shield to be broken for the 4-second cooldown reduction",
+         "html": "No longer requires Iron Skin’s shield to be broken for the 4-second cooldown reduction",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Conviction",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Sins Exposed",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        },
+        {
+         "text": "Damage increased from 68 > 90",
+         "html": "Damage increased from 68 &gt; 90",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Eternal Retaliation",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Cooldown reduction decreased from .75 seconds to .5 seconds",
+         "html": "Cooldown reduction decreased from .75 seconds to .5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "The Crusade Marches On",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "(New Talent) Zealous Glare",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Increases the Blind duration of Shield Glare by .5 seconds. Your auto-attacks against Blinded heroes increases their Blind duration by 1 second, up to a maximum of 3 seconds",
+         "html": "Increases the Blind duration of Shield Glare by .5 seconds. Your auto-attacks against Blinded heroes increases their Blind duration by 1 second, up to a maximum of 3 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Subdue",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "Moved from Level 13",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Hitting 2 enemy Heroes with Punish causes the slow to be increased to 80% and no longer decay.",
+         "html": "Hitting 2 enemy Heroes with Punish causes the slow to be increased to 80% and no longer decay.",
+         "added": false
+        },
+        {
+         "text": "!Quest: Hit 4 enemy Heroes with a single cast of Punish. !Reward: Punish now always slows enemies by 80% and no longer decays.",
+         "html": "!Quest: Hit 4 enemy Heroes with a single cast of Punish. !Reward: Punish now always slows enemies by 80% and no longer decays.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Roar",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 4",
+         "html": "Moved from Level 4",
+         "added": false
+        },
+        {
+         "text": "Damage bonus reduced from 50% > 25%",
+         "html": "Damage bonus reduced from 50% &gt; 25%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Additional Functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Punish deals 125% increased damage if it hits 2 or more enemy Heroes",
+         "html": "Punish deals 125% increased damage if it hits 2 or more enemy Heroes",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Burning Rage",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Blessed Hammer",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": []
+      },
+      {
+       "name": "Moved from Level 16",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "New Functionality: Activate to create 2 hammers that spiral around Johanna. Hitting enemy Heroes with Shield Glare reduces the cooldown of this ability by 8 seconds. 30-second cooldown",
+         "html": "New Functionality: Activate to create 2 hammers that spiral around Johanna. Hitting enemy Heroes with Shield Glare reduces the cooldown of this ability by 8 seconds. 30-second cooldown",
+         "added": false
+        },
+        {
+         "text": "Damage increased from 41 to 80",
+         "html": "Damage increased from 41 to 80",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "(New Talent) Holy Fury",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Deal damage to enemies around you. Each enemy Hero hit by Condemn increases the damage by 40% for 5 seconds",
+         "html": "Deal damage to enemies around you. Each enemy Hero hit by Condemn increases the damage by 40% for 5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Fanaticism",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Additional Functionality: Now also increases the duration of Iron Skin by 2 seconds",
+         "html": "Additional Functionality: Now also increases the duration of Iron Skin by 2 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Heaven’s Fury",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from 2 to 3 seconds",
+         "html": "Cooldown reduction increased from 2 to 3 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Indestructible",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Duration reduced from 5 to 4 seconds",
+         "html": "Duration reduced from 5 to 4 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Storm Shield",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "(New Talent) Blinded by the Light",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Activate to grant nearby allies a shield equal to 25% of their maximum Health for 3 seconds. Hitting enemy Heroes with Shield Glare reduces this cooldown by 8 seconds. 60-second cooldown",
+         "html": "Activate to grant nearby allies a shield equal to 25% of their maximum Health for 3 seconds. Hitting enemy Heroes with Shield Glare reduces this cooldown by 8 seconds. 60-second cooldown",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Johanna_Crop.png\" data-id=\"20020920\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=1200 1200w\"/></p>\n<p><b>Abilities</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Falling Sword (R)</strong></span> \n<ul>\n<li>Mana cost reduced from 100 to 90</li>\n<li>Damage reduced from 365 to 183</li>\n<li>Added functionality: \n<ul>\n<li>Now applies a 50% slow for 2.5 seconds after enemies are knocked into the air.</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<p><b>Talents</b></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span> \n<ul>\n<li>Laws of Hope (Active) \n<ul>\n<li>Moved from Level 4 \n<ul>\n<li>Health Regeneration reduced from 10 &gt; 1.5</li>\n<li>Heal increased from 20% &gt; 30% Maximum Health</li>\n<li>Cooldown reduced from 60 &gt; 40 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li>Regeneration Master (Passive) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Righteous Smash (Q) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Hold Your Ground (D) \n<ul>\n<li>Moved from Level 13</li>\n<li>No longer requires Iron Skin’s shield to be broken for the 4-second cooldown reduction</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span> \n<ul>\n<li>Conviction (W) \n<ul>\n<li>Moved from Level 7</li>\n</ul>\n </li>\n<li>Sins Exposed (E) \n<ul>\n<li>Moved from Level 7</li>\n<li>Damage increased from 68 &gt; 90</li>\n</ul>\n </li>\n<li>Eternal Retaliation (W) \n<ul>\n<li>Cooldown reduction decreased from .75 seconds to .5 seconds </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span> \n<ul>\n<li>The Crusade Marches On (D) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li><strong>(New Talent) Zealous Glare (E)</strong> \n<ul>\n<li>Increases the Blind duration of Shield Glare by .5 seconds. Your auto-attacks against Blinded heroes increases their Blind duration by 1 second, up to a maximum of 3 seconds </li>\n</ul>\n </li>\n<li>Subdue (Q) \n<ul>\n<li>Moved from Level 13 \n<ul>\n<li>New functionality: \n<ul>\n<li>Hitting 2 enemy Heroes with Punish causes the slow to be increased to 80% and no longer decay.</li>\n<li>!Quest: Hit 4 enemy Heroes with a single cast of Punish. !Reward: Punish now always slows enemies by 80% and no longer decays.</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span> \n<ul>\n<li>Roar (Q) \n<ul>\n<li>Moved from Level 4</li>\n<li>Damage bonus reduced from 50% &gt; 25%</li>\n<li>Additional Functionality: \n<ul>\n<li>Punish deals 125% increased damage if it hits 2 or more enemy Heroes</li>\n</ul>\n </li>\n</ul>\n </li>\n<li>Burning Rage (Passive) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li>Blessed Hammer (Active) \n<ul>\n<li>Moved from Level 16 \n<ul>\n<li>New Functionality: Activate to create 2 hammers that spiral around Johanna. Hitting enemy Heroes with Shield Glare reduces the cooldown of this ability by 8 seconds. 30-second cooldown</li>\n<li>Damage increased from 41 to 80</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><strong>(New Talent) Holy Fury (W)</strong> \n<ul>\n<li>Deal damage to enemies around you. Each enemy Hero hit by Condemn increases the damage by 40% for 5 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span> \n<ul>\n<li>Fanaticism (D) \n<ul>\n<li>Additional Functionality: Now also increases the duration of Iron Skin by 2 seconds</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span> \n<ul>\n<li>Heaven’s Fury (R) \n<ul>\n<li>Cooldown reduction increased from 2 to 3 seconds</li>\n</ul>\n </li>\n<li>Indestructible (Passive) \n<ul>\n<li>Duration reduced from 5 to 4 seconds</li>\n</ul>\n </li>\n<li>Storm Shield (Active) \n<ul>\n<li>Removed</li>\n</ul>\n </li>\n<li><strong>(New Talent) Blinded by the Light (Active)</strong> \n<ul>\n<li>Activate to grant nearby allies a shield equal to 25% of their maximum Health for 3 seconds. Hitting enemy Heroes with Shield Glare reduces this cooldown by 8 seconds. 60-second cooldown</li>\n</ul>\n </li>\n</ul>\n </li>\n</ul>\n<blockquote><em><strong>Developer Comment:  </strong></em>To her credit, Johanna has not needed many changes since she was first released into the Nexus. Her talent pick and win rates have been fair compared to most heroes, and she has almost always had a place in the meta. While she is not in dire need of changes, we saw an opportunity to spruce up her talent tree and give her some more interesting options to choose from on various tiers.</blockquote>"
+    }
+   ],
+   "nameKo": "전사"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<p><span class=\"pn-h\"><strong>Collection Adjustments</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Loot Chests</strong></span> \n<ul>\n<li>Loot Chests purchased via the Loot tab will now only grant Rare Loot Chests, rather than Normal Loot Chests. \n<ul>\n<li><strong>Please note:</strong> This only applies to Loot Chests purchased after this patch is applied to the live version of the game in each region. Normal Loot Chests the player already owns will not convert to Rare Loot Chests.</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Rewards</strong></span> \n<ul>\n<li>The Celestial Steed Mount has been removed and replaced by the Celestial Raptor as a reward for purchasing Gems.</li>\n<li>The 1,000 Gem reward for reaching level 5 has been removed. \n<ul>\n<li>Please note: Veteran players who have not logged in following the release of Heroes 2.0 earlier this year will no longer be able to claim this reward once this patch is applied to the live version of the game in each region.</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Bundles</strong></span> \n<ul>\n<li>The Welcome Bundle has been removed from the Collection.</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Bundles</strong> </span>– The following new Bundles and Skin Packs are available for a limited time!</p>\n<ul>\n<li>Ana Heroic Bundle</li>\n<li>Shrike Skin Pack</li>\n<li>Armed and Ready Bundle</li>\n<li>Play of the Game Bundle</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Skins</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Ana</strong></span> \n<ul>\n<li>Midnight Ana</li>\n<li>Burnished Ana</li>\n<li>Sunset Ana</li>\n<li>Twilight Ana</li>\n<li>Medic Ana</li>\n<li><strong>Shrike</strong> \n<ul>\n<li>Agent Shrike</li>\n<li>Aquamarine Shrike</li>\n<li>Rescue Shrike</li>\n<li>Stealth Shrike</li>\n</ul>\n </li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Varian</strong></span> \n<ul>\n<li><strong>Commandant Varian</strong></li>\n<li>Grand Commandant Varian</li>\n<li>Recon Commandant Varian</li>\n<li>Stealth Commandant Varian</li>\n<li>Tundra Commandant Varian</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Anub’arak</strong></span> \n<ul>\n<li>Deatholme Underking Anub’arak</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Auriel</strong></span> \n<ul>\n<li>Kuroi Sakura Auriel</li>\n<li>Sora Sakura Auriel</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Azmodan</strong></span> \n<ul>\n<li>Lucky Azmodunk</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Cassia</strong></span> \n<ul>\n<li>Aranoch Warmatron Cassia</li>\n<li>Askari Warmatron Cassia</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Dehaka</strong></span> \n<ul>\n<li>D.Haka</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>D.Va</strong></span> \n<ul>\n<li>Camo D.Va</li>\n<li>Global Pro D.Va</li>\n<li>Perfect Pro D.Va</li>\n<li>X-Treme D.Va</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Lúcio</strong></span> \n<ul>\n<li>Prime Ribbit Lúcio</li>\n<li>Rosa Ribbit Lúcio</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Nova</strong></span> \n<ul>\n<li>Moonlight Widowmaker Nova</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Tracer</strong></span> \n<ul>\n<li>Hot Rod Turbo Tracer</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Valeera</strong></span> \n<ul>\n<li>Emerald Bloodfang Valeera</li>\n<li>Moonstone Bloodfang Valeera</li>\n</ul>\n </li>\n<li><span class=\"pn-name\"><strong>Zarya</strong></span> \n<ul>\n<li>Golden Cyberdemon Zarya</li>\n<li>Restored Cyberdemon Zarya</li>\n</ul>\n </li>\n</ul>\n<p><span class=\"pn-h\"><strong>Mounts</strong></span></p>\n<ul>\n<li><strong>Illidan’s Nightmare</strong> \n<ul>\n<li>Wretched Illidan’s Nightmare</li>\n<li>Crimson Illidan’s Nightmare</li>\n</ul>\n </li>\n<li>Invisible Horse</li>\n<li>Celestial Raptor – As mentioned above, this Mount is awarded upon purchasing Gems.</li>\n</ul>",
+   "items": [
+    {
+     "name": "Ana",
+     "heroId": "Ana",
+     "heroIds": [
+      "Ana"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Ana</strong></span> \n<ul>\n<li>Midnight Ana</li>\n<li>Burnished Ana</li>\n<li>Sunset Ana</li>\n<li>Twilight Ana</li>\n<li>Medic Ana</li>\n<li><strong>Shrike</strong> \n<ul>\n<li>Agent Shrike</li>\n<li>Aquamarine Shrike</li>\n<li>Rescue Shrike</li>\n<li>Stealth Shrike</li>\n</ul>\n </li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Midnight Ana",
+         "html": "Midnight Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Burnished Ana",
+         "html": "Burnished Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sunset Ana",
+         "html": "Sunset Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Twilight Ana",
+         "html": "Twilight Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Medic Ana",
+         "html": "Medic Ana",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shrike",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Agent Shrike",
+         "html": "Agent Shrike",
+         "added": false
+        },
+        {
+         "text": "Aquamarine Shrike",
+         "html": "Aquamarine Shrike",
+         "added": false
+        },
+        {
+         "text": "Rescue Shrike",
+         "html": "Rescue Shrike",
+         "added": false
+        },
+        {
+         "text": "Stealth Shrike",
+         "html": "Stealth Shrike",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Varian",
+     "heroId": "Varian",
+     "heroIds": [
+      "Varian"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Varian</strong></span> \n<ul>\n<li><strong>Commandant Varian</strong></li>\n<li>Grand Commandant Varian</li>\n<li>Recon Commandant Varian</li>\n<li>Stealth Commandant Varian</li>\n<li>Tundra Commandant Varian</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Commandant Varian",
+         "html": "<strong>Commandant Varian</strong>",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Grand Commandant Varian",
+         "html": "Grand Commandant Varian",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Recon Commandant Varian",
+         "html": "Recon Commandant Varian",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Stealth Commandant Varian",
+         "html": "Stealth Commandant Varian",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Tundra Commandant Varian",
+         "html": "Tundra Commandant Varian",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Anub’arak",
+     "heroId": "Anubarak",
+     "heroIds": [
+      "Anubarak"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Anub’arak</strong></span> \n<ul>\n<li>Deatholme Underking Anub’arak</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Deatholme Underking Anub’arak",
+         "html": "Deatholme Underking Anub’arak",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Auriel",
+     "heroId": "Auriel",
+     "heroIds": [
+      "Auriel"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Auriel</strong></span> \n<ul>\n<li>Kuroi Sakura Auriel</li>\n<li>Sora Sakura Auriel</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Kuroi Sakura Auriel",
+         "html": "Kuroi Sakura Auriel",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sora Sakura Auriel",
+         "html": "Sora Sakura Auriel",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Azmodan",
+     "heroId": "Azmodan",
+     "heroIds": [
+      "Azmodan"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Azmodan</strong></span> \n<ul>\n<li>Lucky Azmodunk</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Lucky Azmodunk",
+         "html": "Lucky Azmodunk",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cassia",
+     "heroId": "Amazon",
+     "heroIds": [
+      "Amazon"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Cassia</strong></span> \n<ul>\n<li>Aranoch Warmatron Cassia</li>\n<li>Askari Warmatron Cassia</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Aranoch Warmatron Cassia",
+         "html": "Aranoch Warmatron Cassia",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Askari Warmatron Cassia",
+         "html": "Askari Warmatron Cassia",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Dehaka",
+     "heroId": "Dehaka",
+     "heroIds": [
+      "Dehaka"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Dehaka</strong></span> \n<ul>\n<li>D.Haka</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Haka",
+         "html": "D.Haka",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D.Va",
+     "heroId": "DVa",
+     "heroIds": [
+      "DVa"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>D.Va</strong></span> \n<ul>\n<li>Camo D.Va</li>\n<li>Global Pro D.Va</li>\n<li>Perfect Pro D.Va</li>\n<li>X-Treme D.Va</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Camo D.Va",
+         "html": "Camo D.Va",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Global Pro D.Va",
+         "html": "Global Pro D.Va",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Perfect Pro D.Va",
+         "html": "Perfect Pro D.Va",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "X-Treme D.Va",
+         "html": "X-Treme D.Va",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lúcio",
+     "heroId": "Lucio",
+     "heroIds": [
+      "Lucio"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Lúcio</strong></span> \n<ul>\n<li>Prime Ribbit Lúcio</li>\n<li>Rosa Ribbit Lúcio</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Prime Ribbit Lúcio",
+         "html": "Prime Ribbit Lúcio",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Rosa Ribbit Lúcio",
+         "html": "Rosa Ribbit Lúcio",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nova",
+     "heroId": "Nova",
+     "heroIds": [
+      "Nova"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Nova</strong></span> \n<ul>\n<li>Moonlight Widowmaker Nova</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Moonlight Widowmaker Nova",
+         "html": "Moonlight Widowmaker Nova",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tracer",
+     "heroId": "Tracer",
+     "heroIds": [
+      "Tracer"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Tracer</strong></span> \n<ul>\n<li>Hot Rod Turbo Tracer</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hot Rod Turbo Tracer",
+         "html": "Hot Rod Turbo Tracer",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Valeera</strong></span> \n<ul>\n<li>Emerald Bloodfang Valeera</li>\n<li>Moonstone Bloodfang Valeera</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Emerald Bloodfang Valeera",
+         "html": "Emerald Bloodfang Valeera",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Moonstone Bloodfang Valeera",
+         "html": "Moonstone Bloodfang Valeera",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zarya",
+     "heroId": "Zarya",
+     "heroIds": [
+      "Zarya"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Zarya</strong></span> \n<ul>\n<li>Golden Cyberdemon Zarya</li>\n<li>Restored Cyberdemon Zarya</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Golden Cyberdemon Zarya",
+         "html": "Golden Cyberdemon Zarya",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Restored Cyberdemon Zarya",
+         "html": "Restored Cyberdemon Zarya",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><span class=\"pn-h\"><strong>General</strong></span></p>\n<ul>\n<li>Fixed a number of typo and tooltip errors across several aspects of the game.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Art</strong></span></p>\n<ul>\n<li><strong>Zeratul: </strong>Zeratul’s mask will no longer stretch and bend oddly during Hero Select or in the Collection on low graphic settings.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Battlegrounds</strong></span></p>\n<ul>\n<li><strong>Blackheart’s Bay: </strong>Fixed an issue that could allow Medivh and Falstad to enter and stand in certain areas inside the enemy Hall of Storms.</li>\n<li><strong>Haunted Mines: </strong>The right-side team’s top Keep can no longer hit enemy Heroes who path into the Gate.</li>\n<li><strong>Try Mode: </strong>The You Want Axe? Talent will now correctly grant bonus Basic Attack range after using the Complete Quest button.</li>\n<li><strong>Try Mode: </strong>Garrosh will no longer continue to benefit from the Warbreaker Talent after clicking Reset Talents.</li>\n<li><strong>Try Mode:</strong> Toggling off Minion spawns will no longer cause AI Heroes to wait at their Fort Gates indefinitely.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span></p>\n<ul>\n<li><strong>Alarak:</strong> Rite of Rak’shir will no longer be placed on a dead target if it was cast just as that target took fatal damage.</li>\n<li><strong class=\"pn-new\">Auriel: </strong><span class=\"pn-new\">Fixed an issue causing the Energized Cord talent to grant slightly too much Hope with Auriel's Basic Attacks.</span></li>\n<li><strong>Diablo:</strong> Fixed an issue that could prevent Diablo from traveling with his Shadow Charge target if another Hero stood between Diablo and his target.</li>\n<li><strong>D.Va:</strong> Using Boosters to smash destructible barrels on Blackheart’s Bay will no longer place the Ability on full cooldown.</li>\n<li><strong>D.Va</strong>: Fixed an issue that could cause D.Va to inconsistently activate Healing Wells while using Boosters.</li>\n<li><strong>D.Va:</strong> Dying while casting Call Mech will no longer create an untargetable Mech that persists until D.Va respawns.</li>\n<li><strong>D.Va:</strong> Mech deaths that occur while no enemy Heroes are nearby will now correctly grant XP and update D.Va’s death count on the in-game score screen.</li>\n<li><strong>D.Va:</strong> A Nuke’s area of effect indicator will no longer disappear if D.Va finishes channeling Nuke in the same moment that her Mech is destroyed.</li>\n<li><strong>Garrosh:</strong> Wrecking Ball will no longer end Rehgar’s Ghost Wolf.</li>\n<li><strong>Garrosh:</strong> Using Body Check with the Brute Force Talent on a Boss no longer causes the Healing debuff icon to appear next its Health bar.</li>\n<li><strong>Garrosh:</strong> Bloodthirst will no longer cause Garrosh to automatically retarget his Basic Attacks to the closest enemy.</li>\n<li><strong>Garrosh:</strong> Into the Fray will no longer place targeting indicators on attacking Hydralisks on Braxis Holdout.</li>\n<li><strong>Genji:</strong> Fixed an issue that could prevent Fort attacks from Slowing Genji if he has Dodge charges remaining, and there is another Genji on the opposing team.</li>\n<li><strong>Genji:</strong> Fixed an issue that could cause Dodge to behave inconsistently against Sylvanas’ and Lunara’s Basic Attacks.</li>\n<li><span class=\"pn-new\"><strong>Genji</strong>: Dragon Blade will no longer benefit from cooldown reduction abilities such as Innervate and Nano-boost.</span></li>\n<li><strong>Illidan:</strong> Abilities that can interrupt Dive, like Li-Ming’s Wave of Force, will no longer cause Illidan to become briefly unresponsive.</li>\n<li><strong>Jaina:</strong> Fixed an issue that prevented Jaina from casting Water Elemental if unpathable terrain existed between Jaina and the desired casting location.</li>\n<li><strong>Jaina:</strong> Fixed a typo in the Icy Veins tooltip which incorrectly stated that the Talent provided a 300% cooldown recharge rate , rather than 200%. This only affected the tooltip, and the Talent's functionality has not changed.</li>\n<li><strong>Johanna:</strong> Abilities that block pathing, such as Sonya’s Arreat Crater and Tassadar’s Force Wall, will no longer block Johanna’s movement during Falling Sword.</li>\n<li><strong>Leoric:</strong> Fixed an issue that could prevent the Mithril Mace Talent from granting bonus Attack Speed for Minion and Hero kills.</li>\n<li><strong>Leoric:</strong> Percentage damage dealt by the Spectral Leech Talent will now properly count as Ability damage rather than Basic Attack damage.</li>\n<li><strong>Probius:</strong> Floating Combat Text will now indicate the amount of Shields granted to Probius by a Pylon after learning Shield Battery, rather than displaying zero for each tick.</li>\n<li><strong>Stukov:</strong> Abilities that move Heroes, like Alarak’s Telekinesis and Stiches’ Hook, no longer remove Weighted Pustule from the affected Hero.</li>\n<li><strong>Sylvanas:</strong> Withering Fire can no longer target destructible barrels on Blackheart’s Bay.</li>\n<li><strong>The Lost Vikings:</strong> Can no longer clip into Gates on Braxis Holdout during the pre-game countdown.</li>\n<li><strong>The Lost Vikings:</strong> Casting Longboat Raid immediately after one of the Vikings is killed will no longer prevent the player from using Mortar during the Heroic Ability’s duration.</li>\n<li><strong>Tychus:</strong> The That’s the Stuff! Talent’s Heal indicator will no longer disappear if Tychus stops attacking before Minigun expires.</li>\n<li><strong>Tyrande:</strong> Sentinel can no longer leave the starting zone during the pre-game countdown.</li>\n<li><strong>Valla:</strong> Enemy Heroes who were broken out of Stealth by Hungering Arrow can now correctly be hit by subsequent Hungering Arrow strikes.</li>\n<li><strong>Valla:</strong> Caltrops dropped by the Vault Talent will no longer display Health bars, and are no longer selectable.</li>\n<li><strong>Zagara:</strong> Creep Tumors no longer exhibit a short delay before granting vision of the area affected by Creep.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Sound </strong></span></p>\n<ul>\n<li><strong>Li-Ming: </strong>Templar Li-Ming will now correctly play death sounds when killed.</li>\n<li><strong>Valeera:</strong> Enemy Heroes will no longer hear when Valeera primes her activated Talents, like Crippling Poison, when she is Stealthed.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>User Interface</strong></span></p>\n<ul>\n<li><strong>Hotkeys:</strong> The Dragon Knight and Garden Terror will now correctly follow Force Move commands.</li>\n</ul>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Zeratul",
+     "heroId": "Zeratul",
+     "heroIds": [
+      "Zeratul"
+     ],
+     "under": null,
+     "html": "<strong>Zeratul: </strong>Zeratul’s mask will no longer stretch and bend oddly during Hero Select or in the Collection on low graphic settings.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zeratul: Zeratul’s mask will no longer stretch and bend oddly during Hero Select or in the Collection on low graphic settings.",
+         "html": "<strong>Zeratul: </strong>Zeratul’s mask will no longer stretch and bend oddly during Hero Select or in the Collection on low graphic settings.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Alarak",
+     "heroId": "Alarak",
+     "heroIds": [
+      "Alarak"
+     ],
+     "under": null,
+     "html": "<strong>Alarak:</strong> Rite of Rak’shir will no longer be placed on a dead target if it was cast just as that target took fatal damage.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Alarak: Rite of Rak’shir will no longer be placed on a dead target if it was cast just as that target took fatal damage.",
+         "html": "<strong>Alarak:</strong> Rite of Rak’shir will no longer be placed on a dead target if it was cast just as that target took fatal damage.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Auriel",
+     "heroId": "Auriel",
+     "heroIds": [
+      "Auriel"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-new\">Auriel: </strong><span class=\"pn-new\">Fixed an issue causing the Energized Cord talent to grant slightly too much Hope with Auriel's Basic Attacks.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Auriel: Fixed an issue causing the Energized Cord talent to grant slightly too much Hope with Auriel's Basic Attacks.",
+         "html": "<strong class=\"pn-new\">Auriel: </strong><span class=\"pn-new\">Fixed an issue causing the Energized Cord talent to grant slightly too much Hope with Auriel's Basic Attacks.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Diablo",
+     "heroId": "Diablo",
+     "heroIds": [
+      "Diablo"
+     ],
+     "under": null,
+     "html": "<strong>Diablo:</strong> Fixed an issue that could prevent Diablo from traveling with his Shadow Charge target if another Hero stood between Diablo and his target.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Diablo: Fixed an issue that could prevent Diablo from traveling with his Shadow Charge target if another Hero stood between Diablo and his target.",
+         "html": "<strong>Diablo:</strong> Fixed an issue that could prevent Diablo from traveling with his Shadow Charge target if another Hero stood between Diablo and his target.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D.Va",
+     "heroId": "DVa",
+     "heroIds": [
+      "DVa"
+     ],
+     "under": null,
+     "html": "<strong>D.Va:</strong> Using Boosters to smash destructible barrels on Blackheart’s Bay will no longer place the Ability on full cooldown.<strong>D.Va</strong>: Fixed an issue that could cause D.Va to inconsistently activate Healing Wells while using Boosters.<strong>D.Va:</strong> Dying while casting Call Mech will no longer create an untargetable Mech that persists until D.Va respawns.<strong>D.Va:</strong> Mech deaths that occur while no enemy Heroes are nearby will now correctly grant XP and update D.Va’s death count on the in-game score screen.<strong>D.Va:</strong> A Nuke’s area of effect indicator will no longer disappear if D.Va finishes channeling Nuke in the same moment that her Mech is destroyed.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Va: Using Boosters to smash destructible barrels on Blackheart’s Bay will no longer place the Ability on full cooldown.",
+         "html": "<strong>D.Va:</strong> Using Boosters to smash destructible barrels on Blackheart’s Bay will no longer place the Ability on full cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Va : Fixed an issue that could cause D.Va to inconsistently activate Healing Wells while using Boosters.",
+         "html": "<strong>D.Va</strong>: Fixed an issue that could cause D.Va to inconsistently activate Healing Wells while using Boosters.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Va: Dying while casting Call Mech will no longer create an untargetable Mech that persists until D.Va respawns.",
+         "html": "<strong>D.Va:</strong> Dying while casting Call Mech will no longer create an untargetable Mech that persists until D.Va respawns.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Va: Mech deaths that occur while no enemy Heroes are nearby will now correctly grant XP and update D.Va’s death count on the in-game score screen.",
+         "html": "<strong>D.Va:</strong> Mech deaths that occur while no enemy Heroes are nearby will now correctly grant XP and update D.Va’s death count on the in-game score screen.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "D.Va: A Nuke’s area of effect indicator will no longer disappear if D.Va finishes channeling Nuke in the same moment that her Mech is destroyed.",
+         "html": "<strong>D.Va:</strong> A Nuke’s area of effect indicator will no longer disappear if D.Va finishes channeling Nuke in the same moment that her Mech is destroyed.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Garrosh",
+     "heroId": "Garrosh",
+     "heroIds": [
+      "Garrosh"
+     ],
+     "under": null,
+     "html": "<strong>Garrosh:</strong> Wrecking Ball will no longer end Rehgar’s Ghost Wolf.<strong>Garrosh:</strong> Using Body Check with the Brute Force Talent on a Boss no longer causes the Healing debuff icon to appear next its Health bar.<strong>Garrosh:</strong> Bloodthirst will no longer cause Garrosh to automatically retarget his Basic Attacks to the closest enemy.<strong>Garrosh:</strong> Into the Fray will no longer place targeting indicators on attacking Hydralisks on Braxis Holdout.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Garrosh: Wrecking Ball will no longer end Rehgar’s Ghost Wolf.",
+         "html": "<strong>Garrosh:</strong> Wrecking Ball will no longer end Rehgar’s Ghost Wolf.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Garrosh: Using Body Check with the Brute Force Talent on a Boss no longer causes the Healing debuff icon to appear next its Health bar.",
+         "html": "<strong>Garrosh:</strong> Using Body Check with the Brute Force Talent on a Boss no longer causes the Healing debuff icon to appear next its Health bar.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Garrosh: Bloodthirst will no longer cause Garrosh to automatically retarget his Basic Attacks to the closest enemy.",
+         "html": "<strong>Garrosh:</strong> Bloodthirst will no longer cause Garrosh to automatically retarget his Basic Attacks to the closest enemy.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Garrosh: Into the Fray will no longer place targeting indicators on attacking Hydralisks on Braxis Holdout.",
+         "html": "<strong>Garrosh:</strong> Into the Fray will no longer place targeting indicators on attacking Hydralisks on Braxis Holdout.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Genji",
+     "heroId": "Genji",
+     "heroIds": [
+      "Genji"
+     ],
+     "under": null,
+     "html": "<strong>Genji:</strong> Fixed an issue that could prevent Fort attacks from Slowing Genji if he has Dodge charges remaining, and there is another Genji on the opposing team.<strong>Genji:</strong> Fixed an issue that could cause Dodge to behave inconsistently against Sylvanas’ and Lunara’s Basic Attacks.<span class=\"pn-new\"><strong>Genji</strong>: Dragon Blade will no longer benefit from cooldown reduction abilities such as Innervate and Nano-boost.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Genji: Fixed an issue that could prevent Fort attacks from Slowing Genji if he has Dodge charges remaining, and there is another Genji on the opposing team.",
+         "html": "<strong>Genji:</strong> Fixed an issue that could prevent Fort attacks from Slowing Genji if he has Dodge charges remaining, and there is another Genji on the opposing team.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Genji: Fixed an issue that could cause Dodge to behave inconsistently against Sylvanas’ and Lunara’s Basic Attacks.",
+         "html": "<strong>Genji:</strong> Fixed an issue that could cause Dodge to behave inconsistently against Sylvanas’ and Lunara’s Basic Attacks.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Genji : Dragon Blade will no longer benefit from cooldown reduction abilities such as Innervate and Nano-boost.",
+         "html": "<span class=\"pn-new\"><strong>Genji</strong>: Dragon Blade will no longer benefit from cooldown reduction abilities such as Innervate and Nano-boost.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Illidan",
+     "heroId": "Illidan",
+     "heroIds": [
+      "Illidan"
+     ],
+     "under": null,
+     "html": "<strong>Illidan:</strong> Abilities that can interrupt Dive, like Li-Ming’s Wave of Force, will no longer cause Illidan to become briefly unresponsive.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Illidan: Abilities that can interrupt Dive, like Li-Ming’s Wave of Force, will no longer cause Illidan to become briefly unresponsive.",
+         "html": "<strong>Illidan:</strong> Abilities that can interrupt Dive, like Li-Ming’s Wave of Force, will no longer cause Illidan to become briefly unresponsive.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Jaina",
+     "heroId": "Jaina",
+     "heroIds": [
+      "Jaina"
+     ],
+     "under": null,
+     "html": "<strong>Jaina:</strong> Fixed an issue that prevented Jaina from casting Water Elemental if unpathable terrain existed between Jaina and the desired casting location.<strong>Jaina:</strong> Fixed a typo in the Icy Veins tooltip which incorrectly stated that the Talent provided a 300% cooldown recharge rate , rather than 200%. This only affected the tooltip, and the Talent's functionality has not changed.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Jaina: Fixed an issue that prevented Jaina from casting Water Elemental if unpathable terrain existed between Jaina and the desired casting location.",
+         "html": "<strong>Jaina:</strong> Fixed an issue that prevented Jaina from casting Water Elemental if unpathable terrain existed between Jaina and the desired casting location.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Jaina: Fixed a typo in the Icy Veins tooltip which incorrectly stated that the Talent provided a 300% cooldown recharge rate , rather than 200%. This only affected the tooltip, and the Talent's functionality has not changed.",
+         "html": "<strong>Jaina:</strong> Fixed a typo in the Icy Veins tooltip which incorrectly stated that the Talent provided a 300% cooldown recharge rate , rather than 200%. This only affected the tooltip, and the Talent's functionality has not changed.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Johanna",
+     "heroId": "Crusader",
+     "heroIds": [
+      "Crusader"
+     ],
+     "under": null,
+     "html": "<strong>Johanna:</strong> Abilities that block pathing, such as Sonya’s Arreat Crater and Tassadar’s Force Wall, will no longer block Johanna’s movement during Falling Sword.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Johanna: Abilities that block pathing, such as Sonya’s Arreat Crater and Tassadar’s Force Wall, will no longer block Johanna’s movement during Falling Sword.",
+         "html": "<strong>Johanna:</strong> Abilities that block pathing, such as Sonya’s Arreat Crater and Tassadar’s Force Wall, will no longer block Johanna’s movement during Falling Sword.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Leoric",
+     "heroId": "Leoric",
+     "heroIds": [
+      "Leoric"
+     ],
+     "under": null,
+     "html": "<strong>Leoric:</strong> Fixed an issue that could prevent the Mithril Mace Talent from granting bonus Attack Speed for Minion and Hero kills.<strong>Leoric:</strong> Percentage damage dealt by the Spectral Leech Talent will now properly count as Ability damage rather than Basic Attack damage.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Leoric: Fixed an issue that could prevent the Mithril Mace Talent from granting bonus Attack Speed for Minion and Hero kills.",
+         "html": "<strong>Leoric:</strong> Fixed an issue that could prevent the Mithril Mace Talent from granting bonus Attack Speed for Minion and Hero kills.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Leoric: Percentage damage dealt by the Spectral Leech Talent will now properly count as Ability damage rather than Basic Attack damage.",
+         "html": "<strong>Leoric:</strong> Percentage damage dealt by the Spectral Leech Talent will now properly count as Ability damage rather than Basic Attack damage.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Probius",
+     "heroId": "Probius",
+     "heroIds": [
+      "Probius"
+     ],
+     "under": null,
+     "html": "<strong>Probius:</strong> Floating Combat Text will now indicate the amount of Shields granted to Probius by a Pylon after learning Shield Battery, rather than displaying zero for each tick.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Probius: Floating Combat Text will now indicate the amount of Shields granted to Probius by a Pylon after learning Shield Battery, rather than displaying zero for each tick.",
+         "html": "<strong>Probius:</strong> Floating Combat Text will now indicate the amount of Shields granted to Probius by a Pylon after learning Shield Battery, rather than displaying zero for each tick.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stukov",
+     "heroId": "Stukov",
+     "heroIds": [
+      "Stukov"
+     ],
+     "under": null,
+     "html": "<strong>Stukov:</strong> Abilities that move Heroes, like Alarak’s Telekinesis and Stiches’ Hook, no longer remove Weighted Pustule from the affected Hero.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Stukov: Abilities that move Heroes, like Alarak’s Telekinesis and Stiches’ Hook, no longer remove Weighted Pustule from the affected Hero.",
+         "html": "<strong>Stukov:</strong> Abilities that move Heroes, like Alarak’s Telekinesis and Stiches’ Hook, no longer remove Weighted Pustule from the affected Hero.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sylvanas",
+     "heroId": "Sylvanas",
+     "heroIds": [
+      "Sylvanas"
+     ],
+     "under": null,
+     "html": "<strong>Sylvanas:</strong> Withering Fire can no longer target destructible barrels on Blackheart’s Bay.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Sylvanas: Withering Fire can no longer target destructible barrels on Blackheart’s Bay.",
+         "html": "<strong>Sylvanas:</strong> Withering Fire can no longer target destructible barrels on Blackheart’s Bay.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Lost Vikings",
+     "heroId": "LostVikings",
+     "heroIds": [
+      "LostVikings"
+     ],
+     "under": null,
+     "html": "<strong>The Lost Vikings:</strong> Can no longer clip into Gates on Braxis Holdout during the pre-game countdown.<strong>The Lost Vikings:</strong> Casting Longboat Raid immediately after one of the Vikings is killed will no longer prevent the player from using Mortar during the Heroic Ability’s duration.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "The Lost Vikings: Can no longer clip into Gates on Braxis Holdout during the pre-game countdown.",
+         "html": "<strong>The Lost Vikings:</strong> Can no longer clip into Gates on Braxis Holdout during the pre-game countdown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "The Lost Vikings: Casting Longboat Raid immediately after one of the Vikings is killed will no longer prevent the player from using Mortar during the Heroic Ability’s duration.",
+         "html": "<strong>The Lost Vikings:</strong> Casting Longboat Raid immediately after one of the Vikings is killed will no longer prevent the player from using Mortar during the Heroic Ability’s duration.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tychus",
+     "heroId": "Tychus",
+     "heroIds": [
+      "Tychus"
+     ],
+     "under": null,
+     "html": "<strong>Tychus:</strong> The That’s the Stuff! Talent’s Heal indicator will no longer disappear if Tychus stops attacking before Minigun expires.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Tychus: The That’s the Stuff! Talent’s Heal indicator will no longer disappear if Tychus stops attacking before Minigun expires.",
+         "html": "<strong>Tychus:</strong> The That’s the Stuff! Talent’s Heal indicator will no longer disappear if Tychus stops attacking before Minigun expires.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tyrande",
+     "heroId": "Tyrande",
+     "heroIds": [
+      "Tyrande"
+     ],
+     "under": null,
+     "html": "<strong>Tyrande:</strong> Sentinel can no longer leave the starting zone during the pre-game countdown.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Tyrande: Sentinel can no longer leave the starting zone during the pre-game countdown.",
+         "html": "<strong>Tyrande:</strong> Sentinel can no longer leave the starting zone during the pre-game countdown.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valla",
+     "heroId": "DemonHunter",
+     "heroIds": [
+      "DemonHunter"
+     ],
+     "under": null,
+     "html": "<strong>Valla:</strong> Enemy Heroes who were broken out of Stealth by Hungering Arrow can now correctly be hit by subsequent Hungering Arrow strikes.<strong>Valla:</strong> Caltrops dropped by the Vault Talent will no longer display Health bars, and are no longer selectable.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Valla: Enemy Heroes who were broken out of Stealth by Hungering Arrow can now correctly be hit by subsequent Hungering Arrow strikes.",
+         "html": "<strong>Valla:</strong> Enemy Heroes who were broken out of Stealth by Hungering Arrow can now correctly be hit by subsequent Hungering Arrow strikes.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Valla: Caltrops dropped by the Vault Talent will no longer display Health bars, and are no longer selectable.",
+         "html": "<strong>Valla:</strong> Caltrops dropped by the Vault Talent will no longer display Health bars, and are no longer selectable.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zagara",
+     "heroId": "Zagara",
+     "heroIds": [
+      "Zagara"
+     ],
+     "under": null,
+     "html": "<strong>Zagara:</strong> Creep Tumors no longer exhibit a short delay before granting vision of the area affected by Creep.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zagara: Creep Tumors no longer exhibit a short delay before granting vision of the area affected by Creep.",
+         "html": "<strong>Zagara:</strong> Creep Tumors no longer exhibit a short delay before granting vision of the area affected by Creep.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Li-Ming",
+     "heroId": "Wizard",
+     "heroIds": [
+      "Wizard"
+     ],
+     "under": null,
+     "html": "<strong>Li-Ming: </strong>Templar Li-Ming will now correctly play death sounds when killed.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Li-Ming: Templar Li-Ming will now correctly play death sounds when killed.",
+         "html": "<strong>Li-Ming: </strong>Templar Li-Ming will now correctly play death sounds when killed.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "under": null,
+     "html": "<strong>Valeera:</strong> Enemy Heroes will no longer hear when Valeera primes her activated Talents, like Crippling Poison, when she is Stealthed.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Valeera: Enemy Heroes will no longer hear when Valeera primes her activated Talents, like Crippling Poison, when she is Stealthed.",
+         "html": "<strong>Valeera:</strong> Enemy Heroes will no longer hear when Valeera primes her activated Talents, like Crippling Poison, when she is Stealthed.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Abathur",
+  "Alarak",
+  "Amazon",
+  "Ana",
+  "Anubarak",
+  "Auriel",
+  "Azmodan",
+  "Chromie",
+  "Crusader",
+  "DVa",
+  "Dehaka",
+  "DemonHunter",
+  "Diablo",
+  "FaerieDragon",
+  "Falstad",
+  "Garrosh",
+  "Genji",
+  "Illidan",
+  "Jaina",
+  "Leoric",
+  "LostVikings",
+  "Lucio",
+  "Monk",
+  "Nova",
+  "Probius",
+  "Rehgar",
+  "Stukov",
+  "Sylvanas",
+  "Tracer",
+  "Tychus",
+  "Tyrande",
+  "Valeera",
+  "Varian",
+  "Wizard",
+  "Zagara",
+  "Zarya",
+  "Zeratul"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "21072294"
+}

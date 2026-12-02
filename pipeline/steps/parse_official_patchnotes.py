@@ -572,6 +572,12 @@ def main():
             print(f"실패 {nid}: {e}", file=sys.stderr)
             continue
         doc["newsId"] = nid
+        if not doc.get("date"):   # 영어 원문에 날짜가 안 잡히면(2017-01-13 핫픽스) 같은 기사 번호의 한국어 공식판 날짜로
+            for kf in (ROOT / "site" / "data" / "patchnotes" / "official").glob("*.json"):
+                kd = json.loads(kf.read_text(encoding="utf-8"))
+                if str(kd.get("newsId")) == str(nid):
+                    doc["date"] = kd.get("date")
+                    break
         stem = doc["date"]
         if stem in used and used[stem] != nid:
             stem = f"{doc['date']}_{nid}"

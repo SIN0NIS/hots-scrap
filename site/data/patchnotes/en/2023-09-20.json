@@ -1,0 +1,844 @@
+{
+ "date": "2023-09-20",
+ "kind": "patch",
+ "title": "Heroes of the Storm Patch Notes",
+ "source": "https://news.blizzard.com/en-us/article/23999073/heroes-of-the-storm-patch-notes-september-20-2023",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>We are happy to announce our next Heroes of the Storm patch has been released which is mainly centered around multiple bug fixes that were reported by the community.</p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><span class=\"pn-h\"><strong>Heroes</strong></span></p>\n<ul>\n<li><strong class=\"pn-name\">Abathur</strong>\n<ul>\n<li>Fixed an issue that prevented the Monstrositty from using the Force Move command.</li>\n<li>Fixed an issue that caused Ultimate Evolutions of Lost Vikings talents when cloning a Viking who had selected select talents.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Alexstrasza</strong>\n<ul>\n<li>Fixed an issue that caused Flames of Fury to not reduce the amount of Mana gained from hitting an ignited enemy with Flame Buffet.</li>\n<li>Fixed an issue that Dragon Scales could be refreshed when requirements were met while the buff was still up.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Anduin</strong>\n<ul>\n<li>Fixed an issue that caused Speed of the Pious to not grant cooldown reduction when bringing an allied Hero to full health with Divine Star.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Blaze</strong>\n<ul>\n<li>Fixed an issue that caused the Bunker to be destroyed by the Punisher on Infernal Shrines in a single hit.</li>\n<li>Fixed an issue where Blaze's Ignited Oil Spill was not affected by any forms of damage modification when not ignited directly by Blaze.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Cho</strong>\n<ul>\n<li>Fixed an issue that caused Cho's radius to be increased after casting Surging Fist.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Chromie</strong>\n<ul>\n<li>Fixed an issue that caused Temporal Loop to permanently reveal the target when used in certain conditions.</li>\n<li>Chromie may no longer attempt to place a Time Trap in locations it cannot be placed.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Deathwing</strong>\n<ul>\n<li>Fixed an issue where Gaze Onto Destruction reduced the damage of non Heroes.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">D.Va</strong>\n<ul>\n<li>Fixed an issue that allowed Self-Destruct to be activated while D.Va's Mech was disabled by taking enough damage to eject D.Va if her Boosters were active.</li>\n<li>Fixed an issue that caused Liquid Cooling to not apply properly if Call Mech was used shortly after activating Self-Destruct.</li>\n<li>Fixed an issue that allowed Defense Matrix to push targets not intended to be pushable if Diverting Power was selected.</li>\n<li>Fixed an issue that caused Diverting Power to not increase D.Va's Self Healing when it restores Health to the Mech.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Hogger</strong>\n<ul>\n<li>Fixed an issue that allowed Hogger to use his Dance without incurring movement restrictions.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Imperius</strong>\n<ul>\n<li>Fixed an issue where Molten Armor dealt inconsistent damage.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Li Li</strong>\n<ul>\n<li>Fixed an issue where Blessings of Yu'lon reduced the healing of Cloud Serpent.</li>\n<li>Fixed an issue where Mistweaver healed Li Li for the incorrect amount.</li>\n<li>Fixed issues with interactions between Blessings of Yu'lon, Cloud Serpent, and multiple Li Li heroes.</li>\n<li>Fixed issues with Li Li's Cloud Serpent Healing Score and floating text.</li>\n<li>Fixed an issue where the healing dealt by Blessings of Yu'lon would be incorrect if Li Li did not cast Cloud Serpent on herself.</li>\n<li>Fixed an issue where Blessings of Yu'lon increased Li Li's healing even if they do not have the talent.</li>\n<li>Fixed an issue where Wind Serpent increased Li Li's speed even if they do not have the talent.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Malganis</strong>\n<ul>\n<li>Fixed an issue where Blind as a Bat changed the cooldown and mana cost of Fel Claws.</li>\n</ul>\n</li>\n<li><strong>Mei</strong>\n<ul>\n<li>Fixed an issue where the Skating Away talent did not give 50 armor to nearby non Heroes.</li>\n<li>Fixed an issue where The Big One only gained 50% increased damage from Slushball.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Orphea</strong>\n<ul>\n<li>Fixed an issue that allowed Orphea to have her Shadow Waltz be fired at an enemy without aiming in their direction.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Samuro</strong>\n<ul>\n<li>Fixed an issue that allowed Samuro to activate Image Transmission on a Mirror Image directly after his Hearthstone activates.</li>\n<li>Fixed an issue that caused Samuro to lose the benefits of the Deflection talent if Three-Blade Style is selected while any Mirror Images are active.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Sylvanas</strong>\n<ul>\n<li>Fixed issues with Withering Fire's projectile missile.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to the damage being dealt, increasing the damage from the attack that applies the third stack of Black Arrows by 25%.</li>\n<li>Fixed an isue that caused Black Arrows to apply from Basic Attacks prior to Lost Soul checking for stacks, causing the attack that applies the third stack of Black Arrows to grant cooldown reduction.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Remorseles checking for stacks, causing the attack that applies the third stack of Black Arrows to activate Remorseless.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Overwhelming Affliction checking for stacks, allowing the attack that applies the third stack of Black Arrows to slow the target, and then deal percent damage in that same attack if the target was able to be slowed, but was not slowed prior to the attack.</li>\n<li>Fixed an issue that caused Remorseless to apply Black Arrows prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks prior to the damage being dealt.</li>\n<li>Fixed an issue that caused Withering Fire to apply Black Arrows(when the Withering Barrage talent is selected) prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks of Black Arrows prior to the damage being dealt.</li>\n<li>Fixed an issue that caused Haunting Wave to apply Black Arrows(when the Festering Wounds talent is selected) prior to the damage being dealt, increasing the damage by 25% if the target did not have three stacks of Black Arrows prior to the damage being dealt.</li>\n<li>Fixed an issue that caused the impacting damage from Shadow Dagger to grant Unfurling Shadows quest progress prior to the damage being dealt, increasing the damage dealt by 0.5%.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">The Lost Vikings</strong>\n<ul>\n<li>Fixed an issue that prevented the Longboat Raid from using the Force Move command.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Tychus</strong>\n<ul>\n<li>Fixed an issue where Tychus will show an uknown ability in the damage screen.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Tyrael</strong>\n<ul>\n<li>Fixed an issue where Archangel Wrath applied damage reduction to non Heroes.</li>\n</ul>\n</li>\n<li><strong class=\"pn-name\">Zeratul</strong>\n<ul>\n<li>Fixed an issue that caused Singularity Spike when cast from Might of the Nerazim to act as a non-Might of the Nerazim Singularity Spike.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Mount</strong></span></p>\n<ul>\n<li>Fixed an issue that prevented the Robin Woodland Guardian Mount from being usable.</li>\n<li>Fixed an issue that prevented the Tangerine Woodland Guardian Mount from being usable.</li>\n<li>Fixed several abilities that were not disabled when activating Toy Train.</li>\n<li>Fixed several abilities that were not disabled while mounted.</li>\n</ul>\n<p><span class=\"pn-h\"><strong>ARAM</strong></span></p>\n<ul>\n<li>Reduced the chance of everyone being forced to select the same Hero from 5% to 2%.</li>\n</ul>\n<p><strong><a href=\"https://us.forums.blizzard.com/en/heroes/\" rel=\"noopener noreferrer\" target=\"_blank\">Click here to discuss this post with other players<br/>\nin the official Heroes of the Storm forums</a>.</strong></p>\n<p><strong><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></strong></p>",
+   "items": [
+    {
+     "name": "Abathur",
+     "heroId": "Abathur",
+     "heroIds": [
+      "Abathur"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Abathur</strong>\n<ul>\n<li>Fixed an issue that prevented the Monstrositty from using the Force Move command.</li>\n<li>Fixed an issue that caused Ultimate Evolutions of Lost Vikings talents when cloning a Viking who had selected select talents.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that prevented the Monstrositty from using the Force Move command.",
+         "html": "Fixed an issue that prevented the Monstrositty from using the Force Move command.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Ultimate Evolutions of Lost Vikings talents when cloning a Viking who had selected select talents.",
+         "html": "Fixed an issue that caused Ultimate Evolutions of Lost Vikings talents when cloning a Viking who had selected select talents.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Alexstrasza",
+     "heroId": "Alexstrasza",
+     "heroIds": [
+      "Alexstrasza"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Alexstrasza</strong>\n<ul>\n<li>Fixed an issue that caused Flames of Fury to not reduce the amount of Mana gained from hitting an ignited enemy with Flame Buffet.</li>\n<li>Fixed an issue that Dragon Scales could be refreshed when requirements were met while the buff was still up.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Flames of Fury to not reduce the amount of Mana gained from hitting an ignited enemy with Flame Buffet.",
+         "html": "Fixed an issue that caused Flames of Fury to not reduce the amount of Mana gained from hitting an ignited enemy with Flame Buffet.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that Dragon Scales could be refreshed when requirements were met while the buff was still up.",
+         "html": "Fixed an issue that Dragon Scales could be refreshed when requirements were met while the buff was still up.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Anduin",
+     "heroId": "Anduin",
+     "heroIds": [
+      "Anduin"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Anduin</strong>\n<ul>\n<li>Fixed an issue that caused Speed of the Pious to not grant cooldown reduction when bringing an allied Hero to full health with Divine Star.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Speed of the Pious to not grant cooldown reduction when bringing an allied Hero to full health with Divine Star.",
+         "html": "Fixed an issue that caused Speed of the Pious to not grant cooldown reduction when bringing an allied Hero to full health with Divine Star.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Blaze</strong>\n<ul>\n<li>Fixed an issue that caused the Bunker to be destroyed by the Punisher on Infernal Shrines in a single hit.</li>\n<li>Fixed an issue where Blaze's Ignited Oil Spill was not affected by any forms of damage modification when not ignited directly by Blaze.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused the Bunker to be destroyed by the Punisher on Infernal Shrines in a single hit.",
+         "html": "Fixed an issue that caused the Bunker to be destroyed by the Punisher on Infernal Shrines in a single hit.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Blaze's Ignited Oil Spill was not affected by any forms of damage modification when not ignited directly by Blaze.",
+         "html": "Fixed an issue where Blaze's Ignited Oil Spill was not affected by any forms of damage modification when not ignited directly by Blaze.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cho",
+     "heroId": "Cho",
+     "heroIds": [
+      "Cho"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Cho</strong>\n<ul>\n<li>Fixed an issue that caused Cho's radius to be increased after casting Surging Fist.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Cho's radius to be increased after casting Surging Fist.",
+         "html": "Fixed an issue that caused Cho's radius to be increased after casting Surging Fist.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chromie",
+     "heroId": "Chromie",
+     "heroIds": [
+      "Chromie"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Chromie</strong>\n<ul>\n<li>Fixed an issue that caused Temporal Loop to permanently reveal the target when used in certain conditions.</li>\n<li>Chromie may no longer attempt to place a Time Trap in locations it cannot be placed.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Temporal Loop to permanently reveal the target when used in certain conditions.",
+         "html": "Fixed an issue that caused Temporal Loop to permanently reveal the target when used in certain conditions.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Chromie may no longer attempt to place a Time Trap in locations it cannot be placed.",
+         "html": "Chromie may no longer attempt to place a Time Trap in locations it cannot be placed.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Deathwing",
+     "heroId": "Deathwing",
+     "heroIds": [
+      "Deathwing"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Deathwing</strong>\n<ul>\n<li>Fixed an issue where Gaze Onto Destruction reduced the damage of non Heroes.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Gaze Onto Destruction reduced the damage of non Heroes.",
+         "html": "Fixed an issue where Gaze Onto Destruction reduced the damage of non Heroes.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "D.Va",
+     "heroId": "DVa",
+     "heroIds": [
+      "DVa"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">D.Va</strong>\n<ul>\n<li>Fixed an issue that allowed Self-Destruct to be activated while D.Va's Mech was disabled by taking enough damage to eject D.Va if her Boosters were active.</li>\n<li>Fixed an issue that caused Liquid Cooling to not apply properly if Call Mech was used shortly after activating Self-Destruct.</li>\n<li>Fixed an issue that allowed Defense Matrix to push targets not intended to be pushable if Diverting Power was selected.</li>\n<li>Fixed an issue that caused Diverting Power to not increase D.Va's Self Healing when it restores Health to the Mech.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that allowed Self-Destruct to be activated while D.Va's Mech was disabled by taking enough damage to eject D.Va if her Boosters were active.",
+         "html": "Fixed an issue that allowed Self-Destruct to be activated while D.Va's Mech was disabled by taking enough damage to eject D.Va if her Boosters were active.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Liquid Cooling to not apply properly if Call Mech was used shortly after activating Self-Destruct.",
+         "html": "Fixed an issue that caused Liquid Cooling to not apply properly if Call Mech was used shortly after activating Self-Destruct.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that allowed Defense Matrix to push targets not intended to be pushable if Diverting Power was selected.",
+         "html": "Fixed an issue that allowed Defense Matrix to push targets not intended to be pushable if Diverting Power was selected.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Diverting Power to not increase D.Va's Self Healing when it restores Health to the Mech.",
+         "html": "Fixed an issue that caused Diverting Power to not increase D.Va's Self Healing when it restores Health to the Mech.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hogger",
+     "heroId": "Hogger",
+     "heroIds": [
+      "Hogger"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Hogger</strong>\n<ul>\n<li>Fixed an issue that allowed Hogger to use his Dance without incurring movement restrictions.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that allowed Hogger to use his Dance without incurring movement restrictions.",
+         "html": "Fixed an issue that allowed Hogger to use his Dance without incurring movement restrictions.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Imperius",
+     "heroId": "Imperius",
+     "heroIds": [
+      "Imperius"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Imperius</strong>\n<ul>\n<li>Fixed an issue where Molten Armor dealt inconsistent damage.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Molten Armor dealt inconsistent damage.",
+         "html": "Fixed an issue where Molten Armor dealt inconsistent damage.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Li Li",
+     "heroId": "LiLi",
+     "heroIds": [
+      "LiLi"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Li Li</strong>\n<ul>\n<li>Fixed an issue where Blessings of Yu'lon reduced the healing of Cloud Serpent.</li>\n<li>Fixed an issue where Mistweaver healed Li Li for the incorrect amount.</li>\n<li>Fixed issues with interactions between Blessings of Yu'lon, Cloud Serpent, and multiple Li Li heroes.</li>\n<li>Fixed issues with Li Li's Cloud Serpent Healing Score and floating text.</li>\n<li>Fixed an issue where the healing dealt by Blessings of Yu'lon would be incorrect if Li Li did not cast Cloud Serpent on herself.</li>\n<li>Fixed an issue where Blessings of Yu'lon increased Li Li's healing even if they do not have the talent.</li>\n<li>Fixed an issue where Wind Serpent increased Li Li's speed even if they do not have the talent.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Blessings of Yu'lon reduced the healing of Cloud Serpent.",
+         "html": "Fixed an issue where Blessings of Yu'lon reduced the healing of Cloud Serpent.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Mistweaver healed Li Li for the incorrect amount.",
+         "html": "Fixed an issue where Mistweaver healed Li Li for the incorrect amount.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed issues with interactions between Blessings of Yu'lon, Cloud Serpent, and multiple Li Li heroes.",
+         "html": "Fixed issues with interactions between Blessings of Yu'lon, Cloud Serpent, and multiple Li Li heroes.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed issues with Li Li's Cloud Serpent Healing Score and floating text.",
+         "html": "Fixed issues with Li Li's Cloud Serpent Healing Score and floating text.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where the healing dealt by Blessings of Yu'lon would be incorrect if Li Li did not cast Cloud Serpent on herself.",
+         "html": "Fixed an issue where the healing dealt by Blessings of Yu'lon would be incorrect if Li Li did not cast Cloud Serpent on herself.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Blessings of Yu'lon increased Li Li's healing even if they do not have the talent.",
+         "html": "Fixed an issue where Blessings of Yu'lon increased Li Li's healing even if they do not have the talent.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Wind Serpent increased Li Li's speed even if they do not have the talent.",
+         "html": "Fixed an issue where Wind Serpent increased Li Li's speed even if they do not have the talent.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mei",
+     "heroId": "MeiOW",
+     "heroIds": [
+      "MeiOW"
+     ],
+     "under": null,
+     "html": "<strong>Mei</strong>\n<ul>\n<li>Fixed an issue where the Skating Away talent did not give 50 armor to nearby non Heroes.</li>\n<li>Fixed an issue where The Big One only gained 50% increased damage from Slushball.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where the Skating Away talent did not give 50 armor to nearby non Heroes.",
+         "html": "Fixed an issue where the Skating Away talent did not give 50 armor to nearby non Heroes.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where The Big One only gained 50% increased damage from Slushball.",
+         "html": "Fixed an issue where The Big One only gained 50% increased damage from Slushball.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Orphea",
+     "heroId": "Orphea",
+     "heroIds": [
+      "Orphea"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Orphea</strong>\n<ul>\n<li>Fixed an issue that allowed Orphea to have her Shadow Waltz be fired at an enemy without aiming in their direction.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that allowed Orphea to have her Shadow Waltz be fired at an enemy without aiming in their direction.",
+         "html": "Fixed an issue that allowed Orphea to have her Shadow Waltz be fired at an enemy without aiming in their direction.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Samuro",
+     "heroId": "Samuro",
+     "heroIds": [
+      "Samuro"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Samuro</strong>\n<ul>\n<li>Fixed an issue that allowed Samuro to activate Image Transmission on a Mirror Image directly after his Hearthstone activates.</li>\n<li>Fixed an issue that caused Samuro to lose the benefits of the Deflection talent if Three-Blade Style is selected while any Mirror Images are active.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that allowed Samuro to activate Image Transmission on a Mirror Image directly after his Hearthstone activates.",
+         "html": "Fixed an issue that allowed Samuro to activate Image Transmission on a Mirror Image directly after his Hearthstone activates.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Samuro to lose the benefits of the Deflection talent if Three-Blade Style is selected while any Mirror Images are active.",
+         "html": "Fixed an issue that caused Samuro to lose the benefits of the Deflection talent if Three-Blade Style is selected while any Mirror Images are active.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sylvanas",
+     "heroId": "Sylvanas",
+     "heroIds": [
+      "Sylvanas"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Sylvanas</strong>\n<ul>\n<li>Fixed issues with Withering Fire's projectile missile.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to the damage being dealt, increasing the damage from the attack that applies the third stack of Black Arrows by 25%.</li>\n<li>Fixed an isue that caused Black Arrows to apply from Basic Attacks prior to Lost Soul checking for stacks, causing the attack that applies the third stack of Black Arrows to grant cooldown reduction.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Remorseles checking for stacks, causing the attack that applies the third stack of Black Arrows to activate Remorseless.</li>\n<li>Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Overwhelming Affliction checking for stacks, allowing the attack that applies the third stack of Black Arrows to slow the target, and then deal percent damage in that same attack if the target was able to be slowed, but was not slowed prior to the attack.</li>\n<li>Fixed an issue that caused Remorseless to apply Black Arrows prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks prior to the damage being dealt.</li>\n<li>Fixed an issue that caused Withering Fire to apply Black Arrows(when the Withering Barrage talent is selected) prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks of Black Arrows prior to the damage being dealt.</li>\n<li>Fixed an issue that caused Haunting Wave to apply Black Arrows(when the Festering Wounds talent is selected) prior to the damage being dealt, increasing the damage by 25% if the target did not have three stacks of Black Arrows prior to the damage being dealt.</li>\n<li>Fixed an issue that caused the impacting damage from Shadow Dagger to grant Unfurling Shadows quest progress prior to the damage being dealt, increasing the damage dealt by 0.5%.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed issues with Withering Fire's projectile missile.",
+         "html": "Fixed issues with Withering Fire's projectile missile.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to the damage being dealt, increasing the damage from the attack that applies the third stack of Black Arrows by 25%.",
+         "html": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to the damage being dealt, increasing the damage from the attack that applies the third stack of Black Arrows by 25%.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an isue that caused Black Arrows to apply from Basic Attacks prior to Lost Soul checking for stacks, causing the attack that applies the third stack of Black Arrows to grant cooldown reduction.",
+         "html": "Fixed an isue that caused Black Arrows to apply from Basic Attacks prior to Lost Soul checking for stacks, causing the attack that applies the third stack of Black Arrows to grant cooldown reduction.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Remorseles checking for stacks, causing the attack that applies the third stack of Black Arrows to activate Remorseless.",
+         "html": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Remorseles checking for stacks, causing the attack that applies the third stack of Black Arrows to activate Remorseless.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Overwhelming Affliction checking for stacks, allowing the attack that applies the third stack of Black Arrows to slow the target, and then deal percent damage in that same attack if the target was able to be slowed, but was not slowed prior to the attack.",
+         "html": "Fixed an issue that caused Black Arrows to apply from Basic Attacks prior to Overwhelming Affliction checking for stacks, allowing the attack that applies the third stack of Black Arrows to slow the target, and then deal percent damage in that same attack if the target was able to be slowed, but was not slowed prior to the attack.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Remorseless to apply Black Arrows prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks prior to the damage being dealt.",
+         "html": "Fixed an issue that caused Remorseless to apply Black Arrows prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks prior to the damage being dealt.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Withering Fire to apply Black Arrows(when the Withering Barrage talent is selected) prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks of Black Arrows prior to the damage being dealt.",
+         "html": "Fixed an issue that caused Withering Fire to apply Black Arrows(when the Withering Barrage talent is selected) prior to the damage being dealt, increasing the damage dealt by 25% if the target had two stacks of Black Arrows prior to the damage being dealt.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Haunting Wave to apply Black Arrows(when the Festering Wounds talent is selected) prior to the damage being dealt, increasing the damage by 25% if the target did not have three stacks of Black Arrows prior to the damage being dealt.",
+         "html": "Fixed an issue that caused Haunting Wave to apply Black Arrows(when the Festering Wounds talent is selected) prior to the damage being dealt, increasing the damage by 25% if the target did not have three stacks of Black Arrows prior to the damage being dealt.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused the impacting damage from Shadow Dagger to grant Unfurling Shadows quest progress prior to the damage being dealt, increasing the damage dealt by 0.5%.",
+         "html": "Fixed an issue that caused the impacting damage from Shadow Dagger to grant Unfurling Shadows quest progress prior to the damage being dealt, increasing the damage dealt by 0.5%.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Lost Vikings",
+     "heroId": "LostVikings",
+     "heroIds": [
+      "LostVikings"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">The Lost Vikings</strong>\n<ul>\n<li>Fixed an issue that prevented the Longboat Raid from using the Force Move command.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that prevented the Longboat Raid from using the Force Move command.",
+         "html": "Fixed an issue that prevented the Longboat Raid from using the Force Move command.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tychus",
+     "heroId": "Tychus",
+     "heroIds": [
+      "Tychus"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Tychus</strong>\n<ul>\n<li>Fixed an issue where Tychus will show an uknown ability in the damage screen.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Tychus will show an uknown ability in the damage screen.",
+         "html": "Fixed an issue where Tychus will show an uknown ability in the damage screen.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tyrael",
+     "heroId": "Tyrael",
+     "heroIds": [
+      "Tyrael"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Tyrael</strong>\n<ul>\n<li>Fixed an issue where Archangel Wrath applied damage reduction to non Heroes.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue where Archangel Wrath applied damage reduction to non Heroes.",
+         "html": "Fixed an issue where Archangel Wrath applied damage reduction to non Heroes.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zeratul",
+     "heroId": "Zeratul",
+     "heroIds": [
+      "Zeratul"
+     ],
+     "under": null,
+     "html": "<strong class=\"pn-name\">Zeratul</strong>\n<ul>\n<li>Fixed an issue that caused Singularity Spike when cast from Might of the Nerazim to act as a non-Might of the Nerazim Singularity Spike.</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fixed an issue that caused Singularity Spike when cast from Might of the Nerazim to act as a non-Might of the Nerazim Singularity Spike.",
+         "html": "Fixed an issue that caused Singularity Spike when cast from Might of the Nerazim to act as a non-Might of the Nerazim Singularity Spike.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Abathur",
+  "Alexstrasza",
+  "Anduin",
+  "Cho",
+  "Chromie",
+  "DVa",
+  "Deathwing",
+  "Firebat",
+  "Hogger",
+  "Imperius",
+  "LiLi",
+  "LostVikings",
+  "MeiOW",
+  "Orphea",
+  "Samuro",
+  "Sylvanas",
+  "Tychus",
+  "Tyrael",
+  "Zeratul"
+ ],
+ "battlegrounds": [],
+ "lang": "en",
+ "newsId": "23999073"
+}

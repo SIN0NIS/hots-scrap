@@ -1,0 +1,1803 @@
+{
+ "date": "2018-01-10",
+ "kind": "patch",
+ "title": "Heroes of the Storm Patch Notes",
+ "source": "https://news.blizzard.com/en-us/article/21349574/heroes-of-the-storm-patch-notes-january-9-2018",
+ "published": null,
+ "sections": [
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<p>Our next Heroes of the Storm patch has just arrived along with Blaze, Veteran Firebat. </p>\n<p><span class=\"pn-new\">NOTE: Lines of <strong>Orange Text </strong>indicate an addition to the notes from PTR to Live.</span></p>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "머리말",
+   "key": "intro",
+   "html": "<figure class=\"pull-right\">\n<img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/4LSMK7VZJ3311513881173229.jpg\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/4LSMK7VZJ3311513881173229.jpg?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/4LSMK7VZJ3311513881173229.jpg?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/4LSMK7VZJ3311513881173229.jpg?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/4LSMK7VZJ3311513881173229.jpg?imwidth=1200 1200w\"/>\n</figure>",
+   "nameKo": "머리말"
+  },
+  {
+   "name": "New Hero: Blaze",
+   "key": "new_hero",
+   "html": "<p>Cpl. Miles \"Blaze\" Lewis has always been drawn to the flame, but it wasn't until he joined up with Raynor's Raiders that he put his pyromania to good use. He's seen his fair share of battles since then, and has never failed to bring the heat.</p>\n<p><span class=\"pn-h\"><strong>Trait </strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Pyromania</strong></span>\n<ul>\n<li>Gain 25 Armor and deal 40 damage to nearby enemies every 0.5 seconds for 4 seconds. Each Hero hit by Flame Stream reduces Pyromania's cooldown by 5 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Flame Stream (Q)</strong></span>\n<ul>\n<li>Fire two streams of flame that deal 83 damage to enemies hit. Flame Stream sets fire to Oil Spills it comes in contact with.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Oil Spill (W)</strong></span>\n<ul>\n<li>Vector Targeting. </li>\n<li>Dispense a slick of oil that lasts for 5 seconds and Slows enemies that come in contact with it by 40%. Flame Stream can set Oil Spills on fire for 2.5 seconds, dealing 18 damage every 0.3 seconds to enemies inside. While on fire, Oil Spills no longer Slow enemies. Additionally, Blaze is Healed for 49 Health every 0.3 seconds while standing in flaming Oil Spills. Stores up to 2 charges.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Jet Propulsion (E)</strong></span>\n<ul>\n<li>After 0.5 seconds, charge forward, colliding with the first enemy Hero hit, dealing 52 damage to them and nearby enemy Heroes. Enemies hit are also Stunned for 1.25 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Bunker Drop (R)</strong></span>\n<ul>\n<li>After 0.5 seconds, deploy and enter a Bunker with 1300 Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 179 damage to enemies in a line. Exiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Combustion (R)</strong></span>\n<ul>\n<li>Channel up to 2.6 seconds. Once Channeling ends, nearby enemies are Slowed by 60% and take 48 damage  every 0.5 seconds. Combustion's Slow and damage over time durations are extended the longer Blaze Channels, from 1 second up to 5 seconds. Blaze's Movement Speed is reduced by 50% while Channeling.</li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "changes": [
+      {
+       "name": "Pyromania",
+       "key": null,
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Gain 25 Armor and deal 40 damage to nearby enemies every 0.5 seconds for 4 seconds. Each Hero hit by Flame Stream reduces Pyromania's cooldown by 5 seconds.",
+         "html": "Gain 25 Armor and deal 40 damage to nearby enemies every 0.5 seconds for 4 seconds. Each Hero hit by Flame Stream reduces Pyromania's cooldown by 5 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Flame Stream",
+       "key": "Q",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Fire two streams of flame that deal 83 damage to enemies hit. Flame Stream sets fire to Oil Spills it comes in contact with.",
+         "html": "Fire two streams of flame that deal 83 damage to enemies hit. Flame Stream sets fire to Oil Spills it comes in contact with.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Oil Spill",
+       "key": "W",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Vector Targeting.",
+         "html": "Vector Targeting.",
+         "added": false
+        },
+        {
+         "text": "Dispense a slick of oil that lasts for 5 seconds and Slows enemies that come in contact with it by 40%. Flame Stream can set Oil Spills on fire for 2.5 seconds, dealing 18 damage every 0.3 seconds to enemies inside. While on fire, Oil Spills no longer Slow enemies. Additionally, Blaze is Healed for 49 Health every 0.3 seconds while standing in flaming Oil Spills. Stores up to 2 charges.",
+         "html": "Dispense a slick of oil that lasts for 5 seconds and Slows enemies that come in contact with it by 40%. Flame Stream can set Oil Spills on fire for 2.5 seconds, dealing 18 damage every 0.3 seconds to enemies inside. While on fire, Oil Spills no longer Slow enemies. Additionally, Blaze is Healed for 49 Health every 0.3 seconds while standing in flaming Oil Spills. Stores up to 2 charges.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Jet Propulsion",
+       "key": "E",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 0.5 seconds, charge forward, colliding with the first enemy Hero hit, dealing 52 damage to them and nearby enemy Heroes. Enemies hit are also Stunned for 1.25 seconds.",
+         "html": "After 0.5 seconds, charge forward, colliding with the first enemy Hero hit, dealing 52 damage to them and nearby enemy Heroes. Enemies hit are also Stunned for 1.25 seconds.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Bunker Drop",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "After 0.5 seconds, deploy and enter a Bunker with 1300 Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 179 damage to enemies in a line. Exiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+         "html": "After 0.5 seconds, deploy and enter a Bunker with 1300 Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 179 damage to enemies in a line. Exiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Combustion",
+       "key": "R",
+       "new": false,
+       "group": "trait",
+       "level": null,
+       "lines": [
+        {
+         "text": "Channel up to 2.6 seconds. Once Channeling ends, nearby enemies are Slowed by 60% and take 48 damage every 0.5 seconds. Combustion's Slow and damage over time durations are extended the longer Blaze Channels, from 1 second up to 5 seconds. Blaze's Movement Speed is reduced by 50% while Channeling.",
+         "html": "Channel up to 2.6 seconds. Once Channeling ends, nearby enemies are Slowed by 60% and take 48 damage  every 0.5 seconds. Combustion's Slow and damage over time durations are extended the longer Blaze Channels, from 1 second up to 5 seconds. Blaze's Movement Speed is reduced by 50% while Channeling.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p>Cpl. Miles \"Blaze\" Lewis has always been drawn to the flame, but it wasn't until he joined up with Raynor's Raiders that he put his pyromania to good use. He's seen his fair share of battles since then, and has never failed to bring the heat.</p>\n<p><span class=\"pn-h\"><strong>Trait </strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Pyromania</strong></span>\n<ul>\n<li>Gain 25 Armor and deal 40 damage to nearby enemies every 0.5 seconds for 4 seconds. Each Hero hit by Flame Stream reduces Pyromania's cooldown by 5 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Basic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Flame Stream (Q)</strong></span>\n<ul>\n<li>Fire two streams of flame that deal 83 damage to enemies hit. Flame Stream sets fire to Oil Spills it comes in contact with.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Oil Spill (W)</strong></span>\n<ul>\n<li>Vector Targeting. </li>\n<li>Dispense a slick of oil that lasts for 5 seconds and Slows enemies that come in contact with it by 40%. Flame Stream can set Oil Spills on fire for 2.5 seconds, dealing 18 damage every 0.3 seconds to enemies inside. While on fire, Oil Spills no longer Slow enemies. Additionally, Blaze is Healed for 49 Health every 0.3 seconds while standing in flaming Oil Spills. Stores up to 2 charges.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Jet Propulsion (E)</strong></span>\n<ul>\n<li>After 0.5 seconds, charge forward, colliding with the first enemy Hero hit, dealing 52 damage to them and nearby enemy Heroes. Enemies hit are also Stunned for 1.25 seconds.</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Heroic Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Bunker Drop (R)</strong></span>\n<ul>\n<li>After 0.5 seconds, deploy and enter a Bunker with 1300 Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing 179 damage to enemies in a line. Exiting the Bunker grants 25 Armor for 2 seconds. Bunkers last 10 seconds, or until destroyed.</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Combustion (R)</strong></span>\n<ul>\n<li>Channel up to 2.6 seconds. Once Channeling ends, nearby enemies are Slowed by 60% and take 48 damage  every 0.5 seconds. Combustion's Slow and damage over time durations are extended the longer Blaze Channels, from 1 second up to 5 seconds. Blaze's Movement Speed is reduced by 50% while Channeling.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "새로운 영웅"
+  },
+  {
+   "name": "Art",
+   "key": "art",
+   "html": "<p><span class=\"pn-h\"><strong>Heroes, Abilities, and Talents</strong></span></p>\n<ul>\n<li>Malfurion has received updated visual effects to coincide with Talent changes.</li>\n</ul>",
+   "nameKo": "아트"
+  },
+  {
+   "name": "Battlegrounds",
+   "key": "battlegrounds",
+   "html": "<p><span class=\"pn-h\"><strong>Regeneration Globes</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">Total Health regen over 5 seconds reduced from 11.7% Maximum Health to 9%</span></li>\n<li><span class=\"pn-new\">Total Mana regen over 5 seconds reduced from 7.8% Maximum Mana to 7%</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>Mercenaries</strong></span></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Hellbats</strong></span>\n<ul>\n<li><span class=\"pn-new\">Defender</span>\n<ul>\n<li><span class=\"pn-new\">Armor Shred amount reduced from 5 to 4% per stack</span></li>\n<li><span class=\"pn-new\">Base Health reduced from 4275 to 3420</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Laner</span>\n<ul>\n<li><span class=\"pn-new\">Armor Shred amount reduced from 5 to 4% per stack</span></li>\n<li><span class=\"pn-new\">Base Health reduced from 4700 to 3760</span>\n<ul>\n<li><span class=\"pn-new\">Health Scaling (Minutes 1-5) reduced from 50 to 40</span></li>\n<li><span class=\"pn-new\">Health Scaling (Minutes 6-10) increased from 75 to 110</span></li>\n<li><span class=\"pn-new\">Health Scaling (Minutes 11 -15) increased from 100 to 150</span></li>\n<li><span class=\"pn-new\">Health Scaling (Minutes 16-20) increased from 125 to 235</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Knights</strong></span>\n<ul>\n<li><span class=\"pn-new\">Defender Mage Knight</span>\n<ul>\n<li><span class=\"pn-new\">Spell Armor Aura amount increased from 15 to 20</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Laner Mage Knight</span>\n<ul>\n<li><span class=\"pn-new\">Spell Armor Aura amount reduced from 30 to 20</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Slime Boss (Warhead Junction)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Laner</span>\n<ul>\n<li><span class=\"pn-new\">Base Health amount reduced from 20000 to 16000</span>\n<ul>\n<li><span class=\"pn-new\">Scaling (Minutes 1-5) reduced from 630 to 500</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 6-10) increased from 945 to 1050</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 11 -15) increased from 1260 to 1400</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 16-20) increased from 1575 to 2250</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Base Basic Attack damage reduced from 400 to 320</span>\n<ul>\n<li><span class=\"pn-new\">Scaling (Minutes 1-5) reduced from 10 to 8</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 6-10) increased from 15 to 17</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 11 -15) increased from 20 to 23</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 16-20) increased from 25 to 38</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Base Spit impact damage reduced from 250 to 200</span>\n<ul>\n<li><span class=\"pn-new\">Scaling (Minutes 6-10) increased from 5 to 6.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 11 -15) increased from 6 to 7.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 16-20) increased from 6 to 8.25%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Base Spit ‘Damage over Time’ damage reduced from 150 to 120</span>\n<ul>\n<li><span class=\"pn-new\">Scaling (Minutes 6-10) increased from 5 to 6.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 11 -15) increased from 6 to 7.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 16-20) increased from 6 to 8.25%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Acid Trail Base damage reduced from 80 to 64</span>\n<ul>\n<li><span class=\"pn-new\">Scaling (Minutes 6-10) increased from 5 to 6.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 11 -15) increased from 6 to 7.25%</span></li>\n<li><span class=\"pn-new\">Scaling (Minutes 16-20) increased from 6 to 8.25%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Forts</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">Gate Tower Damage to Minions, Mercenaries, Monsters, and Heroes increased by 33%.</span></li>\n<li><span class=\"pn-new\">Fort Damage to Minions, Mercenaries, Monsters, and Heroes increased by 33%</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>Keeps</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">Gate Tower Damage to Minions, Mercenaries, Monsters, and Heroes increased by 33%</span></li>\n<li><span class=\"pn-new\">Keep Damage to Minions, Mercenaries, Monsters, and Heroes increased by 33%</span></li>\n<li><span class=\"pn-new\">Keep Health increased from 16,000 to 17,000</span></li>\n</ul>\n<p><b>Towers of Doom</b></p>\n<ul>\n<li><span class=\"pn-new\">Altar respawn time increased from 90 to 110 seconds.</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>Battlefield of Eternity</strong></span></p>\n<ul>\n<li><span class=\"pn-new\">The initial stage of the first event will always be South vs North (Heaven South, Hell North)</span></li>\n<li><span class=\"pn-new\">The second stage of the first event will always be East vs West (Heaven East, Hell West)</span>\n<ul>\n<li><span class=\"pn-new\">All subsequent event stages will be randomized</span></li>\n</ul>\n</li>\n<li>The Minimap will now indicate upcoming Immortal spawn locations 30 seconds after the game begins.\n<ul>\n<li>Subsequent Immortal indicators will appear on the Minimap shortly after a previously summoned Immortal has been defeated.</li>\n<li>Swap locations will not appear on the Minimap when an Immortal has been reduced to 50% Health.</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> As expected, our gameplay update for 2018 resulted in large changes to many of our game systems. While we’re overall happy with the direction of the update, there have been some unintended side effects that we’re hoping to remedy. We overestimated how much more powerful unlimited ammo would be for Structures, and as a result pushing mechanics have become too strong, resulting in lower game times on nearly all maps. We’re giving our towers some of their teeth back with this update, which should help teams hold pushes from Mercenary Camps and map events. We’re also making some tuning changes to some of our Mercenary Camps now that we have had some time to see how they have been performing. Hellbats and Knights in particular are pushing harder than we would like, so we’re reducing their power. We’re also taking a look at the Warhead Junction boss and reducing its early and mid-game pushing power, as right now it is too strong when combined with Nukes from the map event. Lastly, we are reducing the power of Regeneration Globes. While we like the new mini-game that Neutral Regen globes provide in the laning phase, we are not comfortable with how much they are currently benefitting the team that is ahead while they are pushing into a defending team. We’re also seeing players picking up more Regeneration Globes in general, so this will help to keep the game’s overall sustain in check. These are some hefty changes, and it’s likely that there will be more needed to be done over time as things continue to settle. We’ll be keeping an eye on things, and are prepared to make more updates as they’re needed. </span></blockquote>\n<p><span class=\"pn-h\"><strong>Heroes Brawl</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Dodge Brawl</strong></span>\n<ul>\n<li>Chromie’s Health has been increased from 3 to 5</li>\n<li>Ghost Chromies now display player names overhead</li>\n<li>The in-game camera will now lock to Ghost Chromie until a new round begins</li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Ranked Battleground Rotation</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Removed</strong></span>\n<ul>\n<li><span class=\"pn-new\">Warhead Junction</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Added</strong></span>\n<ul>\n<li><span class=\"pn-new\">Volskaya Foundry</span></li>\n</ul>\n</li>\n</ul>",
+   "items": [
+    {
+     "name": "Towers of Doom",
+     "battleground": "towers_of_doom",
+     "html": "<ul>\n<li><span class=\"pn-new\">Altar respawn time increased from 90 to 110 seconds.</span></li>\n</ul>"
+    },
+    {
+     "name": "Battlefield of Eternity",
+     "battleground": "battlefield_of_eternity",
+     "html": "<ul>\n<li><span class=\"pn-new\">The initial stage of the first event will always be South vs North (Heaven South, Hell North)</span></li>\n<li><span class=\"pn-new\">The second stage of the first event will always be East vs West (Heaven East, Hell West)</span>\n<ul>\n<li><span class=\"pn-new\">All subsequent event stages will be randomized</span></li>\n</ul>\n</li>\n<li>The Minimap will now indicate upcoming Immortal spawn locations 30 seconds after the game begins.\n<ul>\n<li>Subsequent Immortal indicators will appear on the Minimap shortly after a previously summoned Immortal has been defeated.</li>\n<li>Swap locations will not appear on the Minimap when an Immortal has been reduced to 50% Health.</li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전장"
+  },
+  {
+   "name": "Heroes",
+   "key": "heroes",
+   "html": "<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th></th>\n<th></th>\n<th></th>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+   "nameKo": "영웅"
+  },
+  {
+   "name": "Assassin",
+   "key": "role_assassin",
+   "html": "<h4>Hanzo</h4>\n<p><img alt=\"Divider_Hero_Hanzo_crop.png\" data-id=\"21199660\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Scatter Arrow (W)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Spread of Scatter Arrows narrowed by 20%</span></li>\n<li><span class=\"pn-new\">Damage reduced from 93 to 90</span></li>\n</ul>\n</li>\n</ul>\n<ul>\n<li><span class=\"pn-new\"><strong>Natural Agility (D)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduced from 25 to 20 seconds</span></li>\n<li><span class=\"pn-new\">Range increased from 8 to 10</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Shieldbreaker (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Removed</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Sharpened Arrowheads (W)</span>\n<ul>\n<li><span class=\"pn-new\">Moved from level 20</span></li>\n<li><span class=\"pn-new\">New functionality:</span>\n<ul>\n<li><span class=\"pn-new\">Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 5 for 4 seconds, stacking up to 25.</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 13</strong></span>\n<ul>\n<li><span class=\"pn-new\">Mounted Archery (Z)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus Movement Speed reduced from 30 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Giant Slayer (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage increased from 1.25 to 1.5% of enemy Hero’s Health</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 20</strong></span>\n<ul>\n<li><span class=\"pn-new\"><strong>(New) Perfect Agility (D)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Gain a second charge of Natural Agility, and reduce the cooldown by 5 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> We’re reducing the spread of Scatter Arrows so that they’re more effective when opponents aren’t directly next to a wall, while also reducing the damage slightly to compensate. We’ve increased the range of Natural Agility so that it will jump over a wider variety of terrain. We’ve also removed Shieldbreaker because we found that it required a very specific set of circumstances to be effective, but it was extremely powerful in those rare situations. We’ve moved Sharpened Arrowheads to replace it while changing its functionality to be more consistent in all situations. </span></blockquote>\n<h4>Nova</h4>\n<p><img alt=\"Divider_Hero_Nova_Crop.png\" data-id=\"17042294\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Snipe (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 245 to 230</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Pinning Shot (W)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 105 to 100</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Precision Strike (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 456 to 435</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Precision Sniper (Trait)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage per stack increased from 5 to 6%</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Perfect Shot (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown refund for hitting Heroes increased from 2 to 3 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">One in the Chamber (Passive)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus reduced from 70 to 60%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Lethal Decoy (E)</span>\n<ul>\n<li><span class=\"pn-new\">Clone damage reduced from 40 to 35%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> It’s nice to see that the recent changes to Nova have been so widely embraced by players. However, with the addition of some new escape tools and her ability to have multiple clones out at once, we feel like her damage potential against single targets is still a bit too high. Our data is showing that her talent tree is in a very good spot balance wise (besides a couple outliers, which you see here) so we are also lowering her base output and compensating by increasing Precision Sniper’s damage. </span></blockquote>\n<h4>Samuro</h4>\n<p><img alt=\"Divider_Hero_Samuro_crop.png\" data-id=\"20327808\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Stats</strong></p>\n<ul>\n<li><span class=\"pn-new\">Base Maximum Health increased from 1650 to 1725</span></li>\n<li><span class=\"pn-new\">Health Regen increased from 3.4 to 3.6</span></li>\n</ul>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Mirror Image (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Image Health increased from 825 to 862.5</span></li>\n<li><span class=\"pn-new\">Image Health Regen increased from 1.7 to 1.8</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Deflection (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Armor increased from 25 to 30</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Burning Blade (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus decreased from 65 to 50%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Phantom Pain (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus increased from 40 to 45%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Crushing Blows (W)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction increased from 1.5 to 1.75 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> Samuro’s rework has put him in a good position regarding his talent pick and win rates, as well as his overall performance. In addition to some talent tuning changes, we decided to slightly increase his Health to compensate for the fact that he now has to put himself into dangerous positions much more often to deal damage. </span></blockquote>\n<h4>Valeera</h4>\n<p><img alt=\"Divider_Hero_Valeera_crop.png\" data-id=\"20492315\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Garrote (E)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Silence duration reduced from 2.75 to 2.5 seconds</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Crippling Poison (Active)</span>\n<ul>\n<li><span class=\"pn-new\">Slow reduced from 25 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Hemorrhage (E)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus reduced from 50 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> We’re reducing the duration of Garrote’s Silence slightly so that all openers feel viable, and reducing the damage of Hemorrhage so that Valeera doesn’t have as much damage while also being able to shut down her target. </span></blockquote>\n<h4>Zeratul</h4>\n<p><img alt=\"Divider_Hero_Zeratul_Crop.png\" data-id=\"17042309\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Move Unseen (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Movement Speed increased from 25 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Darkness Descends (Active)</span>\n<ul>\n<li><span class=\"pn-new\">Passive Attack Speed bonus increased from 10 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Warp Skirmisher (1)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus Attack Damage increased from 30 to 40%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> Zeratul currently has the lowest win rate out of all of our Stealth characters, so we’re tuning up some of his underperforming talents. He traditionally has been a high performer as players learn to master him, so we will be keeping an eye on him over time to see if he needs any more changes. </span></blockquote>",
+   "heroes": [
+    {
+     "name": "Hanzo",
+     "heroId": "Hanzo",
+     "heroIds": [
+      "Hanzo"
+     ],
+     "changes": [
+      {
+       "name": "Scatter Arrow",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Spread of Scatter Arrows narrowed by 20%",
+         "html": "<span class=\"pn-new\">Spread of Scatter Arrows narrowed by 20%</span>",
+         "added": true
+        },
+        {
+         "text": "Damage reduced from 93 to 90",
+         "html": "<span class=\"pn-new\">Damage reduced from 93 to 90</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Natural Agility",
+       "key": "D",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown reduced from 25 to 20 seconds",
+         "html": "<span class=\"pn-new\">Cooldown reduced from 25 to 20 seconds</span>",
+         "added": true
+        },
+        {
+         "text": "Range increased from 8 to 10",
+         "html": "<span class=\"pn-new\">Range increased from 8 to 10</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Shieldbreaker",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "<span class=\"pn-new\">Removed</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Sharpened Arrowheads",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from level 20",
+         "html": "<span class=\"pn-new\">Moved from level 20</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 5 for 4 seconds, stacking up to 25.",
+         "html": "<span class=\"pn-new\">Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 5 for 4 seconds, stacking up to 25.</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Mounted Archery",
+       "key": "Z",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Bonus Movement Speed reduced from 30 to 20%",
+         "html": "<span class=\"pn-new\">Bonus Movement Speed reduced from 30 to 20%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Giant Slayer",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Damage increased from 1.25 to 1.5% of enemy Hero’s Health",
+         "html": "<span class=\"pn-new\">Damage increased from 1.25 to 1.5% of enemy Hero’s Health</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "(New) Perfect Agility",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Gain a second charge of Natural Agility, and reduce the cooldown by 5 seconds",
+         "html": "<span class=\"pn-new\">Gain a second charge of Natural Agility, and reduce the cooldown by 5 seconds</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Hanzo_crop.png\" data-id=\"21199660\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/XTR79I1I9ND91510181901566.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Scatter Arrow (W)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Spread of Scatter Arrows narrowed by 20%</span></li>\n<li><span class=\"pn-new\">Damage reduced from 93 to 90</span></li>\n</ul>\n</li>\n</ul>\n<ul>\n<li><span class=\"pn-new\"><strong>Natural Agility (D)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduced from 25 to 20 seconds</span></li>\n<li><span class=\"pn-new\">Range increased from 8 to 10</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Shieldbreaker (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Removed</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Sharpened Arrowheads (W)</span>\n<ul>\n<li><span class=\"pn-new\">Moved from level 20</span></li>\n<li><span class=\"pn-new\">New functionality:</span>\n<ul>\n<li><span class=\"pn-new\">Hitting a Hero with Storm Bow or Basic Attacks reduces their Armor by 5 for 4 seconds, stacking up to 25.</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 13</strong></span>\n<ul>\n<li><span class=\"pn-new\">Mounted Archery (Z)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus Movement Speed reduced from 30 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Giant Slayer (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage increased from 1.25 to 1.5% of enemy Hero’s Health</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 20</strong></span>\n<ul>\n<li><span class=\"pn-new\"><strong>(New) Perfect Agility (D)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Gain a second charge of Natural Agility, and reduce the cooldown by 5 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> We’re reducing the spread of Scatter Arrows so that they’re more effective when opponents aren’t directly next to a wall, while also reducing the damage slightly to compensate. We’ve increased the range of Natural Agility so that it will jump over a wider variety of terrain. We’ve also removed Shieldbreaker because we found that it required a very specific set of circumstances to be effective, but it was extremely powerful in those rare situations. We’ve moved Sharpened Arrowheads to replace it while changing its functionality to be more consistent in all situations. </span></blockquote>"
+    },
+    {
+     "name": "Nova",
+     "heroId": "Nova",
+     "heroIds": [
+      "Nova"
+     ],
+     "changes": [
+      {
+       "name": "Snipe",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 245 to 230",
+         "html": "<span class=\"pn-new\">Damage reduced from 245 to 230</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Pinning Shot",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 105 to 100",
+         "html": "<span class=\"pn-new\">Damage reduced from 105 to 100</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Precision Strike",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage reduced from 456 to 435",
+         "html": "<span class=\"pn-new\">Damage reduced from 456 to 435</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Precision Sniper",
+       "key": "Trait",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Damage per stack increased from 5 to 6%",
+         "html": "<span class=\"pn-new\">Damage per stack increased from 5 to 6%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Perfect Shot",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Cooldown refund for hitting Heroes increased from 2 to 3 seconds",
+         "html": "<span class=\"pn-new\">Cooldown refund for hitting Heroes increased from 2 to 3 seconds</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "One in the Chamber",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus reduced from 70 to 60%",
+         "html": "<span class=\"pn-new\">Damage bonus reduced from 70 to 60%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Lethal Decoy",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Clone damage reduced from 40 to 35%",
+         "html": "<span class=\"pn-new\">Clone damage reduced from 40 to 35%</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Nova_Crop.png\" data-id=\"17042294\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1P2JN07X4Q121417483335002.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Snipe (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 245 to 230</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Pinning Shot (W)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 105 to 100</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Precision Strike (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage reduced from 456 to 435</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Precision Sniper (Trait)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Damage per stack increased from 5 to 6%</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Perfect Shot (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown refund for hitting Heroes increased from 2 to 3 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">One in the Chamber (Passive)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus reduced from 70 to 60%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Lethal Decoy (E)</span>\n<ul>\n<li><span class=\"pn-new\">Clone damage reduced from 40 to 35%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> It’s nice to see that the recent changes to Nova have been so widely embraced by players. However, with the addition of some new escape tools and her ability to have multiple clones out at once, we feel like her damage potential against single targets is still a bit too high. Our data is showing that her talent tree is in a very good spot balance wise (besides a couple outliers, which you see here) so we are also lowering her base output and compensating by increasing Precision Sniper’s damage. </span></blockquote>"
+    },
+    {
+     "name": "Samuro",
+     "heroId": "Samuro",
+     "heroIds": [
+      "Samuro"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Base Maximum Health increased from 1650 to 1725",
+         "html": "<span class=\"pn-new\">Base Maximum Health increased from 1650 to 1725</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health Regen increased from 3.4 to 3.6",
+         "html": "<span class=\"pn-new\">Health Regen increased from 3.4 to 3.6</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Mirror Image",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Image Health increased from 825 to 862.5",
+         "html": "<span class=\"pn-new\">Image Health increased from 825 to 862.5</span>",
+         "added": true
+        },
+        {
+         "text": "Image Health Regen increased from 1.7 to 1.8",
+         "html": "<span class=\"pn-new\">Image Health Regen increased from 1.7 to 1.8</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Deflection",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Armor increased from 25 to 30",
+         "html": "<span class=\"pn-new\">Armor increased from 25 to 30</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Burning Blade",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus decreased from 65 to 50%",
+         "html": "<span class=\"pn-new\">Damage bonus decreased from 65 to 50%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Phantom Pain",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Damage bonus increased from 40 to 45%",
+         "html": "<span class=\"pn-new\">Damage bonus increased from 40 to 45%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Crushing Blows",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Cooldown reduction increased from 1.5 to 1.75 seconds",
+         "html": "<span class=\"pn-new\">Cooldown reduction increased from 1.5 to 1.75 seconds</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Samuro_crop.png\" data-id=\"20327808\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/s3/S3OEVZYDSFQR1476921929062.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Stats</strong></p>\n<ul>\n<li><span class=\"pn-new\">Base Maximum Health increased from 1650 to 1725</span></li>\n<li><span class=\"pn-new\">Health Regen increased from 3.4 to 3.6</span></li>\n</ul>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Mirror Image (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Image Health increased from 825 to 862.5</span></li>\n<li><span class=\"pn-new\">Image Health Regen increased from 1.7 to 1.8</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Deflection (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Armor increased from 25 to 30</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Burning Blade (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus decreased from 65 to 50%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Phantom Pain (W)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus increased from 40 to 45%</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Crushing Blows (W)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction increased from 1.5 to 1.75 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> Samuro’s rework has put him in a good position regarding his talent pick and win rates, as well as his overall performance. In addition to some talent tuning changes, we decided to slightly increase his Health to compensate for the fact that he now has to put himself into dangerous positions much more often to deal damage. </span></blockquote>"
+    },
+    {
+     "name": "Valeera",
+     "heroId": "Valeera",
+     "heroIds": [
+      "Valeera"
+     ],
+     "changes": [
+      {
+       "name": "Garrote",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Silence duration reduced from 2.75 to 2.5 seconds",
+         "html": "<span class=\"pn-new\">Silence duration reduced from 2.75 to 2.5 seconds</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Crippling Poison",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Slow reduced from 25 to 20%",
+         "html": "<span class=\"pn-new\">Slow reduced from 25 to 20%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Hemorrhage",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Damage bonus reduced from 50 to 30%",
+         "html": "<span class=\"pn-new\">Damage bonus reduced from 50 to 30%</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Valeera_crop.png\" data-id=\"20492315\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/m0/M06HDH3O9FMZ1484862675915.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Abilities</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Garrote (E)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Silence duration reduced from 2.75 to 2.5 seconds</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Crippling Poison (Active)</span>\n<ul>\n<li><span class=\"pn-new\">Slow reduced from 25 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Hemorrhage (E)</span>\n<ul>\n<li><span class=\"pn-new\">Damage bonus reduced from 50 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> We’re reducing the duration of Garrote’s Silence slightly so that all openers feel viable, and reducing the damage of Hemorrhage so that Valeera doesn’t have as much damage while also being able to shut down her target. </span></blockquote>"
+    },
+    {
+     "name": "Zeratul",
+     "heroId": "Zeratul",
+     "heroIds": [
+      "Zeratul"
+     ],
+     "changes": [
+      {
+       "name": "Move Unseen",
+       "key": "Trait",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Movement Speed increased from 25 to 30%",
+         "html": "<span class=\"pn-new\">Movement Speed increased from 25 to 30%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Darkness Descends",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Passive Attack Speed bonus increased from 10 to 20%",
+         "html": "<span class=\"pn-new\">Passive Attack Speed bonus increased from 10 to 20%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Warp Skirmisher",
+       "key": "1",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Bonus Attack Damage increased from 30 to 40%",
+         "html": "<span class=\"pn-new\">Bonus Attack Damage increased from 30 to 40%</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Zeratul_Crop.png\" data-id=\"17042309\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/3NXNLQWMI4YQ1417483335830.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Move Unseen (Trait)</span>\n<ul>\n<li><span class=\"pn-new\">Movement Speed increased from 25 to 30%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 4</strong></span>\n<ul>\n<li><span class=\"pn-new\">Darkness Descends (Active)</span>\n<ul>\n<li><span class=\"pn-new\">Passive Attack Speed bonus increased from 10 to 20%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Warp Skirmisher (1)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus Attack Damage increased from 30 to 40%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> Zeratul currently has the lowest win rate out of all of our Stealth characters, so we’re tuning up some of his underperforming talents. He traditionally has been a high performer as players learn to master him, so we will be keeping an eye on him over time to see if he needs any more changes. </span></blockquote>"
+    }
+   ],
+   "nameKo": "암살자"
+  },
+  {
+   "name": "Support",
+   "key": "role_support",
+   "html": "<h4>Malfurion</h4>\n<p><img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Stats</strong></p>\n<ul>\n<li>Basic Attack Damage reduced from 64 to 60</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Regrowth (Q)</strong></span>\n<ul>\n<li>Mana cost reduced from 45 to 35</li>\n<li>No longer has an initial heal effect</li>\n<li>Heal amount per tick decreased from 27 to 20</li>\n<li>Duration increased from 15 to 20 seconds</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Moonfire (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 15 to 10</li>\n<li>Damage reduced from 100 to 90</li>\n<li>Added functionality:\n<ul>\n<li>For every enemy Hero hit with Moonfire, instantly heal all targets with an active Regrowth for 140</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Entangling Roots (E)</strong></span>\n<ul>\n<li>No longer affects non-Heroic targets</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Tranquility (R)</strong></span>\n<ul>\n<li>Duration reduced from 10 to 8 seconds</li>\n<li>Cooldown reduced from 100 to 80 seconds</li>\n<li>Mana cost reduced from 100 to 80</li>\n<li>Added functionality:\n<ul>\n<li>All Heroes with an active Regrowth effect gain 10 Armor while in range of Tranquility</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Shan’do’s Clarity (D)\n<ul>\n<li>Functionality changed:\n<ul>\n<li>The cooldown of Innervate regenerates 25% faster for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Scouting Drone (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>New Talent – Nature’s Swiftness (Q)\n<ul>\n<li>Malfurion passively gains 5% Movement Speed for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Full Moonfire (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Strangling Vines (E)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Enemy Heroes rooted by Entangling Roots receive 25% less healing for 2 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Deep Roots (E)</strong>\n<ul>\n<li>Entangling Roots grow 25% larger and last 25% longer</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Tenacious Roots (E)\n<ul>\n<li>Moved from Level 16</li>\n<li>New functionality:\n<ul>\n<li>Root duration is increased by 25%. If Malfurion becomes stunned, refresh the cooldown of Entangling Roots</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Nature’s Cure (Active)</strong>\n<ul>\n<li>Activate: Remove all stuns, roots and slows from allies with an active Regrowth. 45 second cooldown.</li>\n</ul>\n</li>\n<li><strong>New Talent – Wild Growth (W)</strong>\n<ul>\n<li>Every time your Moonfire hits an enemy Hero, increase the duration of all active Regrowths by 1 second</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Shrink Ray (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Life Seed (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Revitalize (Q)\n<ul>\n<li>Moved from Level 16</li>\n</ul>\n</li>\n<li>Hindering Moonfire (W)\n<ul>\n<li>Moved from Level 7</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Ysera’s Gift (Q)\n<ul>\n<li>Bonus heal amount increased from 40 to 60%</li>\n</ul>\n</li>\n<li><strong>New Talent – Moonlit Harmony (W)</strong>\n<ul>\n<li>Increase the heal of your Moonfire by 15% for every active Regrowth</li>\n</ul>\n</li>\n<li><strong>New Talent – Nature's Balance (W)</strong>\n<ul>\n<li>Increase the area of Moonfire by 25% and the duration of Regrowth by 5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Serenity (R)\n<ul>\n<li>New functionality:\n<ul>\n<li>Every Hero hit with Moonfire lowers the cooldown of Tranquility by 3 seconds. While active, Tranquility's healing is increased by 10% for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Storm Shield (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Rewind (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Lunar Shower (W)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Hitting an enemy Hero reduces the cooldown of Moonfire by 1 second and ramps the damage of the next Moonfire by 20%, stacking up to 3 times</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Lifebloom (Q)</strong>\n<ul>\n<li>Casting Regrowth on a player instantly heals them for 10% of their missing Health</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th><strong>LEVEL (TIER)</strong></th>\n<th><strong>Malfurion Talents</strong></th>\n</tr>\n<tr>\n<td><strong>1 (1)</strong></td>\n<td><em>Nature's Swiftness (Q)</em></td>\n<td>Celestial Attunement (W)</td>\n<td>Shan'do's Clarity (D)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>4 (2)</strong></td>\n<td><u>Strangling Vines (E)</u></td>\n<td><em>Deep Roots (E)</em></td>\n<td>(!) Vengeful Roots (E)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>7 (3)</strong></td>\n<td><em>Wild Growth (Passive)</em></td>\n<td><u>Tenacious Roots (E)</u></td>\n<td><em>Nature's Cure (Active)</em></td>\n<td></td>\n</tr>\n<tr>\n<td><strong>10 (4)</strong></td>\n<td>Tranquility</td>\n<td>Twilight Dream</td>\n<td>—</td>\n<td>—</td>\n</tr>\n<tr>\n<td><strong>13 (5)</strong></td>\n<td><u>Hindering Moonfire (W)</u></td>\n<td><u>Revitalize (D)</u></td>\n<td>Ice Block (Active)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>16 (6)</strong></td>\n<td>Ysera's Gift (Q)</td>\n<td><em>Nature's Balance (Passive)</em></td>\n<td><em>Moonlit Harmony (Passive)</em></td>\n<td></td>\n</tr>\n<tr>\n<td><strong>20 (7)</strong></td>\n<td>Serenity (R)</td>\n<td>Astral Communion (R)</td>\n<td><em>Lifebloom (Q)</em></td>\n<td><u>Lunar Shower (W)</u></td>\n</tr>\n</tbody>\n</table>\n<ul>\n<li>(!) indicates a Questing Talent.</li>\n<li><em>Italic text</em> indicates a <em>NEW</em> Talent.</li>\n<li><u>Underlined</u> text indicates a <u>MOVED</u> Talent.</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> While Malfurion has had many adjustments and talent shuffles over the past couple of years, his healing mechanics have stayed relatively straight-forward. The core kit changes in this rework are intended to make his gameplay a bit more active. Turning offensive pressure directly into healing output should reinvigorate Malfurion mains while also greatly raising his skill ceiling. We are very excited to see what you think and are actively listening for any and all feedback you have – Elune grant us strength! </span></blockquote>",
+   "heroes": [
+    {
+     "name": "Malfurion",
+     "heroId": "Malfurion",
+     "heroIds": [
+      "Malfurion"
+     ],
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "stat",
+       "level": null,
+       "lines": [
+        {
+         "text": "Basic Attack Damage reduced from 64 to 60",
+         "html": "Basic Attack Damage reduced from 64 to 60",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Regrowth",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost reduced from 45 to 35",
+         "html": "Mana cost reduced from 45 to 35",
+         "added": false
+        },
+        {
+         "text": "No longer has an initial heal effect",
+         "html": "No longer has an initial heal effect",
+         "added": false
+        },
+        {
+         "text": "Heal amount per tick decreased from 27 to 20",
+         "html": "Heal amount per tick decreased from 27 to 20",
+         "added": false
+        },
+        {
+         "text": "Duration increased from 15 to 20 seconds",
+         "html": "Duration increased from 15 to 20 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Moonfire",
+       "key": "W",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Mana cost reduced from 15 to 10",
+         "html": "Mana cost reduced from 15 to 10",
+         "added": false
+        },
+        {
+         "text": "Damage reduced from 100 to 90",
+         "html": "Damage reduced from 100 to 90",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "For every enemy Hero hit with Moonfire, instantly heal all targets with an active Regrowth for 140",
+         "html": "For every enemy Hero hit with Moonfire, instantly heal all targets with an active Regrowth for 140",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Entangling Roots",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "No longer affects non-Heroic targets",
+         "html": "No longer affects non-Heroic targets",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Tranquility",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Duration reduced from 10 to 8 seconds",
+         "html": "Duration reduced from 10 to 8 seconds",
+         "added": false
+        },
+        {
+         "text": "Cooldown reduced from 100 to 80 seconds",
+         "html": "Cooldown reduced from 100 to 80 seconds",
+         "added": false
+        },
+        {
+         "text": "Mana cost reduced from 100 to 80",
+         "html": "Mana cost reduced from 100 to 80",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Added functionality",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "All Heroes with an active Regrowth effect gain 10 Armor while in range of Tranquility",
+         "html": "All Heroes with an active Regrowth effect gain 10 Armor while in range of Tranquility",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shan’do’s Clarity",
+       "key": "D",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": []
+      },
+      {
+       "name": "Functionality changed",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "The cooldown of Innervate regenerates 25% faster for each active Regrowth",
+         "html": "The cooldown of Innervate regenerates 25% faster for each active Regrowth",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Scouting Drone",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Nature’s Swiftness",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Malfurion passively gains 5% Movement Speed for each active Regrowth",
+         "html": "Malfurion passively gains 5% Movement Speed for each active Regrowth",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Full Moonfire",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Strangling Vines",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Enemy Heroes rooted by Entangling Roots receive 25% less healing for 2 seconds",
+         "html": "Enemy Heroes rooted by Entangling Roots receive 25% less healing for 2 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Deep Roots",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 4,
+       "lines": [
+        {
+         "text": "Entangling Roots grow 25% larger and last 25% longer",
+         "html": "Entangling Roots grow 25% larger and last 25% longer",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Tenacious Roots",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Root duration is increased by 25%. If Malfurion becomes stunned, refresh the cooldown of Entangling Roots",
+         "html": "Root duration is increased by 25%. If Malfurion becomes stunned, refresh the cooldown of Entangling Roots",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Nature’s Cure",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Activate: Remove all stuns, roots and slows from allies with an active Regrowth. 45 second cooldown.",
+         "html": "Activate: Remove all stuns, roots and slows from allies with an active Regrowth. 45 second cooldown.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Wild Growth",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Every time your Moonfire hits an enemy Hero, increase the duration of all active Regrowths by 1 second",
+         "html": "Every time your Moonfire hits an enemy Hero, increase the duration of all active Regrowths by 1 second",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Shrink Ray",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Life Seed",
+       "key": "Passive",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Revitalize",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 16",
+         "html": "Moved from Level 16",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Hindering Moonfire",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 13,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Ysera’s Gift",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Bonus heal amount increased from 40 to 60%",
+         "html": "Bonus heal amount increased from 40 to 60%",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Moonlit Harmony",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Increase the heal of your Moonfire by 15% for every active Regrowth",
+         "html": "Increase the heal of your Moonfire by 15% for every active Regrowth",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Nature's Balance",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Increase the area of Moonfire by 25% and the duration of Regrowth by 5 seconds",
+         "html": "Increase the area of Moonfire by 25% and the duration of Regrowth by 5 seconds",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Serenity",
+       "key": "R",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": []
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Every Hero hit with Moonfire lowers the cooldown of Tranquility by 3 seconds. While active, Tranquility's healing is increased by 10% for each active Regrowth",
+         "html": "Every Hero hit with Moonfire lowers the cooldown of Tranquility by 3 seconds. While active, Tranquility's healing is increased by 10% for each active Regrowth",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Storm Shield",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Rewind",
+       "key": "Active",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Removed",
+         "html": "Removed",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Lunar Shower",
+       "key": "W",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Moved from Level 7",
+         "html": "Moved from Level 7",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New functionality",
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Hitting an enemy Hero reduces the cooldown of Moonfire by 1 second and ramps the damage of the next Moonfire by 20%, stacking up to 3 times",
+         "html": "Hitting an enemy Hero reduces the cooldown of Moonfire by 1 second and ramps the damage of the next Moonfire by 20%, stacking up to 3 times",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "New Talent – Lifebloom",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 20,
+       "lines": [
+        {
+         "text": "Casting Regrowth on a player instantly heals them for 10% of their missing Health",
+         "html": "Casting Regrowth on a player instantly heals them for 10% of their missing Health",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": null,
+       "lines": [
+        {
+         "text": "(!) indicates a Questing Talent.",
+         "html": "(!) indicates a Questing Talent.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": null,
+       "lines": [
+        {
+         "text": "Italic text indicates a NEW Talent.",
+         "html": "<em>Italic text</em> indicates a <em>NEW</em> Talent.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "talent",
+       "level": null,
+       "lines": [
+        {
+         "text": "Underlined text indicates a MOVED Talent.",
+         "html": "<u>Underlined</u> text indicates a <u>MOVED</u> Talent.",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/1JZXW9JSV6ZW1417483334684.png?imwidth=1200 1200w\"/></p>\n<p><strong class=\"pn-h\">Stats</strong></p>\n<ul>\n<li>Basic Attack Damage reduced from 64 to 60</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Regrowth (Q)</strong></span>\n<ul>\n<li>Mana cost reduced from 45 to 35</li>\n<li>No longer has an initial heal effect</li>\n<li>Heal amount per tick decreased from 27 to 20</li>\n<li>Duration increased from 15 to 20 seconds</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Moonfire (W)</strong></span>\n<ul>\n<li>Mana cost reduced from 15 to 10</li>\n<li>Damage reduced from 100 to 90</li>\n<li>Added functionality:\n<ul>\n<li>For every enemy Hero hit with Moonfire, instantly heal all targets with an active Regrowth for 140</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Entangling Roots (E)</strong></span>\n<ul>\n<li>No longer affects non-Heroic targets</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Tranquility (R)</strong></span>\n<ul>\n<li>Duration reduced from 10 to 8 seconds</li>\n<li>Cooldown reduced from 100 to 80 seconds</li>\n<li>Mana cost reduced from 100 to 80</li>\n<li>Added functionality:\n<ul>\n<li>All Heroes with an active Regrowth effect gain 10 Armor while in range of Tranquility</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p><span class=\"pn-h\"><strong>Talents</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Level 1</strong></span>\n<ul>\n<li>Shan’do’s Clarity (D)\n<ul>\n<li>Functionality changed:\n<ul>\n<li>The cooldown of Innervate regenerates 25% faster for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Scouting Drone (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>New Talent – Nature’s Swiftness (Q)\n<ul>\n<li>Malfurion passively gains 5% Movement Speed for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 4</strong></span>\n<ul>\n<li>Full Moonfire (W)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Strangling Vines (E)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Enemy Heroes rooted by Entangling Roots receive 25% less healing for 2 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Deep Roots (E)</strong>\n<ul>\n<li>Entangling Roots grow 25% larger and last 25% longer</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 7</strong></span>\n<ul>\n<li>Tenacious Roots (E)\n<ul>\n<li>Moved from Level 16</li>\n<li>New functionality:\n<ul>\n<li>Root duration is increased by 25%. If Malfurion becomes stunned, refresh the cooldown of Entangling Roots</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Nature’s Cure (Active)</strong>\n<ul>\n<li>Activate: Remove all stuns, roots and slows from allies with an active Regrowth. 45 second cooldown.</li>\n</ul>\n</li>\n<li><strong>New Talent – Wild Growth (W)</strong>\n<ul>\n<li>Every time your Moonfire hits an enemy Hero, increase the duration of all active Regrowths by 1 second</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 13</strong></span>\n<ul>\n<li>Shrink Ray (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Life Seed (Passive)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Revitalize (Q)\n<ul>\n<li>Moved from Level 16</li>\n</ul>\n</li>\n<li>Hindering Moonfire (W)\n<ul>\n<li>Moved from Level 7</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 16</strong></span>\n<ul>\n<li>Ysera’s Gift (Q)\n<ul>\n<li>Bonus heal amount increased from 40 to 60%</li>\n</ul>\n</li>\n<li><strong>New Talent – Moonlit Harmony (W)</strong>\n<ul>\n<li>Increase the heal of your Moonfire by 15% for every active Regrowth</li>\n</ul>\n</li>\n<li><strong>New Talent – Nature's Balance (W)</strong>\n<ul>\n<li>Increase the area of Moonfire by 25% and the duration of Regrowth by 5 seconds</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Level 20</strong></span>\n<ul>\n<li>Serenity (R)\n<ul>\n<li>New functionality:\n<ul>\n<li>Every Hero hit with Moonfire lowers the cooldown of Tranquility by 3 seconds. While active, Tranquility's healing is increased by 10% for each active Regrowth</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>Storm Shield (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Rewind (Active)\n<ul>\n<li>Removed</li>\n</ul>\n</li>\n<li>Lunar Shower (W)\n<ul>\n<li>Moved from Level 7</li>\n<li>New functionality:\n<ul>\n<li>Hitting an enemy Hero reduces the cooldown of Moonfire by 1 second and ramps the damage of the next Moonfire by 20%, stacking up to 3 times</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><strong>New Talent – Lifebloom (Q)</strong>\n<ul>\n<li>Casting Regrowth on a player instantly heals them for 10% of their missing Health</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<table class=\"table table-condensed\">\n<tbody>\n<tr>\n<th><strong>LEVEL (TIER)</strong></th>\n<th><strong>Malfurion Talents</strong></th>\n</tr>\n<tr>\n<td><strong>1 (1)</strong></td>\n<td><em>Nature's Swiftness (Q)</em></td>\n<td>Celestial Attunement (W)</td>\n<td>Shan'do's Clarity (D)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>4 (2)</strong></td>\n<td><u>Strangling Vines (E)</u></td>\n<td><em>Deep Roots (E)</em></td>\n<td>(!) Vengeful Roots (E)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>7 (3)</strong></td>\n<td><em>Wild Growth (Passive)</em></td>\n<td><u>Tenacious Roots (E)</u></td>\n<td><em>Nature's Cure (Active)</em></td>\n<td></td>\n</tr>\n<tr>\n<td><strong>10 (4)</strong></td>\n<td>Tranquility</td>\n<td>Twilight Dream</td>\n<td>—</td>\n<td>—</td>\n</tr>\n<tr>\n<td><strong>13 (5)</strong></td>\n<td><u>Hindering Moonfire (W)</u></td>\n<td><u>Revitalize (D)</u></td>\n<td>Ice Block (Active)</td>\n<td></td>\n</tr>\n<tr>\n<td><strong>16 (6)</strong></td>\n<td>Ysera's Gift (Q)</td>\n<td><em>Nature's Balance (Passive)</em></td>\n<td><em>Moonlit Harmony (Passive)</em></td>\n<td></td>\n</tr>\n<tr>\n<td><strong>20 (7)</strong></td>\n<td>Serenity (R)</td>\n<td>Astral Communion (R)</td>\n<td><em>Lifebloom (Q)</em></td>\n<td><u>Lunar Shower (W)</u></td>\n</tr>\n</tbody>\n</table>\n<ul>\n<li>(!) indicates a Questing Talent.</li>\n<li><em>Italic text</em> indicates a <em>NEW</em> Talent.</li>\n<li><u>Underlined</u> text indicates a <u>MOVED</u> Talent.</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> While Malfurion has had many adjustments and talent shuffles over the past couple of years, his healing mechanics have stayed relatively straight-forward. The core kit changes in this rework are intended to make his gameplay a bit more active. Turning offensive pressure directly into healing output should reinvigorate Malfurion mains while also greatly raising his skill ceiling. We are very excited to see what you think and are actively listening for any and all feedback you have – Elune grant us strength! </span></blockquote>"
+    }
+   ],
+   "nameKo": "지원가"
+  },
+  {
+   "name": "Warrior",
+   "key": "role_tank",
+   "html": "<h4>Blaze</h4>\n<p><img alt=\"Divider_Hero_Blaze.png\" data-id=\"21368492\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Fortified Bunker (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Health increased from 1300 to 1305</span></li>\n</ul>\n</li>\n</ul>\n<h4>Garrosh</h4>\n<p><img alt=\"Divider_Hero_Garrosh_crop.png\" data-id=\"20945752\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Groundbreaker (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Slow amount increased from 30 to 35%</span></li>\n<li><span class=\"pn-new\">Cooldown decreased from 8 to 7 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost decreased from 35 to 30</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Wrecking Ball (E)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Cooldown decreased from 14 to 12 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost decreased from 65 to 60</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Warbreaker (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction decreased from 3 to 2 seconds</span></li>\n<li><span class=\"pn-new\">Damage increased from 50 to 55</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Unrivaled Strength (E)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus damage reduced from 125 to 75%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Into the Fray (1)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown increased from 40 to 45 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Earthshaker (E)</span>\n<ul>\n<li><span class=\"pn-new\">Stun duration reduced from .6 to .5 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Mortal Combo (E)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction decreased from 8 to 7 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Rough Landing (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Slow bonus amount decreased from 20 to 15%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> While the changes to Groundbreaker have helped Garrosh feel better to play against, we believe he can use some help with his ability to peel for his team and control the battlefield. We’re also making some tuning changes to his talents to help their pick and win rates.</span></blockquote>\n<h4>Johanna</h4>\n<p><img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Falling Sword (R)</strong></span>\n<ul>\n<li>Johanna can no longer take damage or be targeted while initially casting Falling Sword </li>\n</ul>\n</li>\n</ul>",
+   "heroes": [
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "changes": [
+      {
+       "name": "Fortified Bunker",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Health increased from 1300 to 1305",
+         "html": "<span class=\"pn-new\">Health increased from 1300 to 1305</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Blaze.png\" data-id=\"21368492\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6CD8XHJELKVR1513881172085.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Fortified Bunker (R)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Health increased from 1300 to 1305</span></li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+     "name": "Garrosh",
+     "heroId": "Garrosh",
+     "heroIds": [
+      "Garrosh"
+     ],
+     "changes": [
+      {
+       "name": "Groundbreaker",
+       "key": "Q",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Slow amount increased from 30 to 35%",
+         "html": "<span class=\"pn-new\">Slow amount increased from 30 to 35%</span>",
+         "added": true
+        },
+        {
+         "text": "Cooldown decreased from 8 to 7 seconds",
+         "html": "<span class=\"pn-new\">Cooldown decreased from 8 to 7 seconds</span>",
+         "added": true
+        },
+        {
+         "text": "Mana cost decreased from 35 to 30",
+         "html": "<span class=\"pn-new\">Mana cost decreased from 35 to 30</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Wrecking Ball",
+       "key": "E",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Cooldown decreased from 14 to 12 seconds",
+         "html": "<span class=\"pn-new\">Cooldown decreased from 14 to 12 seconds</span>",
+         "added": true
+        },
+        {
+         "text": "Mana cost decreased from 65 to 60",
+         "html": "<span class=\"pn-new\">Mana cost decreased from 65 to 60</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Warbreaker",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Cooldown reduction decreased from 3 to 2 seconds",
+         "html": "<span class=\"pn-new\">Cooldown reduction decreased from 3 to 2 seconds</span>",
+         "added": true
+        },
+        {
+         "text": "Damage increased from 50 to 55",
+         "html": "<span class=\"pn-new\">Damage increased from 50 to 55</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Unrivaled Strength",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 1,
+       "lines": [
+        {
+         "text": "Bonus damage reduced from 125 to 75%",
+         "html": "<span class=\"pn-new\">Bonus damage reduced from 125 to 75%</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Into the Fray",
+       "key": "1",
+       "new": false,
+       "group": "talent",
+       "level": 7,
+       "lines": [
+        {
+         "text": "Cooldown increased from 40 to 45 seconds",
+         "html": "<span class=\"pn-new\">Cooldown increased from 40 to 45 seconds</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Earthshaker",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Stun duration reduced from .6 to .5 seconds",
+         "html": "<span class=\"pn-new\">Stun duration reduced from .6 to .5 seconds</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Mortal Combo",
+       "key": "E",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Cooldown reduction decreased from 8 to 7 seconds",
+         "html": "<span class=\"pn-new\">Cooldown reduction decreased from 8 to 7 seconds</span>",
+         "added": true
+        }
+       ]
+      },
+      {
+       "name": "Rough Landing",
+       "key": "Q",
+       "new": false,
+       "group": "talent",
+       "level": 16,
+       "lines": [
+        {
+         "text": "Slow bonus amount decreased from 20 to 15%",
+         "html": "<span class=\"pn-new\">Slow bonus amount decreased from 20 to 15%</span>",
+         "added": true
+        }
+       ]
+      }
+     ],
+     "html": "<p><img alt=\"Divider_Hero_Garrosh_crop.png\" data-id=\"20945752\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/7d/7DDW9GCJ6TPK1501096598432.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Groundbreaker (Q)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Slow amount increased from 30 to 35%</span></li>\n<li><span class=\"pn-new\">Cooldown decreased from 8 to 7 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost decreased from 35 to 30</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Wrecking Ball (E)</strong></span>\n<ul>\n<li><span class=\"pn-new\">Cooldown decreased from 14 to 12 seconds</span></li>\n<li><span class=\"pn-new\">Mana cost decreased from 65 to 60</span></li>\n</ul>\n</li>\n</ul>\n<p><strong class=\"pn-h\">Talents</strong></p>\n<ul>\n<li><span class=\"pn-new\"><strong>Level 1</strong></span>\n<ul>\n<li><span class=\"pn-new\">Warbreaker (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction decreased from 3 to 2 seconds</span></li>\n<li><span class=\"pn-new\">Damage increased from 50 to 55</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Unrivaled Strength (E)</span>\n<ul>\n<li><span class=\"pn-new\">Bonus damage reduced from 125 to 75%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 7</strong></span>\n<ul>\n<li><span class=\"pn-new\">Into the Fray (1)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown increased from 40 to 45 seconds</span></li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-new\"><strong>Level 16</strong></span>\n<ul>\n<li><span class=\"pn-new\">Earthshaker (E)</span>\n<ul>\n<li><span class=\"pn-new\">Stun duration reduced from .6 to .5 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Mortal Combo (E)</span>\n<ul>\n<li><span class=\"pn-new\">Cooldown reduction decreased from 8 to 7 seconds</span></li>\n</ul>\n</li>\n<li><span class=\"pn-new\">Rough Landing (Q)</span>\n<ul>\n<li><span class=\"pn-new\">Slow bonus amount decreased from 20 to 15%</span></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote><span class=\"pn-new\"><strong>Developer Comment:</strong> While the changes to Groundbreaker have helped Garrosh feel better to play against, we believe he can use some help with his ability to peel for his team and control the battlefield. We’re also making some tuning changes to his talents to help their pick and win rates.</span></blockquote>"
+    },
+    {
+     "name": "Johanna",
+     "heroId": "Crusader",
+     "heroIds": [
+      "Crusader"
+     ],
+     "changes": [
+      {
+       "name": "Falling Sword",
+       "key": "R",
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Johanna can no longer take damage or be targeted while initially casting Falling Sword",
+         "html": "Johanna can no longer take damage or be targeted while initially casting Falling Sword",
+         "added": false
+        }
+       ]
+      }
+     ],
+     "html": "<p><img decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/cl/CL282YHEXJD81453761576243.png?imwidth=1200 1200w\"/></p>\n<p><span class=\"pn-h\"><strong>Abilities</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Falling Sword (R)</strong></span>\n<ul>\n<li>Johanna can no longer take damage or be targeted while initially casting Falling Sword </li>\n</ul>\n</li>\n</ul>"
+    }
+   ],
+   "nameKo": "전사"
+  },
+  {
+   "name": "Collection",
+   "key": "collection",
+   "html": "<p><span class=\"pn-h\"><strong>General</strong></span></p>\n<ul>\n<li>Items in the Collection have received updated UI colors to improve readability</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Bundle</strong></span></p>\n<ul>\n<li>Blaze Heroic Bundle – Available until January 22, 2017</li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Announcer</strong></span></p>\n<ul>\n<li>Blaze</li>\n<li><span class=\"pn-new\">Tyrael</span></li>\n</ul>\n<p><span class=\"pn-h\"><strong>New Skins</strong></span></p>\n<ul>\n<li><span class=\"pn-name\"><strong>Blaze</strong></span>\n<ul>\n<li>Hazardous Blaze</li>\n<li>Veteran Blaze</li>\n<li><strong>Fel Reaver Blaze</strong>\n<ul>\n<li>Abominable Fel Reaver Blaze</li>\n<li>Coldfire Fel Reaver Blaze</li>\n<li>Infernal Fel Reaver Blaze</li>\n<li>Smoldering Fel Reaver Blaze</li>\n</ul>\n</li>\n</ul>\n</li>\n<li><span class=\"pn-name\"><strong>Probius</strong></span>\n<ul>\n<li>Ara Tribe Probius</li>\n<li>Nerazim Probius</li>\n</ul>\n</li>\n</ul>",
+   "items": [
+    {
+     "name": "Blaze",
+     "heroId": "Firebat",
+     "heroIds": [
+      "Firebat"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Blaze</strong></span>\n<ul>\n<li>Hazardous Blaze</li>\n<li>Veteran Blaze</li>\n<li><strong>Fel Reaver Blaze</strong>\n<ul>\n<li>Abominable Fel Reaver Blaze</li>\n<li>Coldfire Fel Reaver Blaze</li>\n<li>Infernal Fel Reaver Blaze</li>\n<li>Smoldering Fel Reaver Blaze</li>\n</ul>\n</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hazardous Blaze",
+         "html": "Hazardous Blaze",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Veteran Blaze",
+         "html": "Veteran Blaze",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": "Fel Reaver Blaze",
+       "key": null,
+       "new": false,
+       "group": "ability",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abominable Fel Reaver Blaze",
+         "html": "Abominable Fel Reaver Blaze",
+         "added": false
+        },
+        {
+         "text": "Coldfire Fel Reaver Blaze",
+         "html": "Coldfire Fel Reaver Blaze",
+         "added": false
+        },
+        {
+         "text": "Infernal Fel Reaver Blaze",
+         "html": "Infernal Fel Reaver Blaze",
+         "added": false
+        },
+        {
+         "text": "Smoldering Fel Reaver Blaze",
+         "html": "Smoldering Fel Reaver Blaze",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Probius",
+     "heroId": "Probius",
+     "heroIds": [
+      "Probius"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-name\"><strong>Probius</strong></span>\n<ul>\n<li>Ara Tribe Probius</li>\n<li>Nerazim Probius</li>\n</ul>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Ara Tribe Probius",
+         "html": "Ara Tribe Probius",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nerazim Probius",
+         "html": "Nerazim Probius",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "수집품"
+  },
+  {
+   "name": "Bug Fixes",
+   "key": "bugs",
+   "html": "<p><span class=\"pn-h\"><strong>General</strong></span></p>\n<ul>\n<li>Fixed a number of typo and tooltip errors across several aspects of the game.</li>\n</ul>\n<p><strong class=\"pn-h\">Art</strong></p>\n<ul>\n<li><strong>Abathur:</strong> Casting Ultimate Evolution will no longer cause visual effects to persist on the terrain at Abathur’s previous location.</li>\n<li><strong>Valla:</strong> The color of Lavendar Deputy Valla’s scarf has been updated to match the rest of the skin.</li>\n</ul>\n<p><strong class=\"pn-h\">Heroes, Abilities, and Talents</strong></p>\n<ul>\n<li><strong>Abathur:</strong> Locusts will now correctly retain their selected skins during Ultimate Evolution.</li>\n<li><strong>Chen:</strong> Fixed an issue that could cause Chen to become unresponsive if Wandering Keg’s duration expired while the barrel was too close to unpathable terrain.</li>\n<li><strong>Garrosh:</strong> Talent descriptions for Inner Rage and Brute Force will no longer swap when selecting either Talent.</li>\n<li><span class=\"pn-new\"><strong>Hanzo:</strong> Enemies hit by Storm Bow with the Explosive Arrows Talent will no longer be ignored by the Piercing Arrows Talent.</span></li>\n<li><strong>Junkrat:</strong> Total Mayhem will no longer trigger twice if Junkrat is killed by the secondary Basic Attack damaged granted by the Giant Killer Talent.</li>\n<li><strong>Junkrat:</strong> Casting Rocket Ride will no longer cause an empty Health Bar to appear.</li>\n<li><strong>Junkrat:</strong> Fixed an issue in which Ripper Air could grant cooldown reduction to Concussion Mine if a Summon, such as a Creep Tumor, Healing Ward, etc., was also hit when the Mine was detonated.</li>\n<li><strong>Nazeebo:</strong> Gargantuan Stomp can no longer be cast while the Gargantuan is stunned or polymorphed.</li>\n<li><span class=\"pn-new\"><strong>Nazeebo</strong>: Fixed an issue causing Vile Infection to deal bonus damage after choosing certain talents.</span></li>\n<li><strong>Samuro:</strong> Illusion Master can no longer be cast while Samuro is airborne after being hit by an effects like Junkrat’s Concussion Mine detonation.</li>\n<li><strong>Samuro: </strong>Issuing a Hold Position command to Samuro’s Mirror Images and then selecting one of them will no longer cause the others to cancel the Hold Position command.</li>\n<li><strong>Zul’jin:</strong> Lacerate’s Talent icon is now correctly colored blue, rather than purple.</li>\n</ul>\n<p><img alt=\"\" class=\"no-border; no-shadow\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/g6/G6G0N80EOC941426801305139.png?imwidth=1200 1200w\"/></p>\n<p><img alt=\"InvisibleDividerLine_800x50.png\" class=\"no-border; no-shadow\" data-id=\"14509591\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 768px) 90vw, 720px\" src=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png\" srcset=\"https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=480 480w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=720 720w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=960 960w, https://bnetcmsus-a.akamaihd.net/cms/content_folder_media/6VA2831Q81IU1403137406234.png?imwidth=1200 1200w\"/></p>",
+   "items": [
+    {
+     "name": "Abathur",
+     "heroId": "Abathur",
+     "heroIds": [
+      "Abathur"
+     ],
+     "under": null,
+     "html": "<strong>Abathur:</strong> Casting Ultimate Evolution will no longer cause visual effects to persist on the terrain at Abathur’s previous location.<strong>Abathur:</strong> Locusts will now correctly retain their selected skins during Ultimate Evolution.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abathur: Casting Ultimate Evolution will no longer cause visual effects to persist on the terrain at Abathur’s previous location.",
+         "html": "<strong>Abathur:</strong> Casting Ultimate Evolution will no longer cause visual effects to persist on the terrain at Abathur’s previous location.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Abathur: Locusts will now correctly retain their selected skins during Ultimate Evolution.",
+         "html": "<strong>Abathur:</strong> Locusts will now correctly retain their selected skins during Ultimate Evolution.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Valla",
+     "heroId": "DemonHunter",
+     "heroIds": [
+      "DemonHunter"
+     ],
+     "under": null,
+     "html": "<strong>Valla:</strong> The color of Lavendar Deputy Valla’s scarf has been updated to match the rest of the skin.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Valla: The color of Lavendar Deputy Valla’s scarf has been updated to match the rest of the skin.",
+         "html": "<strong>Valla:</strong> The color of Lavendar Deputy Valla’s scarf has been updated to match the rest of the skin.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chen",
+     "heroId": "Chen",
+     "heroIds": [
+      "Chen"
+     ],
+     "under": null,
+     "html": "<strong>Chen:</strong> Fixed an issue that could cause Chen to become unresponsive if Wandering Keg’s duration expired while the barrel was too close to unpathable terrain.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Chen: Fixed an issue that could cause Chen to become unresponsive if Wandering Keg’s duration expired while the barrel was too close to unpathable terrain.",
+         "html": "<strong>Chen:</strong> Fixed an issue that could cause Chen to become unresponsive if Wandering Keg’s duration expired while the barrel was too close to unpathable terrain.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Garrosh",
+     "heroId": "Garrosh",
+     "heroIds": [
+      "Garrosh"
+     ],
+     "under": null,
+     "html": "<strong>Garrosh:</strong> Talent descriptions for Inner Rage and Brute Force will no longer swap when selecting either Talent.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Garrosh: Talent descriptions for Inner Rage and Brute Force will no longer swap when selecting either Talent.",
+         "html": "<strong>Garrosh:</strong> Talent descriptions for Inner Rage and Brute Force will no longer swap when selecting either Talent.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hanzo",
+     "heroId": "Hanzo",
+     "heroIds": [
+      "Hanzo"
+     ],
+     "under": null,
+     "html": "<span class=\"pn-new\"><strong>Hanzo:</strong> Enemies hit by Storm Bow with the Explosive Arrows Talent will no longer be ignored by the Piercing Arrows Talent.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Hanzo: Enemies hit by Storm Bow with the Explosive Arrows Talent will no longer be ignored by the Piercing Arrows Talent.",
+         "html": "<span class=\"pn-new\"><strong>Hanzo:</strong> Enemies hit by Storm Bow with the Explosive Arrows Talent will no longer be ignored by the Piercing Arrows Talent.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Junkrat",
+     "heroId": "Junkrat",
+     "heroIds": [
+      "Junkrat"
+     ],
+     "under": null,
+     "html": "<strong>Junkrat:</strong> Total Mayhem will no longer trigger twice if Junkrat is killed by the secondary Basic Attack damaged granted by the Giant Killer Talent.<strong>Junkrat:</strong> Casting Rocket Ride will no longer cause an empty Health Bar to appear.<strong>Junkrat:</strong> Fixed an issue in which Ripper Air could grant cooldown reduction to Concussion Mine if a Summon, such as a Creep Tumor, Healing Ward, etc., was also hit when the Mine was detonated.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Junkrat: Total Mayhem will no longer trigger twice if Junkrat is killed by the secondary Basic Attack damaged granted by the Giant Killer Talent.",
+         "html": "<strong>Junkrat:</strong> Total Mayhem will no longer trigger twice if Junkrat is killed by the secondary Basic Attack damaged granted by the Giant Killer Talent.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Junkrat: Casting Rocket Ride will no longer cause an empty Health Bar to appear.",
+         "html": "<strong>Junkrat:</strong> Casting Rocket Ride will no longer cause an empty Health Bar to appear.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Junkrat: Fixed an issue in which Ripper Air could grant cooldown reduction to Concussion Mine if a Summon, such as a Creep Tumor, Healing Ward, etc., was also hit when the Mine was detonated.",
+         "html": "<strong>Junkrat:</strong> Fixed an issue in which Ripper Air could grant cooldown reduction to Concussion Mine if a Summon, such as a Creep Tumor, Healing Ward, etc., was also hit when the Mine was detonated.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nazeebo",
+     "heroId": "WitchDoctor",
+     "heroIds": [
+      "WitchDoctor"
+     ],
+     "under": null,
+     "html": "<strong>Nazeebo:</strong> Gargantuan Stomp can no longer be cast while the Gargantuan is stunned or polymorphed.<span class=\"pn-new\"><strong>Nazeebo</strong>: Fixed an issue causing Vile Infection to deal bonus damage after choosing certain talents.</span>",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nazeebo: Gargantuan Stomp can no longer be cast while the Gargantuan is stunned or polymorphed.",
+         "html": "<strong>Nazeebo:</strong> Gargantuan Stomp can no longer be cast while the Gargantuan is stunned or polymorphed.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Nazeebo : Fixed an issue causing Vile Infection to deal bonus damage after choosing certain talents.",
+         "html": "<span class=\"pn-new\"><strong>Nazeebo</strong>: Fixed an issue causing Vile Infection to deal bonus damage after choosing certain talents.</span>",
+         "added": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Samuro",
+     "heroId": "Samuro",
+     "heroIds": [
+      "Samuro"
+     ],
+     "under": null,
+     "html": "<strong>Samuro:</strong> Illusion Master can no longer be cast while Samuro is airborne after being hit by an effects like Junkrat’s Concussion Mine detonation.<strong>Samuro: </strong>Issuing a Hold Position command to Samuro’s Mirror Images and then selecting one of them will no longer cause the others to cancel the Hold Position command.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Samuro: Illusion Master can no longer be cast while Samuro is airborne after being hit by an effects like Junkrat’s Concussion Mine detonation.",
+         "html": "<strong>Samuro:</strong> Illusion Master can no longer be cast while Samuro is airborne after being hit by an effects like Junkrat’s Concussion Mine detonation.",
+         "added": false
+        }
+       ]
+      },
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Samuro: Issuing a Hold Position command to Samuro’s Mirror Images and then selecting one of them will no longer cause the others to cancel the Hold Position command.",
+         "html": "<strong>Samuro: </strong>Issuing a Hold Position command to Samuro’s Mirror Images and then selecting one of them will no longer cause the others to cancel the Hold Position command.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Zul’jin",
+     "heroId": "Zuljin",
+     "heroIds": [
+      "Zuljin"
+     ],
+     "under": null,
+     "html": "<strong>Zul’jin:</strong> Lacerate’s Talent icon is now correctly colored blue, rather than purple.",
+     "changes": [
+      {
+       "name": null,
+       "key": null,
+       "new": false,
+       "group": "base",
+       "level": null,
+       "lines": [
+        {
+         "text": "Zul’jin: Lacerate’s Talent icon is now correctly colored blue, rather than purple.",
+         "html": "<strong>Zul’jin:</strong> Lacerate’s Talent icon is now correctly colored blue, rather than purple.",
+         "added": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "nameKo": "버그 수정"
+  }
+ ],
+ "heroes": [
+  "Abathur",
+  "Chen",
+  "Crusader",
+  "DemonHunter",
+  "Firebat",
+  "Garrosh",
+  "Hanzo",
+  "Junkrat",
+  "Malfurion",
+  "Nova",
+  "Probius",
+  "Samuro",
+  "Valeera",
+  "WitchDoctor",
+  "Zeratul",
+  "Zuljin"
+ ],
+ "battlegrounds": [
+  "battlefield_of_eternity",
+  "towers_of_doom"
+ ],
+ "lang": "en",
+ "newsId": "21349574"
+}
