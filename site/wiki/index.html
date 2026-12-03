@@ -1216,12 +1216,17 @@ window.KS={score:score,mark:mark,esc:esc};})();
       return xs.length ? `<div class="kvr raw"><span class="k">${fk(name)}${xs.length > 1 ? ` <small>${xs.length}</small>` : ""}</span><span class="v">${xs.map(x => `<div title="${esc(x["출처"] || "")}">${rawLine(x) || "—"}</div>`).join("")}</span></div>` : ""; }).join("");
     return out ? `<div class="fgh">게임 자료 <small>— 줄에 대면 게임 파일의 이름이 보입니다</small></div><div class="kv kv1">${out}</div>` : "";
   }
+  /* 생명력 비율 피해의 상한(규칙 141, 2026-12-03 사용자 "퍼센트 딜에는 리미트가 있냐 없냐 표기") —
+     자료가 붙인 '(상한 있음/없음)' 을 시스템 카드 '생명력 비율 피해와 상한' 으로 잇고, 뜻은 마우스를 올리면 */
+  const CAP_TIP = { "있음": "대상 최대 생명력 대신 퍼센트 피해 상한까지만 셉니다 — 3,651 × 1.04^공격자 레벨(1레벨 3,797 · 10레벨 5,404 · 20레벨 8,000). 같은 레벨 영웅에게는 걸리지 않고, 우두머리·탑승물·구조물처럼 생명력이 큰 대상에게 막힙니다.",
+    "없음": "상한이 없습니다 — 대상 생명력 그대로 셉니다(우두머리·탑승물에게도)." };
+  const capLink = h => String(h).replace(/\(상한 (있음|없음)\)/g, (m, k) => `(<a class="pcap" href="#s.percent_damage" title="${CAP_TIP[k]}">상한 ${k}</a>)`);
   /* 줄을 묶음별로 — 용어집에 없는 칸은 '기타' */
   function kvGroups(rows) {
     const g = {}; rows.forEach(r => { const d = fdOf(r[0].replace(/^퀘스트 · .*/, "퀘스트")); const k = d && FD_GRP.includes(d["묶음"]) ? d["묶음"] : (r[3] ? "특성으로 바뀜" : "기타"); (g[k] = g[k] || []).push(r); });
     const ord = (x, y) => ((fdOf(x[0]) || { i: 1e4 }).i - (fdOf(y[0]) || { i: 1e4 }).i);
     return [...FD_GRP, "특성으로 바뀜", "기타"].filter(k => g[k]).map(k => `<div class="fgh">${esc(k)}</div><div class="kv">${g[k].sort(ord).map(r =>
-      `<div class="kvr${r[3] || r[2] === true ? " calc" : ""}"><span class="k">${fk(r[0])}</span><span class="v">${r[2] ? r[1] : esc(r[1])}</span></div>`).join("")}</div>`).join("");
+      `<div class="kvr${r[3] || r[2] === true ? " calc" : ""}"><span class="k">${fk(r[0])}</span><span class="v">${r[2] ? r[1] : capLink(esc(r[1]))}</span></div>`).join("")}</div>`).join("");
   }
   function detailTable(a, t, dmgTxt) {
     const w = a["위키식"] || {};
@@ -1567,13 +1572,16 @@ window.KS={score:score,mark:mark,esc:esc};})();
       const fig = (window.hotsShape && (list(wk["도형"]).length || wk["그래프"])) ? (() => { try { return window.hotsShape.svg(wk, { hero: h, yard: YARD }) + (window.hotsShape.graph(wk) || ""); } catch (e) { return ""; } })() : "";
       const dmgs = list(a["피해"]).filter(d => typeof d["피해량"] === "number");
       const dmgTxt = [...new Set(dmgs.map(d => fmt(d["피해량"] * kL(growthOf(d))) + (d["종류"] && d["종류"] !== "기술 피해" ? " " + d["종류"] : "")))].join(" · ");
+      // 생명력 비율 피해(최대·현재·잃은 생명력의 N%)는 숫자가 아니라 위 줄에서 빠진다 — 따로, 상한 있음·없음과 함께
+      const pctTxt = [...new Set(list(a["피해"]).filter(d => typeof d["피해량"] === "string" && /생명력의/.test(d["피해량"]))
+        .map(d => d["피해량"] + (d["상한"] ? ` (상한 ${d["상한"]})` : "")))].join(" · ");
       // 수치를 바꾸는 특성 + 범위 그림째 바꾸는 특성(게임의 특성 판 범위 표시 — 그레이메인 과감한 공세)
       const cands = TS.filter(t => ((targetOf(h, t) === a || tdItems(id, t.id).some(x => x["기술"] === a.id)) && numericFor(id, a, t)) || (TALS && TALS[t.id] === a.id)).sort((x, y) => x["레벨"] - y["레벨"]);
       const t = cands.find(x => x.id === S[a.id]);
       const res = t ? combine(id, a, t) : null;
       const meta = [["재사용", a["재사용 대기시간"], "초"], ["마나", a["마나"], ""], ...["기력", "분노", "취기", "고철", "생명력 소모"].map(k => [k, a[k], ""]), ["사거리", wk["사거리"] || a["사거리"], ""]].filter(x => x[1] != null && x[1] !== "");
       return `<div class="skill${t ? " touched" : ""}" id="sk-${esc(a.id)}">${icon(a["아이콘"])}<div><div class="nm">${esc(a["이름"] || a.id)} <span class="key">${esc(a["칸"] || "")}</span><a class="anc" href="#h.${esc(id)}.sk-${esc(a.id)}" title="이 기술로 바로 오는 주소 — 눌러서 주소창의 링크를 복사하세요" aria-label="이 기술 링크">#</a><button type="button" class="shr" data-shot="sk" data-id="${esc(a.id)}" title="이 기술을 그림·글로 공유">공유</button></div>
-        <div class="meta">${meta.map(x => `<span>${x[0]} <b>${num(x[1])}</b>${x[2]}</span>`).join("")}${dmgTxt ? `<span>피해 <b class="calc-v">${esc(dmgTxt)}</b> ${LVN(LV)}</span>` : ""}</div>
+        <div class="meta">${meta.map(x => `<span>${x[0]} <b>${num(x[1])}</b>${x[2]}</span>`).join("")}${dmgTxt ? `<span>피해 <b class="calc-v">${esc(dmgTxt)}</b> ${LVN(LV)}</span>` : ""}${pctTxt ? `<span>비례 피해 <b>${capLink(esc(pctTxt))}</b></span>` : ""}</div>
         <p class="desc" style="margin:4px 0">${descHtml(a["설명"], ctx)}</p>
         ${cands.length ? selBlock(h, a.id, cands, res) : ""}
         ${(() => { const dt = detailTable(a, t, dmgTxt ? dmgTxt + (res && res.lines.length ? "<br>" + res.lines.filter(l => !/^<b>한 번/.test(l)).join("<br>") : "") : "");
