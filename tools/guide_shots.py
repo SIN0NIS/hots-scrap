@@ -64,6 +64,18 @@ def maps_open(키):
     return act
 
 
+def book_open(pg):
+    """그림 길잡이 — 보이는 장의 첫 그림을 눌러 크게 보기(전체 화면)를 연다"""
+    pg.locator(".part:not([hidden]) figure img").first.click()
+    pg.wait_for_timeout(1500)
+
+
+def book_toc(pg):
+    """크게 보기 안의 ☰ 목차를 연다"""
+    pg.click("#big .tocb")
+    pg.wait_for_timeout(600)
+
+
 def builds_pick(pg):
     """제이나: 1레벨 메인 하나, 4레벨 메인+보조, 7레벨 메인 하나"""
     pg.click(".t-row-0 >> nth=1")
@@ -168,11 +180,20 @@ SHOTS = [
 
     # 전장 도감 — 흐름·자리 사진은 회차 자리가 다 정해진 블랙하트로, 설명을 넓게 펴서 찍는다
     dict(id="maps", url="maps/",
-         marks=["#picker", ["#t", "#tmin"], "#rstops", "#keybtn", "#atk", "#jump", "#body .glance"]),
+         marks=["#picker", ["#t", "#tmin"], "#rstops", "#keybtn", "#atk", "#jump", "#body .glance", ".bookln"]),
     dict(id="maps-flow", url="maps/", do=[maps_open("blackheartsbay"), scroll_into("#s-흐름", "start", -6)],
          marks=[".ftl", ".flist"]),
     dict(id="maps-place", url="maps/", do=[maps_open("blackheartsbay"), scroll_into("#s-자리차례", "start", -6)],
          marks=[".nxt", ".nxo"]),
+    # 그림 길잡이(maps/book/, 생성물) — 장 목차 · 장 안 · 크게 보기 · 크게 보기 속 목차. 장은 공포의 정원(#p3)
+    dict(id="book", url="maps/book/",
+         marks=["header.top .hm", "#jump", "nav.cards a >> nth=0", "nav.cards a >> nth=1"]),
+    dict(id="book-part", url="maps/book/#p3", do=[lambda pg: pg.wait_for_timeout(800)],
+         marks=[".part:not([hidden]) nav.toc", ".part:not([hidden]) .step >> nth=0 >> figure >> nth=0"]),
+    dict(id="book-big", url="maps/book/#p3", do=[lambda pg: pg.wait_for_timeout(800), book_open],
+         marks=["#big .tocb", "#big .cnt", "#big .nav.n", "#big .cap", "#big .x"]),
+    dict(id="book-toc", url="maps/book/#p3", do=[lambda pg: pg.wait_for_timeout(800), book_open, book_toc],
+         marks=["#big .toc2 .st", "#big .toc2 .ps"]),
 
     # 패치 기록
     dict(id="patch", url="patchnotes/",
