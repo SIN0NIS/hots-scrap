@@ -38,6 +38,8 @@
   #pick button:hover { color:var(--fg); }
   #pick button.on { color:var(--blue); background:var(--blue-soft); border-color:var(--blue); font-weight:700; }
   @media (any-pointer:coarse) { #pick button { min-height:44px; } }
+  /* 넓은 화면은 줄을 바꿔 15곳을 다 보인다 — 한 줄이면 1280px 에서 뒤 세 곳이 잘려 있는 줄 모른다 */
+  @media (min-width:700px) and (any-pointer:fine) { #pick { flex-wrap:wrap; overflow-x:visible; } }
   #hq { margin-left:auto; font:inherit; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
         color:#fff; background:var(--blue); border:1px solid var(--blue); border-radius:999px; padding:5px 14px; }
   #hq:disabled { cursor:default; color:var(--blue); background:var(--blue-soft); }

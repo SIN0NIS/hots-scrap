@@ -42,7 +42,7 @@
     ['builds/?ch=live', '특성 찍기', ['builds'], 'talent', '특성'],
     ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes', 'tier'], 'codex', '위키'],
     ['replay/', '리플레이', ['replay'], 'replay', '리플레이'],
-    ['library/', '자료실', ['library', 'donut'], 'viewer', '자료실']
+    ['library/', '자료실', ['library', 'donut', 'hero3d', 'hots_hero_m3'], 'viewer', '자료실']
   ];
 
   function navLinks() {
@@ -65,15 +65,18 @@
      단락으로 보낸다. 더 구체적인 것(도감 안의 범위 구경·통계)을 먼저 본다. 사용법 안에서는 안 띄운다. */
   var HELP = [
     [/\/herodex\/shapes/, 'herodex-shapes'], [/\/herodex\/stats/, 'herodex-stats'], [/\/herodex\//, 'herodex'], [/\/wiki\//, 'wiki'],
-    [/\/builds\//, 'builds'], [/\/encyclopedia\//, 'ency'], [/\/maps\//, 'maps'], [/\/patchnotes\//, 'patch'],
-    [/\/tier\//, 'tier'], [/\/replay\//, 'replay'], [/\/library\//, 'viewer'], [/hots_hero_m3/, 'viewer']
+    [/\/builds\//, 'builds'], [/\/encyclopedia\//, 'ency'], [/\/maps\/book\//, 'maps-book'], [/\/maps\//, 'maps'], [/\/patchnotes\//, 'patch'],
+    [/\/tier\//, 'tier'], [/\/replay\//, 'replay'], [/\/library\/maps/, 'lib-maps'], [/\/library\//, 'viewer'],
+    [/\/donut\//, 'lib-donut'], [/\/hero3d\//, 'lib-3d'], [/hots_hero_m3/, 'lib-3d']
   ];
   function helpLink() {
     var here = location.pathname;
     if (/\/guide\//.test(here)) return '';
     var at = 'start';
     for (var i = 0; i < HELP.length; i++) if (HELP[i][0].test(here)) { at = HELP[i][1]; break; }
-    return '<a id="scrap-help" href="' + BASE + 'guide/#' + at + '" title="이 화면 사용법" '
+    /* `?p=` 로 보내면 사용법이 **그 화면 단락만** 보여 준다(2026-12-05 사용자 "그 메뉴만을 위해서 그 파츠만 바로") —
+       전체는 그 안의 '전체 사용법' 으로. 처음 화면처럼 맞는 단락이 없으면 전체를 연다. */
+    return '<a id="scrap-help" href="' + BASE + 'guide/' + (at === 'start' ? '' : '?p=' + at) + '" title="이 화면 사용법" '
          + 'style="text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;">?</a>';
   }
 

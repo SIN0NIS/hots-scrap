@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사용법 · HotS Scrap</title>
-<meta name="description" content="HotS Scrap 사용법 — 위키, 특성 빌드, 패치 기록, 전장 도감, 리플레이 뷰어 쓰는 법">
+<meta name="description" content="HotS Scrap 사용법 — 간이 메뉴얼과 화면별 사용법: 특성 찍기, 위키, 전장 도감·그림 길잡이, 패치 기록, 티어표, 리플레이, 자료실(3D 뷰어·지도·리플레이 인터페이스·시야 조절·세부 통계)">
 <meta property="og:site_name" content="HotS Scrap">
 <meta property="og:title" content="사용법 · HotS Scrap">
-<meta property="og:description" content="HotS Scrap 사용법 — 위키, 특성 빌드, 패치 기록, 전장 도감, 리플레이 뷰어 쓰는 법">
+<meta property="og:description" content="HotS Scrap 사용법 — 간이 메뉴얼과 화면별 사용법">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
 <script src="../shared/scrap.js" defer></script>
 <style>
@@ -120,12 +120,37 @@
   code { font:13px ui-monospace, Consolas, monospace; background:var(--card2); border:1px solid var(--line);
          border-radius:4px; padding:0 4px; word-break:break-all; }
   .foot { margin-top:50px; color:var(--dim); font-size:12px; }
+
+  /* ── 간이 메뉴얼 — 기능마다 카드 한 장(무엇 · 세 걸음 · 자세히/열기) ── */
+  .quick { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin:12px 0 0; }
+  .qc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px 10px;
+        display:flex; flex-direction:column; word-break:keep-all; overflow-wrap:break-word; }
+  .qc h4 { margin:0; font-size:15.5px; }
+  .qc .what { margin:2px 0 6px; color:var(--dim); font-size:13px; }
+  .qc ol { margin:0 0 8px; padding-left:20px; font-size:13.5px; line-height:1.6; }
+  .qc .acts { margin-top:auto; display:flex; flex-wrap:wrap; gap:6px; }
+  .qc .acts .go { margin:0; }
+  .qc.test h4::after { content:"시험 단계"; margin-left:8px; font-size:11px; font-weight:600; color:var(--gold);
+                       border:1px solid var(--gold-line); border-radius:999px; padding:1px 7px; vertical-align:2px; }
+  html[lang=en] .qc.test h4::after { content:"beta"; }
+  ol.steps { margin:6px 0 10px; padding-left:22px; } ol.steps li { margin:3px 0; }
+
+  /* ── 한 단락만 보기(?p=단락) — 다른 화면의 ? 단추가 이리로 보낸다 ── */
+  .only { display:none; margin:0 0 14px; padding:10px 14px; border:1px solid var(--blue); background:var(--blue-soft);
+          border-radius:12px; font-size:14px; }
+  .only .go { margin:0 0 0 6px; }
+  body.part .only { display:block; }
+  body.part [data-off] { display:none !important; }
+  body.part h2 { margin-top:8px; border-top:0; }
+  body.part main > .quick { margin-bottom:14px; }
+  body.part h3 { margin-top:18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav class="toc" id="toc">
   <b>차례</b>
+  <a href="#quick">간이 메뉴얼</a>
   <a href="#start">처음 화면</a>
   <a href="#builds">특성 찍기</a>
   <a class="sub" href="#builds-pick">특성 고르기</a>
@@ -141,6 +166,11 @@
   <a href="#tier">티어표 만들기</a>
   <a href="#replay">리플레이</a>
   <a href="#viewer">자료실</a>
+  <a class="sub" href="#lib-3d">영웅 3D 뷰어</a>
+  <a class="sub" href="#lib-maps">고화질 지도</a>
+  <a class="sub" href="#lib-obs">리플레이 인터페이스</a>
+  <a class="sub" href="#lib-view">리플레이 시야 조절</a>
+  <a class="sub" href="#lib-donut">리플레이 세부 통계</a>
   <a href="#tips">알아 두면 좋은 것</a>
 </nav>
 
@@ -152,6 +182,98 @@
     <span>설명에 마우스를 올리면(폰은 누르면) 사진에서 그 자리가 반짝입니다</span>
     <span>사진을 누르면 원래 크기로 열립니다</span>
   </div>
+  <div class="only" id="only"><span id="onlyT">이 화면의 사용법만 보고 있습니다.</span>
+    <a class="go" id="onlyUp" href="./" hidden>이 갈래 전체</a><a class="go" href="./">전체 사용법</a><a class="go" href="./#quick">간이 메뉴얼</a></div>
+
+  <!-- ───────────────────────── 간이 메뉴얼 ───────────────────────── -->
+  <h2 id="quick">간이 메뉴얼 <small>기능마다 세 걸음</small></h2>
+  <p class="say">급하면 여기만 보세요. 카드의 <b>자세히</b>를 누르면 그 기능의 사용법만 따로 열립니다. 각 화면 오른쪽 위의 <b>?</b> 단추도 그 화면 사용법만 엽니다.</p>
+  <div class="quick" id="quickList">
+    <div class="qc" data-for="builds">
+      <h4>특성 찍기</h4>
+      <p class="what">영웅의 1~20레벨 특성을 찍어 빌드를 만들고 나눕니다.</p>
+      <ol><li>영웅 얼굴을 누릅니다(검색은 초성도 됩니다).</li><li>레벨마다 특성 아이콘을 누릅니다. 지울 때는 오른쪽 클릭(폰은 길게 누르기).</li><li>아래 칸의 빌드 코드를 눌러 복사하거나 📸 로 그림을 저장합니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=builds">자세히</a><a class="go" href="../builds/?ch=live">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="wiki">
+      <h4>위키</h4>
+      <p class="what">게임 파일에서 읽은 영웅·전장·시스템·패치 문서입니다.</p>
+      <ol><li>대문에서 갈래를 고르거나 검색창에 이름을 칩니다.</li><li>영웅 문서에서 능력치·기술·특성과 세부 수치, 범위 그림을 봅니다.</li><li>문서 맨 아래에서 그 영웅의 패치 이력을 봅니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=wiki">자세히</a><a class="go" href="../wiki/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="herodex">
+      <h4>범위 구경 · 통계 보기</h4>
+      <p class="what">기술 범위와 수치를 영웅을 가로질러 견줍니다.</p>
+      <ol><li>범위 구경에서 영웅·꼴·대상으로 거릅니다.</li><li>통계 보기에서 항목 카드를 눌러 순위를 폅니다.</li><li>값 한 줄을 누르면 그 기술·특성으로 갑니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=herodex">자세히</a><a class="go" href="../herodex/shapes.html">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="ency">
+      <h4>영웅 도감 (WIKI)</h4>
+      <p class="what">HotS Wiki 를 옮겨 정리한 도감입니다.</p>
+      <ol><li>영웅 얼굴을 누르거나 검색합니다.</li><li>개요·능력치·기술·특성 차례로 읽습니다.</li><li>왼쪽 목록에서 다른 영웅으로 바로 넘어갑니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=ency">자세히</a><a class="go" href="../encyclopedia/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="maps">
+      <h4>전장 도감</h4>
+      <p class="what">전장 15곳의 목표물 규칙과 흐름, 자리, 보상입니다.</p>
+      <ol><li>위에서 전장을 고릅니다.</li><li>흐른 시간 손잡이를 끌면 수치가 그 시각 값으로 바뀝니다.</li><li>한눈에 → 맵 흐름 → 회차별 자리 차례로 내려 봅니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=maps">자세히</a><a class="go" href="../maps/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="maps-book">
+      <h4>그림 길잡이</h4>
+      <p class="what">전장 규칙을 게임 화면 그림으로 한 장씩 따라 봅니다.</p>
+      <ol><li>처음이면 공통 규칙부터, 그다음 전장 카드를 고릅니다.</li><li>그림을 누르면 전체 화면으로 커집니다.</li><li>← → 키(폰은 옆으로 밀기)로 넘기고 Esc(폰은 아래로 밀기)로 닫습니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=maps-book">자세히</a><a class="go" href="../maps/book/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="patch">
+      <h4>패치 기록</h4>
+      <p class="what">공식 한글 패치 노트와 게임 데이터 변경점입니다.</p>
+      <ol><li>목록에서 회차를 누르면 노트가 열립니다.</li><li>검색이나 + 영웅 으로 그 영웅이 나온 회차만 남깁니다.</li><li>영웅별 이력에서 한 영웅이 어떻게 바뀌어 왔는지 봅니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=patch">자세히</a><a class="go" href="../patchnotes/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="tier">
+      <h4>티어표 만들기</h4>
+      <p class="what">영웅을 끌어다 줄에 놓아 나만의 티어표를 만듭니다.</p>
+      <ol><li>아래 보관함에서 영웅을 끌어 줄에 놓습니다(두 번 누르면 맨 위 줄로).</li><li>줄 이름과 제목은 눌러서 고칩니다.</li><li>공유 링크 복사나 그림으로 저장으로 나눕니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=tier">자세히</a><a class="go" href="../tier/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="replay">
+      <h4>리플레이</h4>
+      <p class="what">리플레이 파일을 2D 지도 위에서 다시 봅니다.</p>
+      <ol><li>리플레이 분석 탭에서 리플레이 열기를 누르거나 파일을 끌어다 놓습니다.</li><li>재생 단추와 배속, 아래 타임라인으로 시각을 옮깁니다.</li><li>S 통계 · T 특성 · [ ] 로 구간을 찍어 구간 통계를 봅니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=replay">자세히</a><a class="go" href="../replay/">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="lib-3d">
+      <h4>영웅 3D 뷰어</h4>
+      <p class="what">영웅 3D 모델을 돌려 보며 스킨과 동작을 봅니다.</p>
+      <ol><li>영웅 얼굴을 누릅니다.</li><li>오른쪽 위에서 스킨과 색을, 아래에서 동작을 고릅니다.</li><li>끌어서 돌리고 휠로 확대합니다. 📷 로 그림을 저장합니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=lib-3d">자세히</a><a class="go" href="https://sin0nis.github.io/hots_hero_m3/">열기 ↗</a></div>
+    </div>
+    <div class="qc" data-for="lib-maps">
+      <h4>고화질 지도</h4>
+      <p class="what">전장 15곳의 지도를 크게 확대해 봅니다.</p>
+      <ol><li>위에서 전장을 고릅니다.</li><li>끌어서 옮기고 휠(폰은 두 손가락)로 확대합니다.</li><li>더 선명하게 보려면 고화질로 보기를 누릅니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=lib-maps">자세히</a><a class="go" href="../library/maps.html">열기 →</a></div>
+    </div>
+    <div class="qc" data-for="lib-obs">
+      <h4>리플레이 인터페이스</h4>
+      <p class="what">게임 안 리플레이 화면을 바꾸는 파일입니다(hots-scrap-obs).</p>
+      <ol><li>자료실에서 파일을 받아 문서\Heroes of the Storm\Interfaces 에 넣습니다.</li><li>게임 설정 → 관전·리플레이 → 리플레이 인터페이스에서 고릅니다.</li><li>리플레이에서 왼쪽 위 [메뉴](Ctrl+Alt+O)로 화면 요소를 켜고 끕니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=lib-obs">자세히</a><a class="go" href="../library/#obs">받는 곳 →</a></div>
+    </div>
+    <div class="qc" data-for="lib-view">
+      <h4>리플레이 시야 조절</h4>
+      <p class="what">리플레이 카메라 각도를 고정하고 줌을 넓히는 Windows 프로그램입니다.</p>
+      <ol><li>자료실에서 exe 를 받아 실행합니다.</li><li>처음 한 번, 게임을 끈 채 [회전 키 설정]을 누릅니다.</li><li>리플레이를 골라 [리플레이 열기] → 창의 단추로 각도와 줌을 바꿉니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=lib-view">자세히</a><a class="go" href="../library/#custom-viewer">받는 곳 →</a></div>
+    </div>
+    <div class="qc test" data-for="lib-donut">
+      <h4>리플레이 세부 통계</h4>
+      <p class="what">누가 어떤 기술로 누구에게 얼마나 — 도넛 그래프로 봅니다.</p>
+      <ol><li>자료실에서 zip 을 받아 풀고 HotSDonut.exe 를 실행합니다(Windows).</li><li>리플레이를 고르고 [간이 통계](1초) 또는 [통계 만들기](게임에서 x8 재생)를 누릅니다.</li><li>나온 .hsd 파일을 결과 보기 화면에 끌어다 놓습니다.</li></ol>
+      <div class="acts"><a class="go" href="?p=lib-donut">자세히</a><a class="go" href="../donut/">결과 보기 →</a></div>
+    </div>
+  </div>
 
   <!-- ───────────────────────── 처음 화면 ───────────────────────── -->
   <h2 id="start">처음 화면</h2>
@@ -159,14 +281,18 @@
   <div class="step">
     <figure class="shot" data-shot="hub"></figure>
     <ol class="marks" data-shot="hub">
+      <li><b>통합 검색</b> — 영웅 이름(초성 됨)을 치면 그 영웅의 위키·특성 찍기·패치 이력·3D 로 바로 가는 줄이 뜹니다.</li>
+      <li><b>최근 소식</b> — 가장 최근 패치 노트나 데이터 변경점 하나. 누르면 그 회차가 열립니다.</li>
       <li><b>특성 찍기</b> — 카드를 누르면 본 서버(LIVE) 기준으로 열립니다. 아래 <b>PTR</b>을 누르면 테스트 서버 기준입니다.</li>
-      <li><b>위키</b>의 갈래 — 카드를 누르면 영웅 도감(XML)으로 가고, 작은 단추로 번역 도감(WIKI)·패치 역사·티어표 만들기로 바로 갑니다.</li>
+      <li><b>위키</b>의 갈래 — 카드를 누르면 위키 대문으로 가고, 작은 단추로 번역 도감·전장 도감·패치 노트·범위 구경·티어표 만들기로 바로 갑니다.</li>
       <li><b>리플레이</b> — 2D 맵 위에서 리플레이를 다시 봅니다.</li>
-      <li><b>자료실</b> — 영웅 3D 뷰어(다른 주소로 열림)·맵 뷰어(리플레이 화면의 '맵 보기')와, 직접 만든 리플레이 인터페이스 hots-scrap-obs·리플레이 시야 조절 프로그램 hots-scrap-custom-viewer 받는 곳.</li>
+      <li><b>자료실</b> — 영웅 3D 뷰어·맵 뷰어와, 직접 만든 리플레이 인터페이스·시야 조절·세부 통계 프로그램을 받는 곳. 작은 단추로 바로 갑니다.</li>
+      <li><b>EN / KO</b> — 사이트 전체를 영어/한국어로 바꿉니다. 고른 것은 기억됩니다.</li>
       <li><b>사용법</b> — 지금 보고 있는 이 페이지입니다.</li>
       <li><b>밝기</b> — 밝게/어둡게. 고른 것은 기억되고 모든 화면에 같이 적용됩니다.</li>
     </ol>
   </div>
+  <p class="tip">hotscrap.com 에서는 오른쪽 위에 <b>✉ 건의</b> 단추가 하나 더 있습니다. 틀린 수치·안 되는 기능·있었으면 하는 것을 적어 보내면 운영자에게만 전달됩니다(가입 없음).</p>
 
   <h3>어느 화면에서든 맨 위에 있는 막대</h3>
   <div class="step">
@@ -174,11 +300,13 @@
     <ol class="marks" data-shot="bar">
       <li><b>HotS Scrap</b> — 처음 화면으로 돌아갑니다.</li>
       <li><b>네 갈래</b> — 특성 찍기·위키·리플레이·자료실로 바로 갑니다. 지금 있는 곳이 굵게 보입니다. 폰에서는 아이콘만 보입니다.</li>
+      <li><b>EN / KO</b> — 말 바꾸기. 처음 화면의 단추와 같습니다.</li>
+      <li><b>?</b> — <b>지금 보고 있는 화면의 사용법만</b> 엽니다. 거기서 전체 사용법이나 간이 메뉴얼로 넘어갈 수 있습니다.</li>
       <li><b>밝기</b> 전환 — 처음 화면의 단추와 같습니다.</li>
-      <li><b>GitHub</b> — 이 사이트의 저장소(문의·제안은 이슈로).</li>
+      <li><b>GitHub</b> — 이 사이트의 저장소.</li>
     </ol>
   </div>
-  <p class="tip">화면 오른쪽 아래 둥근 <b>←</b> 단추는 바로 앞 화면으로 돌아갑니다(돌아갈 곳이 있을 때만 나옵니다).</p>
+  <p class="tip">화면 오른쪽 아래 둥근 <b>←</b> 단추는 바로 앞 화면으로 돌아갑니다(돌아갈 곳이 있을 때만 나옵니다). hotscrap.com 에서는 막대에도 <b>✉ 건의</b>가 있습니다.</p>
 
   <!-- ───────────────────────── 특성 찍기 ───────────────────────── -->
   <h2 id="builds">특성 찍기 <small>영웅마다 1~20레벨 특성을 찍고 그림으로 남긴다</small></h2>
@@ -571,9 +699,125 @@
   </div>
 
   <!-- ───────────────────────── 자료실 ───────────────────────── -->
-  <h2 id="viewer">자료실</h2>
-  <p class="say">처음 화면의 <b>자료실</b> 카드나 맨 위 막대의 <b>자료실</b>로 갑니다. 영웅 3D 모델을 돌려 보는 뷰어(따로 떨어진 주소), 전장 지도를 보는 리플레이의 <a href="#replay">맵 보기</a>, 게임 안에서 리플레이를 볼 때 쓰는 인터페이스 <b>hots-scrap-obs</b>(GitHub 에서 받기), 리플레이 카메라 각도를 고정하고 줌을 넓히는 프로그램 <b>hots-scrap-custom-viewer</b>(exe 받기)가 있습니다.</p>
-  <a class="go" href="../library/">자료실 열기</a>
+  <h2 id="viewer">자료실 <small>뷰어 둘 · 직접 만든 게임용 파일과 프로그램 셋</small></h2>
+  <a class="go" href="../library/">자료실 열기 →</a>
+  <p class="say">처음 화면의 <b>자료실</b> 카드나 맨 위 막대의 <b>자료실</b>로 갑니다. 카드 한 장이 기능 하나입니다.</p>
+  <div class="step">
+    <figure class="shot" data-shot="lib"></figure>
+    <ol class="marks" data-shot="lib">
+      <li><b>영웅 3D 뷰어</b> — 브라우저에서 바로 엽니다(<a href="#lib-3d">아래</a>).</li>
+      <li><b>맵 뷰어</b> — 고화질 지도 · 리플레이의 맵 보기 · 전장 도감 세 곳으로 갑니다(<a href="#lib-maps">아래</a>).</li>
+      <li><b>리플레이 인터페이스</b> — 게임에 넣는 파일(<a href="#lib-obs">아래</a>).</li>
+      <li><b>리플레이 시야 조절</b> — Windows 프로그램(<a href="#lib-view">아래</a>).</li>
+      <li><b>리플레이 세부 통계</b> — Windows 프로그램 + 이 사이트의 결과 보기 화면(<a href="#lib-donut">아래</a>).</li>
+    </ol>
+  </div>
+  <p class="tip">프로그램과 파일은 <b>받기</b> 단추로 받습니다. 설치 과정이 없고, 지우려면 받은 파일을 지우면 됩니다. 처음 실행할 때 Windows 가 "알 수 없는 게시자" 경고를 띄우면 <b>추가 정보 → 실행</b>을 누릅니다(서명하지 않은 개인 제작 프로그램이라 뜹니다).</p>
+
+  <h3 id="lib-3d">영웅 3D 뷰어 — 스킨과 동작 돌려 보기</h3>
+  <a class="go" href="https://sin0nis.github.io/hots_hero_m3/">영웅 3D 뷰어 열기 ↗</a>
+  <p class="say">영웅 얼굴을 누르면 그 영웅의 3D 모델이 열립니다. 변신 형태가 있는 영웅은 그 안에서 건너뜁니다.</p>
+  <div class="step">
+    <figure class="shot" data-shot="lib-3d"></figure>
+    <ol class="marks" data-shot="lib-3d">
+      <li><b>⌂ 모델 뷰어</b> — 영웅 목록으로 돌아갑니다.</li>
+      <li><b>스킨</b>(윗줄) · <b>색</b>(아랫줄) — 누르면 그 스킨·색으로 바뀝니다.</li>
+      <li><b>보는 방향</b> — 앞·옆·뒤·위, ＋/－ 확대, 📷 그림 저장, 📋 그림 복사, ⛶ 전체 화면.</li>
+      <li><b>축 돌리기</b> — 5°·15°·45°·90° 단위로 정확히 돌립니다. 초기화로 처음 자세.</li>
+      <li><b>동작</b> — 기본 자세·걷기·공격·기술 같은 동작을 고릅니다.</li>
+      <li><b>재생 막대</b> — 멈춤/재생 · 자동 회전 · 시점 되돌리기 · 동작의 시간 막대.</li>
+    </ol>
+  </div>
+  <p class="tip"><b>끌기 = 돌리기 · 휠 = 확대</b>(폰은 한 손가락으로 돌리고 두 손가락으로 확대). 모델을 처음 받을 때 몇 초 걸립니다.</p>
+
+  <h3 id="lib-maps">고화질 지도 — 전장 15곳 크게 보기</h3>
+  <a class="go" href="../library/maps.html">고화질 지도 열기 →</a>
+  <div class="step">
+    <figure class="shot" data-shot="lib-maps"></figure>
+    <ol class="marks" data-shot="lib-maps">
+      <li><b>전장 고르기</b> — 정식 전장 15곳.</li>
+      <li><b>고화질로 보기</b> — 처음엔 가벼운 지도로 열립니다. 누르면 가로 8000px 큰 그림을 <b>보이는 부분만</b> 받습니다(단추에 최대 용량이 적혀 있습니다).</li>
+      <li><b>＋ / −</b> — 확대·축소. 휠(폰은 두 손가락)로도 되고, 지도는 끌어서 옮깁니다.</li>
+      <li><b>리플레이 맵 보기 · ← 자료실</b> — 지도 위에 전술을 그리려면 리플레이의 맵 보기로 갑니다.</li>
+    </ol>
+  </div>
+  <p class="tip">무작위 영웅 대전 전장 4곳은 고화질 원본이 없어 <a href="#replay">리플레이의 맵 보기</a>에서 봅니다. 목표물 규칙과 흐름은 <a href="#maps">전장 도감</a>에 있습니다.</p>
+
+  <h3 id="lib-obs">리플레이 인터페이스 — 게임 안 리플레이 화면 바꾸기 (hots-scrap-obs)</h3>
+  <a class="go" href="../library/#obs">받는 곳 →</a>
+  <p class="say">게임에서 리플레이·관전을 볼 때 쓰는 화면입니다. 메뉴 하나로 화면 요소를 켜고 끄고, 상단바를 영웅 카드(특성·기술 쿨다운)로 바꿉니다.</p>
+  <ol class="steps">
+    <li>자료실 카드에서 <b>한국어판 받기</b>(또는 English)를 눌러 <code>.StormInterface</code> 파일을 받습니다.</li>
+    <li>파일을 <code>문서\Heroes of the Storm\Interfaces</code> 폴더에 넣습니다. 폴더가 없으면 만듭니다(<kbd>Win</kbd>+<kbd>R</kbd> → <code>%userprofile%\Documents\Heroes of the Storm\Interfaces</code>).</li>
+    <li>게임 <b>설정 → 관전·리플레이 → 리플레이 인터페이스</b>에서 <code>hots-scrap-obs_KOR</code>(또는 <code>_ENG</code>)를 고릅니다. 관전에도 쓰려면 관전 인터페이스도 같이 고릅니다.</li>
+    <li>리플레이를 열면 바로 적용됩니다. 왼쪽 위 <b>[메뉴]</b> 단추나 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> 로 설정 창을 엽니다. <b>체크 = 보임</b>입니다.</li>
+  </ol>
+  <ul class="tip">
+    <li><b>화면 요소</b> — 상단바·미니맵·채팅창·리플레이 컨트롤·유닛 정보·알림: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>~<kbd>6</kbd>. 전부 켜고 끄기는 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd>.</li>
+    <li><b>상단바 모드</b> — 기본·스킬·특성·스킬+특성·간단·영웅 숨김: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>~<kbd>6</kbd>.</li>
+    <li>파일을 새 판으로 바꿔 넣을 때는 <b>게임을 끈 상태</b>에서 바꿉니다(켜져 있으면 파일이 잠겨 있습니다).</li>
+  </ul>
+
+  <h3 id="lib-view">리플레이 시야 조절 — 카메라 각도 고정 · 줌 넓히기 (hots-scrap-custom-viewer)</h3>
+  <a class="go" href="../library/#custom-viewer">받는 곳 →</a>
+  <p class="say">리플레이를 볼 때 카메라를 원하는 각도로 돌려 고정하고, 줌을 더 멀리·더 가까이 보는 Windows 프로그램입니다. 게임 메모리는 건드리지 않고 키 입력만 보냅니다.</p>
+  <ol class="steps">
+    <li>자료실 카드의 <b>받기</b>에서 <code>HotsReplayView.exe</code> 를 받아 아무 폴더에 두고 실행합니다.</li>
+    <li><b>처음 한 번</b> — 창 아래에 <b>[회전 키 설정]</b>이 보이면 <b>게임을 끈 상태에서</b> 누릅니다. 히오스가 꺼 둔 카메라 회전 키(Insert/Delete)를 켜는 일이고, 원래 단축키 파일은 백업해 둡니다.</li>
+    <li>창 맨 위에서 리플레이를 고르고(◀ ▶ 또는 <b>파일 고르기…</b>) <b>[리플레이 열기]</b>를 누릅니다. 리플레이 파일을 exe 위에 끌어다 놓아도 됩니다.</li>
+    <li>게임에서 리플레이가 열리면 창의 단추로 조절합니다. <b>↺ 반시계 / ↻ 시계</b>(거듭 누르면 빨라짐) · <b>■ 고정</b> · <b>±1°</b> · <b>－ 멀리 / ＋ 가까이</b> · <b>기본 줌</b> · <b>관전 1·2</b>.</li>
+    <li>리플레이를 나가면 임시로 만든 변환본은 스스로 지워집니다. <b>원본 리플레이는 건드리지 않습니다.</b></li>
+  </ol>
+  <ul class="tip">
+    <li><b>일반 전장</b> — 좌우 ±180° 안에서 고정, 줌 12단계(기본에서 멀리 5 · 가까이 6).</li>
+    <li><b>무작위 영웅 대전 · 난투</b> — 게임이 맵 바꿔치기를 막아 둬서 원본으로 엽니다. ±45° 안에서만 돌고 줌은 관전 줌만 됩니다.</li>
+    <li>창은 늘 위에 떠 있고, 최소화하면 각도만 보이는 작은 막대로 접힙니다. 키는 게임 창이 앞에 있을 때만 보냅니다.</li>
+  </ul>
+
+  <h3 id="lib-donut">리플레이 세부 통계 — 누가 어떤 기술로 누구에게 (시험 단계)</h3>
+  <a class="go" href="../library/#donut">받는 곳 →</a> <a class="go" href="../donut/">결과 보기 화면 열기 →</a>
+  <p class="say">게임 점수판은 "영웅 피해 41,633"까지만 알려 줍니다. 이 도구는 그 값이 <b>어떤 기술로, 누구에게</b> 들어갔는지를 도넛 그래프로 나눠 보여 줍니다. Windows 프로그램(HotSDonut)이 리플레이를 작은 통계 파일(<code>.hsd</code>)로 만들고, 이 사이트의 결과 보기 화면이 그 파일을 엽니다. <b>아직 시험 단계</b>라 화면과 기능이 바뀔 수 있습니다.</p>
+  <ol class="steps">
+    <li>자료실 카드의 <b>받기</b>에서 zip 을 받아 아무 폴더에 풀고 <code>HotSDonut.exe</code> 를 실행합니다(설치 없음, Windows 전용).</li>
+    <li>목록에서 리플레이를 고릅니다.</li>
+    <li><b>[간이 통계]</b> — 리플레이 파일만 읽어 1초면 끝납니다. 점수판·레벨·특성까지 나옵니다. 게임이 필요 없고 칼바람 나락·난투도 됩니다.</li>
+    <li><b>[통계 만들기]</b> — 기술별·대상별·적중 횟수·죽은 원인까지 나옵니다. 먼저 히오스를 켜고 로그인한 뒤 누르고, 게임에서 통계용 사본이 열리면 배속을 <b>x8</b> 로 올려 끝까지 재생합니다(경기 시간 ÷ 8).</li>
+    <li>끝나면 결과 보기 화면과 결과 파일이 든 폴더가 열립니다. 파일은 exe 옆 <b>통계 결과</b> 폴더에 남습니다. <b>원본 리플레이는 건드리지 않습니다.</b></li>
+    <li>나중에 다시 보거나 남이 보낸 파일을 볼 때는 <a href="../donut/">결과 보기 화면</a>에 <code>.hsd</code> 파일을 끌어다 놓습니다. 파일은 <b>이 브라우저 안에서만</b> 읽고 어디에도 올리지 않습니다.</li>
+  </ol>
+  <div class="step">
+    <figure class="shot" data-shot="donut-board"></figure>
+    <ol class="marks" data-shot="donut-board">
+      <li><b>경기 파일 열기</b> — <code>.hsd</code> 를 고르거나 창에 끌어다 놓습니다.</li>
+      <li><b>검증 줄</b> — 통계가 실제 경기와 맞는지. "실제 경기와 다르게 재생됨"이 뜨면 그 경기 숫자는 믿기 어렵습니다.</li>
+      <li><b>통계 · 특성 · 죽은 원인</b> — 세 화면을 오갑니다.</li>
+      <li><b>범위</b> — 전체 경기, 또는 시간·레벨 구간만.</li>
+      <li><b>점수판</b> — 게임 점수판에 용병 피해·받은 피해·가한 CC·죽어 있던 시간이 더 붙어 있습니다.</li>
+      <li><b>세부 열기 ▶</b> — 그 영웅의 도넛을 엽니다(아래). 옆의 <b>＋</b>는 묶어 비교에 넣기.</li>
+    </ol>
+  </div>
+  <div class="step">
+    <figure class="shot" data-shot="donut-panel"></figure>
+    <ol class="marks" data-shot="donut-panel">
+      <li><b>볼 것 고르기</b> — 영웅 피해 · 공성 피해 · 용병 피해 · 치유 · 자가 치유 · 받은 피해 · 가한 CC.</li>
+      <li><b>기술별 / 대상별</b> — 무엇부터 나눌지 · <b>절대값 / 비율 / 횟수</b> — 무엇으로 볼지.</li>
+      <li><b>첫 도넛</b> — 기술별(또는 대상별). 조각을 누르면 다음 도넛이 그 조각만 나눠 보여 줍니다.</li>
+      <li><b>둘째 도넛</b> — 고른 조각을 반대 기준으로. 예: 평타를 누르면 평타가 누구에게 들어갔는지.</li>
+    </ol>
+  </div>
+  <div class="step">
+    <figure class="shot" data-shot="donut-death"></figure>
+    <ol class="marks" data-shot="donut-death">
+      <li><b>죽은 시각</b> — 영웅마다 죽은 때. 누르면 오른쪽에 그 죽음이 열립니다.</li>
+      <li><b>죽은 원인</b> — 죽기 전 15초 동안 누구의 무슨 기술에 얼마나 맞았는지.</li>
+    </ol>
+  </div>
+  <ul class="tip">
+    <li><b>시험 단계</b> — 기술 이름이 일부 영문으로 나오거나 빗나갈 수 있고, 화면 구성은 계속 바뀝니다.</li>
+    <li><b>묶어 비교</b> — 점수판 위의 파랑팀 전원·빨강팀 전원·양팀 전원, 또는 영웅 줄 끝의 ＋ 로 여럿을 묶어 견줍니다.</li>
+    <li>새 패치 자료는 프로그램이 켤 때 알아서 받습니다. exe 를 다시 받을 필요는 거의 없습니다.</li>
+    <li>이상한 값이나 안 되는 리플레이는 <b>✉ 건의</b>로 알려 주세요.</li>
+  </ul>
 
   <!-- ───────────────────────── 팁 ───────────────────────── -->
   <h2 id="tips">알아 두면 좋은 것</h2>
@@ -652,13 +896,49 @@
   });
 })();
 
+/* 한 단락만 보기 — guide/?p=<단락 id>. 다른 화면의 ? 단추(shared/scrap.js 의 HELP)와 간이 메뉴얼의 '자세히' 가 이리로 보낸다.
+   h2 id 면 그 갈래 전부, h3 id 면 그 작은 단락만 남기고 나머지는 data-off 로 숨긴다. 맨 위에 그 기능의 간이 카드를 끼운다. */
+(function () {
+  var m = /[?&]p=([\w-]+)/.exec(location.search);
+  if (!m) return;
+  var id = m[1], t = document.getElementById(id), main = document.querySelector('main');
+  if (!t || !main || t.parentNode !== main || !/^H[23]$/.test(t.tagName) || id === 'quick') return;
+  var sub = t.tagName === 'H3', secH = t;
+  if (sub) while (secH && secH.tagName !== 'H2') secH = secH.previousElementSibling;
+  var sec = null, h3 = null;
+  [].slice.call(main.children).forEach(function (el) {
+    if (el.tagName === 'H2') { sec = el; h3 = null; } else if (el.tagName === 'H3') h3 = el;
+    var keep = el.id === 'only' || el.classList.contains('foot') || (sub ? (el === secH || h3 === t) : sec === t);
+    if (!keep) el.setAttribute('data-off', '');
+  });
+  var card = document.querySelector('#quickList .qc[data-for="' + id + '"]');
+  if (card) {
+    var box = document.createElement('div'); box.className = 'quick';
+    var c = card.cloneNode(true), more = c.querySelector('.acts a'); if (more) more.remove();   // '자세히' 는 지금 보는 곳
+    box.appendChild(c); t.parentNode.insertBefore(box, t.nextSibling);
+  }
+  if (sub && secH) { var up = document.getElementById('onlyUp'); up.hidden = false; up.href = '?p=' + secH.id; }
+  [].forEach.call(document.querySelectorAll('#toc a'), function (a) {
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (!h || h.hasAttribute('data-off')) a.setAttribute('data-off', '');
+  });
+  document.body.classList.add('part');
+  // 숨긴 단락을 가리키는 글 속 링크는 전체 사용법의 그 자리로 보낸다
+  main.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    if (h && h.hasAttribute('data-off')) { e.preventDefault(); location.href = './' + a.getAttribute('href'); }
+  });
+  if (!location.hash) window.scrollTo(0, 0);
+})();
+
 /* 차례 — 보고 있는 단락을 표시한다 */
 (function () {
   var links = [].slice.call(document.querySelectorAll('#toc a'));
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   function mark() {
-    var y = window.scrollY + 120, cur = 0;
-    heads.forEach(function (h, i) { if (h && h.offsetTop <= y) cur = i; });
+    var y = window.scrollY + 120, cur = -1;
+    heads.forEach(function (h, i) { if (h && !h.hasAttribute('data-off') && h.offsetTop <= y) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
   }
   window.addEventListener('scroll', mark, { passive: true }); mark();

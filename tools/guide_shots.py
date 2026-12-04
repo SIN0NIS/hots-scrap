@@ -9,6 +9,13 @@
     python tools/guide_shots.py             # 전부
     python tools/guide_shots.py b-talent    # 몇 장만 (id)
 
+    GUIDE_PORT=8832 python tools/guide_shots.py hub      # 개발 서버가 다른 포트에 떠 있을 때
+    GUIDE_HSD=<경기.hsd> python tools/guide_shots.py donut-board donut-panel donut-death
+        # 세부 통계 화면은 경기 파일이 있어야 찍힌다. 파일에는 선수 이름이 들어 있으니 저장소에 넣지 말고,
+        # 사진에 이름이 찍히니 **이름을 가린 사본**(gzip JSON 의 이름을 '플레이어 N' 으로 바꾼 것)을 쓴다.
+        # GUIDE_HSD 가 없으면 그 석 장은 건너뛴다(있던 사진을 그대로 둔다).
+    lib-3d 는 저장소 밖의 3D 뷰어라 공개 사이트(hotscrap.com/hero3d)를 찍는다 — 인터넷이 있어야 한다.
+
 결과
     site/guide/shots/<id>.jpg   사진
     site/guide/shots.json       { id: { w, h, marks: [[x, y, w, h], ...] } }  — 번호 차례대로
@@ -16,8 +23,10 @@
 
 준비물: pip install playwright (브라우저는 따로 받지 않는다 — PC 의 크롬을 쓴다)
 """
+import base64
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -28,7 +37,8 @@ OUT = ROOT / "site" / "guide"
 # **localhost 로 열지 않는다.** 도감의 ⚠·메모·메모 막대는 주소가 localhost·127.* 일 때만 켜지는
 # 개발용이라, 그대로 찍으면 공개 사이트에 없는 단추가 사진에 나온다. scrap.test 를 이 PC 로
 # 돌려(크롬 --host-resolver-rules) 공개 사이트와 같은 조건으로 찍는다.
-BASE = "http://scrap.test:8801/site/"
+BASE = f"http://scrap.test:{os.environ.get('GUIDE_PORT', '8801')}/site/"
+HSD = os.environ.get("GUIDE_HSD", "")
 W, H = 1280, 800
 
 # 사진에 안 나와야 할 것
@@ -103,6 +113,34 @@ def replay_demo(pg):
     pg.wait_for_timeout(400)
 
 
+def donut_open(pg):
+    """세부 통계 보기 화면 — 경기 파일(GUIDE_HSD)을 창에 끌어다 놓은 것처럼 연다"""
+    data = base64.b64encode(Path(HSD).read_bytes()).decode()
+    pg.evaluate("async d => { const b = Uint8Array.from(atob(d), c => c.charCodeAt(0)); await openBytes(b.buffer); }", data)
+    pg.wait_for_timeout(1800)
+
+
+def donut_panel(pg):
+    """여덟째 영웅의 세부를 열고 첫 도넛의 첫 조각을 누른다(둘째 도넛이 그 조각을 나눈다)"""
+    pg.locator("button.tog").nth(7).click()
+    pg.wait_for_timeout(1500)
+    pg.locator("#panel path.slice").first.dispatch_event("click")   # svg 가 덮고 있어 그냥 click 은 안 닿는다
+    pg.wait_for_timeout(1200)
+
+
+def donut_death(pg):
+    """죽은 원인 탭 — 죽은 시각 가운데 맞은 기술 가짓수가 가장 많은 것을 연다"""
+    pg.locator("#tabs button").nth(2).click()
+    pg.wait_for_timeout(700)
+    pg.evaluate(r"""async () => {
+        const bs = [...document.querySelectorAll('button')].filter(b => /^\d+:\d\d$/.test(b.textContent.trim()));
+        let top = 0, at = 0;
+        for (let i = 0; i < bs.length; i++) { bs[i].click(); await new Promise(r => setTimeout(r, 250));
+            const n = document.querySelectorAll('#panel path.slice').length; if (n > top) { top = n; at = i; } }
+        bs[at] && bs[at].click(); return at; }""")
+    pg.wait_for_timeout(1200)
+
+
 # ── 찍을 화면 ──────────────────────────────────────────────────────────────
 # url   : site/ 기준 주소
 # do    : 찍기 전에 할 일(함수 하나 또는 여러 개)
@@ -111,10 +149,11 @@ def replay_demo(pg):
 # size  : 화면 크기(기본 1280×800)
 SHOTS = [
     # 처음 화면
-    dict(id="hub", url="", clip=([".top", "#t-viewer", "#foot"], 24),
-         marks=["#t-builds", "#t-codex .legs", "#t-replay", "#t-viewer", "#guideBtn", "#themeBtn"]),
+    # ✉ 건의 단추는 hotscrap.com 에서만 보여서(받는 서버가 거기만 있다) 사진에 없다 — 글에서 따로 말한다
+    dict(id="hub", url="", size=(1280, 1100), clip=([".top", "#t-viewer"], 24),
+         marks=["#gq", "#news", "#t-builds", "#t-codex .legs", "#t-replay", "#t-viewer", "#langBtn", "#guideBtn", "#themeBtn"]),
     dict(id="bar", url="patchnotes/", clip=("#scrap-bar", 0),
-         marks=["#scrap-brand", "#scrap-nav", "#scrap-theme-btn", "#scrap-gh"]),
+         marks=["#scrap-brand", "#scrap-nav", "#scrap-lang", "#scrap-help", "#scrap-theme-btn", "#scrap-gh"]),
 
     # 특성 찍기
     dict(id="b-home", url="builds/?ch=live",
@@ -225,6 +264,22 @@ SHOTS = [
     dict(id="r-span", url="replay/", do=[replay_demo], clip=("#timeline", 6),
          marks=[["#evPrev", "#play", "#evNext"], [".spd >> nth=0", ".spd >> nth=3"], ["#spanA", "#spanB"],
                 ["#spanGo", "#spanLive"]]),
+
+    # 자료실 — 카드 다섯 · 3D 뷰어(저장소 밖 → 공개 사이트를 찍는다) · 고화질 지도 · 세부 통계 보기(GUIDE_HSD 필요)
+    dict(id="lib", url="library/", size=(1280, 1500), clip=(".cards", 14),
+         marks=[".card >> nth=0", ".card >> nth=1", ".card >> nth=2", ".card >> nth=3", ".card >> nth=4"]),
+    dict(id="lib-3d", url="https://hotscrap.com/hero3d/h/02_garrosh", do=[lambda pg: pg.wait_for_timeout(9000)],
+         marks=["#top", ["#skins", "#vars"], "#views", "#axes", "#anims", "#bar"]),
+    dict(id="lib-maps", url="library/maps.html", do=[lambda pg: pg.wait_for_timeout(2500)],
+         marks=["#pick", "#hq", ".leaflet-control-zoom", [".head .say a >> nth=0", ".head .say a >> nth=1"]]),
+    dict(id="donut-board", url="donut/", need_hsd=True, size=(1440, 980), do=[donut_open],
+         clip=(["#loadbar", "#board"], 12),
+         marks=["#pick", "#checkbox", "#tabs", "#range", "#board", ["#board button.tog >> nth=0", "#board button.pick >> nth=0"]]),
+    dict(id="donut-panel", url="donut/", need_hsd=True, size=(1920, 1440), do=[donut_open, donut_panel],
+         clip=(["#phead", "#d1", "#d2", "#l1 > :last-child"], 14),
+         marks=["#metrics", "#dims", "#d1", "#d2"]),
+    dict(id="donut-death", url="donut/", need_hsd=True, size=(1600, 900), do=[donut_open, donut_death],
+         marks=["#board", "#panel"]),
 ]
 
 
@@ -257,7 +312,7 @@ def shoot(pw, spec):
                         "document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');"
                         f"s.textContent={json.dumps(HIDE_CSS)};document.head.appendChild(s)}});")
     pg = ctx.new_page()
-    pg.goto(BASE + spec["url"])
+    pg.goto(spec["url"] if spec["url"].startswith("http") else BASE + spec["url"])
     pg.wait_for_load_state("networkidle")
     pg.wait_for_timeout(900)
     for f in (spec.get("do") or []):
@@ -308,6 +363,9 @@ def main():
     with sync_playwright() as pw:
         for spec in SHOTS:
             if want and spec["id"] not in want:
+                continue
+            if spec.get("need_hsd") and not HSD:
+                print("- 건너뜀(GUIDE_HSD 없음):", spec["id"])
                 continue
             print("•", spec["id"])
             data[spec["id"]] = shoot(pw, spec)
