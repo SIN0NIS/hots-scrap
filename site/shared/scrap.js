@@ -41,8 +41,8 @@
   var NAV = [
     ['builds/?ch=live', '특성 찍기', ['builds'], 'talent', '특성'],
     ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes', 'tier'], 'codex', '위키'],
-    ['replay/', '리플레이', ['replay', 'donut'], 'replay', '리플레이'],
-    ['library/', '자료실', ['library'], 'viewer', '자료실']
+    ['replay/', '리플레이', ['replay'], 'replay', '리플레이'],
+    ['library/', '자료실', ['library', 'donut'], 'viewer', '자료실']
   ];
 
   function navLinks() {
