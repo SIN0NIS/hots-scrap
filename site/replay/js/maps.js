@@ -72,7 +72,7 @@ function loadMapBySlug(slug, keepView){
     syncCalInputs(); setupCanvas(); placeBg();
     if(!keepView) fit();                   // 고화질로 바꿔 끼울 때는 보던 자리를 지킨다
     hideLoading(); markDirty();
-    setStatus(G && uiMode==='replay'
+    setStatus(G && G.liveNote ? G.liveNote : G && uiMode==='replay'
       ? '배경: '+m.ko+' — 구조물 마커와 어긋나면 배경 월드범위로 미세 조정'
       : m.ko+' — 끌어서 이동 · 휠로 확대 · 🖌 도구로 전술 작성');
   };

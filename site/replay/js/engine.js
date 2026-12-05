@@ -404,23 +404,63 @@ function applyLive(G, hsd){
   ds.sort((a,b)=>a-b);
   const med=ds.length? ds[ds.length>>1] : Infinity;
   if(!ds.length || med>3) return {ok:false, med, err:`이 리플레이의 .hsd 가 아닌 것 같습니다 (리플레이 위치 기록과 거리 중앙값 ${isFinite(med)?med.toFixed(1):'—'}타일)`};
-  let n=0;
+  /* 구간마다 믿을지: 게임이 실제와 다르게 재생한 판(.hsd check 실패)은 어느 순간부터 실측이
+     실제 경기와 어긋난다(블랙하트 2026-11-28 아바투르: 352초부터 엉뚱한 자리에 멈춤).
+     리플 자체의 위치 기록(c 스냅샷·d 사망·r 부활 — s 등장은 시각이 0:00 으로 눌려 있어 뺀다)마다 그 시각 ±0.25초 실측과의
+     가장 가까운 거리를 재서 3칸을 넘으면 «어긋난 점». 실측 한 점은 앞뒤 가장 가까운 기록이
+     둘 다 맞을 때만 쓴다(기록이 없는 짧은 구간은 그대로 쓴다). 어긋난 곳은 기존 추정으로 그린다. */
+  const LIVE_TOL=3, WIN=0.25;
+  const trim=(segs, anchors)=>{
+    const out=[]; let drop=0, bad=0, tot=0;
+    for(const s of segs){
+      const n=s.L.length, T=Array.from(s.L, sec), t0=T[0], t1=T[n-1];
+      const an=[];
+      for(const q of anchors){
+        if(q.t<t0-WIN||q.t>t1+WIN) continue;
+        let lo=0, hi=n-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(T[m]<=q.t-WIN) lo=m; else hi=m; }
+        let best=Infinity;
+        for(let i=lo;i<n && T[i]<=q.t+WIN;i++) best=Math.min(best, Math.hypot(s.X[i]-q.x, s.Y[i]-q.y));
+        if(!isFinite(best)) continue;
+        an.push({t:q.t, ok:best<=LIVE_TOL}); tot++; if(best>LIVE_TOL) bad++;
+      }
+      an.sort((a,b)=>a.t-b.t);
+      let a=0, start=-1;
+      const flush=(e)=>{ if(start>=0 && e>start){ out.push({t:T.slice(start,e), X:s.X.slice(start,e), Y:s.Y.slice(start,e)}); } start=-1; };
+      for(let i=0;i<n;i++){
+        while(a<an.length && an[a].t<=T[i]) a++;
+        const prev=a>0?an[a-1]:null, next=a<an.length?an[a]:null;
+        const ok=(!prev||prev.ok) && (!next||next.ok);
+        if(ok){ if(start<0) start=i; }
+        else { flush(i); if(i>0) drop+=T[i]-T[i-1]; }
+      }
+      flush(n);
+    }
+    return {segs:out, drop, bad, tot};
+  };
+  let n=0, dropT=0; const dropBy={};
   for(const p in lab){
     const h=G.heroes[lab[p]]; if(!h||!h.path||!h.path.n) continue;
     const P=h.path, C=h.conf, segs=segsBy[p];
+    const tr=trim(segs, h.pts.filter(q=>q.src==='c'||q.src==='d'||q.src==='r'));
+    if(tr.drop>0.5){ dropBy[lab[p]]={sec:Math.round(tr.drop), bad:tr.bad, of:tr.tot}; dropT+=tr.drop; }
+    const keep=tr.segs;
+    const inKeep=t=>{ for(const s of keep){ if(t>=s.t[0]&&t<=s.t[s.t.length-1]) return s; } return null; };
     for(let k=0;k<P.n;k++){
       const t=k*PDT, v=at(segs,t);
-      if(v){ P.xs[k]=v.x; P.ys[k]=v.y; P.fl[k]=1; if(C) C[k]=1; continue; }
-      // 두 구간 사이 = 그 영웅이 살아 있지 않던 때
+      if(v){
+        if(!inKeep(t)) continue;           // 어긋난 구간 — 추정 경로를 그대로 둔다
+        P.xs[k]=v.x; P.ys[k]=v.y; P.fl[k]=1; if(C) C[k]=1; continue;
+      }
+      // 두 구간 사이 = 그 영웅이 살아 있지 않던 때 (어긋남과 상관없이 원래 구간으로 판단)
       const before=segs.some(s=>sec(s.L[s.L.length-1])<t), after=segs.some(s=>sec(s.L[0])>t);
       if(before && after && P.fl[k]===1){ P.fl[k]=2; if(C) C[k]=0; }
     }
-    h.live={segs:segs.map(s=>({t:Array.from(s.L, sec), X:s.X, Y:s.Y}))};
+    h.live={segs:keep};
     h.leaps=findLeaps(P, h.pts);
     n++;
   }
-  G.live={heroes:n, med, step:live.step||2};
-  return {ok:true, heroes:n, med};
+  G.live={heroes:n, med, step:live.step||2, drop:dropBy, dropSec:Math.round(dropT)};
+  return {ok:true, heroes:n, med, drop:dropBy, dropSec:Math.round(dropT)};
 }
 /* 실측 구간이면 1/8초 점 사이를 바로 보간 (0.1초 격자를 거치지 않는다) */
 function liveAt(h, t){

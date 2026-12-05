@@ -312,7 +312,15 @@ function useHsd(hsd, name){
   const r=applyLive(G, hsd);
   if(!r.ok){ alert(r.err); return false; }
   markDirty();
-  setStatus(`실측 좌표(1/8초) 적용: 영웅 ${r.heroes}명 — ${name}`);
+  const ndrop=Object.keys(r.drop||{}).length;
+  const off=Array.isArray(hsd.check) && hsd.check[0]===false;
+  let msg=`실측 좌표(1/8초) 적용: 영웅 ${r.heroes}명 — ${name}`;
+  if(off) msg='⚠ 이 경기는 게임이 실제와 다르게 재생해서 실측 좌표가 일부 맞지 않을 수 있어요 — 어긋난 구간은 추정으로 그려요. ';
+  if(ndrop) msg+=(off?'':' · ')+`리플 위치 기록과 어긋나 추정으로 그린 곳: `
+    +Object.entries(r.drop).map(([k,v])=>`${k} ${v.sec}초`).join(', ');
+  else if(off) msg+='(이 경기에서는 어긋난 곳을 찾지 못했어요)';
+  G.liveNote=msg;                           // 배경 그림이 늦게 떠도 이 안내가 남게(maps.js)
+  setStatus(msg);
   return true;
 }
 /* 리플·.hsd 를 연다 — 열기 단추와 끌어놓기가 같이 쓴다.
