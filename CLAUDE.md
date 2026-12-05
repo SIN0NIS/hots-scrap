@@ -280,6 +280,8 @@
   - 영어판: 글 조각마다 `shared/i18n/guide.json` 에 한 줄. 글을 고치면 영어로 열어 한국어가 남았는지 본다.
   - 자료실 사진: `lib-3d` 는 저장소 밖 3D 뷰어라 공개 사이트를 찍는다. `donut-*` 석 장은 `GUIDE_HSD=<이름 가린 경기.hsd>` 가 있어야 찍힌다
     (경기 파일은 저장소에 넣지 않는다). 개발 서버가 다른 포트면 `GUIDE_PORT`.
+    프로그램 창 사진 `donut-app` 은 **`python tools/guide_app_shot.py`** 가 찍는다 — 저장소 밖 프로그램(`donut_app.py`)을 지어낸 계정·리플레이로 띄워
+    화면을 찍고(내 계정·설정은 안 건드린다) 번호 자리를 위젯에서 잰다. 프로그램 창을 바꾸면 이것을 다시 돌리고 글의 번호 9개를 맞춘다.
 - `site/data/97650/heroes.json` 영웅 목록(이름↔id·역할군) — 패치 기록 파이프라인이 읽는다. 옛 상세(heroes/, talents.json, 14MB)는 아무 화면도 안 써서 2026-11-11 뺐다. `latest.json` 포인터
 - `pipeline/steps/` 데이터 생성 스텝(로컬 실행), `tools/devserver.py`
 

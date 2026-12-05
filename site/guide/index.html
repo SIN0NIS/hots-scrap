@@ -133,6 +133,7 @@
   .qc.test h4::after { content:"시험 단계"; margin-left:8px; font-size:11px; font-weight:600; color:var(--gold);
                        border:1px solid var(--gold-line); border-radius:999px; padding:1px 7px; vertical-align:2px; }
   html[lang=en] .qc.test h4::after { content:"beta"; }
+  h4.sub4 { font-size:15px; margin:22px 0 4px; color:var(--gold); }
   ol.steps { margin:6px 0 10px; padding-left:22px; } ol.steps li { margin:3px 0; }
 
   /* ── 한 단락만 보기(?p=단락) — 다른 화면의 ? 단추가 이리로 보낸다 ── */
@@ -270,7 +271,7 @@
     <div class="qc test" data-for="lib-donut">
       <h4>리플레이 세부 통계</h4>
       <p class="what">누가 어떤 기술로 누구에게 얼마나 — 도넛 그래프로 봅니다.</p>
-      <ol><li>자료실에서 zip 을 받아 풀고 HotSDonut.exe 를 실행합니다(Windows).</li><li>리플레이를 고르고 [간이 통계](1초) 또는 [통계 만들기](게임에서 x8 재생)를 누릅니다.</li><li>나온 .hsd 파일을 결과 보기 화면에 끌어다 놓습니다.</li></ol>
+      <ol><li>자료실에서 zip 을 받아 풀고 HotSDonut.exe 를 실행합니다(Windows).</li><li>계정 폴더에서 리플레이를 고르고 [간이 통계](1초) 또는 [통계 만들기](게임에서 x8 재생)를 누릅니다.</li><li>끝나면 결과가 열립니다. 만든 판은 [결과 보기]로 다시 엽니다.</li></ol>
       <div class="acts"><a class="go" href="?p=lib-donut">자세히</a><a class="go" href="../donut/">결과 보기 →</a></div>
     </div>
   </div>
@@ -779,13 +780,30 @@
   <a class="go" href="../library/#donut">받는 곳 →</a> <a class="go" href="../donut/">결과 보기 화면 열기 →</a>
   <p class="say">게임 점수판은 "영웅 피해 41,633"까지만 알려 줍니다. 이 도구는 그 값이 <b>어떤 기술로, 누구에게</b> 들어갔는지를 도넛 그래프로 나눠 보여 줍니다. Windows 프로그램(HotSDonut)이 리플레이를 작은 통계 파일(<code>.hsd</code>)로 만들고, 이 사이트의 결과 보기 화면이 그 파일을 엽니다. <b>아직 시험 단계</b>라 화면과 기능이 바뀔 수 있습니다.</p>
   <ol class="steps">
-    <li>자료실 카드의 <b>받기</b>에서 zip 을 받아 아무 폴더에 풀고 <code>HotSDonut.exe</code> 를 실행합니다(설치 없음, Windows 전용).</li>
-    <li>목록에서 리플레이를 고릅니다.</li>
+    <li>자료실 카드의 <b>받기</b>에서 zip 을 받아 아무 폴더에 풀고 <code>HotSDonut.exe</code> 를 실행합니다(설치 없음, Windows 전용). 처음 켤 때 언어를 고릅니다.</li>
+    <li>왼쪽 목록에서 계정 폴더를 열고 리플레이를 고릅니다(아래 사진).</li>
     <li><b>[간이 통계]</b> — 리플레이 파일만 읽어 1초면 끝납니다. 점수판·레벨·특성까지 나옵니다. 게임이 필요 없고 칼바람 나락·난투도 됩니다.</li>
     <li><b>[통계 만들기]</b> — 기술별·대상별·적중 횟수·죽은 원인까지 나옵니다. 먼저 히오스를 켜고 로그인한 뒤 누르고, 게임에서 통계용 사본이 열리면 배속을 <b>x8</b> 로 올려 끝까지 재생합니다(경기 시간 ÷ 8).</li>
-    <li>끝나면 결과 보기 화면과 결과 파일이 든 폴더가 열립니다. 파일은 exe 옆 <b>통계 결과</b> 폴더에 남습니다. <b>원본 리플레이는 건드리지 않습니다.</b></li>
-    <li>나중에 다시 보거나 남이 보낸 파일을 볼 때는 <a href="../donut/">결과 보기 화면</a>에 <code>.hsd</code> 파일을 끌어다 놓습니다. 파일은 <b>이 브라우저 안에서만</b> 읽고 어디에도 올리지 않습니다.</li>
+    <li>끝나면 결과 보기 화면과 결과 파일이 든 폴더가 열립니다. 파일은 exe 옆 <b>통계 결과</b> 폴더에 남고, 프로그램 오른쪽 목록에도 뜹니다. <b>원본 리플레이는 건드리지 않습니다.</b></li>
+    <li>이미 만든 경기는 다시 만들 필요 없이 <b>[결과 보기]</b>(또는 그 줄을 두 번 누르기)로 바로 엽니다. 남이 보낸 파일은 <a href="../donut/">결과 보기 화면</a>에 <code>.hsd</code> 파일을 끌어다 놓습니다. 파일은 <b>이 브라우저 안에서만</b> 읽고 어디에도 올리지 않습니다.</li>
   </ol>
+  <h4 class="sub4">프로그램 창 (HotSDonut.exe)</h4>
+  <div class="step">
+    <figure class="shot" data-shot="donut-app"></figure>
+    <ol class="marks" data-shot="donut-app">
+      <li><b>계정 폴더</b> — 배틀넷 계정마다 폴더 하나(계정1, 계정2 …). 옆에 배틀태그·판 수·마지막 날짜가 나옵니다. 누르면 그 계정의 리플레이가 최근 것부터 펼쳐지고, 마지막에 연 계정은 다음에도 열려 있습니다.</li>
+      <li><b>리플레이 줄</b> — 결과가 이미 있는 판은 색과 표시가 붙습니다. <b>✔ 세부 통계</b>(초록)는 [통계 만들기]를 한 판, <b>○ 간이 통계</b>(노랑)는 간이만 한 판입니다. 두 번 누르면 그 결과가 바로 열립니다.</li>
+      <li><b>통계 만들기</b> — 고른 리플레이를 게임에서 재생해 세부 통계를 만듭니다(히오스가 켜져 있고 로그인돼 있어야 함).</li>
+      <li><b>간이 통계 (재생 없이)</b> — 게임 없이 몇 초 만에.</li>
+      <li><b>결과 보기</b> — 고른 판의 결과를 브라우저로 엽니다(세부가 있으면 세부, 없으면 간이).</li>
+      <li><b>파일 고르기…</b> — 목록에 없는 리플레이(받은 파일, 다른 폴더)를 직접 고릅니다. 고른 계정의 리플레이 폴더에서 시작하고, 고른 파일은 맨 위 '직접 고른 파일'에 올라옵니다.</li>
+      <li><b>처리된 결과 (.hsd)</b> — 지금까지 만든 결과가 최근 것부터. 두 번 누르거나 <b>열기</b>로 엽니다. <b>폴더</b>는 결과 파일이 든 폴더.</li>
+      <li><b>상태 줄 · 진행 막대</b> — 지금 무엇을 하는지, 재생이 어디까지 왔는지. 재생 중에는 <b>그만두기</b>로 멈춥니다.</li>
+      <li><b>계정 이름 바꾸기 (F2)</b> — 계정1·계정2 대신 알아보기 쉬운 이름을 붙입니다(오른쪽 클릭으로도). 비우면 번호 이름으로 돌아갑니다.</li>
+    </ol>
+  </div>
+  <p class="tip">계정이 여러 개면 계정마다 폴더가 따로 생깁니다. 번호는 한 번 정해지면 안 바뀝니다. 오른쪽 아래 <b>결과 목록 (웹)</b>은 만든 결과 전부를 브라우저에서 고르는 화면입니다.</p>
+  <h4 class="sub4">결과 보기 화면</h4>
   <div class="step">
     <figure class="shot" data-shot="donut-board"></figure>
     <ol class="marks" data-shot="donut-board">

@@ -370,7 +370,8 @@ def main():
             print("•", spec["id"])
             data[spec["id"]] = shoot(pw, spec)
     order = [s["id"] for s in SHOTS]
-    data = {k: data[k] for k in order if k in data}
+    # SHOTS 에 없는 항목(donut-app — tools/guide_app_shot.py 가 찍는다)은 뒤에 그대로 둔다
+    data = {**{k: data[k] for k in order if k in data}, **{k: v for k, v in data.items() if k not in order}}
     io.open(path, "w", encoding="utf-8", newline="\n").write(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     print("→", path)
