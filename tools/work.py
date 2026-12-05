@@ -18,7 +18,7 @@
 
 종료 코드: 0 됨 · 1 사람이 봐야 함(충돌·검사 걸림) · 2 쓰는 법 틀림 · 4 올리지 못함(네트워크 등 — 커밋은 남아 있다)
 """
-import argparse, json, os, pathlib, py_compile, shutil, subprocess, sys, time
+import argparse, json, os, pathlib, shutil, subprocess, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 TOP = HERE.parent                      # 이 파일이 든 사본(거울일 수도, 작업 사본일 수도)
@@ -116,7 +116,7 @@ def changed(base=f"{REMOTE}/{MAIN}", cwd=TOP):
 
 def check(files, cwd=TOP, data_ok=False):
     """올리기 전 검사. (막는 것, 알리는 것) 을 돌려준다."""
-    stop, warn = [], []
+    stop, warn, owned = [], [], {}
     node = shutil.which("node") or (r"C:\Program Files\nodejs\node.exe" if os.name == "nt" else None)
     if node and not pathlib.Path(node).exists():
         node = None
@@ -124,7 +124,7 @@ def check(files, cwd=TOP, data_ok=False):
         low = rel.lower()
         for prefix, who in OWNED:
             if rel.startswith(prefix) and not data_ok:
-                warn.append(f"자동 작업 자리: {rel}  ← {who}")
+                owned.setdefault((prefix, who), []).append(rel)
                 break
         if st == "D":
             continue
@@ -144,7 +144,7 @@ def check(files, cwd=TOP, data_ok=False):
                     raw = raw[3:]
                 json.loads(raw.decode("utf-8"))
             elif ext == ".py":
-                py_compile.compile(str(p), doraise=True, cfile=os.devnull)
+                compile(p.read_bytes(), rel, "exec")
             elif ext == ".js" and node and "/vendor/" not in low and not low.endswith(".min.js"):
                 r = subprocess.run([node, "--check", str(p)], capture_output=True, text=True, encoding="utf-8",
                                    errors="replace")
@@ -159,8 +159,10 @@ def check(files, cwd=TOP, data_ok=False):
             stop.append(f"JSON 깨짐: {rel} — {e}")
         except UnicodeDecodeError:
             stop.append(f"UTF-8 이 아님: {rel}")
-        except py_compile.PyCompileError as e:
-            stop.append(f"파이썬 문법: {rel} — {str(e.msg).strip().splitlines()[-1]}")
+        except SyntaxError as e:
+            stop.append(f"파이썬 문법: {rel} — {e.lineno}줄 {e.msg}")
+    for (prefix, who), rels in owned.items():
+        warn.append(f"자동 작업 자리 {prefix} — {len(rels)}개(예: {rels[0]})  ← {who}. 일부러 고친 것이면 --data")
     # 충돌 표식이 남았나
     rc, out, _ = git("grep", "-nI", "-e", "^<<<<<<< ", "-e", "^>>>>>>> ", "--", *[f for s, f in files if s != "D"][:400],
                      cwd=cwd, check=False) if files else (1, "", "")
