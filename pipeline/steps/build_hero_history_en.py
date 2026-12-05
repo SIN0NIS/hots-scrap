@@ -65,7 +65,7 @@ def main():
                             "abilities": [{"id": k, "name": v["name"], "type": v["type"], "icon": v["icon"]} for k, v in cur["abilities"].items()],
                             "talents": sorted([{"id": k, "name": v["name"], "level": v["level"], "type": v["type"], "icon": v["icon"], "sort": v.get("sort") or 0}
                                                for k, v in cur["talents"].items()], key=lambda t: (t["level"], t["sort"]))}
-    except Exception as e:   # 자료가 없으면 한국어판의 current 를 그대로 쓴다
+    except (Exception, SystemExit) as e:   # 자료가 없으면 한국어판의 current 를 그대로 쓴다 (resolve 는 SystemExit 를 던진다)
         print("  최신 빌드 영어 목록을 못 만듦:", e)
 
     (PN / "heroes_en").mkdir(exist_ok=True)

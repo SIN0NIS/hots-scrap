@@ -1,0 +1,35 @@
+# 옛 주소 https://sin0nis.github.io/hots-scrap/ → 같은 경로의 https://hotscrap.com 으로 넘겨주기.
+# GitHub Pages 에는 cloudflare/github_redirect/ (index.html = 404.html) 만 올린다. 그 파일이 바뀔 때만 돈다 —
+# 예전에는 push 마다 같이 돌아서, 잇달아 올리면 "Deployment failed, try again later" 로 실패 메일이 왔다(40번 중 11번).
+name: Pages Redirect (old address)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/github_redirect/**"
+      - ".github/workflows/pages-redirect.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-redirect
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: cloudflare/github_redirect
+      - id: deployment
+        uses: actions/deploy-pages@v4

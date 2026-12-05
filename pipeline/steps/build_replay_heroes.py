@@ -9,7 +9,7 @@
   site/replay/js/data_heroes.js     HERO_DB   미니맵 아이콘 · 한국어/영어 이름 · 역할군
   site/replay/js/data_abilities.js  ABIL_DB   초상화 · 기술(칸·이름·아이콘·기본 재사용 대기시간)
   site/replay/js/data_talents.js    TALENT_DB 특성 내부명(talentId) → 한국어명 · 티어 · 아이콘
-  site/replay/icons|portraits|abilities|talents/   그림 (32px PNG · 92px·44px WebP)
+  site/shared/icons/ · site/replay/portraits|abilities|talents/   그림 (32px PNG · 92px·44px WebP)
 
 자료는 사이트가 이미 쓰는 것에서 가져온다(`site/data/builds/live.ko.json` = 한국어 이름·재사용 대기시간,
 빌드 원본 herodata = talentId·초상화 파일명, `roles.json` = 역할군).
@@ -189,7 +189,7 @@ def main():
         if miss:
             say(f"  ! 게임에서 못 찾은 그림 {len(miss)}장: {miss[:5]}")
         for n in sorted(want_icon & set(found)):
-            bake(found[n], RP / "icons" / (Path(n).stem + ".png"), 32, False)
+            bake(found[n], SITE / "shared" / "icons" / (Path(n).stem + ".png"), 32, False)   # 2026-10-11 에 replay/icons → shared/icons
         for n in sorted(want_port & set(found)):
             bake(found[n], RP / "portraits" / (Path(n).stem + ".webp"), 96, True)
         for n in sorted(want_ab & set(found)):

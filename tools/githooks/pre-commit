@@ -1,0 +1,13 @@
+#!/bin/sh
+# main 에 직접 커밋하지 않는다 — 여러 곳이 같은 main 을 고치다 서로 갈라진 적이 있다(2026-12).
+# 고칠 땐 작업 사본에서: python tools/work.py start <이름>   (규칙: docs/WORKFLOW.md)
+# 자동 작업은 python tools/work.py publish 가 이 문을 연다(HOTS_SCRAP_PUBLISH=1).
+branch=$(git symbolic-ref --short -q HEAD)
+if [ "$branch" = "main" ] && [ -z "$HOTS_SCRAP_PUBLISH" ]; then
+  echo "✗ main 에는 직접 커밋하지 않습니다."
+  echo "  사람·Claude 수정 : python tools/work.py start <이름>  → 그 사본에서 커밋 → ship"
+  echo "  자동으로 만든 자료: python tools/work.py publish -m \"제목\" <경로>"
+  echo "  (규칙: docs/WORKFLOW.md)"
+  exit 1
+fi
+exit 0

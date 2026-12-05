@@ -14,7 +14,7 @@
 | **6시간마다** (09:10·15:10·21:10·03:10) | 새 한국어 패치 노트 · 새 게임 빌드 · 아이콘 목록 맞추기 → 반영하고 배포 | GitHub (PC 꺼져 있어도 됨) |
 | **6시간마다** (09:50·15:50·21:50·03:50) | 사이트가 부르는데 없는 아이콘을 게임에서 꺼내 채움 | GitHub (images 저장소) |
 | **토요일 12:00** | 인게임 원본 자료를 내 PC 보관소에 쌓기 | 내 PC (윈도우 작업 스케줄러) |
-| **월·금 10:00** | 한국어판 없는 영문 노트 번역 등 | 내 PC (Claude 앱이 켜져 있을 때) |
+| **매일 10시대** | 자동 번역(비공식) 노트 다듬기 등 | 내 PC (Claude 앱이 켜져 있을 때) |
 
 확인할 곳: [사이트 자동 갱신 기록](https://github.com/SIN0NIS/hots-scrap/actions/workflows/update-patchnotes.yml) ·
 [아이콘 채우기 기록](https://github.com/SIN0NIS/images/actions/workflows/pick-icons.yml)
@@ -90,13 +90,10 @@
 
    ```bash
    cd D:/03-Fun/01_Game/03_claude/hots_scrap
-   python pipeline/steps/extract_local_build.py --date 2026-09-28   # 본 서버 (테스트 서버는 --ptr)
-   python pipeline/steps/diff_heroes_data.py
-   python pipeline/steps/build_talent_data.py
-   python pipeline/steps/fetch_missing_icons.py
-   python pipeline/steps/build_patch_index.py
-   python pipeline/steps/build_status.py
+   python tools/work.py sync --push                                  # 거울을 최신으로
+   python pipeline/run.py local-build --date 2026-09-28              # 본 서버 (테스트 서버는 --ptr)
    ```
+   설치본에서 뽑기 → 변경점 → 빌드메이커 자료 → 아이콘 → 색인 → 허브 상태까지 차례로 돈다.
 
    `--date` 는 그 패치가 나온 날입니다(안 적으면 오늘).
 
@@ -105,10 +102,7 @@
 새 영웅은 위 단계만으로 **역할군과 리플레이 뷰어가 안 따라옵니다.** 두 개를 더 돌립니다.
 
 ```bash
-python pipeline/steps/extract_hero_roles.py    # 역할군 (티어표 칸·패치 기록 거르기)
-python pipeline/steps/build_replay_heroes.py   # 리플레이 뷰어 영웅표·기술·특성·아이콘
-python pipeline/steps/build_patch_index.py     # 역할군을 반영해 색인 다시
-python pipeline/steps/build_status.py
+python pipeline/run.py new-hero    # 역할군 → 리플레이 뷰어 영웅표·기술·특성·아이콘 → 색인 → 허브 상태
 ```
 
 - 역할군은 HeroesToolChest 자료에 없어서 **게임 XML 에서** 뽑습니다. 안 돌리면 티어표에서 "기타"로 빠집니다.
@@ -127,7 +121,7 @@ python make.py --seed <내 추천 백업.json> --embed-icons --out 추천특성_
 `--seed` 를 빼면 추천이 **빈** 파일이 만들어집니다. 앱에서 빼 둔 JSON 백업을 꼭 넣으세요.
 `--embed-icons` 를 빼면 인터넷 없이는 그림이 안 보입니다.
 2. 로컬에서 확인 — `python tools/devserver.py 8801` → <http://localhost:8801/site/>
-3. 괜찮으면 커밋·푸시 (Claude 에게 "푸쉬해줘")
+3. 괜찮으면 올린다 — `python tools/work.py publish -m "패치 기록: 2.57.x 로컬 추출" site` (Claude 에게 "올려줘")
 
 > 한글이 깨져 보이면 명령 앞에 `PYTHONIOENCODING=utf-8` 을 붙이세요.
 > (PowerShell 은 `$env:PYTHONIOENCODING='utf-8'` 을 한 번 실행)
@@ -166,8 +160,8 @@ images 저장소가 6시간 안에 게임에서 꺼내 채웁니다. 급하면 *
 | 사이트 | <https://hotscrap.com/> |
 | 사이트 저장소 | <https://github.com/SIN0NIS/hots-scrap> |
 | 아이콘 저장소 | <https://github.com/SIN0NIS/images> (Pages: `sin0nis.github.io/images/...`) |
-| 내 PC 작업본 | `D:\03-Fun\01_Game\03_claude\hots_scrap` |
-| 아이콘 저장소 작업본 | `D:\03-Fun\01_Game\03_claude\hots_images` (그림은 안 받은 가벼운 사본) |
+| 내 PC 저장소(거울 — 여기서 직접 고치지 않는다) | `D:\03-Fun\01_Game\03_claude\hots_scrap` · 작업 사본은 `…\hots_scrap_wt\<이름>` ([WORKFLOW.md](WORKFLOW.md)) |
+| 아이콘 저장소 작업본 | `D:\03-Fun\01_Game\03_claude\01_추출\hots_images` (그림은 안 받은 가벼운 사본) |
 | 인게임 자료 보관소 | `D:\03-Fun\01_Game\03_claude\hots_archive` (저장소 **밖**, GitHub 에 안 올라감) |
 | 게임 설치본 | `C:\Program Files (x86)\Heroes of the Storm` · `… Public Test` |
 
@@ -177,6 +171,7 @@ images 저장소가 6시간 안에 게임에서 꺼내 채웁니다. 급하면 *
 
 - **보관소 쌓기** — 윈도우 작업 스케줄러 `\HotS Scrap\Archive game data (weekly)`, 토요일 12:00.
   PC 가 꺼져 있었으면 다음에 켰을 때 돕니다. 결과는 `hots_archive\archive.log` 에 남습니다.
-- **Claude 예약 작업** `hots-scrap-patch-update` — 월·금 10:00, Claude 앱이 켜져 있을 때만.
+- **Claude 예약 작업** `hots-scrap-patch-update` — 매일 10시대, Claude 앱이 켜져 있을 때만.
+- **PC 자동 갱신** — 작업 스케줄러 `\HotS Scrap\hotscrap.com auto update`, 6시간마다. GitHub 가 12시간 넘게 배포하지 않았을 때만 확인하고, 새 것이 있으면 만들어 **GitHub 에 올린다**(배포는 GitHub 가). 기록은 `hotscrap_xyzuto_update.log`.
 
 지금 쌓인 것 보기: `python pipeline/steps/archive_builds.py --status`

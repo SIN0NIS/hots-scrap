@@ -81,9 +81,35 @@ def walk(doc, add):
                     add(l.get("html") or l.get("text"))
 
 
+def todo_files():
+    """번역할 영문 노트만 — 공식 한글판이 없는 회차(같은 newsId 의 official/ 문서가 없다)와 이미 번역판이 있는 회차.
+    2026-11-28 부터 en/ 에는 공식 한글판이 있는 187회차의 영어 원문도 들어 있다(영어 화면용). 그것까지 번역 대상으로
+    잡으면 번역할 문장이 수천 개로 불고 translated/ 가 38 → 224개가 된다."""
+    pn = EN.parent
+    official = set()
+    for f in (pn / "official").glob("*.json"):
+        try:
+            official.add(json.loads(f.read_text(encoding="utf-8")).get("newsId"))
+        except Exception:
+            pass
+    official.discard(None)
+    out = []
+    for f in sorted(EN.glob("*.json")):
+        if (pn / "translated" / f.name).exists():
+            out.append(f)
+            continue
+        try:
+            nid = json.loads(f.read_text(encoding="utf-8")).get("newsId")
+        except Exception:
+            nid = None
+        if nid not in official:
+            out.append(f)
+    return out
+
+
 def main():
     cnt = Counter()
-    files = sorted(EN.glob("*.json"))
+    files = todo_files()
     for f in files:
         doc = json.loads(f.read_text(encoding="utf-8"))
         def add(s):

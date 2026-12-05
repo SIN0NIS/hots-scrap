@@ -6,14 +6,14 @@
 번호 상자 자리는 위젯 자리에서 재어 shots.json 의 donut-app 에 적는다(guide_shots.py 는 이 항목을 그대로 둔다).
 
     python tools/guide_app_shot.py [프로그램 tools 폴더]
-        기본: ../03_도구/replay_mode_sinonis_date261030/tools  (donut_app.py 가 있는 곳)
+        기본: ../03_도구/히오스_리플레이_세부통계/tools  (donut_app.py 가 있는 곳)
 준비물: pip install pillow. 창이 2초쯤 화면 맨 앞에 떴다가 닫힌다.
 """
 import ctypes, io, json, os, pathlib, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "guide"
-SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "03_도구" / "replay_mode_sinonis_date261030" / "tools"
+SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "03_도구" / "히오스_리플레이_세부통계" / "tools"
 
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(1)      # 위젯 자리와 화면 사진이 같은 픽셀을 쓰게

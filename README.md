@@ -49,8 +49,8 @@
 
 This is a non-commercial fan project. Heroes of the Storm and all related assets are property of Blizzard Entertainment. No revenue is generated; any material will be removed promptly upon request by the rights holder.
 
-구조와 규약은 [PLAN.md](PLAN.md) 참고. 핵심 규칙:
+무엇이 무엇을 만드는지는 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), 고치고 올리는 길은 [docs/WORKFLOW.md](docs/WORKFLOW.md), 빈 상태에서 다시 세우는 순서는 [docs/REBUILD.md](docs/REBUILD.md)(처음 세운 계획은 [docs/history/PLAN-2026-08.md](docs/history/PLAN-2026-08.md)). 핵심 규칙:
 
 1. 앱은 `site/<앱>/` 폴더 하나로 완결 — 앱 간 코드 결합 금지, 이동은 URL 로만
-2. 모든 앱은 `data/<빌드번호>/` 의 공통 JSON 만 읽는다 (읽기 전용)
-3. 게임 패치 시 `pipeline/` 을 로컬에서 실행해 새 버전 데이터를 생성 → push → 자동 배포
+2. 자료는 `site/data/` 를 읽기만 한다 — 만드는 것은 `pipeline/`(묶음: `python pipeline/run.py list`)
+3. 정본은 `origin/main` 하나, 배포는 push 를 받은 GitHub Actions 만 — 수정은 `python tools/work.py start <이름>` 의 작업 사본에서

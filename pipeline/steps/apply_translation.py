@@ -18,6 +18,7 @@ raw/translate/auto.json(pretranslate.py 의 자동 초벌)이 있으면 메모�
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -242,6 +243,9 @@ def main():
     a = ap.parse_args()
     T = Table()
     OUT.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from extract_strings import todo_files   # 번역할 노트만(공식 한글판이 있는 회차의 영어 원문은 뺀다) — 지우기 전에 센다
+    todo = todo_files()
     old = {}
     for f in OUT.glob("*.json"):
         try:
@@ -251,7 +255,7 @@ def main():
         f.unlink()
     done = 0
     ens = {f: json.loads(f.read_text(encoding="utf-8")) for f in sorted(EN.glob("*.json"))}
-    for f in sorted(EN.glob("*.json")):
+    for f in todo:
         doc = json.loads(f.read_text(encoding="utf-8"))
         ptr = ptr_partner(ens[f], list(ens.values()))
         if ptr:

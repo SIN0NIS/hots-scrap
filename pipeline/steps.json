@@ -1,0 +1,453 @@
+{
+ "_doc": "파이프라인 단계마다 무엇을 읽고 쓰는지. where: server=GitHub 러너에서도 돈다 · pc=이 PC(raw/ 번역 작업 파일 필요) · install=게임 설치본 필요 · laptop=노트북의 저장소 밖 도구가 부르거나 그 폴더 배치가 필요 · lib=다른 단계가 불러 쓰는 것 · pc-manual=손으로 가끔 · done=끝난 이사. 묶음(chains)의 순서는 pipeline/run.py 에만 있다. 단계를 더하거나 읽고 쓰는 자리가 바뀌면 여기를 같이 고친다.",
+ "steps": [
+  {
+   "file": "check_updates.py",
+   "where": "server",
+   "what": "새 노트·새 빌드가 있나만 확인(요청 3개). 종료 0 없음·1 있음·2 실패",
+   "reads": [
+    "site/data/patchnotes/index.json",
+    "site/data/patchnotes/builds.json",
+    "net:news.blizzard.com",
+    "net:api.github.com(heroes-data2 목록)"
+   ],
+   "writes": [],
+   "chains": "check auto"
+  },
+  {
+   "file": "fetch_official_patchnotes.py",
+   "where": "server",
+   "what": "블리자드 뉴스에서 패치 노트 HTML 받기(--en 영어)",
+   "reads": [
+    "net:news.blizzard.com"
+   ],
+   "writes": [
+    "raw/official/",
+    "raw/official_en/"
+   ],
+   "chains": "notes-ko notes-en"
+  },
+  {
+   "file": "parse_official_patchnotes.py",
+   "where": "server",
+   "what": "받은 HTML → 노트 JSON(--en 영어). --id 없이 돌리면 폴더를 비우고 전부 다시",
+   "reads": [
+    "raw/official*/",
+    "pipeline/aliases.json",
+    "site/data/97650/heroes.json",
+    "site/replay/js/data_maps.js",
+    "site/data/patchnotes/glossary.json"
+   ],
+   "writes": [
+    "site/data/patchnotes/official/",
+    "site/data/patchnotes/en/"
+   ],
+   "chains": "notes-ko notes-en"
+  },
+  {
+   "file": "fetch_heroes_data.py",
+   "where": "server",
+   "what": "HeroesToolChest 게임 자료 받기 → 빌드 목록. --data2-only 가벼운 길(10MB), 없으면 옛 저장소 614MB 까지",
+   "reads": [
+    "net:github.com/HeroesToolChest/heroes-data(2)"
+   ],
+   "writes": [
+    "vendor/heroes-data/",
+    "vendor/heroes-data2/",
+    "vendor/full/",
+    "site/data/patchnotes/builds.json"
+   ],
+   "chains": "builds",
+   "note": "builds.json 을 원본에서 다시 쓴다 — local-install 줄은 원본이 따라오기 전에 전체로 돌리면 사라진다"
+  },
+  {
+   "file": "ci_prepare.py",
+   "where": "server",
+   "what": "색인에 필요한 두 빌드만 되살리기(얕은 heroes-data2)",
+   "reads": [
+    "site/data/patchnotes/builds.json",
+    "net:heroes-data2"
+   ],
+   "writes": [
+    "vendor/heroes-data2/",
+    "vendor/full/"
+   ],
+   "chains": "index notes-ko"
+  },
+  {
+   "file": "diff_heroes_data.py",
+   "where": "server",
+   "what": "빌드 사이 변경점(--ptr 테스트 서버, --force 전부 다시 — 수 분, 단독으로)",
+   "reads": [
+    "site/data/patchnotes/builds.json",
+    "vendor/full/",
+    "vendor/heroes-data/",
+    "site/data/patchnotes/fills/"
+   ],
+   "writes": [
+    "site/data/patchnotes/diff/",
+    "site/data/patchnotes/fills/"
+   ],
+   "chains": "builds local-build"
+  },
+  {
+   "file": "diff_heroes_data_en.py",
+   "where": "server",
+   "what": "영어 게임 글로 같은 변경점(있는 것은 건너뜀). 옛 빌드는 vendor/heroes-data 에 *_enus.json 이 있어야 한다",
+   "reads": [
+    "site/data/patchnotes/diff/",
+    "vendor/heroes-data2/"
+   ],
+   "writes": [
+    "site/data/patchnotes/diff_en/"
+   ],
+   "chains": "builds local-build",
+   "note": "2019~2026-07 빌드의 diff_en 은 enus 파일을 따로 sparse 로 받아 만든 것 — 빈 상태에서는 git 에 있는 것을 쓴다"
+  },
+  {
+   "file": "build_series.py",
+   "where": "server",
+   "what": "영웅별 수치 변천도(본 서버 빌드 전부 필요)",
+   "reads": [
+    "site/data/patchnotes/builds.json",
+    "vendor/full/",
+    "vendor/heroes-data/",
+    "site/data/patchnotes/fills/"
+   ],
+   "writes": [
+    "site/data/patchnotes/series/"
+   ],
+   "chains": "builds --live"
+  },
+  {
+   "file": "build_talent_data.py",
+   "where": "server",
+   "what": "빌드메이커 자료(본 서버·테스트 서버 × 한·영). resolve() 는 다른 단계가 같이 쓴다",
+   "reads": [
+    "vendor/heroes-data2/",
+    "site/data/patchnotes/builds.json",
+    "site/data/patchnotes/fills/",
+    "pipeline/steps/passive_flags.json"
+   ],
+   "writes": [
+    "site/data/builds/"
+   ],
+   "chains": "builds local-build"
+  },
+  {
+   "file": "adapt_herodata.py",
+   "where": "lib",
+   "what": "HDP 5.x 칸 이름 → 4.x 꼴(build_talent_data 가 불러 쓴다). --dump-passives 로 passive_flags.json 을 다시 뜬다",
+   "reads": [
+    "pipeline/steps/passive_flags.json"
+   ],
+   "writes": []
+  },
+  {
+   "file": "fetch_missing_icons.py",
+   "where": "server",
+   "what": "아이콘 목록 맞추기 — need 적기·급한 임시본·들어온 것 치우기. 종료 3 = 일부 못 받음",
+   "reads": [
+    "site/data/patchnotes/heroes.json",
+    "site/data/builds/",
+    "site/data/herodex/",
+    "net:api.github.com(SIN0NIS/images 배포 트리)",
+    "net:raw.githubusercontent.com/HeroesToolChest/heroes-images"
+   ],
+   "writes": [
+    "site/images/"
+   ],
+   "chains": "builds icons local-build"
+  },
+  {
+   "file": "build_patch_index.py",
+   "where": "server",
+   "what": "노트↔빌드↔변경점 색인 · 영웅/전장별 이력 · 말풍선 자료 · 최근 소식(영어 이력은 build_hero_history_en 을 불러서)",
+   "reads": [
+    "site/data/patchnotes/*",
+    "site/data/97650/heroes.json",
+    "site/replay/js/data_maps.js",
+    "vendor/full/(두 빌드)",
+    "site/data/builds/"
+   ],
+   "writes": [
+    "site/data/patchnotes/index.json",
+    "site/data/patchnotes/heroes.json",
+    "site/data/patchnotes/battlegrounds.json",
+    "site/data/patchnotes/heroes/",
+    "site/data/patchnotes/battlegrounds/",
+    "site/data/patchnotes/tips/",
+    "site/data/patchnotes/heroes_en/",
+    "site/data/patchnotes/battlegrounds_en/",
+    "site/data/notice.json"
+   ],
+   "chains": "index (모든 묶음의 끝)"
+  },
+  {
+   "file": "build_hero_history_en.py",
+   "where": "lib",
+   "what": "영어판 영웅·전장별 이력(build_patch_index 가 부른다)",
+   "reads": [
+    "site/data/patchnotes/index.json",
+    "site/data/patchnotes/en/",
+    "site/data/patchnotes/diff_en/",
+    "vendor/heroes-data2/"
+   ],
+   "writes": [
+    "site/data/patchnotes/heroes_en/",
+    "site/data/patchnotes/battlegrounds_en/"
+   ]
+  },
+  {
+   "file": "build_status.py",
+   "where": "server",
+   "what": "허브 상태 파일 — 자료 지문이 바뀐 앱만 시각이 움직인다",
+   "reads": [
+    "site/apps.json",
+    "site/data/latest.json",
+    "(WATCH 목록의 자료 파일)"
+   ],
+   "writes": [
+    "site/data/hub.json"
+   ],
+   "chains": "index (모든 묶음의 끝)"
+  },
+  {
+   "file": "extract_strings.py",
+   "where": "pc",
+   "what": "번역할 영문 노트의 문장 뽑기(공식 한글판 없는 회차만)",
+   "reads": [
+    "site/data/patchnotes/en/",
+    "site/data/patchnotes/official/",
+    "site/data/patchnotes/translated/"
+   ],
+   "writes": [
+    "raw/translate/segments.json"
+   ],
+   "chains": "notes-en"
+  },
+  {
+   "file": "make_chunks.py",
+   "where": "pc",
+   "what": "아직 번역 안 된 문장을 묶음으로",
+   "reads": [
+    "raw/translate/segments.json",
+    "raw/translate/memory.json",
+    "site/data/patchnotes/glossary.json"
+   ],
+   "writes": [
+    "raw/translate/chunks/"
+   ],
+   "chains": "notes-en translate-finish"
+  },
+  {
+   "file": "pretranslate.py",
+   "where": "pc",
+   "what": "번역기 없이 규칙으로 초벌(메모리·게임 이름·수치 문장)",
+   "reads": [
+    "raw/translate/",
+    "site/data/patchnotes/glossary.json",
+    "vendor/heroes-data2/"
+   ],
+   "writes": [
+    "raw/translate/auto.json"
+   ],
+   "chains": "notes-en translate-finish"
+  },
+  {
+   "file": "merge_translation.py",
+   "where": "pc",
+   "what": "out/ 의 번역 묶음을 메모리에 합치기(out/ 전부를 다시 읽는다)",
+   "reads": [
+    "raw/translate/out/"
+   ],
+   "writes": [
+    "raw/translate/memory.json"
+   ],
+   "chains": "translate-finish"
+  },
+  {
+   "file": "verify_translation.py",
+   "where": "pc",
+   "what": "번역 검사(태그·빠짐·숫자)",
+   "reads": [
+    "raw/translate/",
+    "site/data/patchnotes/glossary.json"
+   ],
+   "writes": [
+    "raw/translate/report.json",
+    "raw/translate/chunks_fix/"
+   ],
+   "chains": "translate-finish"
+  },
+  {
+   "file": "apply_translation.py",
+   "where": "pc",
+   "what": "메모리(+초벌)를 영문 노트 틀에 넣어 번역판 만들기",
+   "reads": [
+    "site/data/patchnotes/en/",
+    "raw/translate/memory.json",
+    "raw/translate/auto.json",
+    "site/data/patchnotes/glossary.json"
+   ],
+   "writes": [
+    "site/data/patchnotes/translated/"
+   ],
+   "chains": "notes-en translate-finish"
+  },
+  {
+   "file": "build_glossary.py",
+   "where": "pc-manual",
+   "what": "공식 영↔한 용어집. 97039 판에 묶여 있고 손으로 둔 raw/gamestrings_enus.json 이 필요 — 다시 만들 일이 없으면 git 의 glossary.json 을 쓴다",
+   "reads": [
+    "raw/gamestrings_enus.json",
+    "vendor/full/2.55.16.97039/"
+   ],
+   "writes": [
+    "site/data/patchnotes/glossary.json"
+   ]
+  },
+  {
+   "file": "extract_local_build.py",
+   "where": "install",
+   "what": "원본이 늦을 때 PC 설치본에서 빌드 자료 직접 뽑기(HeroesDataParser)",
+   "reads": [
+    "게임 설치본",
+    "HDP"
+   ],
+   "writes": [
+    "vendor/heroes-data2/",
+    "vendor/full/",
+    "site/data/patchnotes/builds.json(한 줄 추가)"
+   ],
+   "chains": "local-build"
+  },
+  {
+   "file": "extract_hero_roles.py",
+   "where": "install",
+   "what": "영웅 역할군을 게임 XML 에서(덧붙이기만)",
+   "reads": [
+    "게임 설치본",
+    "HDP"
+   ],
+   "writes": [
+    "site/data/patchnotes/roles.json"
+   ],
+   "chains": "new-hero"
+  },
+  {
+   "file": "build_replay_heroes.py",
+   "where": "install",
+   "what": "리플레이 뷰어 영웅표·기술·특성·그림에 새 영웅 채우기",
+   "reads": [
+    "게임 설치본",
+    "HDP",
+    "vendor/full/",
+    "site/data/builds/",
+    "site/data/patchnotes/roles.json"
+   ],
+   "writes": [
+    "site/replay/js/data_heroes.js",
+    "site/replay/js/data_abilities.js",
+    "site/replay/js/data_talents.js",
+    "site/shared/icons/",
+    "site/replay/portraits|abilities|talents/"
+   ],
+   "chains": "new-hero"
+  },
+  {
+   "file": "herodex_update.py",
+   "where": "laptop",
+   "what": "도감 갱신 한 줄(판 확인→XML→상세→검수→사이트 자료). 노트북의 update_wiki.py 가 부른다. ⚠ 이 PC 의 ../hots_xml 엔진은 옛 판이라 여기서 돌리지 않는다",
+   "reads": [
+    "게임 설치본 또는 HOTS_INSTALLED_VERSION",
+    "$HOTS_XML"
+   ],
+   "writes": [
+    "site/data/herodex/",
+    "site/data/hub.json"
+   ]
+  },
+  {
+   "file": "build_herodex.py",
+   "where": "laptop",
+   "what": "hots_xml 결과를 사이트 도감 자료로(폴더를 비우고 다시) → build_shapes · build_stats 를 이어 부른다",
+   "reads": [
+    "$HOTS_XML/out/"
+   ],
+   "writes": [
+    "site/data/herodex/"
+   ]
+  },
+  {
+   "file": "build_shapes.py",
+   "where": "lib",
+   "what": "범위 구경 한 장(build_herodex 가 부른다)",
+   "reads": [
+    "site/data/herodex/"
+   ],
+   "writes": [
+    "site/data/herodex/shapes.json"
+   ]
+  },
+  {
+   "file": "build_stats.py",
+   "where": "lib",
+   "what": "칸 통계·순위(build_herodex 가 부른다)",
+   "reads": [
+    "site/data/herodex/"
+   ],
+   "writes": [
+    "site/data/herodex/stats*.json"
+   ]
+  },
+  {
+   "file": "build_i18n.py",
+   "where": "laptop",
+   "what": "영어판 낱말표(게임 글에서). 기본 입력이 ../HotS/… — 노트북 폴더 배치 기준",
+   "reads": [
+    "../HotS/hots_xml/",
+    "../HotS/hots_json/",
+    "../HotS/report/system_cards_en/",
+    "site/wiki/data/"
+   ],
+   "writes": [
+    "site/shared/i18n/common.json",
+    "site/shared/i18n/wiki/"
+   ]
+  },
+  {
+   "file": "split_encyclopedia.py",
+   "where": "done",
+   "what": "번역 도감을 영웅마다 나눈 1회성 이사(2026-11-12 끝남, 다시 돌려도 아무 일 없음)",
+   "reads": [
+    "site/encyclopedia/index.html"
+   ],
+   "writes": [
+    "site/encyclopedia/hero/"
+   ]
+  },
+  {
+   "file": "build_map_tiles.py",
+   "where": "pc-manual",
+   "what": "고화질 전장 그림을 타일로 — 결과는 hots-scrap-assets 저장소로(이 저장소 밖)",
+   "reads": [
+    "../02_뷰어/best_qual_m3_date260829/02_work/map/imag_map_hires/"
+   ],
+   "writes": [
+    "../hotscrap_xyz/_src/hots-scrap-assets/maps_hires/"
+   ]
+  },
+  {
+   "file": "archive_builds.py",
+   "where": "pc",
+   "what": "내 PC 보관소 쌓기(저장소 밖, 토요일 작업 스케줄러)",
+   "reads": [
+    "net:HeroesToolChest 저장소들·SIN0NIS/images"
+   ],
+   "writes": [
+    "../hots_archive/"
+   ]
+  }
+ ]
+}

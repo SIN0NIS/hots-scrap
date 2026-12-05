@@ -360,7 +360,7 @@ def make(row):
 
 def check(build):
     """이미 검증된 herodata_<build>_kokr.json 과 대조한다."""
-    ref_p = ROOT.parent / "Hots_talent_build" / f"herodata_{build}_kokr.json"
+    ref_p = ROOT.parent / "_끝남" / "빌드메이커_옛판" / "Hots_talent_build" / f"herodata_{build}_kokr.json"
     if not ref_p.exists():
         raise SystemExit(f"대조할 파일이 없습니다: {ref_p}")
     ref = load(ref_p)

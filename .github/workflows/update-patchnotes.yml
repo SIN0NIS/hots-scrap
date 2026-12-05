@@ -106,17 +106,8 @@ jobs:
       - name: 새 한국어 노트 받아서 반영
         if: steps.check.outputs.ok == '1' && steps.check.outputs.ko_count != '0'
         run: |
-          set -e
-          for id in $(echo "${{ steps.check.outputs.ko_ids }}" | tr ',' ' '); do
-            echo "::group::$id"
-            python pipeline/steps/fetch_official_patchnotes.py --id "$id"
-            python pipeline/steps/parse_official_patchnotes.py --id "$id"
-            echo "::endgroup::"
-          done
-          python pipeline/steps/ci_prepare.py
-          python pipeline/steps/build_patch_index.py
-          python pipeline/steps/build_status.py      # 허브에 보일 "자료 갱신" 시각
-          rm -f site/data/patchnotes/unmatched.json
+          # 받기 → 파싱 → ci_prepare → 색인 → 허브 상태. 순서는 pipeline/run.py 한 곳에만 적혀 있다(PC 자동 갱신과 같이 쓴다)
+          python pipeline/run.py notes-ko --ids "${{ steps.check.outputs.ko_ids }}"
 
       - name: 노트 — 달라진 것이 있으면 커밋·푸시
         id: commit
@@ -156,27 +147,13 @@ jobs:
         run: |
           set -e
           echo "새 빌드: ${{ steps.check.outputs.build_names }}"
-          # 1) 빌드 목록 — 가벼운 길(heroes-data2 만). 얕은 클론이 있으면 스스로 전체 기록을 받는다
-          python pipeline/steps/fetch_heroes_data.py --data2-only --pull
-          # 2) 변경점 (이미 있는 것은 건너뛴다)
-          python pipeline/steps/diff_heroes_data.py
-          python pipeline/steps/diff_heroes_data.py --ptr
-          # 3) 변천도 — 본 서버 빌드 전부가 필요해서 본 서버 빌드가 났을 때만
-          if [ "${{ steps.check.outputs.live_build_count }}" != "0" ]; then
-            python pipeline/steps/fetch_heroes_data.py --pull
-            python pipeline/steps/build_series.py
-          fi
-          # 4) 빌드메이커 자료 · 아이콘 · 색인 · 허브 상태
-          python pipeline/steps/build_talent_data.py
-          # 아이콘은 못 받아도 나머지는 올린다. 다만 빌드가 반영되고 나면 서버는 다시 시도할 계기가 없으므로
-          # 못 받았다는 사실을 남겨서 아래에서 이슈로 알린다(로컬 예약 작업이 이어 받는다).
-          if ! python pipeline/steps/fetch_missing_icons.py; then
-            echo "::warning::아이콘을 다 받지 못했습니다"
-            echo "icons_pending=1" >> "$GITHUB_OUTPUT"
-          fi
-          python pipeline/steps/build_patch_index.py
-          python pipeline/steps/build_status.py
-          rm -f site/data/patchnotes/unmatched.json
+          # 빌드 목록(가벼운 길: heroes-data2 만) → 변경점 → [본 서버 빌드가 났으면 옛 저장소까지 받아 변천도] →
+          # 빌드메이커 자료 → 아이콘 → 색인 → 허브 상태. 순서는 pipeline/run.py 한 곳에만 적혀 있다.
+          # 아이콘은 못 받아도 나머지는 올린다 — 그때 run.py 가 icons_pending=1 을 이 단계의 출력에 적고,
+          # 아래에서 이슈로 알린다(빌드가 반영되고 나면 서버는 다시 시도할 계기가 없다).
+          live=""
+          if [ "${{ steps.check.outputs.live_build_count }}" != "0" ]; then live="--live"; fi
+          python pipeline/run.py builds $live --no-prepare
 
           git config user.name  "hots-scrap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -207,7 +184,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          python pipeline/steps/fetch_missing_icons.py || echo "::warning::급한 임시본 일부를 못 받았습니다(이미지 저장소가 곧 채웁니다)"
+          python pipeline/run.py icons      # 일부를 못 받아도 넘어간다(이미지 저장소가 곧 채운다)
           git config user.name  "hots-scrap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site/images

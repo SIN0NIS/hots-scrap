@@ -265,6 +265,10 @@ def main():
         rows.append({"date": b["date"], "kind": "data", "title": f"데이터 변경 {b['version']}{' (PTR)' if b['isPtr'] else ''}", "newsId": None, "isPtr": b["isPtr"],
                      "official": None, "build": b["build"], "version": b["version"], "buildDate": b["date"],
                      "diff": f"diff/{df.name}", "heroes": sorted(dd["heroes"].keys()), "battlegrounds": [], "summary": dd["summary"]})
+        # 노트 없는 회차도 영어 변경점을 잇는다. 예전에는 색인을 만든 뒤 따로 덧붙였는데(2026-12-02), 저장소 코드에는
+        # 없어서 다음 자동 갱신이 색인을 다시 만들면 영어판 이력에서 데이터 회차가 빠질 참이었다(2026-12-06 점검).
+        if (PN / "diff_en" / df.name).exists():
+            rows[-1]["diffEn"] = f"diff_en/{df.name}"
 
     # 영웅 이름표(id → {name, portrait}) + 전장 이름표 — 프론트 필터용
     heroes = {}
@@ -373,7 +377,7 @@ def main():
     try:   # 영어판 영웅별·전장별 이력(heroes_en/) — 영어 원문·영어 변경점이 있는 만큼
         import build_hero_history_en
         build_hero_history_en.main()
-    except Exception as e:
+    except (Exception, SystemExit) as e:   # SystemExit: 빌드 자료가 없을 때 resolve 가 던진다 — 아래 write_tips 는 해야 한다
         print("  영어 이력은 건너뜀:", e)
     write_tips()
     n_off = sum(1 for r in rows if r["official"] and not r.get("translated"))

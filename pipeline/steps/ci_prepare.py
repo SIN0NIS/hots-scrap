@@ -51,7 +51,10 @@ def main():
         print(f"  {b['version']}{' (테스트 서버)' if b['isPtr'] else ''} … {'있음' if have(b) else '없음'}")
     if a.check:
         return 0 if not missing else 1
-    if not missing:
+    # 복원할 것이 없어도 heroes-data2 사본은 있어야 한다 — 색인의 영어판 영웅 이력(build_hero_history_en)이
+    # 거기서 영어 게임 글을 읽는다. 서버에서 vendor/full 만 캐시로 되살아난 회차에 이것이 없으면 영어 이력이
+    # 한국어 이름으로 덮였다(2026-12-06 점검에서 찾음).
+    if not missing and HD2.exists():
         print("복원할 것이 없습니다.")
         return 0
 
