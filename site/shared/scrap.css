@@ -133,6 +133,9 @@
   .scrap-ic { width:16px; height:16px; }
 }
 #scrap-bar .scrap-nl { display:none; }
+/* ? 단추의 '간이 메뉴얼' 낱말 — 넓을 때만. 좁아지면 가운데 네 갈래와 겹치니 ? 만 남긴다 */
+#scrap-bar .scrap-tw { display:none; }
+@media (min-width:1180px) { #scrap-bar .scrap-tw { display:inline; } #scrap-bar { padding-left:200px; padding-right:200px; } }
 
 /* ── 한글 줄바꿈 ──────────────────────────────────────────────
    브라우저 기본값은 한글을 **글자마다** 끊어서 폰 폭에서 '그/대로', '있/습니다' 처럼

@@ -266,8 +266,8 @@ SHOTS = [
                 ["#spanGo", "#spanLive"]]),
 
     # 자료실 — 카드 다섯 · 3D 뷰어(저장소 밖 → 공개 사이트를 찍는다) · 고화질 지도 · 세부 통계 보기(GUIDE_HSD 필요)
-    dict(id="lib", url="library/", size=(1280, 1500), clip=(".cards", 14),
-         marks=[".card >> nth=0", ".card >> nth=1", ".card >> nth=2", ".card >> nth=3", ".card >> nth=4"]),
+    dict(id="lib", url="library/", size=(1280, 1700), clip=(".cards", 14),
+         marks=[".card >> nth=0", ".card >> nth=1", ".card >> nth=2", ".card >> nth=3", ".card >> nth=4", ".card >> nth=5"]),
     dict(id="lib-3d", url="https://hotscrap.com/hero3d/h/02_garrosh", do=[lambda pg: pg.wait_for_timeout(9000)],
          marks=["#top", ["#skins", "#vars"], "#views", "#axes", "#anims", "#bar"]),
     dict(id="lib-maps", url="library/maps.html", do=[lambda pg: pg.wait_for_timeout(2500)],

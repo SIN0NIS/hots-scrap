@@ -40,9 +40,9 @@
      지금 보고 있는 갈래는 눌러도 제자리이므로 글자만 또렷하게 해 둔다. */
   var NAV = [
     ['builds/?ch=live', '특성 찍기', ['builds'], 'talent', '특성'],
-    ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes', 'tier'], 'codex', '위키'],
+    ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes'], 'codex', '위키'],
     ['replay/', '리플레이', ['replay'], 'replay', '리플레이'],
-    ['library/', '자료실', ['library', 'donut', 'hero3d', 'hots_hero_m3'], 'viewer', '자료실']
+    ['library/', '자료실', ['library', 'donut', 'tier', 'hero3d', 'hots_hero_m3'], 'viewer', '자료실']   /* 티어표는 2026-12-05 위키에서 자료실로 */
   ];
 
   function navLinks() {
@@ -76,8 +76,85 @@
     for (var i = 0; i < HELP.length; i++) if (HELP[i][0].test(here)) { at = HELP[i][1]; break; }
     /* `?p=` 로 보내면 사용법이 **그 화면 단락만** 보여 준다(2026-12-05 사용자 "그 메뉴만을 위해서 그 파츠만 바로") —
        전체는 그 안의 '전체 사용법' 으로. 처음 화면처럼 맞는 단락이 없으면 전체를 연다. */
-    return '<a id="scrap-help" href="' + BASE + 'guide/' + (at === 'start' ? '' : '?p=' + at) + '" title="이 화면 사용법" '
-         + 'style="text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;">?</a>';
+    return '<a id="scrap-help" href="' + BASE + 'guide/' + (at === 'start' ? '' : '?p=' + at) + '" title="이 화면 간이 메뉴얼 · 사용법" '
+         + (at === 'start' ? '' : 'data-q="' + at + '" ')
+         + 'style="text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;">?<span class="scrap-tw" data-no-i18n>' + (langNow() === 'en' ? ' Quick manual' : ' 간이 메뉴얼') + '</span></a>';
+  }
+
+  /* **간이 메뉴얼을 그 자리에서**(2026-12-05 사용자 "어떤 페이지에서 상단부에 간이 메뉴얼이 떠야지 바로 눌러서 확인하지") —
+     ? 단추를 누르면 다른 화면으로 안 가고 이 화면의 세 걸음 카드를 막대 아래에 띄운다. 카드 글은 사용법(guide/)의
+     간이 메뉴얼(#quickList .qc[data-for])을 **누를 때만** 받아 그대로 쓴다(글을 두 군데에 적지 않는다).
+     못 받으면 예전처럼 사용법의 그 단락으로 간다. */
+  var QMAP = { 'herodex-shapes': ['herodex'], 'herodex-stats': ['herodex'],
+               'viewer': ['lib-3d', 'lib-maps', 'lib-obs', 'lib-view', 'lib-donut'] };
+  var QDOC = null;
+  function quickDoc() {
+    if (!QDOC) QDOC = fetch(BASE + 'guide/').then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+    return QDOC;
+  }
+  var QDICT = null;
+  function quickDict() {
+    if (langNow() !== 'en') return Promise.resolve(null);
+    if (!QDICT) QDICT = fetch(BASE + 'shared/i18n/guide.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return QDICT;
+  }
+  function closeQuick() {
+    var o = document.getElementById('scrap-quick'); if (o) o.remove();
+    document.removeEventListener('keydown', quickKey); document.removeEventListener('click', quickOut, true);
+  }
+  function quickKey(e) { if (e.key === 'Escape') closeQuick(); }
+  function quickOut(e) { var o = document.getElementById('scrap-quick'); if (o && !o.contains(e.target) && !(e.target.closest && e.target.closest('#scrap-help'))) closeQuick(); }
+  function openQuick(a) {
+    if (document.getElementById('scrap-quick')) { closeQuick(); return; }
+    var id = a.getAttribute('data-q'), ids = QMAP[id] || [id], light = cur() === 'light';
+    Promise.all([quickDoc(), quickDict()]).then(function (res) {
+      var doc = res[0], dict = res[1], cards = [];
+      ids.forEach(function (i) { var c = doc.querySelector('#quickList .qc[data-for="' + i + '"]'); if (c) cards.push(c); });
+      if (!cards.length) throw 0;
+      var en = langNow() === 'en';
+      var box = document.createElement('div');
+      box.id = 'scrap-quick'; box.setAttribute('data-no-i18n', '');
+      var bar = document.getElementById('scrap-bar'), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) + 6 : 46;
+      box.style.cssText = 'position:fixed;z-index:100000;right:8px;top:' + top + 'px;width:min(400px,calc(100vw - 16px));'
+        + 'max-height:calc(100vh - ' + (top + 12) + 'px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;'
+        + 'border-radius:14px;padding:12px 14px 12px;text-align:left;word-break:keep-all;overflow-wrap:break-word;'
+        + 'font:13.5px/1.6 "Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);'
+        + (light ? 'background:#ffffff;color:#122036;border:1px solid #cdd9ea;' : 'background:#101f38;color:#eaf1fa;border:1px solid #233a5c;');
+      var dim = light ? '#5d6d84' : '#8fa2bd', blue = light ? '#1758a8' : '#5aa8ff', line = light ? '#cdd9ea' : '#233a5c';
+      var pill = 'display:inline-flex;align-items:center;min-height:32px;box-sizing:border-box;text-decoration:none;font-size:13px;'
+        + 'border-radius:999px;padding:3px 13px;margin:0 6px 6px 0;color:' + blue + ';border:1px solid ' + line + ';background:transparent;';
+      var h = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">'
+        + '<b style="font-size:12px;color:' + dim + ';">' + (en ? 'Quick manual — this screen' : '간이 메뉴얼 — 이 화면') + '</b>'
+        + '<button type="button" data-x aria-label="닫기" style="border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;min-width:32px;min-height:32px;">×</button></div>';
+      box.innerHTML = h;
+      cards.forEach(function (c, n) {
+        c = document.importNode(c, true);
+        c.removeAttribute('class');
+        c.style.cssText = n ? 'margin-top:10px;padding-top:10px;border-top:1px solid ' + line + ';' : '';
+        var t = c.querySelector('h4'); if (t) t.style.cssText = 'margin:0;font-size:15.5px;';
+        var w = c.querySelector('.what'); if (w) w.style.cssText = 'margin:2px 0 6px;font-size:13px;color:' + dim + ';';
+        var ol = c.querySelector('ol'); if (ol) ol.style.cssText = 'margin:0 0 8px;padding-left:20px;';
+        [].forEach.call(c.querySelectorAll('a'), function (l) {
+          l.href = new URL(l.getAttribute('href'), BASE + 'guide/').href; l.removeAttribute('class'); l.style.cssText = pill;
+        });
+        if (dict) {
+          var tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), nd;
+          while ((nd = tw.nextNode())) { var k = nd.nodeValue.trim(); var v = k && (dict[k] || (window.scrapLang && window.scrapLang.t(k)));
+            if (v && v !== k) nd.nodeValue = nd.nodeValue.replace(k, v); }
+        }
+        box.appendChild(c);
+      });
+      var f = document.createElement('div');
+      f.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid ' + line + ';';
+      f.innerHTML = '<a href="' + a.href + '" style="' + pill + '">' + (en ? 'Help for this screen' : '이 화면 사용법 (사진)') + '</a>'
+        + '<a href="' + BASE + 'guide/" style="' + pill + 'margin-right:0;">' + (en ? 'Full help' : '전체 사용법') + '</a>';
+      box.appendChild(f);
+      closeQuick();
+      document.body.appendChild(box);
+      box.querySelector('[data-x]').onclick = closeQuick;
+      document.addEventListener('keydown', quickKey); document.addEventListener('click', quickOut, true);
+    }).catch(function () { location.href = a.href; });
   }
 
   /* **건의함** — 받는 서버(Cloudflare Pages Function /api/feedback)가 있는 곳에서만 보인다.
@@ -212,7 +289,14 @@
         lb.onclick = function () { try { localStorage.setItem('scrap.lang', langNow() === 'en' ? 'ko' : 'en'); } catch (e) {} location.reload(); };
       }
       var hp = document.getElementById('scrap-help');
-      if (hp) hp.style.cssText = 'text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;' + ctl;
+      if (hp) {
+        hp.style.cssText = 'text-decoration:none;font-size:12px;line-height:1;border-radius:99px;padding:4px 9px;font-weight:700;white-space:nowrap;' + ctl;
+        if (hp.hasAttribute('data-q')) hp.onclick = function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;      // 새 탭으로 열 때는 사용법 화면으로
+          e.preventDefault(); openQuick(hp);
+        };
+      }
+      closeQuick();                                              // 밝기를 바꾸면 카드 색이 안 맞는다 — 닫아 둔다
       // 낱말은 따로 싸 둔다 — 좁은 화면에서는 CSS 가 낱말을 접고 ☀/☾ 만 남긴다
       btn.innerHTML = light ? '☀<span class="scrap-tl"> Light</span>' : '☾<span class="scrap-tl"> Dark</span>';
       var wm2 = document.getElementById('scrap-wm');

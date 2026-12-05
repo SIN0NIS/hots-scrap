@@ -282,7 +282,7 @@ td.nil { color:var(--dim); opacity:.5; }
 td.heat { background:color-mix(in srgb, var(--gold) calc(var(--k) * 38%), transparent); }
 th .lnk { white-space:nowrap; }
 /* 눈에 띄는 영웅 · 특수 경우 · 갈래 막대 */
-ul.odd { list-style:none; padding:0; margin:6px 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:6px 14px; font-size:12.5px; }
+ul.odd { list-style:none; padding:0; margin:6px 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:6px 14px; font-size:12.5px; }
 ul.odd li { display:flex; flex-direction:column; align-items:flex-start; gap:3px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:7px 10px; }
 ul.odd li > span { min-width:0; }
 details.spc { border:1px solid var(--line); border-radius:var(--r); background:var(--card); margin:6px 0; }
@@ -446,6 +446,11 @@ th.sortable.on { color:var(--blue); }
 .tile h2 small { font-size:13px; font-weight:500; color:var(--gold); margin-left:6px; font-family:var(--f-mono); }
 .tile .say { margin:10px 0 0; color:var(--dim); font-size:14.5px; }
 .legs { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.two { display:grid; gap:12px; grid-template-columns:repeat(2, minmax(0, 1fr)); margin:0 0 14px; }
+@media (max-width:640px) { .two { grid-template-columns:1fr; } }
+.twoc { display:block; border:1px solid var(--line); border-left:3px solid var(--gold, #a97e1f); border-radius:10px; padding:10px 14px; text-decoration:none; color:inherit; }
+.twoc:hover { border-color:var(--blue); text-decoration:none; }
+.twoc b { display:block; color:var(--blue); } .twoc span { font-size:13px; opacity:.8; } .twoc em { font-style:normal; font-weight:700; }
 .leg { font-size:13px; color:var(--blue); border:1px solid var(--line); border-radius:999px; padding:3px 11px; background:var(--blue-soft); text-decoration:none; }
 a.leg:hover { border-color:var(--blue); text-decoration:none; }
 .hub-foot { color:var(--dim); font-size:13.5px; margin-top:6px; }
@@ -1006,19 +1011,20 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const html = `<div class="doc-head"><h1 class="title">HotS 자료 위키</h1></div>
       <p class="hub-lead">히어로즈 오브 더 스톰 <b>${esc(H0["판"] || "")}</b> 의 게임 파일(XML·galaxy·AI 트리·맵 파일)에서 직접 읽은 정보를 갈래별로 늘어놓았습니다.</p>
       <div class="tiles">
-        ${tile("#heroes", "hero", "영웅", H.length + "명", "능력치·기술·특성. 레벨을 올리고 특성을 골라 수치가 어떻게 바뀌는지 봅니다.", roles.map(r => [`#heroes.${encodeURIComponent(r)}`, r]))}
-        ${tile("#maps", "map", "전장", M["전장"].length + "곳", "전장마다 목표·구조물·용병 캠프·돌격병, 배치도와 시간표.", Object.keys(mg).map(g => [`#maps`, `${g} ${mg[g].length}`]).concat([["#m.__shared", "모든 전장 공용"]]))}
+        ${tile("#heroes", "hero", "영웅", H.length + "명", "능력치·기술·특성. 레벨을 올리고 특성을 골라 수치가 어떻게 바뀌는지 봅니다.", roles.map(r => [`#heroes.${encodeURIComponent(r)}`, r]).concat(IN_SITE ? [["../herodex/shapes.html", "범위 구경 ↗"]] : []))}
+        ${tile("#maps", "map", "전장", M["전장"].length + "곳", "전장마다 목표·구조물·용병 캠프·돌격병, 배치도와 시간표.", Object.keys(mg).map(g => [`#maps`, `${g} ${mg[g].length}`]).concat([["#m.__shared", "모든 전장 공용"]]).concat(IN_SITE ? [["../maps/", "전장 도감 ↗"], ["../maps/book/", "그림 길잡이 ↗"]] : []))}
         ${tile("#systems", "system", "시스템", S["카드"].length + "문서", "경험치·구조물·전투 규칙처럼 판 전체에 걸리는 규칙.", sg.map(g => [`#systems`, g]))}
-        ${tile("#stats", "stats", "통계", "", "여러 영웅이 같은 뜻으로 가진 수치 — 가장 높은·낮은 영웅, 흔한 값, 줄 세우기.", [["#stats", "영웅 능력치"], ["#stats", "기술 수치"], ["#stats", "영웅 수치표"]])}
+        ${tile("#stats", "stats", "통계", "", "여러 영웅이 같은 뜻으로 가진 수치 — 가장 높은·낮은 영웅, 흔한 값, 줄 세우기.", [["#stats", "영웅 능력치"], ["#stats", "기술 수치"], ["#stats", "영웅 수치표"]].concat(IN_SITE ? [["../herodex/stats.html", "칸 통계 ↗"]] : []))}
         ${tile("#terms", "terms", "용어", TERMS ? TERMS["용어"].length + "개" : "", "이 위키가 쓰는 말 — 게임의 공식 한글 기준과 실제로 쓰인 곳.", [])}
-        ${tile("#patches", "history", "패치", PIDX ? PIDX.length + "건" : "", "공식 한글 패치 노트와 게임 자료에서 찾은 변경 — 영웅마다 패치 이력도.", [["#patches.live", "라이브"], ["#patches.balance", "밸런스"], ["#patches.hotfix", "핫픽스"], ["#patches.data", "자료 변경"]])}
+        ${IN_SITE
+          ? tile("../patchnotes/", "history", "게임 패치", PIDX ? PIDX.length + "건" : "", "히오스 게임이 패치될 때마다 바뀐 것 — 공식 패치 노트 원문과 게임 자료에서 찾은 변경.", [["../patchnotes/", "패치 노트 원문·검색 ↗"], ["../patchnotes/?view=hero", "영웅별 이력 ↗"], ["../patchnotes/?view=cal", "달력 ↗"]])
+          : tile("#patches", "history", "패치", PIDX ? PIDX.length + "건" : "", "공식 한글 패치 노트와 게임 자료에서 찾은 변경 — 영웅마다 패치 이력도.", [["#patches.live", "라이브"], ["#patches.balance", "밸런스"], ["#patches.hotfix", "핫픽스"], ["#patches.data", "자료 변경"]])}
       </div>
-      ${IN_SITE ? `<p class="rel">이 위키에 없는 것 →
-        <a class="leg" href="../maps/">전장 도감 — 목표 흐름·회차·보상 시간표</a>
-        <a class="leg" href="../herodex/shapes.html">범위 구경 — 모든 영웅의 범위 그림</a>
-        <a class="leg" href="../herodex/stats.html">칸 통계 — 게임 자료 칸 245가지</a>
-        <a class="leg" href="../encyclopedia/">영웅 도감(HotS wiki 번역) — 스킨·대사·이야기</a>
-        <a class="leg" href="../tier/">티어표 만들기</a></p>` : ""}
+      ${IN_SITE ? `<div class="two">
+        <a class="twoc" href="../patchnotes/"><b>히오스 게임 패치 기록</b><span><em>게임</em>이 바뀐 내역입니다 — 블리자드 패치 노트 원문·검색, 영웅별 이력, 달력.</span></a>
+        <a class="twoc" href="#history"><b>위키 변경 기록 ${vs.length ? "v" + esc(vs[0]["버전"] || "") : ""}</b><span><em>이 위키 문서</em>가 바뀐 내역입니다 — 위키 버전마다 어느 칸을 고쳤는지. 게임 패치와는 다른 기록입니다.</span></a>
+      </div>
+      <p class="rel">따로 있는 것 → <a class="leg" href="../encyclopedia/">영웅 도감(HotS wiki 번역) — 스킨·대사·이야기</a></p>` : ""}
       <p class="hub-foot"><a href="#history">위키 변경 기록 ${vs.length ? "v" + esc(vs[0]["버전"] || "") : ""}</a> · <a href="#about">${"읽는 법 · 이 위키에 대해"}</a> — 배지(${BD.sure} ${BD.est} ${BD.unk} ${LV0}) 뜻, 자료 출처, 갱신 방법</p>`;
     return html;
   }
@@ -2631,7 +2637,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
         <button type="button" class="lnk" data-hv="${esc(v.id)}">이 버전의 값 보기 ›</button></div>
         ${v["메모"] ? `<p>${esc(v["메모"])}</p>` : ""}${body}</div>`;
     };
-    return page({ crumb, title: "위키 변경 기록", lede: `안내 · 위키 버전 ${vs.length}개 · 지금 v${esc(vs[0] ? vs[0]["버전"] || "" : "")}`,
+    return page({ crumb, title: "위키 변경 기록", lede: `이 위키 문서가 바뀐 내역 · 위키 버전 ${vs.length}개 · 지금 v${esc(vs[0] ? vs[0]["버전"] || "" : "")}${IN_SITE ? ` · 게임 패치 내역은 <a href="../patchnotes/">히오스 게임 패치 기록</a>` : ""}`,
       about: `이 위키를 다시 만들 때마다 무엇이 바뀌었는지 보고 <b>버전</b>을 매긴 기록입니다. 새 버전은 그때의 날짜·시간과 함께 맨 위에 '지금 버전' 으로 올라가고, 앞의 것은 '예전 버전' 으로 내려갑니다. <b>'이 버전의 값 보기'</b> 로 그때의 영웅 값을 지금 값과 나란히 볼 수 있습니다. 아무것도 바뀌지 않았으면 새 버전을 남기지 않습니다.`,
       sections: [{ title: "버전 읽는 법", html: `<div class="vrule"><div><b>X.0.0</b>앞 숫자 — <b style="display:inline;font-size:inherit">히오스가 실제로 패치</b>됐을 때만 오릅니다. 지금 앞 숫자 ${esc((vs[0]["버전"] || "?").split(".")[0])} 은 <b style="display:inline;font-size:inherit">히오스 ${esc(vs[0]["판"] || "")}</b> 입니다.</div>
           <div><b>0.Y.0</b>가운데 숫자 — 이 위키의 <b style="display:inline;font-size:inherit">틀</b>이 바뀜(메뉴·문서 종류·절 제목·표의 칸·단추).</div>
@@ -2700,8 +2706,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
     if (!PN) return pOnlySite(crumb, "패치 기록");
     /* 사이트 안에서는 패치 목록을 '패치 기록' 앱 하나로(2026-11-28 점검 요청 13 — 같은 263건을 두 곳이 다른 필터로 보였다).
        패치 한 건(#p.…)과 영웅 문서의 '패치 이력' 은 그대로 둔다 */
-    if (IN_SITE) return page({ crumb, title: "패치 기록", lede: "패치 목록은 패치 기록 화면에 있습니다",
-      sections: [{ html: `<p><a class="btn" href="../patchnotes/">패치 기록 열기 →</a></p><p class="note">공식 한글 패치 노트·번역·데이터 변경점을 달력·영웅별로 봅니다. 영웅마다의 패치 이력은 영웅 문서 안에 그대로 있습니다.</p>` }] });
+    if (IN_SITE) return page({ crumb, title: "히오스 게임 패치 기록", lede: "게임이 바뀐 내역 — 패치 기록 화면에 있습니다",
+      sections: [{ html: `<p><a class="btn" href="../patchnotes/">게임 패치 기록 열기 →</a></p><p class="note">공식 한글 패치 노트 원문·검색·번역·데이터 변경점을 달력·영웅별로 봅니다. 영웅마다의 패치 이력은 영웅 문서 안에 그대로 있습니다.</p><p class="note">이 위키 문서 자체가 언제 어떻게 고쳐졌는지는 다른 기록입니다 → <a href="#history">위키 변경 기록</a></p>` }] });
     if (!PIDX) { pget("index.json"); PIDX = PRES["index.json"] || null; if (!PIDX) return pLoading(crumb, "패치 기록", "패치 목록을"); }
     const cnt = groupBy(PIDX, x => x.kind);
     const rows = PIDX.filter(x => !PKIND || x.kind === PKIND);
@@ -2854,7 +2860,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
   }
   document.addEventListener("click", e => {
     const l = e.target.closest && e.target.closest(".leg[data-href]"); if (!l) return;
-    e.preventDefault(); location.hash = l.dataset.href;
+    e.preventDefault();
+    if (l.dataset.href.charAt(0) === "#") location.hash = l.dataset.href; else location.href = l.dataset.href;   // 바깥 화면(전장 도감·범위 구경·패치 기록)
   });
   window.addEventListener("hashchange", () => route());
   document.addEventListener("click", e => {
