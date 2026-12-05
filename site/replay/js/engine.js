@@ -410,7 +410,7 @@ function applyLive(G, hsd){
      가장 가까운 거리를 재서 3칸을 넘으면 «어긋난 점». 실측 한 점은 앞뒤 가장 가까운 기록이
      둘 다 맞을 때만 쓴다(기록이 없는 짧은 구간은 그대로 쓴다). 어긋난 곳은 기존 추정으로 그린다. */
   const LIVE_TOL=3, WIN=0.25;
-  const trim=(segs, anchors)=>{
+  const trim=(segs, anchors, deadAt)=>{
     const out=[]; let drop=0, bad=0, tot=0;
     for(const s of segs){
       const n=s.L.length, T=Array.from(s.L, sec), t0=T[0], t1=T[n-1];
@@ -429,7 +429,7 @@ function applyLive(G, hsd){
       for(let i=0;i<n;i++){
         while(a<an.length && an[a].t<=T[i]) a++;
         const prev=a>0?an[a-1]:null, next=a<an.length?an[a]:null;
-        const ok=(!prev||prev.ok) && (!next||next.ok);
+        const ok=(!prev||prev.ok) && (!next||next.ok) && !deadAt(T[i]);
         if(ok){ if(start<0) start=i; }
         else { flush(i); if(i>0) drop+=T[i]-T[i-1]; }
       }
@@ -441,19 +441,19 @@ function applyLive(G, hsd){
   for(const p in lab){
     const h=G.heroes[lab[p]]; if(!h||!h.path||!h.path.n) continue;
     const P=h.path, C=h.conf, segs=segsBy[p];
-    const tr=trim(segs, h.pts.filter(q=>q.src==='c'||q.src==='d'||q.src==='r'));
+    // 리플 자체가 말하는 사망(d~r) — 실측보다 이것을 믿는다. 다르게 재생된 판은 실측의 사망 시각이 실제와 다르다
+    const realDead=Uint8Array.from(P.fl, f=>f===2?1:0);
+    const deadAt=t=>{ const k=Math.round(t/PDT); return k>=0 && k<P.n && realDead[k]===1; };
+    const tr=trim(segs, h.pts.filter(q=>q.src==='c'||q.src==='d'||q.src==='r'), deadAt);
     if(tr.drop>0.5){ dropBy[lab[p]]={sec:Math.round(tr.drop), bad:tr.bad, of:tr.tot}; dropT+=tr.drop; }
     const keep=tr.segs;
     const inKeep=t=>{ for(const s of keep){ if(t>=s.t[0]&&t<=s.t[s.t.length-1]) return s; } return null; };
     for(let k=0;k<P.n;k++){
-      const t=k*PDT, v=at(segs,t);
-      if(v){
-        if(!inKeep(t)) continue;           // 어긋난 구간 — 추정 경로를 그대로 둔다
-        P.xs[k]=v.x; P.ys[k]=v.y; P.fl[k]=1; if(C) C[k]=1; continue;
-      }
-      // 두 구간 사이 = 그 영웅이 살아 있지 않던 때 (어긋남과 상관없이 원래 구간으로 판단)
-      const before=segs.some(s=>sec(s.L[s.L.length-1])<t), after=segs.some(s=>sec(s.L[0])>t);
-      if(before && after && P.fl[k]===1){ P.fl[k]=2; if(C) C[k]=0; }
+      const t=k*PDT;
+      if(!inKeep(t)) continue;             // 실측이 없거나 어긋난 곳 — 리플의 추정·사망 그대로
+      const v=at(segs,t); if(!v) continue;
+      P.xs[k]=v.x; P.ys[k]=v.y; P.fl[k]=1; if(C) C[k]=1;
+      // 사망은 실측의 빈 곳이 아니라 리플(d~r)로만 정한다 — 다르게 재생된 판에서 살아 있는 영웅이 회색이 됐다
     }
     h.live={segs:keep};
     h.leaps=findLeaps(P, h.pts);
