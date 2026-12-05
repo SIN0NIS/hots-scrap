@@ -315,11 +315,30 @@ function useHsd(hsd, name){
   setStatus(`실측 좌표(1/8초) 적용: 영웅 ${r.heroes}명 — ${name}`);
   return true;
 }
-document.getElementById('file').onchange=async ev=>{
-  const fs=[...ev.target.files]; if(!fs.length)return;
-  ev.target.value='';
-  const hsd=fs.find(f=>/\.hsd$/i.test(f.name)), rep=fs.find(f=>!/\.hsd$/i.test(f.name));
+/* 리플·.hsd 를 연다 — 열기 단추와 끌어놓기가 같이 쓴다.
+   .hsd 만 와도 그 안에 재생 자료(rv — hots_scrap/tools/make_rv.py 가 만든 것)나
+   리플(rp: {n 이름, b base64})이 있으면 그것을 열고 좌표를 바로 입힌다. rv 가 먼저다. */
+function b64bytes(s){
+  if(Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
+  const t=atob(s), u=new Uint8Array(t.length);
+  for(let i=0;i<t.length;i++) u[i]=t.charCodeAt(i);
+  return u;
+}
+async function openFiles(fs){
+  const isHsd=f=>/\.hsd$/i.test(f.name);
+  const hsdF=fs.find(isHsd);
+  let rep=fs.find(f=>!isHsd(f) && /\.(stormreplay|json)$/i.test(f.name));
+  if(!hsdF && !rep){ alert('.StormReplay · .hsd · .json 파일만 열 수 있어요'); return; }
   try{
+    const hsd = hsdF ? await readHsd(hsdF) : null;
+    if(!rep && hsd){
+      if(hsd.rv){                         // 재생 자료(make_rv)가 들었으면 해석 없이 바로
+        load(hsd.rv);
+        setStatus('불러옴: '+hsdF.name);
+      }
+      else if(hsd.rp && hsd.rp.b) rep=new File([b64bytes(hsd.rp.b)], hsd.rp.n||'replay.StormReplay');
+      else if(!G){ alert('이 .hsd 에는 리플이 없어요 — 리플 파일도 같이 넣어 주세요'); return; }
+    }
     if(rep){
       if(/\.stormreplay$/i.test(rep.name)){
         const raw = await parseReplay(rep);
@@ -327,9 +346,21 @@ document.getElementById('file').onchange=async ev=>{
         setStatus('파싱 완료: '+rep.name+' — 재생을 누르세요');
       } else load(JSON.parse(await rep.text()));
     }
-    if(hsd) useHsd(await readHsd(hsd), hsd.name);
+    if(hsd) useHsd(hsd, hsdF.name);
   }catch(err){ alert('읽기 실패: '+err.message); setStatus(''); }
+}
+document.getElementById('file').onchange=ev=>{
+  const fs=[...ev.target.files]; ev.target.value='';
+  if(fs.length) openFiles(fs);
 };
+// 페이지 아무 곳에나 끌어다 놓기
+addEventListener('dragover', ev=>{ if([...ev.dataTransfer.types].includes('Files')){ ev.preventDefault(); ev.dataTransfer.dropEffect='copy'; document.body.classList.add('drop-on'); } });
+addEventListener('dragleave', ev=>{ if(!ev.relatedTarget) document.body.classList.remove('drop-on'); });
+addEventListener('drop', ev=>{
+  document.body.classList.remove('drop-on');
+  const fs=[...(ev.dataTransfer.files||[])]; if(!fs.length) return;
+  ev.preventDefault(); openFiles(fs);
+});
 
 /* --- 예제 리플레이 --- */
 const sampleSel=document.getElementById('sampleSel');

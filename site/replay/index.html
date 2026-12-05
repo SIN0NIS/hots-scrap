@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=53">
+<link rel="stylesheet" href="css/style.css?v=55">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -37,7 +37,7 @@
   </div>
   <span class="hgroup">
     <select id="sampleSel" title="예제 리플레이"><option value="">예제 ▾</option></select>
-    <label class="load" id="repLoadLabel">리플레이 열기<input type="file" id="file" multiple accept=".json,.StormReplay,.hsd,application/json" title="리플레이와 세부 통계 .hsd 를 같이 고르면 실측 좌표(1/8초)로 그립니다"></label>
+    <label class="load" id="repLoadLabel">리플레이 열기<input type="file" id="file" multiple accept=".json,.StormReplay,.hsd,application/json" title="리플레이·세부 통계 .hsd 를 고르거나 페이지에 끌어다 놓으세요 — 리플이 든 .hsd 는 하나만으로 열립니다"></label>
     <select id="mapSel" title="배경 맵 선택"></select>
     <label class="load dev-only" id="bgLabel" title="직접 만든 배경(SVG/PNG)을 얹는다">배경 파일<input type="file" id="bgfile" accept=".svg,.png,.jpg,.webp,image/*"></label>
     <button id="closeRep" class="mini" title="리플레이를 닫고 맵 보기로 돌아간다">✕ 리플레이 닫기</button>
@@ -271,7 +271,7 @@
 <script src="js/demo_replay.js?v=51"></script>
 <script src="js/py_bundle.js?v=51"></script>
 <script src="js/pathing.js?v=51"></script>
-<script src="js/engine.js?v=53"></script>
+<script src="js/engine.js?v=54"></script>
 <script src="js/render.js?v=52"></script>
 <script src="js/log.js?v=51"></script>
 <script src="js/teambar.js?v=51"></script>
@@ -282,7 +282,7 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=51"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/main.js?v=53"></script>
+<script src="js/main.js?v=55"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>
 </html>

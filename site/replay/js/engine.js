@@ -67,6 +67,7 @@ function prepare(raw){
   }
   const evs = (raw.timeline||[]).filter(e=>!/^EndOfGame|^PlayerSpawned$/.test(e.e));
   for(const e of evs) maxT = Math.max(maxT, e.t);
+  if(raw.end_t) maxT = Math.max(maxT, raw.end_t);   // .hsd 재생 자료(rv): 뺀 이동 명령이 정하던 끝
   const structures = (raw.structures||[]).map(s=>({...s, deathT:Infinity}));
   for(const e of evs){
     if(e.e!=='structure_died') continue;

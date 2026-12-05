@@ -731,3 +731,6 @@ body.mode-replay:not(.has-replay) #needRep{display:block}
 .ev img.ki.dead{filter:grayscale(1) brightness(.8);opacity:.85}
 .ev img.ki.sm{width:14px;height:14px;box-shadow:none}
 .ev .kx{color:var(--dim);font-size:calc(12px * var(--fs));margin:0 1px}
+
+/* 리플·.hsd 를 끌어 올 때 — 어디에 놓아도 열린다는 표시 */
+body.drop-on::after{content:'여기에 놓으면 열어요 — .StormReplay · .hsd';position:fixed;inset:12px;z-index:9999;display:flex;align-items:center;justify-content:center;border:3px dashed var(--gold,#e0b050);border-radius:16px;background:rgba(0,0,0,.45);color:#fff;font-size:20px;font-weight:700;pointer-events:none}
