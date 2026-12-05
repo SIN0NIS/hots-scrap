@@ -115,7 +115,7 @@ jobs:
         run: |
           git config user.name  "hots-scrap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/patchnotes site/data/hub.json
+          git add -A site/data      # notice.json(허브 '최근 소식')도 같이 — 예전엔 patchnotes·hub.json 만 담아 빠졌다
           if git diff --cached --quiet; then
             echo "바뀐 파일이 없습니다."
             exit 0
