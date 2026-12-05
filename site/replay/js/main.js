@@ -154,6 +154,10 @@ uiFs.oninput=e=>applyFs(e.target.value);
 applyFs((()=>{ try{ return localStorage.getItem('hots_ui_fs')||110; }catch(_){ return 110; } })());
 document.getElementById('showStruct').onchange=e=>{ showStruct=e.target.checked; markDirty(); };
 document.getElementById('heroIconTgl').onchange=e=>{ showHeroIcons=e.target.checked; markDirty(); };
+{ const dt=document.getElementById('deathTgl');
+  try{ showDeaths = localStorage.getItem('replay.deathMap')==='1'; }catch(_){}
+  dt.checked=showDeaths;
+  dt.onchange=e=>{ showDeaths=e.target.checked; try{ localStorage.setItem('replay.deathMap', showDeaths?'1':'0'); }catch(_){} markDirty(); }; }
 
 /* --- 리플레이 로드 --- */
 let unknownMap = '';           // 못 찾은 전장 이름 (없으면 빈 문자열)
@@ -297,15 +301,33 @@ document.getElementById('boardShow').onclick=()=>setBoardState(0);
 document.getElementById('evPrev').onclick=()=>jumpEvent(-1);
 document.getElementById('evNext').onclick=()=>jumpEvent(1);
 
+/* .hsd(세부 통계 결과, gzip JSON) 를 읽어 실측 좌표(pos.live)를 지금 경기에 입힌다.
+   리플레이와 같이 골라도 되고, 리플레이를 연 뒤 .hsd 만 골라도 된다. */
+async function readHsd(f){
+  const ds=f.stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(ds).text());
+}
+function useHsd(hsd, name){
+  if(!G){ alert('리플레이를 먼저 열어 주세요 (.hsd 는 리플레이와 같이 고르거나, 리플레이를 연 뒤에 고릅니다)'); return false; }
+  const r=applyLive(G, hsd);
+  if(!r.ok){ alert(r.err); return false; }
+  markDirty();
+  setStatus(`실측 좌표(1/8초) 적용: 영웅 ${r.heroes}명 — ${name}`);
+  return true;
+}
 document.getElementById('file').onchange=async ev=>{
-  const f=ev.target.files[0]; if(!f)return;
+  const fs=[...ev.target.files]; if(!fs.length)return;
   ev.target.value='';
+  const hsd=fs.find(f=>/\.hsd$/i.test(f.name)), rep=fs.find(f=>!/\.hsd$/i.test(f.name));
   try{
-    if(/\.stormreplay$/i.test(f.name)){
-      const raw = await parseReplay(f);
-      load(raw);
-      setStatus('파싱 완료: '+f.name+' — 재생을 누르세요');
-    } else load(JSON.parse(await f.text()));
+    if(rep){
+      if(/\.stormreplay$/i.test(rep.name)){
+        const raw = await parseReplay(rep);
+        load(raw);
+        setStatus('파싱 완료: '+rep.name+' — 재생을 누르세요');
+      } else load(JSON.parse(await rep.text()));
+    }
+    if(hsd) useHsd(await readHsd(hsd), hsd.name);
   }catch(err){ alert('읽기 실패: '+err.message); setStatus(''); }
 };
 

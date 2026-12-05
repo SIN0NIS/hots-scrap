@@ -347,8 +347,96 @@ function canGo(x0,y0,x1,y1){
     return walkable(x1,y1) || ((x1|0)===(x0|0) && (y1|0)===(y0|0));
   return clearLine(x0,y0,x1,y1);
 }
+/* ── 실측 좌표(.hsd 의 pos.live) ─────────────────────────────────────
+   세부 통계(HotSDonut 위치 보강판)가 재생 중에 게임에서 직접 받아 적은 영웅 좌표.
+   살아 있는 영웅마다 2게임루프(1/8초) 간격, 게임 속 값 그대로(×4096)다.
+   형식 "seg-dd": 선수마다 [[루프0, x0, y0, ddx, ddy, …], 다음 구간…] — 살아 있는 한 토막이
+   한 구간, 구간 안의 점마다 속도 += (ddx, ddy), 위치 += 속도, 루프 += step.
+   루프는 게임 루프라 화면 시각은 (루프 − 성문 열린 루프) / 16 초.
+   붙이면: 살아 있는 구간은 추정 경로를 실측으로 바꾸고(신뢰도 1), 구간 사이(사망)는
+   «사망» 으로 둔다. 그 밖(사망 판정·부활 등)은 리플레이에서 읽은 그대로다. */
+function decodeLive(live){
+  const out={}, q=live.q||4096, step=live.step||2;
+  for(const p in live.p){
+    const segs=[];
+    for(const sg of live.p[p]){
+      let lp=sg[0], x=sg[1], y=sg[2], vx=0, vy=0;
+      const n=1+((sg.length-3)>>1), L=new Float64Array(n), X=new Float32Array(n), Y=new Float32Array(n);
+      L[0]=lp; X[0]=x/q; Y[0]=y/q;
+      for(let i=3, j=1; i<sg.length; i+=2, j++){
+        vx+=sg[i]; vy+=sg[i+1]; x+=vx; y+=vy; lp+=step;
+        L[j]=lp; X[j]=x/q; Y[j]=y/q;
+      }
+      segs.push({L, X, Y});
+    }
+    out[p]=segs;
+  }
+  return out;
+}
+/* G 에 실측 좌표를 입힌다. -> {ok, heroes, err, med}
+   다른 경기의 .hsd 를 막으려고, 리플레이 자체의 위치 기록(전투 스냅샷 등, 정수 타일)과
+   같은 시각의 실측 좌표 거리 중앙값이 3타일을 넘으면 입히지 않는다. */
+function applyLive(G, hsd){
+  const live=hsd && hsd.pos && hsd.pos.live;
+  if(!live || live.enc!=='seg-dd') return {ok:false, err:'이 .hsd 에는 실측 좌표(pos.live)가 없습니다 — 위치 보강판 세부 통계로 만든 것만 됩니다'};
+  const T0=(G.raw && G.raw.gates_open_loop)||0, players=G.raw.players||{};
+  const segsBy=decodeLive(live), lab={};
+  for(const p in segsBy){ const pl=players[p-1]; if(pl) lab[p]=`${pl.name}(${pl.hero})`; }
+  const sec=lp=>(lp-T0)/16;
+  const at=(segs,t)=>{                     // 그 시각의 실측 위치 (구간 밖이면 null)
+    for(const s of segs){
+      const n=s.L.length, t0=sec(s.L[0]), t1=sec(s.L[n-1]);
+      if(t<t0||t>t1) continue;
+      let lo=0, hi=n-1;
+      while(hi-lo>1){ const m=(lo+hi)>>1; if(sec(s.L[m])<=t) lo=m; else hi=m; }
+      const a=sec(s.L[lo]), b=sec(s.L[hi]), u=b>a?(t-a)/(b-a):0;
+      return {x:s.X[lo]+(s.X[hi]-s.X[lo])*u, y:s.Y[lo]+(s.Y[hi]-s.Y[lo])*u};
+    }
+    return null;
+  };
+  // 같은 경기인가: 리플레이의 실측 점(s/c/d) 과 견준다
+  const ds=[];
+  for(const p in lab){
+    const h=G.heroes[lab[p]]; if(!h) continue;
+    for(const q of h.pts){ if(q.src!=='c') continue; const v=at(segsBy[p], q.t); if(v) ds.push(Math.hypot(v.x-q.x, v.y-q.y)); }
+  }
+  ds.sort((a,b)=>a-b);
+  const med=ds.length? ds[ds.length>>1] : Infinity;
+  if(!ds.length || med>3) return {ok:false, med, err:`이 리플레이의 .hsd 가 아닌 것 같습니다 (리플레이 위치 기록과 거리 중앙값 ${isFinite(med)?med.toFixed(1):'—'}타일)`};
+  let n=0;
+  for(const p in lab){
+    const h=G.heroes[lab[p]]; if(!h||!h.path||!h.path.n) continue;
+    const P=h.path, C=h.conf, segs=segsBy[p];
+    for(let k=0;k<P.n;k++){
+      const t=k*PDT, v=at(segs,t);
+      if(v){ P.xs[k]=v.x; P.ys[k]=v.y; P.fl[k]=1; if(C) C[k]=1; continue; }
+      // 두 구간 사이 = 그 영웅이 살아 있지 않던 때
+      const before=segs.some(s=>sec(s.L[s.L.length-1])<t), after=segs.some(s=>sec(s.L[0])>t);
+      if(before && after && P.fl[k]===1){ P.fl[k]=2; if(C) C[k]=0; }
+    }
+    h.live={segs:segs.map(s=>({t:Array.from(s.L, sec), X:s.X, Y:s.Y}))};
+    h.leaps=findLeaps(P, h.pts);
+    n++;
+  }
+  G.live={heroes:n, med, step:live.step||2};
+  return {ok:true, heroes:n, med};
+}
+/* 실측 구간이면 1/8초 점 사이를 바로 보간 (0.1초 격자를 거치지 않는다) */
+function liveAt(h, t){
+  for(const s of h.live.segs){
+    const n=s.t.length;
+    if(t<s.t[0]||t>s.t[n-1]) continue;
+    let lo=0, hi=n-1;
+    while(hi-lo>1){ const m=(lo+hi)>>1; if(s.t[m]<=t) lo=m; else hi=m; }
+    const a=s.t[lo], b=s.t[hi], u=b>a?(t-a)/(b-a):0;
+    return {x:s.X[lo]+(s.X[hi]-s.X[lo])*u, y:s.Y[lo]+(s.Y[hi]-s.Y[lo])*u, dead:false, conf:1, live:true};
+  }
+  return null;
+}
+
 /* 격자 사이를 선형 보간해 돌려준다 — 이것이 «뚝뚝 끊김»을 없애는 핵심이다. */
 function posAt(h, t){
+  if(h.live){ const v=liveAt(h,t); if(v) return v; }
   const P=h.path; if(!P||!P.n) return null;
   const C=h.conf;
   const f=t/PDT;

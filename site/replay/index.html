@@ -37,7 +37,7 @@
   </div>
   <span class="hgroup">
     <select id="sampleSel" title="예제 리플레이"><option value="">예제 ▾</option></select>
-    <label class="load" id="repLoadLabel">리플레이 열기<input type="file" id="file" accept=".json,.StormReplay,application/json"></label>
+    <label class="load" id="repLoadLabel">리플레이 열기<input type="file" id="file" multiple accept=".json,.StormReplay,.hsd,application/json" title="리플레이와 세부 통계 .hsd 를 같이 고르면 실측 좌표(1/8초)로 그립니다"></label>
     <select id="mapSel" title="배경 맵 선택"></select>
     <label class="load dev-only" id="bgLabel" title="직접 만든 배경(SVG/PNG)을 얹는다">배경 파일<input type="file" id="bgfile" accept=".svg,.png,.jpg,.webp,image/*"></label>
     <button id="closeRep" class="mini" title="리플레이를 닫고 맵 보기로 돌아간다">✕ 리플레이 닫기</button>
@@ -136,6 +136,7 @@
       <span id="repToggles">
         <label><input type="checkbox" id="showStruct" checked> 구조물</label>
         <label><input type="checkbox" id="heroIconTgl" checked> 영웅 아이콘</label>
+        <label title="지금까지 죽은 자리를 모두 ✕ 로 찍는다 — 게임이 죽는 순간 남긴 실제 좌표라 추정이 아니다(오차 1타일 안). 최근 30초 것은 진하게, 죽은 영웅 얼굴을 곁들인다"><input type="checkbox" id="deathTgl"> 사망 위치</label>
         <label class="dev-only" title="15초마다 오는 실측 위치에서 멀수록 흐리게 + 불확실 반경을 점선으로 — 어디가 «확실»하고 어디가 «짐작»인지 보여 준다"><input type="checkbox" id="confTgl" checked> 신뢰도</label>
         <label title="이동기·귀환·부활 직후 순간이동, 추정이 빗나가 실측으로 크게 고쳐진 «위치 보정»(점선)처럼 걸어서는 못 가는 먼 이동을 1.5초 전부터 화살표로 미리 보여 준다"><input type="checkbox" id="leapTgl" checked> 먼 이동</label>
         <span class="estb" title="지도 위 영웅 위치는 15초 간격 스냅샷과 이동·조준 명령으로 되살린 값입니다 — 표본 검증 오차 평균 3.3 · 중앙값 2.2 타일. 스냅샷이 있는 순간만 «사실» 입니다.">위치 추정치</span>
@@ -270,8 +271,8 @@
 <script src="js/demo_replay.js?v=51"></script>
 <script src="js/py_bundle.js?v=51"></script>
 <script src="js/pathing.js?v=51"></script>
-<script src="js/engine.js?v=51"></script>
-<script src="js/render.js?v=51"></script>
+<script src="js/engine.js?v=53"></script>
+<script src="js/render.js?v=52"></script>
 <script src="js/log.js?v=51"></script>
 <script src="js/teambar.js?v=51"></script>
 <script src="js/timeline.js?v=51"></script>
@@ -281,7 +282,7 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=51"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/main.js?v=51"></script>
+<script src="js/main.js?v=53"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>
 </html>

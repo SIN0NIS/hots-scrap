@@ -12,6 +12,8 @@ let tCur = 0, playing = false, speed = 4, lastTs = 0;
 let bgImg = null, bgAlpha = 0.7, showStruct = true, showHeroIcons = true;
 let showConf = true;             // 위치 신뢰도를 흐림·점선 원으로 표시
 let showLeaps = true;            // 먼 이동(이동기·귀환·위치 보정)을 화살표로 표시
+let showDeaths = false;          // 사망 위치 지도 — 지금까지 죽은 자리 전부 (PlayerDeath 의 실제 좌표)
+const DEATH_RECENT = 30;         // 이 초 안에 죽은 것은 진하게 + 얼굴
 const LEAP_PRE=1.5, LEAP_POST=2.5;   // 화살표를 이동 몇 초 전부터 띄우고 몇 초 뒤까지 남기나
 let cal = null;
 const R = 2;                     // 월드 좌표계 기준 배율 (예전 캔버스 배율을 그대로 씀)
@@ -141,6 +143,7 @@ function draw(){
     ctx.strokeStyle = CAT(e)==='kill' ? `rgba(255,95,109,${.8*(1-k)})` : `rgba(232,182,76,${.8*(1-k)})`;
     ctx.lineWidth=4*ws; ctx.stroke();
   }
+  if(showDeaths) drawDeaths(S, ss);
   // 먼 이동 화살표 — 영웅 아래에 깐다. 이동 LEAP_PRE 초 전부터 옅게 «미리» 보여 주고,
   // 옮겨 가는 동안 진하게, 도착 뒤 LEAP_POST 초에 걸쳐 사라진다.
   // «위치 보정»(추정이 빗나가 실측이 고친 것)은 실제 이동이 아니므로 점선으로 구분한다.
@@ -207,6 +210,31 @@ function draw(){
       ctx.stroke();
       ctx.globalAlpha=1;
     }
+  }
+}
+/* 사망 위치 지도 — 게임이 PlayerDeath 에 남긴 좌표(PositionX/Y)를 그대로 찍는다. 추정이 아니다.
+   죽은 영웅의 팀색 ✕. 오래된 것은 옅게, 최근 DEATH_RECENT 초 것은 진하게 + 회색 얼굴을 곁들인다. */
+function drawDeaths(S, ss){
+  for(const e of G.evs){
+    if(e.e!=='PlayerDeath' || e.t>tCur) continue;
+    const x=e.PositionX, y=e.PositionY; if(x==null||y==null) continue;
+    const hh=G.heroes[e.player]; const col=(hh&&hh.team===1)?'#e64343':'#339fee';
+    const recent = tCur-e.t <= DEATH_RECENT;
+    const [px,py]=S(x,y), r=(recent?13:9)*ss;
+    ctx.save();
+    ctx.globalAlpha = recent ? 0.95 : 0.55;
+    if(recent && hh && hh.img && hh.img.complete && hh.img.naturalWidth){
+      const rr=r*1.25, cx=px+r*1.6, cy=py-r*1.6;
+      ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,rr,0,7); ctx.clip();
+      ctx.filter='grayscale(1) brightness(.8)'; ctx.drawImage(hh.img,cx-rr,cy-rr,rr*2,rr*2); ctx.restore();
+      ctx.beginPath(); ctx.arc(cx,cy,rr,0,7); ctx.lineWidth=2*ss; ctx.strokeStyle=col; ctx.stroke();
+    }
+    ctx.lineCap='round';
+    for(const [c,w] of [['rgba(10,14,22,.9)',5.5*ss],[col,3*ss]]){
+      ctx.strokeStyle=c; ctx.lineWidth=w; ctx.beginPath();
+      ctx.moveTo(px-r,py-r); ctx.lineTo(px+r,py+r); ctx.moveTo(px+r,py-r); ctx.lineTo(px-r,py+r); ctx.stroke();
+    }
+    ctx.restore();
   }
 }
 // 같은 프레임에 이미 놓인 딱지 자리 — 동시에 일어난 이동끼리 딱지가 포개지지 않게 아래로 비킨다
