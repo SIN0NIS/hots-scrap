@@ -88,3 +88,10 @@
     '위키 변경 기록'(이 위키 문서가 바뀐 내역 → #history)을 나란히 갈라 말하고, 두 화면의 머리글도 서로를 가리킨다.
     ⚠ 생성기(`../hots_extract/wiki_page.py`)가 이 PC 에 없어 `wiki/index.html` 을 **직접 고쳤다** — 생성기에도 같은 것(타일 단추·`.two`·
     `pPatches` 사이트 가지·`pHistory` 머리글·leg 누름 처리)을 넣어야 다음에 위키를 다시 만들 때 안 사라진다.
+  - **툴팁 오류 예상**(2026-12-07, 사용자 "툴팁 오류 예상으로 올려 봐, 근거는 꼭 — XML 그 줄 정도"): 게임 글(툴팁)의 숫자와 게임 자료(XML)의 숫자가
+    다른 기술·특성 35건을 카드 아래 '⚠ 툴팁 오류 예상' 칸으로 보인다(툴팁 값 · 자료 값 · 까닭 · '근거 보기' = 게임 글 원문 + XML 파일·줄 번호·그 줄).
+    화면 코드는 `shared/tiperr.js` 하나(카드 `#sk-<id>`·`#tal-<id>` 를 찾아 덧붙임), 자료는 `data/tooltip_errors.json`
+    (저장소 밖 `../hots_xml/tooltip_errors/` 의 `scan.py` → `make_cases.py`(손으로 검증한 목록) → `evidence.py` 가 만든다 — 손으로 고치지 않는다).
+    게임 화면에서 직접 확인한 것이 아니라서 이름이 '예상' 이다. 기준 판은 글이 있는 2.57.0.98348.
+    ⚠ `wiki/index.html` 에는 `<script src="../shared/tiperr.js" defer></script>` **한 줄**을 직접 넣었다 — 생성기(`../hots_extract/wiki_page.py`)에도
+    같은 줄을 넣어야 위키를 다시 만들 때 안 사라진다. 카드 id 가 바뀌면 `evidence.py` 를 다시 돌린다(영웅·이름으로 짝짓는다).
