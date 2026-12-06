@@ -10,13 +10,17 @@
   python tools/work.py start <이름>           작업 사본 ../hots_scrap_wt/<이름> 을 최신 origin/main 에서 만든다
   python tools/work.py serve [포트]           이 사본을 개발 서버로 연다(작업 사본마다 다른 포트를 준다)
   python tools/work.py check                  올리기 전 검사만(금지 파일 · JSON · JS · 파이썬 문법 · 남의 자리)
-  python tools/work.py ship                   최신 위에 다시 얹고 → 검사 → origin/main 에 올린다(= 배포)
+  python tools/work.py preview                올리지 않고 무엇이 올라갈지만 본다(커밋 · 자리별 파일 · 배포 여부 · 검사)
+  python tools/work.py ship                   최신 위에 다시 얹고 → 미리보기·검사 → 확인 → origin/main 에 올린다(= 배포)
+                                              터미널이면 y/N 을 묻고, Claude 처럼 물을 수 없는 곳이면 미리보기만 하고 3 으로 끝난다
+                                              → 그 내용을 사용자에게 보여 주고 "올려" 를 받은 뒤 ship --yes
+  python tools/work.py gate                   [서버용] 사이트에 나갈 파일 전부 검사 — pages.yml 이 배포 직전에 돌린다
   python tools/work.py done [이름]            다 올린 작업 사본을 치운다
   python tools/work.py sync [--push]          거울을 origin/main 에 맞춘다(--push: 거울에 남은 커밋도 올린다)
   python tools/work.py publish -m "제목" 경로…  [자동 작업용] 거울에서 만든 자료를 커밋하고 바로 올린다
-  python tools/work.py setup                  이 PC 에 한 번 — main 직접 커밋을 막는 훅을 건다
+  python tools/work.py setup                  이 PC 에 한 번 — main 직접 커밋·직접 push 를 막는 훅을 건다
 
-종료 코드: 0 됨 · 1 사람이 봐야 함(충돌·검사 걸림) · 2 쓰는 법 틀림 · 4 올리지 못함(네트워크 등 — 커밋은 남아 있다)
+종료 코드: 0 됨 · 1 사람이 봐야 함(충돌·검사 걸림) · 2 쓰는 법 틀림 · 3 미리보기만 함(확인 대기) · 4 올리지 못함(네트워크 등 — 커밋은 남아 있다)
 """
 import argparse, json, os, pathlib, shutil, subprocess, sys, time
 
@@ -24,6 +28,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 TOP = HERE.parent                      # 이 파일이 든 사본(거울일 수도, 작업 사본일 수도)
 REMOTE, MAIN = "origin", "main"
 PORT0 = 8832                           # 작업 사본 개발 서버 포트는 여기부터(거울은 8801)
+SHIP_ENV = {"HOTS_SCRAP_SHIP": "1"}     # pre-push 훅의 문을 여는 표시 — 이 도구의 ship·publish·sync --push 만 단다
 AUTO_MARK = "(PC 자동 갱신)"            # 자동 작업이 만든 커밋 제목의 표시 — 이것만 있는 커밋은 서버와 부딪치면 접는다
 
 # 올리면 안 되는 것 — 경기 파일(선수 이름)·게임 원본·실행 파일·비밀값
@@ -114,7 +119,7 @@ def changed(base=f"{REMOTE}/{MAIN}", cwd=TOP):
     return [tuple(l.split("\t", 1)) for l in out.splitlines() if "\t" in l]
 
 
-def check(files, cwd=TOP, data_ok=False):
+def check(files, cwd=TOP, data_ok=False, grep=True):
     """올리기 전 검사. (막는 것, 알리는 것) 을 돌려준다."""
     stop, warn, owned = [], [], {}
     node = shutil.which("node") or (r"C:\Program Files\nodejs\node.exe" if os.name == "nt" else None)
@@ -165,7 +170,7 @@ def check(files, cwd=TOP, data_ok=False):
         warn.append(f"자동 작업 자리 {prefix} — {len(rels)}개(예: {rels[0]})  ← {who}. 일부러 고친 것이면 --data")
     # 충돌 표식이 남았나
     rc, out, _ = git("grep", "-nI", "-e", "^<<<<<<< ", "-e", "^>>>>>>> ", "--", *[f for s, f in files if s != "D"][:400],
-                     cwd=cwd, check=False) if files else (1, "", "")
+                     cwd=cwd, check=False) if files and grep else (1, "", "")
     if rc == 0 and out:
         stop.append("충돌 표식(<<<<<<<)이 남았습니다:\n      " + "\n      ".join(out.splitlines()[:5]))
     return stop, warn
@@ -179,6 +184,76 @@ def report(stop, warn):
     for s in stop:
         say("  ✗ " + s)
     return not stop
+
+
+DEPLOYS = ("site/", "cloudflare/", ".github/workflows/pages.yml")     # pages.yml 의 paths 와 같다
+
+
+def area(rel):
+    """파일이 속한 자리 — 미리보기에서 묶어 보여 주는 단위."""
+    parts = rel.split("/")
+    if parts[0] == "site" and len(parts) > 2:
+        return "/".join(parts[:3]) if parts[1] == "data" and len(parts) > 3 else "/".join(parts[:2])
+    return parts[0] if len(parts) > 1 else "(맨 위)"
+
+
+def preview(files, data_ok=False, cwd=TOP):
+    """올라갈 내용을 한 화면으로 보여 주고 검사한다. 검사를 통과했으면 True."""
+    base = f"{REMOTE}/{MAIN}"
+    commits = git("log", "--format=%h %s", f"{base}..HEAD", cwd=cwd).splitlines()
+    say(f"── 올라갈 내용 ── 커밋 {len(commits)}개 · 파일 {len(files)}개"
+        f" ({git('diff', '--shortstat', f'{base}...HEAD', cwd=cwd).split('changed,')[-1].strip() or '내용 변화 없음'})")
+    for c in commits[:15]:
+        say("  " + c[:100])
+    if len(commits) > 15:
+        say(f"  … 그 밖에 {len(commits) - 15}개")
+    groups = {}
+    for st, rel in files:
+        g = groups.setdefault(area(rel), {"n": 0, "del": 0, "ex": rel})
+        g["n"] += 1
+        g["del"] += st == "D"
+    say("  자리별:")
+    for name, g in sorted(groups.items(), key=lambda kv: -kv[1]["n"]):
+        say(f"    {name:<28} {g['n']:>4}개" + (f" (지움 {g['del']})" if g["del"] else "")
+            + (f"   {g['ex']}" if g["n"] == 1 else f"   예: {g['ex']}"))
+    hit = [rel for _, rel in files if rel.startswith(DEPLOYS)]
+    say(f"  배포: " + (f"일어납니다 — 2~4분 뒤 hotscrap.com 에 나옵니다(사이트 파일 {len(hit)}개)" if hit
+                    else "일어나지 않습니다(문서·도구만 바뀜 — 사이트는 그대로)"))
+    ok = report(*check(files, cwd=cwd, data_ok=data_ok))
+    say("  검사: " + ("통과" if ok else "걸림 — 위의 ✗ 를 고쳐야 올릴 수 있습니다"))
+    return ok
+
+
+def cmd_preview(a):
+    """올리지 않고 무엇이 올라갈지만 본다."""
+    fetch()
+    files = changed()
+    if not files:
+        say("origin/main 과 다른 커밋이 없습니다.")
+        return 0
+    _, bh = ahead_behind()
+    if bh:
+        mine = {f for _, f in files}
+        theirs = set(git("-c", "core.quotepath=false", "diff", "--name-only", f"HEAD...{REMOTE}/{MAIN}").splitlines())
+        both = sorted(mine & theirs)
+        say(f"(그 사이 origin/main 에 {bh}개가 올라왔습니다 — ship 이 그 위에 다시 얹습니다"
+            + (f". 양쪽이 같이 고친 파일 {len(both)}개: {', '.join(both[:5])}" if both else ". 겹치는 파일 없음") + ")")
+    return 0 if preview(files, data_ok=a.data) else 1
+
+
+def cmd_gate(a):
+    """서버 문지기 — 배포 직전에 사이트에 나갈 파일 전부를 검사한다(누가 어디서 올렸든 여기는 거친다)."""
+    rels = git("-c", "core.quotepath=false", "ls-files", "--", "site", "cloudflare").splitlines()
+    stop, _ = check([("M", r) for r in rels], data_ok=True, grep=False)
+    rc, out, _ = git("grep", "-nI", "-e", "^<<<<<<< ", "-e", "^>>>>>>> ", "--", "site", "cloudflare", check=False)
+    if rc == 0 and out:
+        stop.append("충돌 표식(<<<<<<<)이 남았습니다:\n      " + "\n      ".join(out.splitlines()[:5]))
+    say(f"배포 전 검사: 파일 {len(rels)}개")
+    if report(stop, []):
+        say("✔ 통과")
+        return 0
+    say("✗ 걸렸습니다 — 배포하지 않습니다.")
+    return 1
 
 
 # ───────────── 명령 ─────────────
@@ -217,7 +292,7 @@ def cmd_status(a):
 
 def cmd_setup(a):
     git("config", "core.hooksPath", "tools/githooks")
-    say("훅을 걸었습니다(core.hooksPath = tools/githooks). 이제 main 에 직접 커밋하면 막고 길을 알려 줍니다.")
+    say("훅을 걸었습니다(core.hooksPath = tools/githooks). 이제 main 에 직접 커밋하거나 git push 로 바로 올리면 막고 길을 알려 줍니다.")
     return 0
 
 
@@ -325,12 +400,20 @@ def cmd_ship(a):
                     say(f"   {f}" + (f"   ← 자동 작업 자리({owner}): 내 쪽 변경을 빼고, 만드는 코드로 다시 만든다" if owner else ""))
                 say("  손으로 풀려면: git rebase origin/main → 파일 고치기 → git add → git rebase --continue → 다시 ship")
                 return 1
-        files = changed()
-        say(f"바뀐 파일 {len(files)}개 검사")
-        if not report(*check(files, data_ok=a.data)):
+        if not preview(changed(), data_ok=a.data):
             say("검사에 걸려 올리지 않았습니다.")
             return 1
-        rc, out, err = git("push", REMOTE, f"HEAD:{MAIN}", check=False)
+        if not a.yes:
+            # 미리 본 사람이 올리라고 해야 올린다. Claude 는 위 내용을 사용자에게 보여 주고 "올려" 를 받은 뒤 --yes 로 다시 부른다
+            if not sys.stdin.isatty():
+                say("미리보기만 했습니다 — 아직 아무것도 안 올라갔습니다. 이 내용이 맞으면: python tools/work.py ship --yes"
+                    + (" --data" if a.data else ""))
+                return 3
+            if input("이대로 올릴까요? [y/N] ").strip().lower() not in ("y", "yes", "ㅛ"):
+                say("올리지 않았습니다.")
+                return 3
+            a.yes = True
+        rc, out, err = git("push", REMOTE, f"HEAD:{MAIN}", check=False, env=SHIP_ENV)
         if rc == 0:
             head = git("rev-parse", "--short", "HEAD")
             say(f"✔ 올렸습니다: {head} → {REMOTE}/{MAIN}   (GitHub Actions 가 배포합니다, 2~4분)")
@@ -389,7 +472,7 @@ def sync_mirror(quiet=False, push=False):
     if not push:
         say("   올리지는 않았습니다 — 올릴 것이 맞으면: python tools/work.py sync --push")
         return 0
-    rc, _, err = git("push", REMOTE, f"HEAD:{MAIN}", cwd=m, check=False)
+    rc, _, err = git("push", REMOTE, f"HEAD:{MAIN}", cwd=m, check=False, env=SHIP_ENV)
     if rc:
         say("올리지 못했습니다(커밋은 거울에 남아 있고 다음 sync 가 다시 시도): " + (err.splitlines()[-1] if err else ""))
         return 4
@@ -482,6 +565,9 @@ def main():
     s = sub.add_parser("serve"); s.add_argument("port", nargs="?", type=int); s.add_argument("--slot", type=int)
     s = sub.add_parser("check"); s.add_argument("--data", action="store_true", help="자동 작업 자리를 고친 것이 맞다")
     s = sub.add_parser("ship"); s.add_argument("--data", action="store_true", help="자동 작업 자리를 고친 것이 맞다(알림 끔)")
+    s.add_argument("--yes", action="store_true", help="미리보기를 보고 확인했다 — 묻지 않고 올린다")
+    s = sub.add_parser("preview"); s.add_argument("--data", action="store_true")
+    sub.add_parser("gate")
     s = sub.add_parser("done"); s.add_argument("name", nargs="?"); s.add_argument("--force", action="store_true")
     s = sub.add_parser("publish"); s.add_argument("-m", "--message", required=True)
     s.add_argument("--no-push", action="store_true"); s.add_argument("paths", nargs="*")

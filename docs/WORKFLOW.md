@@ -17,7 +17,7 @@
 2. **PC 의 저장소 폴더(`hots_scrap`)는 거울이다.** origin/main 을 따라가기만 한다. 거기서 직접 고치거나 커밋하지 않는다(훅이 막는다).
 3. **사람·Claude 의 수정은 작업마다 따로 만든 사본에서.** `python tools/work.py start <이름>` → `../hots_scrap_wt/<이름>`.
    세션마다 자기 사본·자기 포트라 서로의 파일을 건드리지 않는다.
-4. **올릴 때는 `python tools/work.py ship`.** 그 사이 올라온 것 위에 내 커밋을 다시 얹고(rebase) → 검사 → push. 밀리면 스스로 다시 맞춘다.
+4. **올릴 때는 `python tools/work.py ship`.** 그 사이 올라온 것 위에 내 커밋을 다시 얹고(rebase) → 미리보기·검사 → 확인 → push. 밀리면 스스로 다시 맞춘다.
    같은 파일을 양쪽에서 고쳐 부딪치면 **아무것도 올리지 않고** 어느 파일인지 알려 준다.
 5. **자동으로 만드는 자료는 만드는 코드만 고친다.** 생성 파일을 손으로 고치면 다음 자동 갱신이 덮거나 부딪친다
    (`ship` 이 "자동 작업 자리" 라고 알려 준다 — 아래 표).
@@ -31,7 +31,7 @@ cd ../hots_scrap_wt/replay-minimap
 python tools/work.py serve                        # 이 사본의 개발 서버(사본마다 다른 포트: 8832~)
 # … 고치고, 브라우저로 확인하고 …
 git add -A && git commit -m "리플레이: 타임라인 미리보기"
-python tools/work.py ship                         # 사용자가 올리라고 했을 때만. 올리면 2~4분 뒤 사이트에 나온다
+python tools/work.py ship                         # 올라갈 내용을 보여 주고 묻는다(y/N). 올리면 2~4분 뒤 사이트에 나온다
 python ../../hots_scrap/tools/work.py done replay-minimap   # 다 올렸으면 사본을 치운다
 ```
 
@@ -42,6 +42,17 @@ python ../../hots_scrap/tools/work.py done replay-minimap   # 다 올렸으면 �
   (`work.py serve` 가 사본에 정해 준 포트와 같은 것을 고른다).
 - 사용법 사진을 다시 찍을 땐 `GUIDE_PORT=<그 포트> python tools/guide_shots.py <id>`.
 - 거울에서 고치던 것이 남아 있으면: 작업 사본을 만들고 그 파일을 복사한 뒤, 거울에서는 `git checkout -- <파일>`.
+
+## 올리기 전에 거치는 문 세 개 (2026-12-06)
+
+| 문 | 어디서 | 무엇을 하나 | 넘으려 하면 |
+|---|---|---|---|
+| ① 미리보기 | `ship` (PC) | 커밋 목록 · 자리별 파일 수 · 배포가 일어나는지 · 검사 결과를 한 화면으로 보여 주고 **확인을 받는다**. 터미널이면 y/N, Claude 처럼 물을 수 없는 곳이면 보여 주기만 하고 끝난다(종료 코드 3) → 사용자에게 전하고 "올려" 를 받은 뒤 `ship --yes` | `preview` 로 미리 볼 수도 있다(올리지 않음) |
+| ② 훅 | `git push` (훅을 건 PC) | main 으로 가는 push 가 이 도구(`ship`·`publish`·`sync --push`)를 거치지 않았으면 막는다 | `--no-verify` 로 넘지 않는다. 다른 가지를 올리는 것은 막지 않는다 |
+| ③ 문지기 | GitHub Actions(`pages.yml` 첫 단계) | 사이트에 나갈 파일 **전부**를 검사(`work.py gate`): 금지 파일 · 25MB 초과 · 깨진 JSON · JS 문법 · 충돌 표식 | 걸리면 **배포하지 않고** 이슈("배포 전 검사에 걸려 배포하지 않았습니다")를 연다. 사이트는 앞 판 그대로 |
+
+①②는 훅을 건 PC 에서만 선다(`work.py setup` — 노트북에도 한 번 돌려 두면 좋다). ③은 누가 어디서 올렸든(노트북·봇·GitHub 웹 편집) 반드시 거친다.
+자동 작업(`publish`)은 사람이 없으므로 ①의 확인 없이 검사만 하고 올린다 — 대신 ③이 본다.
 
 ## 자동 작업이 자료를 만들 때 (PC 자동 갱신 · Claude 예약 작업 · 노트북)
 
@@ -90,5 +101,8 @@ python tools/work.py publish -m "패치 기록: … (PC 자동 갱신)" site/dat
 | `ship`: "같은 파일을 양쪽에서 고쳐 부딪쳤습니다" | 아무것도 안 올라갔다. 자동 작업 자리면 내 쪽 변경을 빼고 만드는 코드로 다시. 화면 코드면 `git rebase origin/main` 으로 손수 풀고 다시 `ship` |
 | `status`: 거울에 안 올린 커밋 | `git -C <거울> log --oneline origin/main..HEAD` 로 무엇인지 보고 — 자동 커밋이면 `sync --push`, 사람 커밋이면 작업 사본으로 옮긴다 |
 | `sync`: "커밋 안 한 파일이 새 것과 겹칩니다" | 거울에서 누가 파일을 고쳐 놨다. 작업 사본으로 옮기고 거울은 `git checkout -- <파일>` |
+| `ship`: "미리보기만 했습니다" (종료 코드 3) | 정상이다. 보여 준 내용이 맞으면 `ship --yes` |
+| `main 은 git push 로 바로 올리지 않습니다` | `git push` 를 직접 쳤다. `ship`(작업 사본) 이나 `publish`(거울의 자동 자료)로 |
+| 이슈 "배포 전 검사에 걸려 배포하지 않았습니다" | 이슈에 적힌 ✗ 를 고쳐 다시 올린다. PC 에서 미리 보려면 `python tools/work.py gate` |
 | 올렸는데 사이트가 그대로 | `gh run list -w pages.yml -L 3` · `https://hotscrap.com/deploy.json`. 문서·도구만 바꾼 push 는 배포하지 않는다(사이트가 그대로라서) |
 | GitHub 가 죽었다 | `hotscrap_xyz/hotscrap 지금 업데이트.bat` — 거울이 origin/main 과 같을 때만 이 PC 가 직접 올린다 |

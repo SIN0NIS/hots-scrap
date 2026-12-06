@@ -12,7 +12,10 @@
 - **PC 의 `hots_scrap` 폴더는 거울이다 — 거기서 고치거나 커밋하지 않는다**(훅이 막는다).
 - 수정은 작업 사본에서: `python tools/work.py start <이름>` → `../hots_scrap_wt/<이름>` 에서 고치고 커밋.
   미리보기는 그 사본에서 `python tools/work.py serve`(사본마다 포트 8832~, Claude 는 launch 구성 `hots-scrap-wt1`~`3`).
-- 올리기: `python tools/work.py ship` — 최신 위에 다시 얹고 검사하고 push. **사용자가 올리라고 할 때만.** push = 2~4분 뒤 배포.
+- 올리기: `python tools/work.py ship` 은 먼저 **올라갈 내용(커밋·자리별 파일·배포 여부·검사)을 보여 주고 멈춘다**(종료 코드 3).
+  그 내용을 사용자에게 알기 쉽게 전하고 **"올려" 를 받은 뒤에만** `ship --yes`. push = 2~4분 뒤 배포.
+  `git push` 로 main 에 바로 올리지 않는다(훅이 막는다. `--no-verify` 로 넘지 않는다).
+  배포 직전에 서버가 같은 검사를 한 번 더 한다(`work.py gate`) — 걸리면 배포하지 않고 이슈가 열린다.
   끝나면 `python <거울>/tools/work.py done <이름>`.
 - 자동으로 만든 자료(패치 기록·번역·아이콘)는 거울에서 `work.py sync --push` → `pipeline/run.py <묶음>` → `work.py publish -m … <경로>`.
 - **어떤 PC 도 자기 폴더를 직접 Cloudflare 에 올리지 않는다**(GitHub 에 닿지 않을 때의 `hotscrap_xyz/auto_update.py` 비상 배포만 예외).

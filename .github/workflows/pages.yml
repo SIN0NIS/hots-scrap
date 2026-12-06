@@ -9,6 +9,7 @@
 #   배포가 끝나면 사이트의 /deploy.json 에 by=github-actions 와 시각이 적힌다. PC 의 자동 갱신(hotscrap_xyz/auto_update.py)은
 #   그것을 보고 손을 뗀다(GitHub 가 12시간 넘게 조용하면 PC 가 이어받는다).
 #
+# 배포 전에 tools/work.py gate 가 사이트에 나갈 파일 전부를 검사한다 — 걸리면 배포하지 않고 이슈를 연다.
 # 문서·파이프라인·도구만 바뀐 push 는 사이트가 그대로라 배포하지 않는다(paths).
 # 옛 주소 sin0nis.github.io/hots-scrap 의 넘겨주기 페이지는 pages-redirect.yml 이 따로 올린다(그 파일이 바뀔 때만).
 name: Deploy Pages
@@ -23,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  issues: write        # 배포 전 검사에 걸렸을 때 이슈로 알린다
 
 concurrency:
   group: pages
@@ -37,6 +39,31 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+
+      # 문지기 — 누가 어디서 올렸든(PC·노트북·봇·웹 편집) 사이트에 나가기 전에 여기를 거친다.
+      # 금지 파일(경기 파일·게임 원본·실행 파일·비밀값) · 25MB 초과 · 깨진 JSON · JS 문법 · 충돌 표식. 걸리면 배포하지 않는다
+      # (사이트는 앞 판 그대로 남는다). PC 의 ship 이 올리기 전에 하는 검사와 같은 코드다.
+      - name: 배포 전 검사
+        id: gate
+        shell: bash          # pipefail — tee 뒤에서도 검사 실패가 실패로 남게
+        run: python3 tools/work.py gate | tee gate.log
+
+      - name: 검사에 걸리면 이슈로 알림
+        if: failure() && steps.gate.outcome == 'failure'
+        run: |
+          title="배포 전 검사에 걸려 배포하지 않았습니다"
+          {
+            echo "커밋 ${GITHUB_SHA::8} ($GITHUB_ACTOR)"
+            echo "실행 기록: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            tail -n 30 gate.log
+            echo '```'
+            echo
+            echo "사이트는 앞 판 그대로다. 고쳐서 다시 올리면 배포되고, 이 이슈는 직접 닫는다."
+          } > body.md
+          n=$(gh issue list --state open --search "in:title $title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi
 
       # 다른 저장소의 그림들 — 최신 한 판만(얕게)
       - uses: actions/checkout@v4

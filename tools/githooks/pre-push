@@ -1,0 +1,15 @@
+#!/bin/sh
+# main 은 git push 로 바로 올리지 않는다 — 올리는 길은 tools/work.py 하나다(미리보기 → 검사 → 최신 위에 얹기 → push).
+# 그 도구(ship · publish · sync --push)가 HOTS_SCRAP_SHIP=1 로 이 문을 연다. 다른 가지를 올리는 것은 막지 않는다.
+# (규칙: docs/WORKFLOW.md)
+[ -n "$HOTS_SCRAP_SHIP" ] && exit 0
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "✗ main 은 git push 로 바로 올리지 않습니다 — 검사와 미리보기를 건너뛰게 됩니다."
+    echo "  사람·Claude 수정 : python tools/work.py ship      (올라갈 내용을 먼저 보여 줍니다)"
+    echo "  자동으로 만든 자료: python tools/work.py publish -m \"제목\" <경로>"
+    echo "  (규칙: docs/WORKFLOW.md)"
+    exit 1
+  fi
+done
+exit 0
