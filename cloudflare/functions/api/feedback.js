@@ -48,7 +48,21 @@ async function notify(env, e) {
 export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try {
-    body = await request.json();
+    // The site's own form sends UTF-8. Anything else (a script on a Korean Windows console sends CP949) is read as
+    // Korean if this runtime can, and refused otherwise: a stored "����" tells the owner nothing.
+    const bytes = await request.arrayBuffer();
+    let text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      try {
+        text = new TextDecoder("euc-kr", { fatal: true }).decode(bytes);
+      } catch {
+        return json({ ok: false, error: "글자가 깨져서 왔어요. UTF-8 로 다시 보내 주세요" }, 400);
+      }
+    }
+    body = JSON.parse(text);
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return json({ ok: false, error: "잘못된 요청" }, 400);
   }
