@@ -405,11 +405,18 @@ def cmd_ship(a):
             return 1
         if not a.yes:
             # 미리 본 사람이 올리라고 해야 올린다. Claude 는 위 내용을 사용자에게 보여 주고 "올려" 를 받은 뒤 --yes 로 다시 부른다
-            if not sys.stdin.isatty():
+            answer = None
+            if sys.stdin.isatty():
+                try:
+                    say("이대로 올릴까요? [y/N]")
+                    answer = input().strip().lower()
+                except EOFError:           # 윈도우의 NUL 은 터미널로 보이지만 읽으면 바로 끝난다
+                    answer = None
+            if answer is None:
                 say("미리보기만 했습니다 — 아직 아무것도 안 올라갔습니다. 이 내용이 맞으면: python tools/work.py ship --yes"
                     + (" --data" if a.data else ""))
                 return 3
-            if input("이대로 올릴까요? [y/N] ").strip().lower() not in ("y", "yes", "ㅛ"):
+            if answer not in ("y", "yes", "ㅛ"):
                 say("올리지 않았습니다.")
                 return 3
             a.yes = True
