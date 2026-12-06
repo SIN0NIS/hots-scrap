@@ -77,6 +77,7 @@
 | 전역 바·테마·검색기·범위 그림 `site/shared/` · 화면 비율 점검 | [docs/apps/shared.md](docs/apps/shared.md) |
 | 배포(Cloudflare)·건의함 `cloudflare/` | [docs/cloudflare.md](docs/cloudflare.md) |
 | 사용자가 직접 하는 일(수동 갱신·새 패치 당일·문제 해결) | [docs/operations.md](docs/operations.md) |
+| 관리 요령(평소 습관·Claude 에게 시키는 법·이상할 때 보는 순서) — 사용자용 | [docs/TIPS.md](docs/TIPS.md) |
 
 새로 알게 된 함정·사용자 결정은 **그 화면의 문서에** 적는다(여기가 아니라). 여기에는 모든 작업에 걸리는 규칙만 더한다.
 
