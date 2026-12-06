@@ -7,7 +7,7 @@
 <title>건의함 · HotS Scrap</title>
 <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
 <style>
-  /* 운영자 전용 — 건의함(/api/feedback) 읽기·지우기. 비밀번호는 이 탭(sessionStorage)에만 둔다. */
+  /* 운영자 전용 — 건의함(/api/feedback) 읽기·지우기. 비밀번호는 이 브라우저(localStorage)에 남긴다 — "잊기" 단추로 지운다. */
   :root { --bg:#f3f6fb; --card:#fff; --line:#cdd9ea; --fg:#122036; --dim:#5d6d84; --blue:#1758a8; --red:#c0392b; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0b1526; --card:#101f38; --line:#233a5c; --fg:#eaf1fa; --dim:#8fa2bd; --blue:#5aa8ff; --red:#ff7b6b; color-scheme:dark; } }
   * { box-sizing:border-box; }
@@ -29,18 +29,19 @@
 <body>
 <div class="wrap">
   <h1>건의함</h1>
-  <div class="dim" id="state">운영자 비밀번호를 넣으세요.</div>
+  <div class="dim" id="state">운영자 비밀번호를 넣으세요. 한 번 넣으면 이 브라우저가 기억합니다.</div>
   <form id="login">
     <input id="key" type="password" autocomplete="current-password" placeholder="비밀번호">
     <button>열기</button>
   </form>
   <div id="list"></div>
   <button id="more" hidden>더 보기</button>
+  <p><button id="forget" hidden>이 브라우저에서 비밀번호 잊기</button></p>
 </div>
 <script>
   const KINDS = { idea: '제안', bug: '오류 신고', etc: '기타' };
   const $ = (id) => document.getElementById(id);
-  let key = sessionStorage.getItem('admin.key') || '';
+  let key = localStorage.getItem('admin.key') || '';
   let last = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -49,14 +50,15 @@
   async function api(method, query = '') {
     const r = await fetch('/api/feedback' + query, { method, headers: { 'x-admin-key': key } });
     const body = await r.json().catch(() => ({ ok: false, error: r.status + ' 오류' }));
-    if (!body.ok) throw new Error(body.error);
+    if (!body.ok) throw Object.assign(new Error(body.error), { status: r.status });
     return body;
   }
 
   async function load(more) {
     try {
       const r = await api('GET', more && last ? '?before=' + last : '');
-      sessionStorage.setItem('admin.key', key);
+      localStorage.setItem('admin.key', key);
+      $('forget').hidden = false;
       $('login').hidden = true;
       $('state').textContent = `모두 ${r.total}건`;
       if (!more) $('list').innerHTML = '';
@@ -74,9 +76,10 @@
       }
       $('more').hidden = r.items.length < 100;
     } catch (e) {
-      sessionStorage.removeItem('admin.key');
-      $('login').hidden = false;
-      $('state').textContent = e.message;
+      // only a refused password is forgotten: a network hiccup must not ask for it again
+      if (e.status === 401) { localStorage.removeItem('admin.key'); key = ''; $('forget').hidden = true; }
+      $('login').hidden = !!key;
+      $('state').textContent = e.message + (key ? ' — 새로 고침 해 보세요' : '');
     }
   }
 
@@ -88,6 +91,7 @@
     await api('DELETE', '?id=' + id);
     e.target.closest('.item').remove();
   });
+  $('forget').addEventListener('click', () => { localStorage.removeItem('admin.key'); location.reload(); });
   if (key) load(false);
 </script>
 </body>

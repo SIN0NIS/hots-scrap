@@ -11,3 +11,7 @@
   GitHub 가 못 하는 동안은 PC 의 `../hotscrap_xyz/auto_update.py`(작업 스케줄러)가 같은 일을 한다. 둘은 사이트의 `/deploy.json`
   (`by`·`at`)으로 서로를 안다 — GitHub 배포가 12시간 안이면 PC 는 쉰다.
 - 건의 단추(`scrap.js` 의 ✉)는 hotscrap.com 에서만 보인다(서버가 거기만 있다).
+- 건의함 보기 `hotscrap.com/admin/` — 비밀번호를 한 번 넣으면 그 브라우저가 기억한다(localStorage `admin.key`, 틀린 비밀번호일 때만 지움,
+  "이 브라우저에서 비밀번호 잊기" 단추). 남의 PC 에서는 보고 나서 잊기를 누른다.
+- 새 건의 알림(2026-12-06): Pages 비밀값이 있을 때만 보낸다 — `NOTIFY_WEBHOOK`(디스코드 웹훅 주소) 또는 `NOTIFY_TG_TOKEN` + `NOTIFY_TG_CHAT`(텔레그램).
+  넣는 곳: Cloudflare 대시보드 → Pages `hotscrap` → 설정 → 변수 및 비밀(Production) → 다시 배포. 알림 실패는 삼킨다(건의는 이미 저장됨).

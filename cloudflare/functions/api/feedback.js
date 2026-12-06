@@ -2,6 +2,8 @@
 //   POST   /api/feedback          {kind, message, contact?, page?, website?}  -> stores one entry
 //   GET    /api/feedback          header X-Admin-Key                          -> newest entries (?before=<id>)
 //   DELETE /api/feedback?id=<id>  header X-Admin-Key                          -> removes one
+// A new entry is also announced to the owner when a secret is set (nothing is sent otherwise):
+//   NOTIFY_WEBHOOK = a Discord webhook address, or NOTIFY_TG_TOKEN + NOTIFY_TG_CHAT = a Telegram bot and chat id.
 // Spam: "website" is a field people never see (bots fill it: answered as sent, not stored), and each sender (a
 // salted hash of the IP, nothing else kept about them) may send 3 a minute and 20 a day.
 const KINDS = ["bug", "idea", "etc"];
@@ -24,7 +26,26 @@ function isAdmin(request, env) {
   return diff === 0;
 }
 
-export async function onRequestPost({ request, env }) {
+const KIND_KO = { bug: "오류 신고", idea: "제안", etc: "기타" };
+
+// Tells the owner about a new entry. Failures are swallowed: the entry is already stored.
+async function notify(env, e) {
+  const text = [`[hotscrap 건의함] ${KIND_KO[e.kind] || e.kind}`, e.message.slice(0, 1500),
+    e.page ? `화면: ${e.page}` : "", e.contact ? `연락: ${e.contact}` : "", "https://hotscrap.com/admin/"]
+    .filter(Boolean).join("\n");
+  const post = (url, body) => fetch(url, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+  }).catch(() => {});
+  const jobs = [];
+  if (/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(env.NOTIFY_WEBHOOK || ""))
+    jobs.push(post(env.NOTIFY_WEBHOOK, { content: text, allowed_mentions: { parse: [] } }));
+  if (env.NOTIFY_TG_TOKEN && env.NOTIFY_TG_CHAT)
+    jobs.push(post(`https://api.telegram.org/bot${env.NOTIFY_TG_TOKEN}/sendMessage`,
+      { chat_id: env.NOTIFY_TG_CHAT, text, disable_web_page_preview: true }));
+  await Promise.all(jobs);
+}
+
+export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try {
     body = await request.json();
@@ -49,10 +70,12 @@ export async function onRequestPost({ request, env }) {
   if ((sent.minute || 0) >= LIMITS.perMinute || (sent.day || 0) >= LIMITS.perDay)
     return json({ ok: false, error: "잠시 뒤에 다시 보내 주세요" }, 429);
 
+  const contact = clip(body.contact, LIMITS.contact), page = clip(body.page, LIMITS.page);
   await env.DB.prepare(
     "INSERT INTO feedback (created_at, kind, message, contact, page, ua, ip_hash) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-  ).bind(now.toISOString(), kind, message, clip(body.contact, LIMITS.contact), clip(body.page, LIMITS.page),
+  ).bind(now.toISOString(), kind, message, contact, page,
     clip(request.headers.get("user-agent"), LIMITS.ua), ipHash).run();
+  waitUntil(notify(env, { kind, message, contact, page }));
   return json({ ok: true });
 }
 
