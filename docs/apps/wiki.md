@@ -92,6 +92,8 @@
     다른 기술·특성 35건을 카드 아래 '⚠ 툴팁 오류 예상' 칸으로 보인다(툴팁 값 · 자료 값 · 까닭 · '근거 보기' = 게임 글 원문 + XML 파일·줄 번호·그 줄).
     화면 코드는 `shared/tiperr.js` 하나(카드 `#sk-<id>`·`#tal-<id>` 를 찾아 덧붙임), 자료는 `data/tooltip_errors.json`
     (저장소 밖 `../hots_xml/tooltip_errors/` 의 `scan.py` → `make_cases.py`(손으로 검증한 목록) → `evidence.py` 가 만든다 — 손으로 고치지 않는다).
+    **모음 화면** `wiki/#tiperr`(2026-12-07): 그 35건만 영웅별로 모아 보이고 갈래로 거른다. 위키의 route() 는 건드리지 않고 `tiperr.js` 가
+    `#doc` 을 덮어 그린다. 들어가는 길('툴팁 오류' 갈래 링크 · ☰ 목록 맨 아래 링크)도 `tiperr.js` 가 붙인다 — index.html 은 그대로.
     게임 화면에서 직접 확인한 것이 아니라서 이름이 '예상' 이다. 기준 판은 글이 있는 2.57.0.98348.
     ⚠ `wiki/index.html` 에는 `<script src="../shared/tiperr.js" defer></script>` **한 줄**을 직접 넣었다 — 생성기(`../hots_extract/wiki_page.py`)에도
     같은 줄을 넣어야 위키를 다시 만들 때 안 사라진다. 카드 id 가 바뀌면 `evidence.py` 를 다시 돌린다(영웅·이름으로 짝짓는다).
