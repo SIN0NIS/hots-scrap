@@ -1034,6 +1034,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     if (c.renamed) b.push(`<span class="tp mv" title="${esc(c.idFrom || '')} → ${esc(c.idTo || '')}">개편 · 내부 ID 변경</span>`);
     if (c.type === 'ability_moved') b.push(`<span class="tp mv">슬롯 이동 ${esc(c.typeFrom)} → ${esc(c.typeTo)}</span>`);
     else if (c.typeFrom) b.push(`<span class="tp mv">${esc(c.typeFrom)} → ${esc(c.abilityType)}</span>`);
+    if (c.xml || c.xmlPart) b.push(`<span class="tp mv" title="툴팁 글에는 안 나오는 변경입니다. 두 빌드의 게임 원본 자료(XML)를 견줘 찾았습니다">게임 자료에서 찾음</span>`);
     if (c.suspect) b.push(`<span class="tp warn" title="게임 자료 추출기가 수식을 못 풀어 값이 비거나 이상한 자리가 있습니다. 이 회차의 실제 값이 아닐 수 있습니다">값 불확실 · 원본에서 못 읽음</span>`);
     return `<div class="hd">${unit}${par}<span class="nm">${esc(c.name || '')}</span>${lv}${abt}${kind}${b.join('')}</div>`;
   }
@@ -1041,7 +1042,8 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     let body = f.diff != null ? markDiff(f.diff) : `<del>${esc(fmt(f.before))}</del> → <ins>${esc(fmt(f.after))}</ins>`;
     if (suspect) body = unk(body);
     const note = f.carried ? `<span class="carried" title="원본이 값을 못 읽은 자리는 앞 빌드 값을 이어 썼습니다">일부 값은 앞 빌드 값을 이어 씀</span>` : '';
-    return `<div class="f"><span class="k">${FIELD[f.field] || f.field}</span>${body}${note}</div>`;
+    const xml = f.xml ? `<span class="carried" title="${esc(f.xml)}">XML</span>` : '';
+    return `<div class="f"><span class="k">${FIELD[f.field] || f.field}</span>${body}${note}${xml}</div>`;
   }
   function changeHTML(c) {
     const kindTag = (cls, text) => `<span class="tp ${cls}">${text}</span>`;
@@ -1131,6 +1133,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
       case 'ability_replaced': case 'talent_replaced': out.push(`<span class="bit mv">${esc(c.nameFrom || '?')} → ${esc(c.nameTo || '?')} 로 교체</span>`); break;
       default:
         (c.changes || []).forEach(f => {
+          if (f.behavior) { out.push(`<span class="bit" title="${esc(f.xml || '')}">${esc(f.field)} · ${esc(f.after)}</span>`); return; }
           if (f.diff == null) { out.push(pairBit(FIELD[f.field] || f.field, f.before, f.after)); return; }
           const bits = diffBits(f.diff);
           if (!bits || !bits.length) out.push(`<span class="bit">${esc(FIELD[f.field] || f.field)} 문장을 고쳐 씀</span>`);

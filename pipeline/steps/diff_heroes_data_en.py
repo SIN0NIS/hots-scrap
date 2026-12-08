@@ -42,6 +42,7 @@ for f in sorted((ROOT / "site/data/patchnotes/diff").glob("*.json"), key=lambda 
     if (OUT / f.name).exists() and "--force" not in sys.argv: continue
     ko = json.loads(f.read_text(encoding="utf-8"))
     heroes = D.diff_builds(norm(fa), norm(fb), D.gen_of(fa) == D.gen_of(fb), D.Fills())
+    D.diff_xml.merge(heroes, f.name, norm(fb), "en")
     doc = dict(ko); doc["heroes"] = heroes; doc["summary"] = D.summarize(heroes); doc["lang"] = "en"
     (OUT / f.name).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     done += 1; print(f.name, len(heroes), flush=True)

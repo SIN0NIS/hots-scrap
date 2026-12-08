@@ -90,7 +90,8 @@ def chain_translate_finish(a):
 
 def chain_local_build(a):
     first = ("extract_local_build.py",) + (("--ptr",) if a.ptr else ()) + (("--date", a.date) if a.date else ())
-    return [first, ("diff_heroes_data.py",), ("diff_heroes_data.py", "--ptr"), ("diff_heroes_data_en.py",),
+    xml = ("diff_xml.py", "--extract") + (("--ptr",) if a.ptr else ())   # 툴팁에 안 나오는 변경(원본 XML) — 창고에 없으면 설치본에서 꺼냄
+    return [first, (SOFT,) + xml, ("diff_heroes_data.py",), ("diff_heroes_data.py", "--ptr"), ("diff_heroes_data_en.py",),
             ("build_talent_data.py",),
             (SOFT, "fetch_missing_icons.py")] + index_tail(prepare=False)
 

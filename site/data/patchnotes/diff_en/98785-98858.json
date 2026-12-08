@@ -96,13 +96,136 @@
        "diff": "+2s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by [[-25%.-]]{{+25% for 4 seconds.+}}"
       }
      ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidVolley|Trait",
+     "name": "Void Volley",
+     "abilityType": "Trait",
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+8 game data changes (not in tooltip)+}}",
+       "after": "8 game data changes (not in tooltip)",
+       "xml": "XalatathLockFacingPoint · XalatathVoidVolley2CasterBehavior · XalatathVoidVolleyLockFacingPointApplyBehavior · XalatathLockFacingPointSetFacing · XalatathLockFacingPointSetFacingInstant · XalatathVoidVolleyWeaponCooldownApply · XalatathVoidVolley2PrepSet · XalatathVoidVolleyLockFacingToPoint",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathShadowMark|Q",
+     "name": "Shadow Mark",
+     "abilityType": "Q",
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+3 game data changes (not in tooltip)+}}",
+       "after": "3 game data changes (not in tooltip)",
+       "xml": "XalatathShadowMarkCasterBehavior · XalatathEnableXalatathWeaponFacingPlayerShadowMark · XalatathDoesNotHaveVoidVolleyLockFacing",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathOrbitalEruption",
+     "name": "Harbinger's Consumption",
+     "level": 20,
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+13 game data changes (not in tooltip)+}}",
+       "after": "13 game data changes (not in tooltip)",
+       "xml": "XalatathVoidEruptionV2MissileTimedLife · XalatathVoidEruptionV2OrbitTimestopBehavior · XalatathVoidEruptionV2HarbingersConsumptionRemoveTimeStopFromOrbits · XalatathVoidEruptionV2SetTimedLifeDurationToFlightTime · XalatathVoidEruptionV2SetTimedLifeDurationToFlightTimeOnOrbit · XalatathVoidEruptionV2OrbitRemoveUnitTimestopBehavior · XalatathVoidEruptionV2HarbingersConsumptionRemoveKineticSet · XalatathHarbingersConsumptionRemoveListenersSet … +5",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidEruption|Heroic",
+     "name": "Void Eruption",
+     "abilityType": "Heroic",
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+6 game data changes (not in tooltip)+}}",
+       "after": "6 game data changes (not in tooltip)",
+       "xml": "XalatathVoidEruptionV2ApplyMissileTimedLife · XalatathVoidEruptionV2OrbitApplyUnitTimestopBehavior · XalatathVoidEruptionV2CreateUnitSpawnSet · XalatathVoidEruptionV2HarbingersConsumptionChargeSpawnEffectSet · XalatathVoidEruptionV2HarbingersConsumptionCreateUnitSpawnSet · $XalatathVoidEruptionV2TimeToReachDestinationPlusSlop",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathDarkHeartRitual|W",
+     "name": "Dark Heart Ritual",
+     "abilityType": "W",
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+1 game data change (not in tooltip)+}}",
+       "after": "1 game data change (not in tooltip)",
+       "xml": "XalatathDarkHeartRitualPrepSet",
+       "behavior": true
+      }
+     ]
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "Kerrigan",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "KerriganHeroicAbilitySummonUltralisk",
+     "name": "Summon Ultralisk",
+     "level": 10,
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+3 game data changes (not in tooltip)+}}",
+       "after": "3 game data changes (not in tooltip)",
+       "xml": "KerriganUltraliskChargeDamageImpactSet · KerriganUltraliskWeaponDamageSet · KerriganUltraliskWeaponSplashDamageSet",
+       "behavior": true
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "Zarya",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZaryaGravitonSurgeGravityKills",
+     "name": "Gravity Kills",
+     "level": 20,
+     "xml": true,
+     "changes": [
+      {
+       "field": "Behavior change",
+       "diff": "{{+2 game data changes (not in tooltip)+}}",
+       "after": "2 game data changes (not in tooltip)",
+       "xml": "ZaryaGravitonSurgeCasterDuration · ZaryaGravitonSurgeDestroySearchPersistent",
+       "behavior": true
+      }
+     ]
     }
    ]
   }
  },
  "summary": {
-  "heroes": 4,
-  "changes": 5
+  "heroes": 6,
+  "changes": 12,
+  "xml": 7
  },
  "lang": "en"
 }

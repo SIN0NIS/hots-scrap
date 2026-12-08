@@ -41,10 +41,158 @@
      ]
     }
    ]
+  },
+  "Tinker": {
+   "name": "가즈로",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GazloweXplodiumChargeBombToss",
+     "name": "폭탄 던지기",
+     "level": 20,
+     "xml": true,
+     "changes": [
+      {
+       "field": "터진다늄 폭탄 재사용 대기시간 보정",
+       "before": "-3초",
+       "after": "-2초",
+       "xml": "CTalent GazloweXplodiumChargeBombToss · Cost.Charge.TimeUse"
+      }
+     ]
+    }
+   ]
+  },
+  "Kerrigan": {
+   "name": "케리건",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "KerriganHeroicAbilitySummonUltralisk",
+     "name": "울트라리스크 소환",
+     "level": 10,
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 3곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 3곳 수정(툴팁에 안 나옴)",
+       "xml": "KerriganUltraliskChargeDamageImpactSet · KerriganUltraliskWeaponDamageSet · KerriganUltraliskWeaponSplashDamageSet",
+       "behavior": true
+      }
+     ]
+    }
+   ]
+  },
+  "Xalatath": {
+   "name": "잘아타스",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "XalatathVoidVolley|Trait",
+     "name": "공허 화살",
+     "abilityType": "Trait",
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 8곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 8곳 수정(툴팁에 안 나옴)",
+       "xml": "XalatathLockFacingPoint · XalatathVoidVolley2CasterBehavior · XalatathVoidVolleyLockFacingPointApplyBehavior · XalatathLockFacingPointSetFacing · XalatathLockFacingPointSetFacingInstant · XalatathVoidVolleyWeaponCooldownApply · XalatathVoidVolley2PrepSet · XalatathVoidVolleyLockFacingToPoint",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathShadowMark|Q",
+     "name": "그림자 표식",
+     "abilityType": "Q",
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 3곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 3곳 수정(툴팁에 안 나옴)",
+       "xml": "XalatathShadowMarkCasterBehavior · XalatathEnableXalatathWeaponFacingPlayerShadowMark · XalatathDoesNotHaveVoidVolleyLockFacing",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "talent",
+     "id": "XalatathOrbitalEruption",
+     "name": "전령의 소모",
+     "level": 20,
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 13곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 13곳 수정(툴팁에 안 나옴)",
+       "xml": "XalatathVoidEruptionV2MissileTimedLife · XalatathVoidEruptionV2OrbitTimestopBehavior · XalatathVoidEruptionV2HarbingersConsumptionRemoveTimeStopFromOrbits · XalatathVoidEruptionV2SetTimedLifeDurationToFlightTime · XalatathVoidEruptionV2SetTimedLifeDurationToFlightTimeOnOrbit · XalatathVoidEruptionV2OrbitRemoveUnitTimestopBehavior · XalatathVoidEruptionV2HarbingersConsumptionRemoveKineticSet · XalatathHarbingersConsumptionRemoveListenersSet … +5",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathVoidEruption|Heroic",
+     "name": "공허 폭발",
+     "abilityType": "Heroic",
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 6곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 6곳 수정(툴팁에 안 나옴)",
+       "xml": "XalatathVoidEruptionV2ApplyMissileTimedLife · XalatathVoidEruptionV2OrbitApplyUnitTimestopBehavior · XalatathVoidEruptionV2CreateUnitSpawnSet · XalatathVoidEruptionV2HarbingersConsumptionChargeSpawnEffectSet · XalatathVoidEruptionV2HarbingersConsumptionCreateUnitSpawnSet · $XalatathVoidEruptionV2TimeToReachDestinationPlusSlop",
+       "behavior": true
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "XalatathDarkHeartRitual|W",
+     "name": "검은 심장의 의식",
+     "abilityType": "W",
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 1곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 1곳 수정(툴팁에 안 나옴)",
+       "xml": "XalatathDarkHeartRitualPrepSet",
+       "behavior": true
+      }
+     ]
+    }
+   ]
+  },
+  "Zarya": {
+   "name": "자리야",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "ZaryaGravitonSurgeGravityKills",
+     "name": "중력 죽이지?",
+     "level": 20,
+     "xml": true,
+     "changes": [
+      {
+       "field": "동작 수정",
+       "diff": "{{+게임 자료 2곳 수정(툴팁에 안 나옴)+}}",
+       "after": "게임 자료 2곳 수정(툴팁에 안 나옴)",
+       "xml": "ZaryaGravitonSurgeCasterDuration · ZaryaGravitonSurgeDestroySearchPersistent",
+       "behavior": true
+      }
+     ]
+    }
+   ]
   }
  },
  "summary": {
-  "heroes": 1,
-  "changes": 2
+  "heroes": 5,
+  "changes": 10,
+  "xml": 8
  }
 }

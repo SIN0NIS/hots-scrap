@@ -29,9 +29,12 @@ import difflib
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import diff_xml  # noqa: E402
 BUILDS = ROOT / "site" / "data" / "patchnotes" / "builds.json"
 OUT = ROOT / "site" / "data" / "patchnotes" / "diff"
 FILLS = ROOT / "site" / "data" / "patchnotes" / "fills"
@@ -635,7 +638,8 @@ def summarize(heroes):
     s = {"heroes": len(heroes), "changes": len(items)}
     for key, pred in (("renamed", lambda c: c.get("renamed")), ("replaced", lambda c: c["type"].endswith("_replaced")),
                       ("moved", lambda c: c.get("moved") or c["type"] == "ability_moved"), ("units", lambda c: c.get("unit")),
-                      ("subs", lambda c: c.get("parent")), ("suspect", lambda c: c.get("suspect"))):
+                      ("subs", lambda c: c.get("parent")), ("suspect", lambda c: c.get("suspect")),
+                      ("xml", lambda c: c.get("xml") or c.get("xmlPart"))):
         n = sum(1 for c in items if pred(c))
         if n:
             s[key] = n
@@ -674,6 +678,7 @@ def main():
             fills = Fills()
             same_gen = gen_of(prev) == gen_of(b)
             heroes = diff_builds(base, cur, same_gen, fills)
+            nx = diff_xml.merge(heroes, out.name, cur)      # 툴팁에 안 드러나는 게임 자료(XML) 변경 — xml/<짝>.json 이 있을 때만
             summary = summarize(heroes)
             doc = {"from": prev["version"], "to": b["version"], "fromBuild": prev["build"], "toBuild": b["build"],
                    "fromDate": prev["date"], "toDate": b["date"], "toPtr": b["isPtr"], "fromRepo": prev.get("repo"), "toRepo": b.get("repo"),
@@ -684,7 +689,7 @@ def main():
             write_fills(b, fills)
             done += 1
             nf = sum(len(k) for secs in fills.d.values() for k in secs.values())
-            print(f"{out.name:24s} 영웅 {len(heroes):3d} 변경 {summary['changes']:4d}  ({prev['date']} → {b['date']})" + (f"  이어 쓴 자리 {nf}" if nf else "") + ("  [형식 경계]" if not same_gen else ""))
+            print(f"{out.name:24s} 영웅 {len(heroes):3d} 변경 {summary['changes']:4d}  ({prev['date']} → {b['date']})" + (f"  이어 쓴 자리 {nf}" if nf else "") + ("  [형식 경계]" if not same_gen else "") + (f"  게임 자료(XML) +{nx}" if nx else ""))
             if not b["isPtr"]:
                 base = cur          # 이어 쓴 값이 들어간 정규화본이 다음 base
         elif not b["isPtr"]:

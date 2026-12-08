@@ -75,6 +75,19 @@
    "chains": "index notes-ko"
   },
   {
+   "file": "diff_xml.py",
+   "where": "install",
+   "what": "툴팁 글에 안 나오는 변경을 원본 XML 로(영웅 파일의 숫자·동작). 결과 xml/<짝>.json 은 커밋 — diff_heroes_data(·_en) 가 합친다. --extract 는 창고에 없는 최신 빌드를 설치본에서 꺼냄",
+   "reads": [
+    "../hots_xml/<버전>/mods/",
+    "site/data/patchnotes/builds.json"
+   ],
+   "writes": [
+    "site/data/patchnotes/xml/"
+   ],
+   "chains": "local-build"
+  },
+  {
    "file": "diff_heroes_data.py",
    "where": "server",
    "what": "빌드 사이 변경점(--ptr 테스트 서버, --force 전부 다시 — 수 분, 단독으로)",
@@ -82,7 +95,8 @@
     "site/data/patchnotes/builds.json",
     "vendor/full/",
     "vendor/heroes-data/",
-    "site/data/patchnotes/fills/"
+    "site/data/patchnotes/fills/",
+    "site/data/patchnotes/xml/"
    ],
    "writes": [
     "site/data/patchnotes/diff/",
