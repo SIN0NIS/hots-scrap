@@ -269,8 +269,8 @@
       var light = cur() === 'light';
       document.documentElement.setAttribute('data-theme', cur());
       d.style.cssText = marginCss + 'font:13px/1 "Malgun Gothic","Segoe UI",sans-serif;position:relative;z-index:99999;'
-        + (light ? 'background:#e8eef7;border-bottom:2px solid #c8a24b;' : 'background:#0b1526;border-bottom:2px solid #8a6d2f;');
-      document.getElementById('scrap-brand').style.color = light ? '#a97e1f' : '#e8c268';
+        + (light ? 'background:#e8eef7;color:#122036;border-bottom:2px solid #c8a24b;' : 'background:#0b1526;color:#eaf1fa;border-bottom:2px solid #8a6d2f;');   // 글자색도 여기서 — body 색이 없는 앱(세부 통계)에서 검정이 됐다
+      document.getElementById('scrap-brand').style.color = light ? '#8a6414' : '#e8c268';   // #a97e1f 는 이 바탕에서 3.2:1 이었다
       document.getElementById('scrap-logo').src = BASE + 'shared/' + (light ? 'logo.svg' : 'logo_light.svg');
       var ctl = light ? 'background:#ffffff;border:1px solid #cdd9ea;color:#31405a;' : 'background:#132b4d;border:1px solid #233a5c;color:#eaf1fa;';
       btn.style.cssText = 'border-radius:99px;padding:4px 10px;cursor:pointer;font-size:12px;line-height:1;' + ctl;

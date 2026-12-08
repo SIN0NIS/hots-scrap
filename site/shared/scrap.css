@@ -10,7 +10,7 @@
   --scrap-dim:#5d6d84;
   --scrap-blue:#1758a8;
   --scrap-blue-soft:#e8f0fb;
-  --scrap-gold:#a97e1f;
+  --scrap-gold:#8a6414;   /* 글자로 쓴다 — #a97e1f 는 흰 바탕 3.7:1 이라 4.5:1 에 못 미쳤다(2026-12-08) */
   --scrap-gold-line:#d7b45c;
   --scrap-bar:#0b1526;
 }
@@ -147,3 +147,12 @@ input, textarea, pre, code, kbd, samp { word-break:normal; }
 
 /* 영어판 KO/EN 단추가 들어갈 자리 — 아주 좁은 폰에서는 GitHub 단추를 접는다(2026-11-28) */
 @media (max-width:520px) { #scrap-gh { display:none !important; } #scrap-lang { padding:4px 7px !important; } }
+
+/* ── 키보드 포커스 · 움직임 줄이기 (2026-12-08 UI 점검) ─────────────
+   입력칸에 outline:none 만 두고 대신할 표시가 없는 화면이 있었다(빌드·번역 도감 검색창).
+   입력칸은 어디서나 같은 고리를 보인다. 단추·링크는 앱마다 모양이 달라 여기서 건드리지 않는다. */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--scrap-blue); outline-offset:1px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}

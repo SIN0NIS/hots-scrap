@@ -348,6 +348,8 @@ body.mode-replay.has-replay #timeline{display:flex}
 #zbar button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:4px;
   font:inherit;padding:2px 8px;cursor:pointer}
 #zv{color:var(--dim);min-width:46px;text-align:center;font-family:var(--mono);font-size:calc(11px * var(--fs))}
+#zbar a{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:4px;
+  font:inherit;padding:2px 8px;text-decoration:none;white-space:nowrap}   /* 그림 지도 링크 — 브라우저 기본 파랑으로 뜨던 것 */
 #zbar .zsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
 #hires{color:var(--dim)}
 #hires.on{border-color:var(--gold);color:var(--gold);background:#2a2416}

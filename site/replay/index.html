@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>리플레이 뷰어 · HotS Scrap</title>
 <meta name="description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <meta property="og:site_name" content="HotS Scrap">
@@ -20,7 +20,7 @@
   --ink:#1a2434; --dim:#5d6b7f;
   --blue:#1758a8; --blue-soft:#1758a820;
   --red:#c03030; --red-soft:#c0303020;
-  --gold:#a97e1f; --gold-dim:#8a6d2f; --gold-soft:#a97e1f18;
+  --gold:#8a6414; --gold-dim:#8a6d2f; --gold-soft:#a97e1f18;
   --green:#1c7d4f;
 }
 </style>
@@ -149,7 +149,7 @@
         Y <input type="number" id="calB" step="1" aria-label="아래"> ~ <input type="number" id="calT" step="1" aria-label="위">
         <span class="sep2"></span>
       </span>
-      <span class="cl">투명도</span> <input type="range" id="bgAlpha" min="0" max="100" value="70" style="width:80px">
+      <span class="cl">투명도</span> <input type="range" id="bgAlpha" aria-label="배경 투명도" min="0" max="100" value="70" style="width:80px">
       <span class="cl" id="heroSzWrap">영웅 크기 <input type="range" id="heroSz" min="12" max="52" step="1" value="27" style="width:72px" title="지도 위 영웅 아이콘 크기"></span>
       <span class="cl">글씨 <input type="range" id="uiFs" min="90" max="150" step="5" value="110" style="width:72px" title="화면 글씨 크기 (%)"><b id="uiFsV">110%</b></span>
       <span class="cl" id="calHint">🖌 도구를 켜면 맵 위에 그리기·핀·토큰 배치 가능</span>

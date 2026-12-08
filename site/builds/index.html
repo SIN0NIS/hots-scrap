@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>특성 찍기 · HotS Scrap</title>
 <meta name="description" content="히어로즈 오브 더 스톰 특성 빌드 만들기 — 본 서버·테스트 서버 기준으로 짜고 인게임 코드와 그림으로 공유">
 <meta property="og:site_name" content="HotS Scrap">
@@ -214,7 +214,7 @@
 #footer { background:rgba(8,16,31,0.98); }
 .summary-icon { background:#0b1526; }
 /* 라이트 테마 — 전역 바 토글(scrap.theme)이 data-theme 을 켠다 */
-:root[data-theme="light"] { --p:#1758a8; --bg:#f3f6fb; --card:#ffffff; --blue:#1758a8; --gold:#a97e1f; --green:#1c7d4f; }
+:root[data-theme="light"] { --p:#1758a8; --bg:#f3f6fb; --card:#ffffff; --blue:#1758a8; --gold:#8a6414; --green:#1c7d4f; }
 :root[data-theme="light"] body { color:#122036; }
 :root[data-theme="light"] #top-bar { background:#e8eef7; border-bottom:1px solid #cdd9ea; }
 :root[data-theme="light"] #top-bar a { color:#5d6d84; }
@@ -348,7 +348,7 @@
 
     <div id="header">
         <div class="search-row">
-          <input type="text" id="hero-search" class="search-box" placeholder="영웅 검색 — 초성도 됩니다 (ㅈㅈ · 줄ㅈ · 디바)"
+          <input type="text" id="hero-search" class="search-box" aria-label="영웅 검색" placeholder="영웅 검색 — 초성도 됩니다 (ㅈㅈ · 줄ㅈ · 디바)"
                  autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-list-dropdown" aria-autocomplete="list">
           <button type="button" id="search-hide" class="icon-btn" title="검색창 접기 (Esc)" aria-label="검색창 접기">&times;</button>
         </div>

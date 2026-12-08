@@ -14,7 +14,7 @@
   /* 허브와 같은 팔레트 — 라이트가 기본, 다크는 media + data-theme */
   :root {
     --bg:#f3f6fb; --card:#ffffff; --card2:#eef2f8; --line:#cdd9ea; --fg:#122036; --dim:#5d6d84;
-    --blue:#1758a8; --blue-soft:#e8f0fb; --gold:#a97e1f; --gold-line:#d7b45c;
+    --blue:#1758a8; --blue-soft:#e8f0fb; --gold:#8a6414; --gold-line:#d7b45c;
     --mark:#e0245e; --mark-soft:rgba(224,36,94,.14);
     --shadow:0 1px 2px rgba(18,32,54,.06), 0 8px 24px rgba(18,32,54,.07);
   }
@@ -856,6 +856,7 @@
 (function () {
   var figs = document.querySelectorAll('figure.shot');
   fetch('shots.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (S) {
+    var HEADS = [].slice.call(document.querySelectorAll('main h2, main h3, main h4'));
     figs.forEach(function (fig) {
       var id = fig.getAttribute('data-shot'), s = S[id];
       if (!s) return;
@@ -863,7 +864,12 @@
       a.href = 'shots/' + id + '.jpg'; a.target = '_blank'; a.rel = 'noopener';
       var img = new Image();
       img.src = 'shots/' + id + '.jpg'; img.loading = 'lazy'; img.decoding = 'async';
-      img.width = s.w; img.height = s.h; img.alt = '';
+      img.width = s.w; img.height = s.h;
+      // 사진 링크에 이름이 없었다(화면 낭독기가 '링크' 라고만 읽음) — 그 단락 제목이나 사진 설명을 이름으로
+      var cap = fig.querySelector('figcaption'), hd = null;
+      HEADS.forEach(function (h) { if (h.compareDocumentPosition(fig) & 4) hd = h; });   // 이 사진 바로 앞의 제목
+      img.alt = ((cap && cap.textContent) || (hd && hd.textContent) || '').replace(/\s+/g, ' ').trim().slice(0, 80) || '화면 사진';
+      a.setAttribute('aria-label', img.alt + ' — 사진 크게 보기');
       var box = document.createElement('div');
       box.className = 'in'; box.style.setProperty('--w', s.w + 'px');
       a.appendChild(img); box.appendChild(a); fig.appendChild(box);

@@ -708,14 +708,14 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
 
     app.innerHTML = headHTML('list') + `
       <div class="qrow"${qHidden() ? ' hidden' : ''}>
-        <input type="search" id="q" placeholder="제목·버전·영웅 검색 — 초성도 됩니다 (ㅈㅈ · 줄ㅈ)" value="${esc(text)}" autocomplete="off">
+        <input type="search" id="q" aria-label="패치 기록 검색" placeholder="제목·버전·영웅 검색 — 초성도 됩니다 (ㅈㅈ · 줄ㅈ)" value="${esc(text)}" autocomplete="off">
         <button type="button" class="qhide" title="검색창 접기 (Esc)" aria-label="검색창 접기">&times;</button>
       </div>
       <button type="button" class="qshow"${qHidden() ? '' : ' hidden'}>검색창 열기 <kbd>/</kbd></button>
       <div class="filters"><div class="grp"><span class="lbl">채널</span>${chBtns}</div><div class="grp"><span class="lbl">출처</span>${srcBtns}</div></div>
       <div class="filters">
         <div class="grp"><span class="lbl">영웅</span>${heroChips}<span class="picker"><button id="heroPick">+ 영웅</button><div class="menu" id="heroMenu" hidden></div></span></div>
-        <div class="grp"><span class="lbl">전장</span>${bgChips}<select id="bgPick" class="btn"><option value="">+ 전장</option>${bgOpts}</select></div>
+        <div class="grp"><span class="lbl">전장</span>${bgChips}<select id="bgPick" class="btn" aria-label="전장 고르기"><option value="">+ 전장</option>${bgOpts}</select></div>
         ${(ch || src || heroes.length || bgs.length || text) ? '<button id="clear">필터 지우기</button>' : ''}
       </div>
       <div class="stat" role="status" aria-live="polite">${statHTML(rows)}</div>
