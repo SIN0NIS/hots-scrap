@@ -1,0 +1,108 @@
+{
+ "from": "2.57.1.98785",
+ "to": "2.57.1.98858",
+ "fromBuild": 98785,
+ "toBuild": 98858,
+ "fromDate": "2026-11-26",
+ "toDate": "2026-12-08",
+ "toPtr": false,
+ "fromRepo": "heroes-data2",
+ "toRepo": "local-install",
+ "heroes": {
+  "Medivh": {
+   "name": "Medivh",
+   "changes": [
+    {
+     "type": "ability",
+     "id": "MedivhArcaneRift|Q",
+     "name": "Arcane Rift",
+     "abilityType": "Q",
+     "changes": [
+      {
+       "field": "full",
+       "before": "Launch a rift that deals 185(+4%) damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second.",
+       "after": "Launch a rift that deals 200(+4%) damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second.",
+       "diff": "Launch a rift that deals [[-185(+4%)-]]{{+200(+4%)+}} damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by 5 seconds and refund 50 Mana.\nQuest: Hit 40 enemy Heroes with Arcane Rift without dying.\nReward: Permanently increase the damage dealt by 75 and cooldown reduction for hitting a Hero by 1 second."
+      }
+     ]
+    },
+    {
+     "type": "ability",
+     "id": "MedivhForceOfWill|W",
+     "name": "Force of Will",
+     "abilityType": "W",
+     "changes": [
+      {
+       "field": "cooldown",
+       "before": "Cooldown: 8 seconds",
+       "after": "Cooldown: 7.5 seconds",
+       "diff": "Cooldown: [[-8-]]{{+7.5+}} seconds"
+      }
+     ]
+    }
+   ]
+  },
+  "Stukov": {
+   "name": "Stukov",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "StukovFetidTouch",
+     "name": "Fetid Touch",
+     "level": 1,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 35% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by 5 seconds and remove its Mana cost.",
+       "after": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 35% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by 6 seconds and remove its Mana cost.",
+       "diff": "Basic Attacks become ranged and Slow enemies by 20% for 1.5 seconds, but deal 35% less damage. This effect can be toggled.\nQuest: Hit Heroes with Weighted Pustule.\nReward: After hitting 15 Heroes, reduce the cooldown of Weighted Pustule by [[-5-]]{{+6+}} seconds and remove its Mana cost."
+      }
+     ]
+    }
+   ]
+  },
+  "Tinker": {
+   "name": "Gazlowe",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "GazloweXplodiumChargeBombToss",
+     "name": "Bomb Toss",
+     "level": 20,
+     "changes": [
+      {
+       "field": "full",
+       "before": "Xplodium Charge cooldown is reduced by 3 seconds and launches 2 more bombs when it detonates.",
+       "after": "Xplodium Charge cooldown is reduced by 2 seconds and launches 2 more bombs when it detonates.",
+       "diff": "Xplodium Charge cooldown is reduced by [[-3-]]{{+2+}} seconds and launches 2 more bombs when it detonates."
+      }
+     ]
+    }
+   ]
+  },
+  "Xalatath": {
+   "name": "Xal'atath",
+   "changes": [
+    {
+     "type": "talent",
+     "id": "XalatathFrozenMark",
+     "name": "Cold Feet",
+     "level": 4,
+     "changes": [
+      {
+       "field": "full",
+       "before": "+2s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by 25%.",
+       "after": "+2s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by 25% for 4 seconds.",
+       "diff": "+2s Shadow Mark Duration\nHeroes afflicted by Shadow Mark have their Movement Speed reduced by [[-25%.-]]{{+25% for 4 seconds.+}}"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "heroes": 4,
+  "changes": 5
+ },
+ "lang": "en"
+}
