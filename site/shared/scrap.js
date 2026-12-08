@@ -322,6 +322,19 @@
 
   /* 하단에 띄우던 패치 노트 알림(shared/notice.js)은 2026-11-17 뺐다 — 허브 위쪽 '가장 최근 변경사항' 한 줄로 바꿈 */
 
+  /* 짧은 공유 주소 — 이 사이트의 긴 주소(/tier/?t=…)를 서버에 맡기고 /s/<6글자> 를 돌려받는다(cloudflare/lib/short.js).
+     서버가 없는 곳(로컬·옛 주소)이나 실패하면 받은 긴 주소를 그대로 돌려준다 — 부르는 쪽은 늘 주소 하나를 받는다. */
+  window.scrapShort = function (longUrl) {
+    var u;
+    try { u = new URL(longUrl, location.href); } catch (e) { return Promise.resolve(longUrl); }
+    if (!FEEDBACK || u.origin !== location.origin) return Promise.resolve(longUrl);
+    return fetch('/api/short', { method: 'POST', headers: { 'content-type': 'application/json' },
+                                 body: JSON.stringify({ path: u.pathname + u.search }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.ok && j.id ? location.origin + '/s/' + j.id : longUrl; })
+      .catch(function () { return longUrl; });
+  };
+
   window.scrapFeedback = FEEDBACK ? function () {
     var light = cur() === 'light';
     openFeedback(light ? 'background:#ffffff;border:1px solid #cdd9ea;color:#31405a;' : 'background:#132b4d;border:1px solid #233a5c;color:#eaf1fa;', light);

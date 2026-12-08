@@ -558,11 +558,23 @@
     var s = location.origin + location.pathname + '?t=' + encode(state)
           + (state.title ? '&n=' + q(state.title) : '')
           + (state.date ? '&d=' + q(state.date) : '');
-    history_replace(s);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(s).then(function () { toast('공유 링크를 복사했습니다'); },
-                                            function () { toast('주소창의 링크를 복사해 주세요'); });
-    } else toast('주소창의 링크를 복사해 주세요');
+    /* 영웅 이름이 다 붙어 주소가 길다 — 서버에 맡기고 짧은 주소(/s/…)를 복사한다. 안 되면 긴 주소 그대로.
+       복사는 누른 그 순간에 시작해야 사파리가 허락하므로, 주소가 올 약속(Promise)을 통째로 클립보드에 넘긴다. */
+    var want = window.scrapShort ? window.scrapShort(s) : Promise.resolve(s);
+    var ok = function (u) { toast(u.length < s.length ? '짧은 공유 링크를 복사했습니다 — ' + u.replace(/^https?:\/\//, '') : '공유 링크를 복사했습니다'); };
+    var no = function () { history_replace(s); toast('주소창의 링크를 복사해 주세요'); };   // 복사가 막힌 곳에서만 주소창에 싣는다
+    var plain = function () {
+      want.then(function (u) {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { ok(u); }, no);
+        else no();
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+      try {
+        navigator.clipboard.write([new ClipboardItem({ 'text/plain': want.then(function (u) { return new Blob([u], { type: 'text/plain' }); }) })])
+          .then(function () { want.then(ok); }, plain);
+      } catch (e) { plain(); }
+    } else plain();
   };
   function history_replace(s) { try { window.history.replaceState(null, '', s); } catch (e) {} }
 
@@ -673,6 +685,7 @@
       t.ids = (t.ids || []).filter(function (id) { return HEROES[id] && HEROES[id].portrait; });
     });
     draw();
+    if (fromUrl) history_replace(location.pathname);   // 받은 표는 이 브라우저에 저장됐다 — 긴 주소를 주소창에 남겨 두지 않는다
   })();
 })();
 </script>

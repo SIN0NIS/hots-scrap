@@ -86,4 +86,5 @@
 - 리플레이: `replay/?src=<URL>`(`?replay=` 동일) — 허용 호스트는 `replay/js/main.js` 의 `SRC_ALLOW`
 - 빌드: `builds/?b=[T코드,영웅]` · `builds/?hero=<hyperlinkId>` · `builds/?hero=<한글>&picks=이름|이름`
 - 사용법 한 단락: `guide/?p=<단락 id>` · 번역 도감: `encyclopedia/?hero=<id>` · 위키: `wiki/#h.<영웅>`
+- 짧은 공유 주소: `/s/<id>`(서버 D1 의 `short` 표 — 비우지 않는다) · 티어표: `tier/?t=…&n=…&d=…` — [docs/cloudflare.md](docs/cloudflare.md)
 - 세부 통계 프로그램이 받는 것: `donut/code/latest.json` · `donut/code/*.cpk` · `donut/packs/<빌드>.pack.gz`
