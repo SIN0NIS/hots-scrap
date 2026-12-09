@@ -289,7 +289,12 @@ body.route-on #side{display:none}
 #routeDock #routeAll{margin-left:auto}
 #routeFrame{flex:1;width:100%;min-height:0;border:0;background:var(--bg)}
 #routeBtn.on{color:var(--gold);border-color:var(--gold-dim)}
-@media (max-width:860px){ #routeDock{width:100%;height:55%} }
+#routePick.on{color:var(--gold);border-color:var(--gold)}
+#routeDock #routePick{margin-left:auto}#routeDock #routeAll{margin-left:0}
+#stage.picking{cursor:crosshair}
+#routeDock .panhd{flex-wrap:wrap;gap:4px}
+/* 폰: 패널까지 펴면 지도가 2px 로 눌렸다(375px). 패널은 40%, 지도 옵션줄(#calbar)은 패널이 켜진 동안 접는다 */
+@media (max-width:860px){ #routeDock{width:100%;height:40%} body.route-on #calbar{display:none} }
 
 /* ---- 하단 이벤트 타임라인 ---- */
 #timeline{flex:none;display:none;flex-direction:column;

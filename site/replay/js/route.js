@@ -120,57 +120,331 @@ window.addEventListener('message', e => {
 
 /* ---- 지도: 구간 동선 ----
    0.25초마다 위치를 찍어 선으로 잇는다. 한 번에 먼 거리(귀환·순간이동·부활)는 잇지 않는다.
-   매 프레임 다시 계산하지 않게 월드 좌표를 구간별로 들고 있다. */
+   매 프레임 다시 계산하지 않게 월드 좌표를 구간별로 들고 있다.
+   보여 줄 영웅: [동선] 고르기(모두·파랑 팀·빨강 팀) + 선수 카드(이름)를 눌러 한 명을 고르면 그 영웅만 굵게,
+   나머지는 옅게. 고른 영웅은 30초마다 눈금(시각)과 진행 방향 화살표를 단다. 죽은 자리는 ✕. */
 let routeCache = null;
 const ROUTE_DT = 0.25, ROUTE_JUMP = 9;      // 0.25초에 9 칸 넘게 = 걸어서는 못 가는 이동
+let routeWho = 'all';                        // all | t0 | t1
+function routeSample(hh, a, b, dtMax){
+  const n = Math.max(1, Math.min(4800, Math.ceil((b - a) / dtMax))), dt = (b - a) / n, pts = [];
+  for(let i = 0; i <= n; i++){
+    const t = a + i * dt, p = posAt(hh, t);
+    pts.push(p && !p.dead ? [p.x, p.y, i / n, t] : (p && p.dead ? 'd' : null));
+  }
+  return pts;
+}
 function routePaths(){
   const key = markA + '|' + markB;
   if(routeCache && routeCache.key === key && routeCache.G === G) return routeCache.paths;
-  const n = Math.min(2400, Math.ceil((markB - markA) / ROUTE_DT)), dt = (markB - markA) / n;
   const paths = [];
   for(const lab in G.heroes){
-    const hh = G.heroes[lab], pts = [];
-    for(let i = 0; i <= n; i++){
-      const p = posAt(hh, markA + i * dt);
-      pts.push(p && !p.dead ? [p.x, p.y, i / n] : null);
-    }
-    paths.push({team: hh.team, pts});
+    const hh = G.heroes[lab];
+    paths.push({lab, team: hh.team, pts: routeSample(hh, markA, markB, ROUTE_DT)});
   }
   routeCache = {key, G, paths};
   return paths;
 }
-function drawRouteTrails(S, ss){
-  if(!routeTrails || markA == null || markB == null || markB - markA < 1) return;
-  const BANDS = 6;
-  ctx.save();
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for(const P of routePaths()){
-    const rgb = P.team === 0 ? '51,159,238' : '230,67,67';
-    // 뒤로 갈수록 진하게: 6 단계로 나눠 단계마다 한 번에 그린다
-    for(let k = 0; k < BANDS; k++){
-      ctx.beginPath();
-      let prev = null, any = false;
-      for(const q of P.pts){
-        if(!q){ prev = null; continue; }
-        const band = Math.min(BANDS - 1, Math.floor(q[2] * BANDS));
-        if(prev && band === k && Math.hypot(q[0] - prev[0], q[1] - prev[1]) <= ROUTE_JUMP){
-          const a = S(prev[0], prev[1]), b = S(q[0], q[1]);
-          ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); any = true;
-        }
-        prev = q;
+function routeShown(P){ return routeWho === 'all' || routeWho === 't' + P.team; }
+const routeRGB = team => team === 0 ? '51,159,238' : '230,67,67';
+function routeLine(S, P, w, alpha, bands){
+  for(let k = 0; k < bands; k++){
+    ctx.beginPath();
+    let prev = null, any = false;
+    for(const q of P.pts){
+      if(!Array.isArray(q)){ prev = null; continue; }
+      const band = Math.min(bands - 1, Math.floor(q[2] * bands));
+      if(prev && band === k && Math.hypot(q[0] - prev[0], q[1] - prev[1]) <= ROUTE_JUMP){
+        const a = S(prev[0], prev[1]), b = S(q[0], q[1]);
+        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); any = true;
       }
-      if(!any) continue;
-      ctx.strokeStyle = 'rgba(10,14,22,.55)'; ctx.lineWidth = 6.5 * ss; ctx.stroke();
-      ctx.strokeStyle = `rgba(${rgb},${0.3 + 0.65 * (k + 1) / BANDS})`; ctx.lineWidth = 3.4 * ss; ctx.stroke();
+      prev = q;
     }
-    const first = P.pts.find(q => q), last = [...P.pts].reverse().find(q => q);
-    if(first){ const [x, y] = S(first[0], first[1]);
-      ctx.beginPath(); ctx.arc(x, y, 6 * ss, 0, 7);
-      ctx.lineWidth = 3 * ss; ctx.strokeStyle = `rgba(${rgb},.9)`; ctx.fillStyle = 'rgba(10,14,22,.85)'; ctx.fill(); ctx.stroke(); }
-    if(last){ const [x, y] = S(last[0], last[1]);
-      ctx.beginPath(); ctx.arc(x, y, 7 * ss, 0, 7);
-      ctx.fillStyle = `rgb(${rgb})`; ctx.fill(); ctx.lineWidth = 2.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke(); }
+    if(!any) continue;
+    const f = bands > 1 ? 0.3 + 0.7 * (k + 1) / bands : 1;
+    ctx.strokeStyle = `rgba(10,14,22,${0.55 * alpha})`; ctx.lineWidth = w + 3 * DPR; ctx.stroke();
+    ctx.strokeStyle = `rgba(${routeRGB(P.team)},${f * alpha})`; ctx.lineWidth = w; ctx.stroke();
+  }
+}
+function routeEnds(S, P, ss, alpha){
+  const rgb = routeRGB(P.team);
+  const first = P.pts.find(Array.isArray), last = [...P.pts].reverse().find(Array.isArray);
+  ctx.globalAlpha = alpha;
+  if(first){ const [x, y] = S(first[0], first[1]);
+    ctx.beginPath(); ctx.arc(x, y, 6 * ss, 0, 7);
+    ctx.lineWidth = 3 * ss; ctx.strokeStyle = `rgba(${rgb},.95)`; ctx.fillStyle = 'rgba(10,14,22,.85)'; ctx.fill(); ctx.stroke(); }
+  if(last){ const [x, y] = S(last[0], last[1]);
+    ctx.beginPath(); ctx.arc(x, y, 7 * ss, 0, 7);
+    ctx.fillStyle = `rgb(${rgb})`; ctx.fill(); ctx.lineWidth = 2.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke(); }
+  // 죽은 자리: 살아 있던 마지막 점에 ✕
+  for(let i = 1; i < P.pts.length; i++){
+    if(P.pts[i] === 'd' && Array.isArray(P.pts[i - 1])){
+      const [x, y] = S(P.pts[i - 1][0], P.pts[i - 1][1]), r = 5 * ss;
+      ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r);
+      ctx.lineWidth = 4.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke();
+      ctx.lineWidth = 2.2 * ss; ctx.strokeStyle = '#fff'; ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+/* 고른 영웅: 30초마다 눈금 + 시각, 그 사이 진행 방향 화살표 */
+function routeTicks(S, P, ss){
+  const step = (markB - markA) > 600 ? 60 : 30;
+  ctx.font = `${Math.round(10 * ss + 2)}px ui-monospace,monospace`; ctx.textBaseline = 'bottom';
+  let next = Math.ceil(markA / step) * step, nextA = markA + step / 2;
+  for(let i = 1; i < P.pts.length; i++){
+    const q = P.pts[i], p = P.pts[i - 1];
+    if(!Array.isArray(q) || !Array.isArray(p)) continue;
+    const t = q[3];
+    if(t >= nextA){
+      nextA += step;
+      const a = S(p[0], p[1]), b = S(q[0], q[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), r = 6 * ss;
+      if(Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5){
+        ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(ang);
+        ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(-r, -r * 0.8); ctx.lineTo(-r * 0.4, 0); ctx.lineTo(-r, r * 0.8); ctx.closePath();
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.lineWidth = 1.5 * ss; ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+    }
+    if(t >= next){
+      next += step;
+      const [x, y] = S(q[0], q[1]);
+      ctx.beginPath(); ctx.arc(x, y, 3.2 * ss, 0, 7); ctx.fillStyle = '#d8b260'; ctx.fill();
+      ctx.lineWidth = 1.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke();
+      const s = fmtT(t);
+      ctx.lineWidth = 3 * DPR; ctx.strokeStyle = 'rgba(10,14,22,.85)'; ctx.strokeText(s, x + 5 * ss, y - 3 * ss);
+      ctx.fillStyle = '#f0e2bd'; ctx.fillText(s, x + 5 * ss, y - 3 * ss);
+    }
+  }
+}
+/* 머문 곳: 구간 동안 5칸 격자마다 머문 시간(0.25초 표본 수). 고른 영웅이 있으면 그 영웅만, 없으면 [동선] 고르기의 영웅 모두.
+   가장 오래 머문 칸 = 진하게. 팀이 하나면 그 팀 색, 섞이면 금색. */
+let routeHeat = false;
+const HEAT_CELL = 5;
+function drawRouteHeat(S, ss){
+  const one = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
+  const ps = routePaths().filter(P => one != null ? P.lab === one : routeShown(P));
+  if(!ps.length) return;
+  const grid = new Map(); let mx = 0;
+  for(const P of ps) for(const q of P.pts){
+    if(!Array.isArray(q)) continue;
+    const k = Math.floor(q[0] / HEAT_CELL) + ',' + Math.floor(q[1] / HEAT_CELL);
+    const v = (grid.get(k) || 0) + 1; grid.set(k, v); if(v > mx) mx = v;
+  }
+  const teams = new Set(ps.map(P => P.team)), rgb = teams.size === 1 ? routeRGB([...teams][0]) : '216,178,96';
+  ctx.save();
+  for(const [k, v] of grid){
+    const [gx, gy] = k.split(',').map(Number);
+    const a = S(gx * HEAT_CELL, (gy + 1) * HEAT_CELL), b = S((gx + 1) * HEAT_CELL, gy * HEAT_CELL);
+    ctx.fillStyle = `rgba(${rgb},${(0.22 + 0.6 * Math.log1p(v) / Math.log1p(mx)).toFixed(3)})`;   // 로그: 우물 앞에 서 있던 시간이 나머지를 묻지 않게
+    ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
   }
   ctx.restore();
 }
+function drawRouteTrails(S, ss){
+  routePickDraw(S, ss);
+  if(!routeTrails || markA == null || markB == null || markB - markA < 1) return;
+  if(routeHeat){ drawRouteHeat(S, ss); return; }
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const one = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
+  const all = routePaths().filter(routeShown);
+  for(const P of all){
+    if(one != null && P.lab === one) continue;
+    routeLine(S, P, (one != null ? 1.6 : 3.4) * ss, one != null ? 0.35 : 1, one != null ? 1 : 6);
+  }
+  for(const P of all) if(one == null || P.lab !== one) routeEnds(S, P, ss, one != null ? 0.35 : 1);
+  const P = one != null ? routePaths().find(p => p.lab === one) : null;
+  if(P){ routeLine(S, P, 5 * ss, 1, 6); routeTicks(S, P, ss); routeEnds(S, P, ss * 1.2, 1); }
+  ctx.restore();
+}
 document.getElementById('routeTgl').onchange = e => { routeTrails = e.target.checked; markDirty(); };
+document.getElementById('routeWho').onchange = e => { routeWho = e.target.value; markDirty(); };
+document.getElementById('routeHeat').onchange = e => { routeHeat = e.target.checked; markDirty(); };
+{ const _as = applySel; applySel = function(){ _as(); markDirty(); }; }   // 선수 카드로 한 명 고르기 → 다시 그림
+
+/* ---- 지도에서 동선 위를 눌러 구간 정하기 ----
+   [📍 지도에서 고르기] 를 켜고: 영웅이 지나간 길 위를 한 번 = 시작, 한 번 더 = 끝.
+   같은 곳을 여러 번 지났다면 시작은 «지금 재생 시각에 가장 가까운 지나감», 끝은 «시작 뒤 처음 지나감».
+   고른 영웅(선수 카드)이 없으면 누른 곳에 가장 가까이 지나간 영웅을 고른다. 켜 있는 동안은 그 영웅의
+   경기 전체 길이 옅게 깔린다. 세 번째 누름은 새 시작. Esc 또는 단추로 끈다. */
+let routePick = false, routePickStage = 0, routePickHover = null;
+const routePickBtn = document.getElementById('routePick');
+let routeFull = null;                         // {G, lab -> 0.5초 간격 [x,y,_,t]|'d'|null}
+function routeFullPath(lab){
+  if(!routeFull || routeFull.G !== G) routeFull = {G, by: {}};
+  if(!routeFull.by[lab]) routeFull.by[lab] = routeSample(G.heroes[lab], 0, G.maxT, 0.5);
+  return routeFull.by[lab];
+}
+function routeToWorld(e){
+  const r = stage.getBoundingClientRect();
+  const px = (e.clientX - r.left - ox) / z, py = (e.clientY - r.top - oy) / z, B = VB;
+  const s = Math.min(CW / (B.maxX - B.minX), CH / (B.maxY - B.minY));
+  const ox2 = (CW - (B.maxX - B.minX) * s) / 2, oy2 = (CH - (B.maxY - B.minY) * s) / 2;
+  return {x: (px - ox2) / s + B.minX, y: (CH - py - oy2) / s + B.minY, unit: 1 / (s * z)};   // unit: 화면 1px = 월드 몇 칸
+}
+/* 그 자리를 지나간 때들: 반경 안 점이 이어진 묶음마다 가장 가까운 순간 하나 */
+function routePasses(lab, w, R){
+  const pts = routeFullPath(lab), out = [];
+  let cur = null;
+  for(const q of pts){
+    const d = Array.isArray(q) ? Math.hypot(q[0] - w.x, q[1] - w.y) : Infinity;
+    if(d <= R){ if(!cur || d < cur.d) cur = cur ? Object.assign(cur, {d, t: q[3]}) : {d, t: q[3]}; }
+    else if(cur){ out.push(cur); cur = null; }
+  }
+  if(cur) out.push(cur);
+  // 0.5초 표본 사이를 1/8초로 다듬는다
+  for(const c of out){
+    let best = c;
+    for(let t = c.t - 0.5; t <= c.t + 0.5; t += 0.125){
+      const p = posAt(G.heroes[lab], t);
+      if(p && !p.dead){ const d = Math.hypot(p.x - w.x, p.y - w.y); if(d < best.d) best = {d, t}; }
+    }
+    c.t = Math.max(0, Math.min(G.maxT, best.t)); c.d = best.d;
+  }
+  return out;
+}
+function routePickAt(e, commit){
+  const w = routeToWorld(e), R = Math.max(2.5, 16 * w.unit);
+  let lab = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
+  const labs = lab != null ? [lab] : Object.keys(G.heroes).filter(l => routeShown({team: G.heroes[l].team}));
+  let best = null;
+  for(const l of labs){
+    let ps = routePasses(l, w, R);
+    if(routePickStage === 1) ps = ps.filter(p => p.t > markA + 1);
+    if(!ps.length) continue;
+    const pick = routePickStage === 1 ? ps[0]                                     // 끝: 시작 뒤 처음 지나감
+      : ps.reduce((a, b) => Math.abs(b.t - tCur) < Math.abs(a.t - tCur) ? b : a);  // 시작: 지금 시각에 가까운 지나감
+    const score = lab != null ? 0 : pick.d;
+    if(!best || score < best.score) best = {lab: l, t: pick.t, score};
+  }
+  if(!commit){ routePickHover = best; markDirty(); return; }
+  if(!best){ setStatus(routePickStage === 1 ? '시작 뒤로 그 자리를 지나간 적이 없어요 — 길 위(옅은 선)를 누르세요' : '여기를 지나간 영웅이 없어요 — 길 위를 누르세요'); return; }
+  if(lab == null){ selPlayer = best.lab; applySel(); }
+  if(routePickStage !== 1){
+    markA = best.t; markB = null; routePickStage = 1;
+    seekTo(best.t);
+    drawSpanBand();
+    setStatus(`시작 ${fmtT(best.t)} — 이제 끝낼 곳을 길 위에서 누르세요`);
+  } else {
+    markB = best.t; routePickStage = 2;
+    if(!routeTrails){ routeTrails = true; document.getElementById('routeTgl').checked = true; }
+    routeCache = null; drawSpanBand(); routeSync();
+    setStatus(`구간 ${fmtT(markA)} ~ ${fmtT(markB)} (${Math.round(markB - markA)}초) — 다시 누르면 새 시작`);
+  }
+  routePickHover = null; routeLabel(); markDirty();
+}
+function routePickSet(on){
+  routePick = on; routePickStage = 0; routePickHover = null;
+  routePickBtn.classList.toggle('on', on);
+  stage.classList.toggle('picking', on);
+  if(on) setStatus(selPlayer != null ? '동선 위를 눌러 시작을 고르세요 (Esc: 그만)' : '영웅이 지나간 길 위를 눌러 시작을 고르세요 — 선수 이름을 먼저 누르면 그 영웅만 (Esc: 그만)');
+  markDirty();
+}
+routePickBtn.onclick = () => { if(!G) return; routePickSet(!routePick); };
+{
+  let down = null;
+  stage.addEventListener('pointerdown', e => { if(routePick && e.button === 0 && !e.target.closest('#zbar,#tgl,#tbar,#quickmenu')) down = {x: e.clientX, y: e.clientY}; }, true);
+  stage.addEventListener('pointerup', e => {
+    if(!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+    if(routePick && G && moved < 5) routePickAt(e, true);
+  }, true);
+  let raf = 0;
+  stage.addEventListener('pointermove', e => {
+    if(!routePick || !G || down || raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; routePickAt(e, false); });
+  });
+  window.addEventListener('keydown', e => { if(e.key === 'Escape' && routePick){ routePickSet(false); setStatus('지도에서 고르기를 껐습니다'); } });
+}
+function routePickDraw(S, ss){
+  if(!routePick || !G) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const lab = selPlayer != null && G.heroes[selPlayer] ? selPlayer : routePickHover && routePickHover.lab;
+  if(lab != null){                             // 그 영웅의 경기 전체 길 — 어디를 누를 수 있는지
+    const pts = routeFullPath(lab).map(q => Array.isArray(q) ? [q[0], q[1], 1, q[3]] : q);
+    routeLine(S, {team: G.heroes[lab].team, pts}, 2.2 * ss, 0.28, 1);
+  }
+  const h = routePickHover;
+  if(h){
+    const p = posAt(G.heroes[h.lab], h.t);
+    if(p){ const [x, y] = S(p.x, p.y);
+      ctx.beginPath(); ctx.arc(x, y, 8 * ss, 0, 7);
+      ctx.lineWidth = 3 * ss; ctx.strokeStyle = '#d8b260'; ctx.stroke();
+      const s = (routePickStage === 1 ? '끝 ' : '시작 ') + fmtT(h.t);
+      ctx.font = `${Math.round(11 * ss + 3)}px ui-monospace,monospace`; ctx.textBaseline = 'bottom';
+      ctx.lineWidth = 3 * DPR; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.strokeText(s, x + 10 * ss, y - 6 * ss);
+      ctx.fillStyle = '#f0e2bd'; ctx.fillText(s, x + 10 * ss, y - 6 * ss); }
+  }
+  ctx.restore();
+}
+
+/* ---- 체력·보호막·기력 (.hsd 의 h.vit, 1초마다 — 세부 통계 프로그램의 위치 보강판이 읽은 값) ----
+   영웅 초상화 아래에 막대: 초록 = 체력, 흰 = 보호막(체력 위에 덧붙임), 파랑 = 마나·기력. 기록이 없는 .hsd 는 그대로. */
+let vitShow = true;
+function routeExtras(G, hsd){
+  const players = (G.raw && G.raw.players) || [];
+  let n = 0;
+  for(const h of hsd.heroes || []){
+    const pl = players[h.p - 1]; if(!pl) continue;
+    const hh = G.heroes[`${pl.name}(${pl.hero})`]; if(!hh) continue;
+    const T0 = (G.raw && G.raw.gates_open_loop) || 0;
+    if(h.vit && h.vit.l && h.vit.l.length){
+      hh.vit = {t: h.vit.l.map(l => (l - T0) / 16), hp: h.vit.hp, mx: h.vit.mx, sh: h.vit.sh, en: h.vit.en,
+                enMax: Math.max(1, ...h.vit.en)};
+      for(const k in h.vit) if(!(k in hh.vit) && k !== 'l') hh.vit[k] = h.vit[k];   // 속도·상태 눈금 합(st, ro, …)
+      n++;
+    }
+    if(h.quest) hh.quest = h.quest;
+  }
+  G.vitN = n;
+}
+function vitAt(v, t){
+  const T = v.t; if(!T.length || t < T[0]) return -1;
+  let lo = 0, hi = T.length - 1;
+  if(t >= T[hi]) return t - T[hi] < 2 ? hi : -1;
+  while(hi - lo > 1){ const m = (lo + hi) >> 1; if(T[m] <= t) lo = m; else hi = m; }
+  return lo;
+}
+/* 퀘스트: 목표가 있는 첫 퀘스트의 진행을 초상화 둘레 금색 호로(다 채우면 초록) */
+function questAt(q, t){
+  const T0 = (G.raw && G.raw.gates_open_loop) || 0;
+  let v = 0; for(const [l, n] of q[3]){ if((l - T0) / 16 > t) break; v = n; } return v;
+}
+function drawQuest(hh, px, py, r, ss){
+  const q = (hh.quest || []).find(q => q[1]); if(!q) return;
+  const f = Math.min(1, questAt(q, tCur) / q[1]); if(f <= 0) return;
+  ctx.beginPath(); ctx.arc(px, py, r + 6.5 * ss, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2);
+  ctx.lineWidth = 3.2 * ss; ctx.strokeStyle = f >= 1 ? '#4dbc92' : '#d8b260'; ctx.stroke();
+}
+function drawVitals(hh, px, py, r, ss){
+  if(!vitShow) return;
+  if(hh.quest) drawQuest(hh, px, py, r, ss);
+  const v = hh.vit; if(!v) return;
+  const i = vitAt(v, tCur); if(i < 0) return;
+  const mx = v.mx[i] || 0; if(mx <= 0) return;
+  const hp = Math.max(0, v.hp[i]), sh = Math.max(0, v.sh[i] || 0);
+  const W = r * 2.1, H = 4.2 * ss, x = px - W / 2, y = py + r + 5 * ss;
+  const tot = Math.max(mx, hp + sh);
+  ctx.fillStyle = 'rgba(10,14,22,.85)'; ctx.fillRect(x - ss, y - ss, W + 2 * ss, H + 2 * ss + (v.enMax > 1 ? 3 * ss : 0));
+  const f = hp / tot;
+  ctx.fillStyle = f > 0.5 ? '#4dbc92' : f > 0.25 ? '#d8b260' : '#e64343';
+  ctx.fillRect(x, y, W * f, H);
+  if(sh > 0){ ctx.fillStyle = '#e8eef6'; ctx.fillRect(x + W * f, y, W * sh / tot, H); }
+  if(v.enMax > 1){ ctx.fillStyle = '#4a9eff'; ctx.fillRect(x, y + H + ss, W * Math.max(0, v.en[i]) / v.enMax, 2 * ss); }
+  // 그 1초 동안 걸린 군중 제어(1/8초 눈금 합이 늘었으면): 초상화 위에 글자
+  if(i + 1 < v.t.length){
+    const on = VIT_CC.filter(c => v[c[0]] && v[c[0]][i + 1] > v[c[0]][i]);
+    if(on.length) vitTop.push({s: on.map(c => c[1]).join('·'), col: on[0][2], x: px, y: py - r - 6 * ss, ss});
+  }
+}
+let vitTop = [];
+function drawVitalsTop(){
+  for(const L of vitTop){
+    ctx.font = `bold ${Math.round(10 * L.ss + 2)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.lineWidth = 3 * L.ss; ctx.strokeStyle = 'rgba(10,14,22,.95)'; ctx.strokeText(L.s, L.x, L.y);
+    ctx.fillStyle = L.col; ctx.fillText(L.s, L.x, L.y);
+  }
+  ctx.textAlign = 'start'; vitTop = [];
+}
+const VIT_CC = [['st', '기절', '#ffd27a'], ['ts', '시간 정지', '#ffd27a'], ['sx', '정지', '#ffd27a'], ['zz', '수면', '#ffd27a'], ['fe', '공포', '#ffd27a'],
+  ['ta', '도발', '#ff9a7a'], ['ro', '속박', '#7fe0a0'], ['si', '침묵', '#c79bff'], ['bl', '실명', '#d0d0d0'], ['sl', '둔화', '#8cc8ff'], ['vu', '취약', '#ff8a8a']];

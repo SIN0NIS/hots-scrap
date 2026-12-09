@@ -312,6 +312,7 @@ function useHsd(hsd, name){
   if(!G){ alert('리플레이를 먼저 열어 주세요 (.hsd 는 리플레이와 같이 고르거나, 리플레이를 연 뒤에 고릅니다)'); return false; }
   const r=applyLive(G, hsd);
   if(!r.ok){ alert(r.err); return false; }
+  if(typeof routeExtras==='function') routeExtras(G, hsd);   // 체력·퀘스트(route.js) — 그 기록이 든 .hsd 만
   markDirty();
   const ndrop=Object.keys(r.drop||{}).length;
   const off=Array.isArray(hsd.check) && hsd.check[0]===false;

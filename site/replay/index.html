@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=56">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -189,6 +189,9 @@
   <!-- 동선 통계: .hsd 를 열었을 때 [📊 세부 통계] 로 펼치는 세부 통계 보기 화면(route.js) -->
   <section id="routeDock" class="frame">
     <h2 class="panhd"><span class="hd lbl">📊 세부 통계</span><span id="routeTitle">경기 전체</span>
+      <button id="routePick" class="mini" title="지도에서 영웅이 지나간 길 위를 눌러 시작·끝을 고른다 (선수 이름을 먼저 누르면 그 영웅만)">📍 지도에서 고르기</button>
+      <select id="routeWho" class="mini" title="지도에 동선을 그릴 영웅 — 선수 이름을 누르면 그 한 명만 굵게"><option value="all">동선: 모두</option><option value="t0">파랑 팀</option><option value="t1">빨강 팀</option></select>
+      <label class="mini" title="선 대신, 구간 동안 오래 머문 곳을 진하게 (5칸 격자)"><input type="checkbox" id="routeHeat"> 머문 곳</label>
       <button id="routeAll" class="mini" title="구간을 지우고 경기 전체로">전체</button>
       <button id="routeClose" class="mini" title="패널 닫기">✕</button></h2>
     <iframe id="routeFrame" title="세부 통계"></iframe>
@@ -281,7 +284,7 @@
 <script src="js/py_bundle.js?v=51"></script>
 <script src="js/pathing.js?v=51"></script>
 <script src="js/engine.js?v=56"></script>
-<script src="js/render.js?v=53"></script>
+<script src="js/render.js?v=55"></script>
 <script src="js/log.js?v=51"></script>
 <script src="js/teambar.js?v=51"></script>
 <script src="js/timeline.js?v=51"></script>
@@ -291,8 +294,8 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/route.js?v=3"></script>
-<script src="js/main.js?v=57"></script>
+<script src="js/route.js?v=10"></script>
+<script src="js/main.js?v=58"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>
 </html>

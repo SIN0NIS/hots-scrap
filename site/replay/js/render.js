@@ -201,6 +201,7 @@ function draw(){
       ctx.fillStyle=p.dead?'#5a6577':col; ctx.fill();
       ctx.lineWidth=6*ss; ctx.strokeStyle='rgba(10,14,22,.9)'; ctx.stroke();
     }
+    if(!p.dead && (hh.vit || hh.quest) && typeof drawVitals==='function') drawVitals(hh, px, py, (img?HERO_R:HERO_R*0.67)*ss, ss);   // 체력 막대(route.js)
     if(p.dead){
       // 죽었다는 것이 한눈에 보이게 회색 테두리 위에 옅은 ✕ 를 겹친다
       const r=(img?HERO_R:HERO_R*0.67)*ss;
@@ -212,6 +213,7 @@ function draw(){
       ctx.globalAlpha=1;
     }
   }
+  if(typeof drawVitalsTop==='function') drawVitalsTop();   // 군중 제어 글자 — 모든 영웅 위에(route.js)
 }
 /* 사망 위치 지도 — 게임이 PlayerDeath 에 남긴 좌표(PositionX/Y)를 그대로 찍는다. 추정이 아니다.
    죽은 영웅의 팀색 ✕. 오래된 것은 옅게, 최근 DEATH_RECENT 초 것은 진하게 + 회색 얼굴을 곁들인다. */
