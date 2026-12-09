@@ -341,6 +341,104 @@ def apply_fills_raw(hero_raw, ko_raw, ver):
     return n
 
 
+# ---------- 한국어 툴팁의 숫자가 늦게 고쳐지는 자리 ----------
+# 블리자드가 수치를 바꾸며 영어 툴팁 숫자는 고치고 한국어는 그대로 두는 일이 있다
+# (2.57.1.98858 가즈로 '폭탄 던지기': 영어 3→2초, 한국어 '3초' 그대로). 빌드메이커는 글을 그대로 보여 주니 틀린 값이 나간다.
+# 한국어·영어를 그냥 견주면 단위가 달라(0.5↔5, 12↔12000) 오탐이 많다. 그래서 '바로 앞 빌드에서 한국어 숫자가
+# 영어와 똑같았고, 이번에 영어 숫자만 바뀌고 한국어 글은 한 글자도 안 바뀐' 자리만 잡는다.
+# 잡은 것은 kolag.json 에 {빌드: {키: {ko: 그때 한국어 글, fix: [[옛, 새]]}}} 로 쌓고, 뒤 빌드에서도 한국어 글이
+# 그때와 똑같은 동안 계속 고쳐 쓴다(블리자드가 한국어를 고치면 글이 달라져 저절로 멈춘다).
+KOLAG = OUT / "kolag.json"
+TIPNUM = re.compile(r'(<c val="[^"]*" hlt-name="#TooltipNumbers">)([^<]*)(</c>)')
+NUMV = re.compile(r"\d+(?:\.\d+)?")
+LAG_FIELDS = ("fullText", "shortText")
+
+
+def tip_nums(t):
+    out = []
+    for m in TIPNUM.finditer(t or ""):
+        x = NUMV.search(m.group(2))
+        if x:
+            out.append(x.group())
+    return out
+
+
+def prev_row(row):
+    rows = sorted(load(BUILDS), key=lambda b: b["build"])
+    older = [b for b in rows if b["build"] < row["build"]]
+    return older[-1] if older else None
+
+
+def find_lag(row, ko_raw, en_raw):
+    """바로 앞 빌드와 견줘 '영어 숫자만 바뀐' 자리를 찾는다."""
+    p = prev_row(row)
+    if not p:
+        return {}
+    pv = p["version"] + ("_ptr" if p["isPtr"] else "")
+    try:
+        _, pko = resolve(pv, "kokr")
+        _, pen = resolve(pv, "enus")
+    except SystemExit:
+        return {}
+    g = lambda r: r.get("items", r)
+    ko, en, pko, pen = g(ko_raw), g(en_raw), g(pko), g(pen)
+    out = {}
+    for tab in ("ability", "talent"):
+        for f in LAG_FIELDS:
+            K, E = (ko.get(tab) or {}).get(f) or {}, (en.get(tab) or {}).get(f) or {}
+            PK, PE = (pko.get(tab) or {}).get(f) or {}, (pen.get(tab) or {}).get(f) or {}
+            for k, kv in K.items():
+                ev, pkv, pev = E.get(k), PK.get(k), PE.get(k)
+                if not all(isinstance(x, str) for x in (kv, ev, pkv, pev)) or kv != pkv or ev == pev:
+                    continue
+                a, b, c = tip_nums(kv), tip_nums(pev), tip_nums(ev)
+                # 앞 빌드에서 한국어 숫자가 영어와 같은 차례로 같았고, 영어는 같은 자리 수로 숫자만 바뀌었을 때만
+                if not a or a != b or len(b) != len(c):
+                    continue
+                # 옛 값 하나가 늘 같은 새 값으로 가야 한다(어디는 바뀌고 어디는 그대로면 한국어 차례로는 못 가린다)
+                m = {}
+                if any(m.setdefault(x, y) != y for x, y in zip(b, c)):
+                    continue
+                fix = sorted((x, y) for x, y in m.items() if x != y)
+                if fix:
+                    out[f"{tab}|{f}|{k}"] = {"ko": kv, "fix": [list(x) for x in fix]}
+    return out
+
+
+def apply_lag(row, ko_raw, en_raw):
+    """kolag.json 에 쌓인 것(이번 빌드 것 포함)을 한국어 글에 적용한다. 고친 자리 수를 돌려준다."""
+    db = load(KOLAG) if KOLAG.exists() else {}
+    ver = row["version"] + ("_ptr" if row["isPtr"] else "")
+    found = find_lag(row, ko_raw, en_raw)
+    if found:
+        db[ver] = found
+    elif ver in db:
+        del db[ver]
+    KOLAG.write_text(json.dumps(db, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    builds = {(b["version"] + ("_ptr" if b["isPtr"] else "")): b["build"] for b in load(BUILDS)}
+    ko = ko_raw.get("items", ko_raw)
+    n = 0
+    for v in sorted(db, key=lambda v: builds.get(v, 0)):
+        if builds.get(v, 0) > row["build"]:
+            continue
+        for key, ent in db[v].items():
+            tab, f, k = key.split("|", 2)
+            col = (ko.get(tab) or {}).get(f) or {}
+            if col.get(k) != ent["ko"]:
+                continue              # 한국어 글이 그 뒤로 바뀌었다 → 블리자드가 고쳤다
+            rep = dict(map(tuple, ent["fix"]))
+
+            def sub(m):
+                x = NUMV.search(m.group(2))
+                if not x or x.group() not in rep:
+                    return m.group(0)
+                s = m.group(2)
+                return m.group(1) + s[:x.start()] + rep[x.group()] + s[x.end():] + m.group(3)
+            col[k] = TIPNUM.sub(sub, col[k])
+            n += 1
+    return n
+
+
 def make(row):
     ver = row["version"] + ("_ptr" if row["isPtr"] else "")
     hero_raw, ko_raw = resolve(ver, "kokr")
@@ -348,6 +446,9 @@ def make(row):
     if n_fill:
         print(f"  {ver}: 원본이 값을 못 읽은 툴팁 {n_fill}개를 앞 빌드 원문으로 대체(fills)")
     _, en_raw = resolve(ver, "enus")
+    n_lag = apply_lag(row, ko_raw, en_raw)
+    if n_lag:
+        print(f"  {ver}: 영어만 숫자가 고쳐진 한국어 툴팁 {n_lag}개를 영어 숫자로 맞춤(kolag)")
     ko = slim(adapt(localize(hero_raw, ko_raw, en_raw), "kokr"))   # 한국어가 비면 영어로 메운다
     en = slim(adapt(localize(hero_raw, en_raw), "enus"))
     heroes = sorted(
