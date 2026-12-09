@@ -223,6 +223,19 @@
    "chains": "index builds notes-ko translate-finish"
   },
   {
+   "file": "tooltip_hidden.py",
+   "where": "server",
+   "what": "툴팁 미표기 — 자료에는 있고 툴팁에는 없는 효과(사람이 고른 PICKS 를 위키 자료에 다시 맞대어 값을 채운다, --scan 은 후보)",
+   "reads": [
+    "site/wiki/data/hero/",
+    "site/wiki/data/heroes.json"
+   ],
+   "writes": [
+    "site/data/tooltip_hidden.json"
+   ],
+   "chains": "index builds notes-ko translate-finish"
+  },
+  {
    "file": "build_hero_history_en.py",
    "where": "lib",
    "what": "영어판 영웅·전장별 이력(build_patch_index 가 부른다)",

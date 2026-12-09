@@ -41,7 +41,7 @@ def ids(a):
 
 # ───────────── 묶음 = [(단계 파일, 인자…) | (SOFT, 단계 파일, 인자…) | 함수] ─────────────
 def index_tail(prepare=True):
-    return ([("ci_prepare.py",)] if prepare else []) + [("build_patch_index.py",), (SOFT, "wiki_growth.py"), (SOFT, "tiperr_index.py"), ("build_status.py",), cleanup]
+    return ([("ci_prepare.py",)] if prepare else []) + [("build_patch_index.py",), (SOFT, "wiki_growth.py"), (SOFT, "tiperr_index.py"), (SOFT, "tooltip_hidden.py"), ("build_status.py",), cleanup]
 
 
 def cleanup():
