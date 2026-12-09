@@ -1052,7 +1052,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     const to = Object.fromEntries(pr);
     // 게임에 뜨는 한국어 글 그대로 + 틀린 숫자 바로 뒤에 빨간 (XML상 실제 값) — "5초(XML상 6초)"
     const ko = esc(f.ko || '').replace(/(\d+(?:\.\d+)?)(초|%|회|개|번|마리|명|중첩)?/g, (m, n, u) => !stale.has(n) ? m
-      : `<b class="stale">${n}${u || ''}</b><span class="xmlv" title="게임 자료(XML)의 실제 값">(XML상 ${esc(to[n])}${u || ''})</span>`);
+      : `<b class="stale">${n}${u || ''}</b><span class="xmlv" title="게임 자료(XML)의 실제 값">(${esc(to[n])}${u || ''})</span>`);
     const real = pr.length
       ? (f.real ? `<span>바뀜</span> <b>${pr.map(p => `<del>${esc(p[0])}</del> → <ins>${esc(p[1])}</ins>`).join(', ')}</b> <span class="dim">(두 빌드의 게임 원본 자료로 확인)</span>`
                 : `바뀌지 않음 — 원래부터 <b>${pr.map(p => esc(p[1])).join(', ')}</b> <span class="dim">(게임 원본 자료 그대로, 툴팁 숫자만 틀렸던 것)</span>`)
@@ -1060,7 +1060,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     return `<div class="f tipgap"><span class="k">${esc(f.field)}</span><div class="tg">
       <div><span class="tgk">실제 게임</span>${real}</div>
       <div><span class="tgk">한국어 툴팁</span><span>${ko}</span></div>
-      <div class="dim">${stale.size ? '빨간 괄호 = 게임 자료(XML)의 실제 값. 한국어 툴팁에는 아직 옛 숫자가 적혀 있어 게임 안에서도 이렇게 보입니다.' : '한국어 툴팁은 이번 빌드에서 안 고쳐졌습니다.'}</div>
+      <div class="dim">${stale.size ? '( ) 안 내용은 데이터 추출 결과입니다.' : '한국어 툴팁은 이번 빌드에서 안 고쳐졌습니다.'}</div>
       <div><span class="tgk">영어 툴팁</span><span>${markDiff(f.enDiff || '')}</span></div></div></div>`;
   }
   function fieldHTML(f, suspect) {
