@@ -6,7 +6,8 @@
   "use strict";
   var src = (document.currentScript && document.currentScript.src) || "";
   var url = src ? new URL("../data/tooltip_hidden.json", src).href : "../data/tooltip_hidden.json";
-  var DATA = null, CARDS = {}, KIND = "", queued = false;
+  var autoUrl = src ? new URL("../data/tooltip_hidden_auto.json", src).href : "../data/tooltip_hidden_auto.json";
+  var DATA = null, CARDS = {}, KIND = "", queued = false, AUTO = null, autoReq = null;
   var UNIT = { "지속 시간": "초", "주기": "초", "거리": "", "속도": "" };
 
   function esc(s) {
@@ -40,7 +41,10 @@
       ".tiphid-list h2.sec small{font-size:13px;font-weight:400;color:var(--dim,#777)}" +
       ".tiphid-list .thh{margin:14px 0 2px;font-size:16px;font-weight:700}" +
       ".tiphid-list .thh small{font-size:12px;font-weight:400;color:var(--dim,#777);margin-left:8px}" +
-      ".tiphid-list .th{border-left:3px solid var(--blue,#2f6fb3);padding-left:10px;margin-top:4px}";
+      ".tiphid-list .th{border-left:3px solid var(--blue,#2f6fb3);padding-left:10px;margin-top:4px}" +
+      ".tiphid-list .th.auto{border-left-color:var(--line,#bbb)}" +
+      ".tiphid-list .tg.a{border-style:dashed}" +
+      ".tiphid-list .autosec{margin-top:28px;border-top:2px solid var(--line,#ccc);padding-top:6px}";
     document.head.appendChild(st);
   }
   function vals(c) {
@@ -107,12 +111,59 @@
           (x.k.indexOf("tal-") === 0 ? "특성" : "기술") + " 카드로 →</a></small></div>" + one(x.c, true);
       });
     });
-    doc.innerHTML = html + "</div>";
+    doc.innerHTML = html + '<div id="tiphid-auto"></div></div>';
+    autoSec();
     document.title = "툴팁 미표기 모음 — HotS 자료 위키";
     var side = document.getElementById("side");
     if (side) side.innerHTML = "";
     document.body.classList.add("no-side");
     window.scrollTo(0, 0);
+  }
+  /* 자동 감지 · 검토 전 — 전수 조사(hots_xml/tooltip_hidden) 결과. 받는 것은 모음 화면을 열었을 때 한 번만 */
+  function autoOne(x) {
+    var c = x.c, v = [];
+    if (typeof c["지속 시간"] === "number") v.push("지속 시간 " + num(c["지속 시간"]) + "초");
+    if (typeof c["이동 속도"] === "number") v.push("이동 속도 " + (c["이동 속도"] > 0 ? "+" : "") + num(c["이동 속도"] * 100) + "%");
+    var path = c["검증"] && c["검증"]["경로"];
+    return '<div class="thh">' + esc(c["이름"]) + '<small><a href="#h.' + esc(x.h) + "." + esc(x.k) + '">' +
+      (x.k.indexOf("tal-") === 0 ? "특성" : "기술") + ' 카드로 →</a></small></div><div class="th auto"><div>' +
+      '<span class="tg k">' + esc(c["갈래"]) + '</span><span class="tg">' + esc(c["누구"]) + '</span><span class="tg a">검토 전</span></div><dl>' +
+      (v.length ? "<dt>자료 값</dt><dd>" + esc(v.join(" · ")) + "</dd>" : "") +
+      "<dt>툴팁</dt><dd>" + esc(c["툴팁"]) + "</dd>" +
+      '<dt>게임 자료</dt><dd class="src">' + esc(path ? path.join(" → ") : (c["출처"] || []).join(", ")) + "</dd></dl></div>";
+  }
+  function autoSec() {
+    var box = document.getElementById("tiphid-auto");
+    if (!box) return;
+    if (!AUTO) {
+      box.innerHTML = '<p class="thl">자동 감지 목록 불러오는 중…</p>';
+      if (!autoReq) autoReq = fetch(autoUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      autoReq.then(function (j) { AUTO = j || { "영웅": {} }; autoSec(); });
+      return;
+    }
+    var seen = {}, H = DATA["영웅"], A = AUTO["영웅"] || {}, all = [];
+    Object.keys(H).forEach(function (h) { Object.keys(H[h]).forEach(function (k) { H[h][k].forEach(function (c) { seen[c["출처"]] = 1; }); }); });
+    Object.keys(A).forEach(function (h) {
+      Object.keys(A[h]).forEach(function (k) {
+        A[h][k].forEach(function (c) {
+          if ((c["출처"] || []).some(function (s) { return seen[s]; })) return;   // 위에 이미 실린 것
+          all.push({ h: h, k: k, c: c });
+        });
+      });
+    });
+    var show = all.filter(function (x) { return !KIND || x.c["갈래"] === KIND; });
+    if (!all.length) { box.innerHTML = ""; return; }
+    var by = {}, order = [];
+    show.forEach(function (x) { var n = x.c["영웅"] || x.h; if (!by[n]) { by[n] = []; order.push(n); } by[n].push(x); });
+    order.sort(function (a, b) { return a.localeCompare(b, "ko"); });
+    var html = '<div class="autosec"><h2 class="sec">자동 감지 · 검토 전 <small>' + show.length + (KIND ? " / " + all.length : "") + "건</small></h2>" +
+      '<p class="thl">모든 기술·특성의 효과 사슬을 게임 자료(XML, ' + esc(AUTO["판"] || "") + ")에서 끝까지 따라가 툴팁과 맞대어 자동으로 찾은 것입니다. " +
+      "앞으로 내려가는 조사와 뒤로 거슬러 오르는 조사가 둘 다 이 기술에 닿고, 한국어·영어 툴팁 어디에도 그 말이 없는 것만 남겼습니다. " +
+      "사람이 하나하나 확인한 것은 아니라 잘못 잡힌 것이 섞여 있을 수 있습니다. 패치마다 다시 조사합니다.</p>";
+    order.forEach(function (n) {
+      html += '<h2 class="sec">' + esc(n) + " <small>" + by[n].length + "</small></h2>" + by[n].map(autoOne).join("");
+    });
+    box.innerHTML = html + "</div>";
   }
   function nav() {
     var n = document.getElementById("nav");
