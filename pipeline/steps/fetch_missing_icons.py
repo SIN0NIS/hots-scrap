@@ -119,6 +119,9 @@ def referenced():
             for t in d.get("특성") or []:
                 if t.get("아이콘"):
                     want.add(("abilitytalents", t["아이콘"]))
+    # 세부 통계(site/donut) 가 이름·아이콘을 손으로 붙인 효과 — 게임 자료에 이름이 없는 용의 둥지 용기사 기술
+    for n in ("storm_ui_icon_dragonknight_savagecharge.png", "storm_ui_icon_dragonknight_flamebreath.png"):
+        want.add(("abilitytalents", n))
     return want
 
 
