@@ -366,6 +366,9 @@ ul.spl li { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; min-w
   font-size:12px; color:#8193ad; }
 .shc .shc-f b { color:#c8d4e6; font-weight:600; }
 .shc .shc-z { font-size:11.5px; color:#6d7f99; margin-top:3px; }
+.shc .shc-te { margin-top:6px; padding:5px 9px; border-left:3px solid #e0a040; background:#1b2436; border-radius:4px; font-size:13px; }
+.shc .shc-te b { color:#e0a040; } .shc .shc-te small { display:block; color:#8193ad; font-size:11.5px; margin-top:2px; }
+.shc .shc-real { color:#ff6b5e; font-weight:700; }
 #bigview .hist { height:120px; }
 .ver { border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:10px 14px; margin:10px 0; }
 .ver.now { border-color:var(--blue); box-shadow:0 0 0 1px var(--blue) inset; }
@@ -1214,7 +1217,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
     Object.entries(w).forEach(([k, v]) => {
       if (FD_HIDE.has(k) || v == null || v === "" || (typeof v === "object" && !Array.isArray(v) && k !== "모으기")) return;
       if (k === "틱 속도(날것)" && v === w["틱 속도"]) return;      // 같으면 한 줄만
-      rows.push([FD_RAW[k] || k, fval(k, v)]);
+      const gv = k === "성장" ? parseFloat(String(v).replace(/[^\d.\-]/g, "")) : NaN;
+      rows.push([FD_RAW[k] || k, isNaN(gv) ? fval(k, v) : `(+${num(gv)}%)`]);
     });
     if (a["이동 거리(추정)"] != null) rows.push(["이동 거리(추정)", num(a["이동 거리(추정)"])]);
     ["탈것", "모드", "같은 칸", "이어짐", "이어받음", "딸린 곳", "보상 갈래"].forEach(k => { if (a[k] && typeof a[k] !== "object") rows.push([k, String(a[k])]); });
@@ -1402,20 +1406,28 @@ window.KS={score:score,mark:mark,esc:esc};})();
     return [["재사용", a["재사용 대기시간"], "초"], ["마나", a["마나"], ""], ...["기력", "분노", "취기", "고철", "생명력 소모"].map(k => [k, a[k], ""]),
       ["사거리", wk["사거리"] || a["사거리"], ""]].filter(x => x[1] != null && x[1] !== "");
   }
+  /* 툴팁 오류 예상(../data/tooltip_errors.json) — 그림에도 사용자 표기 '툴팁 (실제)' 로 붙인다. 괄호만 빨강, 아래에 안내 한 줄.
+     공유를 처음 열 때만 받는다(2026-12-09: 캘타스 살아있는 폭탄이 틀린 툴팁 그대로 그림에 찍혔다) */
+  let SHTE = null;
+  const shTeLoad = () => SHTE ? Promise.resolve(SHTE) : (shTeLoad.p = shTeLoad.p || fetch("../data/tooltip_errors.json")
+    .then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => (SHTE = (j && j["영웅"]) || {})));
+  const shTe = (kind, a) => { const L = SHTE && SHCTX && SHTE[SHCTX.h.id] && SHTE[SHCTX.h.id][kind + "-" + a.id]; return L && L.length ? L : null; };
+  const shTeHTML = L => L ? `<div class="shc-te"><b>⚠ 툴팁 오류 예상</b>${L.map(e => `<div>${esc(String(e["툴팁"] || "").replace(/^한국어:\s*/, ""))} <span class="shc-real">(${esc(e["실제"] || "")})</span></div>`).join("")}<small>( ) 안 내용은 데이터 추출 결과입니다.</small></div>` : "";
+  const shTeText = L => L ? ["  ⚠ 툴팁 오류 예상: " + L.map(e => `${String(e["툴팁"] || "").replace(/^한국어:\s*/, "")} (${e["실제"] || ""})`).join(" / "), "  ( ) 안 내용은 데이터 추출 결과입니다."] : [];
   function shSkill(a, det) {
     const meta = shMeta(a), rows = det ? fieldRows(a, a["위키식"] || {}).filter(r => r[0] !== "소모 자원" && r[0] !== "재사용 대기시간") : [];
     return `<div class="shc-it">${icon(a["아이콘"], "shc-ico")}<div class="shc-b"><div class="shc-t">${esc(a["이름"] || a.id)}${a["칸"] ? `<span class="shc-k">${esc(a["칸"])}</span>` : ""}</div>`
       + (meta.length ? `<div class="shc-m">${meta.map(x => `${esc(x[0])} <b>${esc(num(x[1]))}</b>${x[2]}`).join(" · ")}</div>` : "")
-      + `<div class="shc-d">${shDesc(a["설명"])}</div>${shRows(rows)}</div></div>`;
+      + `<div class="shc-d">${shDesc(a["설명"])}</div>${shTeHTML(shTe("sk", a))}${shRows(rows)}</div></div>`;
   }
   function shTal(t, det) {
     const rows = det ? [...list(t["바뀌는 값"]).map(c => ["바뀌는 값", String(c).replace(/(\d)배(?= \()/g, "$1")]), ...fieldRows(t, t["위키식"] || {})] : [];
     return `<div class="shc-it">${icon(t["아이콘"], "shc-ico")}<div class="shc-b"><div class="shc-t"><span class="shc-lv">${esc(t["레벨"] ?? "?")}레벨</span>${esc(t["이름"] || t.id)}${t["강화"] ? `<span class="shc-k">${esc(t["강화"])}</span>` : ""}</div>`
-      + `<div class="shc-d">${shDesc(t["설명"])}</div>${shRows(rows)}</div></div>`;
+      + `<div class="shc-d">${shDesc(t["설명"])}</div>${shTeHTML(shTe("tal", t))}${shRows(rows)}</div></div>`;
   }
   function shStats(c) {
     return `<table class="shc-r shc-st">${c.stats.map(([k, v, g, u]) => { const now = typeof v === "number" ? v * kL(g) : v;
-      return `<tr><td>${esc(k)}</td><td class="v">${typeof now === "number" ? esc(fmt(now)) : esc(v)}${u || ""}</td><td>${g ? "레벨당 " + esc(num(g * 100)) + "%" : ""}</td></tr>`; }).join("")}</table>`;
+      return `<tr><td>${esc(k)}</td><td class="v">${typeof now === "number" ? esc(fmt(now)) : esc(v)}${u || ""}</td><td>${g ? "(+" + esc(num(g * 100)) + "%)" : ""}</td></tr>`; }).join("")}</table>`;
   }
   const shTiers = (TS, det) => { const g = groupBy(TS, t => t["레벨"] ?? "?");
     return Object.keys(g).sort((x, y) => +x - +y).map(lv => g[lv].map(t => shTal(t, det)).join("")).join(""); };
@@ -1444,12 +1456,12 @@ window.KS={score:score,mark:mark,esc:esc};})();
       + (zero ? `<div class="shc-z">${esc(zero.replace(/^ · /, ""))}</div>` : "") + `</div>`;
     // 글로 — 대화창에 바로 붙여 넣는 꼴
     const tl = [];
-    const tSk = a => { const m = shMeta(a); tl.push(`■ ${a["이름"] || a.id}${a["칸"] ? ` [${a["칸"]}]` : ""}${m.length ? " — " + m.map(x => `${x[0]} ${num(x[1])}${x[2]}`).join(" · ") : ""}`, shPlain(a["설명"]));
+    const tSk = a => { const m = shMeta(a); tl.push(`■ ${a["이름"] || a.id}${a["칸"] ? ` [${a["칸"]}]` : ""}${m.length ? " — " + m.map(x => `${x[0]} ${num(x[1])}${x[2]}`).join(" · ") : ""}`, shPlain(a["설명"]), ...shTeText(shTe("sk", a)));
       if (det) fieldRows(a, a["위키식"] || {}).filter(r => r[0] !== "소모 자원" && r[0] !== "재사용 대기시간").forEach(r => tl.push(`  · ${shPlain(r[0])}: ${shPlain(r[1])}`)); tl.push(""); };
-    const tTal = t => { tl.push(`■ ${t["레벨"]}레벨 ${t["이름"] || t.id}${t["강화"] ? ` (${t["강화"]})` : ""}`, shPlain(t["설명"]));
+    const tTal = t => { tl.push(`■ ${t["레벨"]}레벨 ${t["이름"] || t.id}${t["강화"] ? ` (${t["강화"]})` : ""}`, shPlain(t["설명"]), ...shTeText(shTe("tal", t)));
       if (det) [...list(t["바뀌는 값"]).map(x => ["바뀌는 값", String(x)]), ...fieldRows(t, t["위키식"] || {})].forEach(r => tl.push(`  · ${shPlain(r[0])}: ${shPlain(r[1])}`)); tl.push(""); };
     tl.push(`[${h["이름"]}] ${what}`, "");
-    if (kind === "stats" || kind === "all") { c.stats.forEach(([k, v, g, u]) => { const now = typeof v === "number" ? v * kL(g) : v; tl.push(`${k}: ${typeof now === "number" ? fmt(now) : v}${u || ""}${g ? ` (레벨당 ${num(g * 100)}%)` : ""}`); }); tl.push(""); }
+    if (kind === "stats" || kind === "all") { c.stats.forEach(([k, v, g, u]) => { const now = typeof v === "number" ? v * kL(g) : v; tl.push(`${k}: ${typeof now === "number" ? fmt(now) : v}${u || ""}${g ? ` (+${num(g * 100)}%)` : ""}`); }); tl.push(""); }
     if (kind === "skills" || kind === "all") c.sk.forEach(tSk);
     if (kind === "talents" || kind === "all") { const g = groupBy(c.TS, t => t["레벨"] ?? "?"); Object.keys(g).sort((x, y) => +x - +y).forEach(lv => g[lv].forEach(tTal)); }
     if (kind === "sk" && it) { tSk(it); if (rels.length) { tl.push(`▼ 이 기술을 바꾸는 특성 ${rels.length}개`, ""); rels.slice().sort((x, y) => (x["레벨"] || 0) - (y["레벨"] || 0)).forEach(tTal); } }
@@ -1462,6 +1474,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
   function shMsg(t, bad) { const m = BV.querySelector(".shmsg"); if (m) { m.textContent = t; m.classList.toggle("bad", !!bad); } }
   function openShare(kind, iid) {
     if (!SHCTX) return;
+    if (!SHTE) { shTeLoad().then(() => openShare(kind, iid)); return; }
     const det = shDetail(kind), rel = shRelOn(), B = shBuild(kind, iid, det, rel);
     SHST = { kind, iid, det, rel, B, blob: null, url: null };
     const single = kind !== "stats";
@@ -1547,7 +1560,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
       [w["발 수"] > 1 ? `일반 공격 공격력 (한 번에 ${w["발 수"]}발, 한 발 값)` : "일반 공격 공격력", w["공격력"], +rAtk], ["초당 공격", w["초당 공격"], 0], ["일반 공격 초당 피해", w["공격력"] && w["초당 공격"] ? w["공격력"] * (w["발 수"] || 1) * w["초당 공격"] : null, +rAtk], ["공격 사거리", st["공격 사거리"], 0], ["이동 속도", st["이동 속도"], 0], ["시야", st["시야"], 0],
       ["피격 반지름 · 기술에 맞는 판정", R2["피격"] || st["반지름"], 0], ["충돌 반지름 · 유닛끼리 부딪히는 판정", R2["충돌"], 0]].filter(x => x[1] != null && x[1] !== 0);
     const statRows = stats.map(([k, v, g, u]) => { const now = typeof v === "number" ? v * kL(g) : v;
-      return `<tr><td>${esc(k)}</td><td class="n${g && LV > 0 ? " grow" : ""}">${typeof now === "number" ? fmt(now) : esc(v)}${u || ""}</td><td class="n">${g ? num(g * 100) + "%" : ""}</td><td class="n">${g && LV > 0 ? Math.round((kL(g) - 1) * 100) + "% 증가" : ""}</td></tr>`; });
+      return `<tr><td>${esc(k)}</td><td class="n${g && LV > 0 ? " grow" : ""}">${typeof now === "number" ? fmt(now) : esc(v)}${u || ""}</td><td class="n">${g ? "(+" + num(g * 100) + "%)" : ""}</td><td class="n">${g && LV > 0 ? Math.round((kL(g) - 1) * 100) + "% 증가" : ""}</td></tr>`; });
     /* **영웅 몸이 여럿이면(길 잃은 바이킹) 셋을 나란히** — 셋을 따로 조종하는 영웅 셋이라 올라프 하나로
        적으면 틀린다(사용자 2026-11-17 "3마리 영웅 다 개별로"). 표는 몸마다 한 칸, 순위표·구절판도 몸마다 따로 */
     const MB = list(h["각 영웅"]);
@@ -1561,8 +1574,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
       ["피격 반지름 · 기술에 맞는 판정", b => b["반지름"], 0], ["충돌 반지름 · 유닛끼리 부딪히는 판정", b => b["충돌 반지름"], 0]]
       .filter(([, f]) => MB.some(b => f(b) != null));
     const mbVal = (f, b, g) => { const v = f(b); return typeof v === "number" ? v * kL(g) : v; };
-    const mbTable = MB.length ? tbl(["항목", ...MB.map(b => [b["이름"]]), ["레벨당"]], mbRows.map(([k, f, g, u]) =>
-      `<tr><td>${esc(k)}</td>${MB.map(b => { const v = mbVal(f, b, g); return `<td class="n${g && LV > 0 ? " grow" : ""}">${v == null ? "—" : typeof v === "number" ? (g ? fmt(v) : num(v)) + (u || "") : esc(v)}</td>`; }).join("")}<td class="n">${g ? num(g * 100) + "%" : ""}</td></tr>`)) : "";
+    const mbTable = MB.length ? tbl(["항목", ...MB.map(b => [b["이름"]]), ["성장"]], mbRows.map(([k, f, g, u]) =>
+      `<tr><td>${esc(k)}</td>${MB.map(b => { const v = mbVal(f, b, g); return `<td class="n${g && LV > 0 ? " grow" : ""}">${v == null ? "—" : typeof v === "number" ? (g ? fmt(v) : num(v)) + (u || "") : esc(v)}</td>`; }).join("")}<td class="n">${g ? "(+" + num(g * 100) + "%)" : ""}</td></tr>`)) : "";
     const mbForms = Object.fromEntries(MB.map(b => [b["이름"], { "생명력": (b["생명력"] || 0) * kL(rLife), "생명력 재생": (b["생명력 재생"] || 0) * kL(rReg),
       "일반 공격 공격력": mbW(b)["공격력"] != null ? mbW(b)["공격력"] * kL(+rAtk) : undefined, "초당 공격": mbW(b)["초당 공격"], "공격 사거리": b["공격 사거리"] }]));
     const mbLine = f => MB.map(b => `${b["이름"]} ${f(b)}`).join(" · ");
@@ -1622,7 +1635,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
         { title: "능력치", badge: BD.sure, html: (MB.length ? `<p class="note">${esc(h["이름"])} — 영웅 <b>${MB.length}명</b>(${MB.map(b => esc(b["이름"])).join(" · ")})을 따로 조종합니다. 능력치를 영웅마다 따로 적었고, 통계 순위표에도 따로 올라갑니다.</p>`
               : st["기준 몸"] ? `<p class="note">아래 값은 <b>${esc(st["기준 몸"])}</b> 기준입니다. 다른 모습의 값은 표 아래에 있습니다.</p>` : "")
             + `<p class="note">아래 표는 리모컨 레벨을 적용한 ${LVN(LV)} 입니다(게임 파일 값 = 0레벨${MB.length ? "" : ", '0레벨 대비' 칸이 늘어난 몫"}).</p>`
-            + (MB.length ? mbTable : tbl(["항목", [`${LV}레벨`], ["레벨당"], ["0레벨 대비"]], statRows))
+            + (MB.length ? mbTable : tbl(["항목", [`${LV}레벨`], ["성장"], ["0레벨 대비"]], statRows))
             + list(h["다른 모습"]).map(f => { const fw = list(f["평타"])[0] || {};
                 return `<h3 class="sub">다른 모습 — ${esc(f["이름"])}</h3>` + tbl(["항목", [`${LV}레벨`]], [["생명력", f["생명력"], rLife], ["생명력 재생", f["생명력 재생"], rReg, "/초"], ["일반 공격 공격력", fw["공격력"], +rAtk], ["초당 공격", fw["초당 공격"], 0],
                   ["공격 사거리", f["공격 사거리"], 0], ["반지름", f["반지름"], 0]].filter(x => x[1] != null).map(([k, v, g, u]) => `<tr><td>${esc(k)}</td><td class="n${g && LV > 0 ? " grow" : ""}">${typeof v === "number" ? fmt(v * kL(g)) : esc(v)}${u || ""}</td></tr>`)); }).join("")
