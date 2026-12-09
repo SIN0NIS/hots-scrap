@@ -236,6 +236,21 @@
    "chains": "index builds notes-ko translate-finish"
   },
   {
+   "file": "tooltip_hidden_auto.py",
+   "where": "laptop",
+   "what": "툴팁 미표기 자동 감지 — 모든 기술·특성의 효과를 게임 XML 에서 끝까지 따라가 툴팁과 맞대고 거른 뒤 교차 검증(tiphid/scan·export·verify, 몇 분). herodex_update 가 도감 뒤에 부른다",
+   "reads": [
+    "../hots_xml/<판>/mods",
+    "../hots_xml/engine",
+    "site/wiki/data/hero/"
+   ],
+   "writes": [
+    "site/data/tooltip_hidden_auto.json",
+    "site/data/tooltip_hidden_all.json"
+   ],
+   "chains": "herodex_update"
+  },
+  {
    "file": "build_hero_history_en.py",
    "where": "lib",
    "what": "영어판 영웅·전장별 이력(build_patch_index 가 부른다)",

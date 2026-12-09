@@ -13,6 +13,9 @@
 (`herodex_update.installed_version` 이 설치본 대신 그 판). 새 판에 처음 나온 그림은 이 노트북에서 못 꺼낸다 — 아이콘 저장소가 채운다.
 사용자가 시킬 때만 쓴다(예약 작업이 스스로 쓰지는 않는다 — 예약 작업은 '배틀넷 업데이트 필요' 를 알리기만).
 
+**위키 갱신에 같이 묶인 것(2026-12-09)** — `herodex_update.py` 가 도감 뒤에 `tooltip_hidden_auto.py`(툴팁 미표기 자동 감지, 몇 분) 와 `tooltip_hidden.py`(사람이 고른 목록 다시 맞대기)를 부른다.
+노트북이 위키를 다시 만들 때마다 `site/data/tooltip_hidden_auto.json`·`tooltip_hidden_all.json`·`tooltip_hidden.json` 도 바뀐다 — 함께 올린다. 자세히는 [apps/wiki.md](apps/wiki.md).
+
 **서버(GitHub Actions)가 하는 일** — `.github/workflows/update-patchnotes.yml`, **6시간마다** — cron 은 UTC 00:10·06:10·12:10·18:10 = 한국 09:10·15:10·21:10·03:10
 - 확인은 요청 **3개**로 끝난다(한국어 뉴스 1 + 영어 뉴스 1 + GitHub 빌드 목록 1). 새 것이 없으면 그대로 끝난다.
 - 블리자드 뉴스에 **한국어 공식 노트**가 새로 뜨면 받아서 파싱하고 색인을 다시 만든 뒤 바로 커밋·푸시한다.

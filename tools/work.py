@@ -46,6 +46,8 @@ OWNED = [
     ("site/images/", "아이콘 임시본·목록(fetch_missing_icons.py)"),
     ("site/wiki/", "위키 생성기(노트북 hots_extract)"),
     ("site/data/herodex/", "도감 자료(노트북 update_wiki.py)"),
+    ("site/data/tooltip_hidden_auto.json", "툴팁 미표기 자동 감지(노트북 herodex_update → tooltip_hidden_auto.py)"),
+    ("site/data/tooltip_hidden_all.json", "툴팁 미표기 자동 감지(노트북 herodex_update → tooltip_hidden_auto.py)"),
     ("site/maps/book/", "그림 길잡이 생성기(노트북 그림책.py)"),
     ("site/donut/code/", "세부 통계 코드 팩(프로그램 저장소의 make_dist)"),
 ]

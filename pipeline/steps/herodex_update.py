@@ -327,6 +327,12 @@ def main():
             say("!! 사이트 자료 만들기가 실패했습니다.")
             return 2
         run(["pipeline/steps/build_status.py"], ROOT)
+        # 툴팁 미표기 자동 감지 — 같은 XML·같은 해석기로 모든 기술·특성을 다시 조사(몇 분). 실패해도 도감은 그대로 간다
+        say("\n── ⑤-2 툴팁 미표기 자동 감지 ─────────────────")
+        code, _ = run(["pipeline/steps/tooltip_hidden_auto.py"] + (["--build", inst] if (XML / inst).is_dir() else []), ROOT)
+        if code:
+            say("   (툴팁 미표기 자동 감지 실패 — 지난 목록이 그대로 남습니다)")
+        run(["pipeline/steps/tooltip_hidden.py"], ROOT)   # 사람이 고른 목록도 새 자료에 다시 맞댄다
 
     say("\n── ⑥ 무엇이 바뀌었나 ───────────────────────")
     lines = report_changes()
