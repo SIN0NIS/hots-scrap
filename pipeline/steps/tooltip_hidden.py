@@ -43,7 +43,7 @@ PICKS = [
     ("Necromancer", "NecromancerBonePrison", "NecromancerBonePrisonReveal", "거는 효과", "드러냄", "대상이 드러남", "자료"),
     ("Nova", "NovaTripleTap", "TripleTapReveal", "거는 효과", "드러냄", "조준·사격하는 동안 대상이 드러남", "추정"),
     ("Stitches", "StitchesHook", "StitchesHookInitialStun", "거는 효과", "기절", "맞은 적을 아주 잠깐 기절시킴(끌려오기 시작할 때)", "자료"),
-    ("Tassadar", "TassadarArchon", "TassadarResonanceBeamSlow", "거는 효과", "감속", "공명 광선에 맞은 적이 잠깐 느려짐", "추정"),
+    # (2026-12-09 뺌) 태사다르 집정관 감속 — 고유 능력 '공명 광선' 의 15% 감속(그 툴팁에 있음)이 집정관 공격에도 따라온 것
     ("Tracer", "TracerRecall", "TracerRecallPrepInvuln", "거는 효과", "무적", "쓰는 순간 아주 잠깐 무적·저지 불가", "자료"),
     ("Tyrael", "TyraelJudgement", "JudgementCharging", "거는 효과", "저지 불가", "대상에게 돌진하는 동안 저지 불가", "자료"),
     ("Varian", "VarianTaunt", "VarianTauntInterruptionStun", "거는 효과", "기절", "아주 짧은 기절로 대상의 정신 집중·시전을 끊음", "추정"),

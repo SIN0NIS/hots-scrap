@@ -44,6 +44,7 @@ REJECT = {
     "CrusaderBlessedHammerOrbitForce": "망치 투사체를 돌리는 힘",
     "SamuroAdvancingStrikesMoveSpeedBuff": "고유 능력 '파죽지세' 효과가 기술에 따라 들어옴(파죽지세 툴팁에 있음)",
     "StitchesGorgePreGorgeCasterBehavior": "역추적으로 닿지 않음",
+    "TassadarResonanceBeamSlow": "고유 능력 '공명 광선' 감속(툴팁에 15% 적힘)이 집정관의 강화된 공명 광선에도 따라옴",
 }
 SKIP_ID = re.compile(r"^(Mounted|SummonedUnitMountBehavior|TalentBucketBlock|SiegeMode|UsingVehicle)$|Mount(ed)?Behavior|Vehicle")
 SKIP_KIND = {"정지", "시간 정지"}
