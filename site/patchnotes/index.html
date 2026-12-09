@@ -278,6 +278,10 @@
   .hero-head { display:flex; align-items:center; gap:14px; margin:6px 0 14px; }
   .hero-head img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--gold-line); }
   .hero-head h2 { margin:0; font-size:24px; } .hero-head .d { color:var(--dim); font-size:13px; }
+  .xgo { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; }
+  .xgo a, a.xgo1 { display:inline-block; font-size:12px; padding:2px 9px; border:1px solid var(--line); border-radius:999px; color:var(--blue); text-decoration:none; background:var(--card); }
+  .xgo a:hover, a.xgo1:hover { border-color:var(--blue); }
+  a.xgo1 { margin-left:4px; }
   @media (max-width:600px) { .wrap { padding:16px 12px 50px; } .panel { padding:12px; } .row { padding:10px; } h1 { font-size:24px; } }
 
   /* ---------- 달력·통계 ---------- */
@@ -1006,6 +1010,18 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
       <div class="src">출처: <a href="${esc(doc.source)}" target="_blank" rel="noopener">${esc(doc.titleEn || doc.title)}</a> — Blizzard Entertainment. 원문 전문은 링크에서 확인하세요.</div>`;
   }
 
+  /* 다른 화면으로 — 앱끼리는 주소로만 잇는다(특성 찍기 ?hero=<내부 id>&picks=이름 · 위키 #h.<내부 id>) */
+  const encU = encodeURIComponent;
+  const heroGo = id => `<span class="xgo"><a href="../builds/?hero=${encU(id)}" title="이 영웅으로 특성 빌드 짜기">특성 찍기 ›</a><a href="../wiki/#h.${encU(id)}" title="이 영웅의 능력치·기술·특성 세부">위키 ›</a></span>`;
+  const talentGo = (id, c) => /^talent/.test(c.type || '') && c.name && !/ → /.test(c.name)
+    ? `<a class="xgo1" href="../builds/?hero=${encU(id)}&picks=${encU(c.name)}" title="이 특성을 고른 채로 특성 찍기를 엽니다">이 특성으로 빌드 짜기 ›</a>` : '';
+  /* 위키의 그 카드로 — 특성 #h.<영웅>.tal-<특성 id>, 기술 #h.<영웅>.sk-<단추 id>(위키가 앞부분이 맞는 카드로 간다) */
+  const wikiGo = (hid, c) => {
+    const raw = String(c.id || ''), t = c.type || '';
+    if (!raw || / → /.test(c.name || '')) return '';
+    const anc = /^talent/.test(t) ? 'tal-' + raw : /^ability/.test(t) ? 'sk-' + raw.split('|')[0] : '';
+    return anc ? `<a class="xgo1" href="../wiki/#h.${encU(hid)}.${encU(anc)}" title="위키에서 이 ${/^talent/.test(t) ? '특성' : '기술'}의 지금 수치·판정 전부 보기">위키에서 자세히 ›</a>` : '';
+  };
   function dataHTML(d, focus) {
     if (!d) return '<div class="empty">이 패치와 짝지어진 데이터 diff 가 없습니다.</div>';
     const ids = sortHeroes(Object.keys(d.heroes));
@@ -1014,8 +1030,8 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     const secs = shown.map(h => {
       const x = d.heroes[h];
       const n = x.added ? '신규 영웅' : x.removed ? '제거' : `${x.changes.length}개 변경`;
-      const compact = x.changes.map(c => `<div class="chg">${chgHead(c.type === 'stat' ? { unit: c.unit, name: '능력치' } : c.type === 'rename' ? { name: '이름' } : (c.type || '').startsWith('unit') ? { name: c.unit } : c, '')}<div class="bits">${dataBits(c).join('')}</div></div>`).join('');
-      return `<details class="hero-sec" ${focus || shown.length <= 6 ? 'open' : ''}><summary>${heroImg(h)}${esc(heroName(h))}<span class="n">${n}</span></summary><div class="body">${compact || '<div class="empty">—</div>'}
+      const compact = x.changes.map(c => `<div class="chg">${chgHead(c.type === 'stat' ? { unit: c.unit, name: '능력치' } : c.type === 'rename' ? { name: '이름' } : (c.type || '').startsWith('unit') ? { name: c.unit } : c, '')}<div class="bits">${dataBits(c).join('')}${x.removed ? '' : talentGo(h, c) + wikiGo(h, c)}</div></div>`).join('');
+      return `<details class="hero-sec" ${focus || shown.length <= 6 ? 'open' : ''}><summary>${heroImg(h)}${esc(heroName(h))}<span class="n">${n}</span></summary><div class="body">${x.removed ? '' : heroGo(h)}${compact || '<div class="empty">—</div>'}
         ${x.changes.length ? `<details class="raw"><summary>툴팁 문장 전체 비교</summary>${x.changes.map(changeHTML).join('')}</details>` : ''}</div></details>`;
     }).join('');
     const focusLink = focus ? `<p class="sub"><a href="?view=hero&id=${encodeURIComponent(focus)}">${esc(heroName(focus))} 전체 이력 보기 →</a></p>` : '';
@@ -1300,6 +1316,9 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     } catch (e) {}
     if (q().get('id') !== id || (q().get('hv') || 'time') !== hv) return;   // 받는 사이 다른 화면으로 갔다
     const icons = heroIcons(doc);
+    const curTal = new Set(((doc && doc.current && doc.current.talents) || []).map(t => t.name));   // 지금 있는 특성에만 '빌드 짜기'
+    const curId = {}; ((doc && doc.current && doc.current.abilities) || []).forEach(a => { if (!curId[a.name]) curId[a.name] = { id: a.id, type: 'ability', name: a.name }; });
+    ((doc && doc.current && doc.current.talents) || []).forEach(t => { curId[t.name] = { id: t.id, type: 'talent', name: t.name }; });   // 위키 카드로 가는 id
     const all = (doc ? doc.entries : []).map(e => ({ e, ...heroItems(e, show, icons) }));
     linkPtr(all);
     const onlyHidden = all.filter(x => !x.items.length).length;
@@ -1369,7 +1388,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
         const ic = icons.get(g.it.k);
         const rows = g.rows.map((r, ri) => `<div class="ir"${ri >= 4 ? ' data-rest hidden' : ''}><a class="d" href="${entLink(r.e, id)}">${r.e.date}</a><div class="iv">${(t => t ? `<div>${t}</div>` : '')(ptrTag(r.it))}${r.it.lines.length ? `<ul class="ln">${r.it.lines.map(h => `<li>${h}</li>`).join('')}</ul>` : ''}${r.it.bits.length ? `<div class="bits">${r.it.bits.join('')}</div>` : ''}</div></div>`).join('');
         const more = g.rows.length > 4 ? `<button type="button" class="imore">이전 ${g.rows.length - 4}번 더 보기</button>` : '';
-        return `${head}<div class="icard" id="it-${esc(g.it.k)}"><div class="ih">${itemIcon(ic, g.it)}<b>${esc(g.it.name)}</b>${g.it.slot ? `<span class="slot">${esc(g.it.slot)}</span>` : ''}<span class="n">${g.rows.length}번 바뀜</span></div>${rows}${more}</div>`;
+        return `${head}<div class="icard" id="it-${esc(g.it.k)}"><div class="ih">${itemIcon(ic, g.it)}<b>${esc(g.it.name)}</b>${g.it.slot ? `<span class="slot">${esc(g.it.slot)}</span>` : ''}<span class="n">${g.rows.length}번 바뀜</span></div>${rows}${more}${g.it.talent && curTal.has(g.it.name) ? talentGo(id, { type: 'talent', name: g.it.name }) : ''}${curId[g.it.name] ? wikiGo(id, curId[g.it.name]) : ''}</div>`;
       }).join('');
     } else {
       body = seriesHTML(series) || '<div class="empty">이 영웅은 수치 그래프 자료가 없습니다.</div>';
@@ -1377,7 +1396,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
 
     app.innerHTML = headHTML('heroes') + `<a id="pn-back" href="?view=heroes">← 영웅 목록</a>
       <div class="hero-head">${heroImg(id)}<div><h2>${esc(heroName(id))}</h2>
-        <div class="d"><a href="?view=cal&hero=${id}">달력에서 보기</a> · <a href="?hero=${id}">이 영웅이 나온 패치 목록</a></div></div></div>
+        <div class="d"><a href="?view=cal&hero=${id}">달력에서 보기</a> · <a href="?hero=${id}">이 영웅이 나온 패치 목록</a></div>${heroGo(id)}</div></div>
       ${summary}${ctl}
       <div class="${hv === 'time' ? 'hist' : hv === 'item' ? 'ilist' : ''}">${body || '<div class="empty">조건에 맞는 기록이 없습니다.</div>'}</div>${creditsHTML()}`;
 
@@ -2119,12 +2138,15 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
         : `<a style="opacity:.5;cursor:default" title="이 전장은 패치 노트에 따로 언급된 적이 없습니다"><span>${esc(bgName(b))}</span><span class="n">0</span></a>`).join('')}</div>` + creditsHTML();
   }
   async function renderBg(id) {
+    const raw = id;
+    /* 전장 도감은 키에 밑줄이 없다(blackheartsbay · hanamura) — 밑줄을 떼고 앞부분이 맞는 것으로 받는다 */
+    if (id && !BGS[id]) { const n = String(id).toLowerCase().replace(/[^a-z]/g, ''); const k = n && Object.keys(BGS).find(b => b.replace(/_/g, '').startsWith(n)); if (k) id = k; }
     if (!BGS[id]) { app.innerHTML = headHTML('bgs') + `<div class="empty">${esc(id || '')} 전장을 찾을 수 없습니다.</div>` + creditsHTML(); return; }
     const p = q(), showBug = p.get('bug') === '1', yr = /^\d{4}$/.test(p.get('yr') || '') ? p.get('yr') : '';
     const link = over => '?' + new URLSearchParams(Object.entries({ view: 'bg', id, yr, bug: showBug ? '1' : '', ...over }).filter(([, v]) => v)).toString();
     let doc = null;
     try { doc = await getJSON(`${PN_EN ? "battlegrounds_en" : "battlegrounds"}/${id}.json`); } catch (e) {}
-    if (q().get('id') !== id) return;
+    if (q().get('id') !== raw) return;
     const all = (doc ? doc.entries : []).map(e => {
       const secs = e.official.filter(o => showBug || secKind(o.section) !== 'bug');
       return { e, secs, bugs: e.official.length - secs.length };
@@ -2143,7 +2165,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
         ${e.translated ? `<p class="hnote" style="margin:6px 0 0">한국어 공식판이 없어 Claude 가 영어 원문을 옮겼습니다 · <a href="${href}&tab=en">영어 원문</a></p>` : ''}</div></div>`;
     }).join('');
     app.innerHTML = headHTML('bgs') + `<a id="pn-back" href="?view=bgs">← 전장 목록</a>
-      <div class="hero-head"><div><h2>${esc(bgName(id))}</h2><div class="d"><a href="?bg=${id}">이 전장이 나온 패치 목록</a></div></div></div>
+      <div class="hero-head"><div><h2>${esc(bgName(id))}</h2><div class="d"><a href="?bg=${id}">이 전장이 나온 패치 목록</a></div><span class="xgo"><a href="../maps/?bg=${encU(id)}" title="목표물 규칙·맵 흐름·회차별 자리">전장 도감 ›</a></span></div></div>
       <div class="hsum"><div class="facts"><span><b>${vis.length}</b>회 바뀜</span>${vis.length ? `<span>${vis[vis.length - 1].e.date.slice(0, 7)} ~ ${vis[0].e.date}</span>` : ''}</div>
         ${ys.length > 1 ? `<div class="yrs"><a href="${link({ yr: '' })}" class="yr all ${yr ? '' : 'on'}"><span class="c">전체</span><span class="y">${vis.length}회</span></a>
           ${ys.map(y => `<a href="${link({ yr: y === yr ? '' : y })}" class="yr ${y === yr ? 'on' : ''}" title="${y}년 ${years[y]}회"><i style="height:${Math.round(6 + years[y] / ymax * 30)}px"></i><span class="y">${y.slice(2)}</span></a>`).join('')}</div>` : ''}</div>

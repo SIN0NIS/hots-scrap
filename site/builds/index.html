@@ -126,6 +126,34 @@
         .t-icon { width: 38px; height: 38px; border: 1px solid #444; cursor: pointer; border-radius: 5px; }
         .t-icon.selected { border-color: var(--gold); box-shadow: 0 0 6px var(--gold); }
         .t-icon.sub { border: 1px dashed #4d9fff; box-shadow: 0 0 6px #4d9fff88; }
+        /* 최근 패치에서 바뀐 특성 — 아이콘 오른쪽 위 작은 점(패치 기록 recent.json) */
+        .t-wrap { position: relative; display: inline-flex; }
+        .rc-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #2ec4a6; border: 2px solid var(--card); pointer-events: none; z-index: 1; }
+        .rc-dot.in { position: static; display: inline-block; vertical-align: middle; margin-right: 5px; border: 0; }
+        .rc-line { margin-top: 3px; font-size: 12px; color: #2ec4a6; }
+        .rc-line a { color: inherit; }
+        /* '자세히' 펼침 칸 — 위키 자료 */
+        .wd-btn { margin-top: 4px; font: inherit; font-size: 12px; padding: 1px 9px; border: 1px solid #3a4a63; border-radius: 99px; background: none; color: var(--blue); cursor: pointer; }
+        .wd-box { margin-top: 6px; padding: 8px 10px; border: 1px solid #2a3a55; border-radius: 6px; font-size: 12.5px; line-height: 1.5; }
+        .wd-t { border-collapse: collapse; width: 100%; }
+        .wd-t th { text-align: left; font-weight: 600; color: #8fa2bd; padding: 2px 10px 2px 0; white-space: nowrap; vertical-align: top; width: 1%; }
+        .wd-t td { padding: 2px 0; }
+        .wd-t small { opacity: .75; }
+        .wd-sub { margin-top: 6px; font-weight: 700; color: #8fa2bd; }
+        .wd-mods { margin: 2px 0 0 16px; padding: 0; }
+        .wd-go { margin-top: 6px; }
+        .wd-go a { color: var(--blue); }
+        .wd-none { margin: 0; opacity: .75; }
+        .wd-warn { margin-left: 6px; font-size: 11.5px; color: #e0a030; white-space: nowrap; }
+        .wd-tipbox { margin: 0 0 6px; padding: 6px 8px; border-left: 3px solid #e0a030; background: rgba(224,160,48,.08); }
+        .wd-tipbox > div { margin-top: 3px; }
+        .wd-real { color: #ff5a5a; font-weight: 700; }
+        :root[data-theme="light"] .wd-btn { border-color: #b9c6d8; }
+        :root[data-theme="light"] .wd-box { border-color: #c8d3e3; background: #fff; }
+        :root[data-theme="light"] .wd-t th, :root[data-theme="light"] .wd-sub { color: #4d5f7a; }
+        :root[data-theme="light"] .wd-warn { color: #a56300; }
+        :root[data-theme="light"] .wd-real { color: #c81e1e; }
+        :root[data-theme="light"] .rc-dot { background: #0f8f78; } :root[data-theme="light"] .rc-line { color: #0f7a66; }
         .lv-list-btn { width:35px; background:none; border:1px solid #233a5c; color:var(--blue); font-weight:bold; border-radius:5px; cursor:pointer; padding:4px 0; font:inherit; font-weight:bold; flex-shrink:0; }
         .lv-list-btn:hover { border-color:var(--gold); color:var(--gold); }
         :root[data-theme="light"] .lv-list-btn { border-color:#cdd9ea; }
@@ -360,6 +388,7 @@
         <div id="hero-stat-container">
             <h2 id="hero-info-title" style="margin:0; font-size: 24px;"></h2>
             <a id="hero-wiki-link" href="../wiki/" style="font-size:12.5px; font-weight:600; text-decoration:none;" title="이 영웅의 능력치 순위·기술·특성 세부·패치 이력">위키에서 자세히 →</a>
+            <a id="hero-pn-link" href="../patchnotes/?view=heroes" style="font-size:12.5px; font-weight:600; text-decoration:none; margin-left:10px;" title="이 영웅이 패치마다 어떻게 바뀌었는지">패치 이력 →</a>
             <div style="display:flex; align-items:center; gap:8px; margin: 10px 0;">
               <div id="level-display" style="color:var(--gold); font-weight:bold;">LV 1</div>
               <button type="button" title="레벨 -1" style="background:#132b4d;border:1px solid #233a5c;color:#eaf1fa;border-radius:4px;width:26px;height:26px;cursor:pointer;font-size:15px;line-height:1;"
@@ -721,7 +750,7 @@
         function selectHero(id) {
             currentHeroId = id; const hData = getActiveData()[id];
             document.getElementById("welcome-area").style.display = "none"; hideList();
-            document.getElementById("hero-info-title").innerText = hData.name; document.getElementById("hero-wiki-link").href = "../wiki/#h." + encodeURIComponent(id); document.getElementById("hero-stat-container").style.display = "block";
+            document.getElementById("hero-info-title").innerText = hData.name; document.getElementById("hero-wiki-link").href = "../wiki/#h." + encodeURIComponent(id); document.getElementById("hero-pn-link").href = "../patchnotes/?view=hero&id=" + encodeURIComponent(id); document.getElementById("hero-stat-container").style.display = "block";
             const lvs = Object.keys(hData.talents).filter(l => hData.talents[l].length > 0).sort((a,b) => parseInt(a.replace(/\D/g,"")) - parseInt(b.replace(/\D/g,"")));
             selectedTalents = new Array(lvs.length).fill(0);
             /* ⚠ **여기서 비우면 안 된다.** `selectHero` 는 영웅을 바꿀 때만 도는 게
@@ -734,7 +763,8 @@
                 h += `<div class="tier-row"><button type="button" class="lv-list-btn" title="${currentLang==='ko'?'이 레벨 특성 모두 보기':'Show all talents of this tier'}" onclick="openTierAt('${lv}')">${lv.replace(/\D/g,"")}</button><div style="display:flex;gap:4px;">`;
                 /* 마우스를 올리면 이름·설명(점검 요청 22) · 키보드·화면 낭독기로도 고르게 단추로(점검 요청 29) */
                 hData.talents[lv].forEach((t, ti) => { const tip = (t.name + ' — ' + processTooltip(t.fullTooltip||t.description||'', currentLevel).replace(/<br>/g,' ').replace(/<[^>]*>/g,'')).replace(/"/g,'&quot;');
-                    h += `<img src="${iconUrl(t.icon)}" class="t-icon t-row-${i}" role="button" tabindex="0" alt="${t.name.replace(/"/g,'&quot;')}" title="${tip}" onclick="toggleTalent(${i}, ${ti+1}, this)">`; });
+                    const rc = recentOf(t, 'talent'), rTip = rc ? (currentLang==='ko' ? ` · 최근 패치(${rc.date.slice(5)})에서 바뀜` : ` · changed in a recent patch (${rc.date.slice(5)})`) : '';
+                    h += `<span class="t-wrap">${rc ? '<i class="rc-dot" aria-hidden="true"></i>' : ''}<img src="${iconUrl(t.icon)}" class="t-icon t-row-${i}" role="button" tabindex="0" alt="${t.name.replace(/"/g,'&quot;')}" title="${tip}${rTip}" onclick="toggleTalent(${i}, ${ti+1}, this)"></span>`; });
                 h += `</div><div class="t-info-display" id="desc-${i}" style="font-size:0.9em; color:#aaa;"></div></div>`;
             });
             // 줄마다 되풀이하던 안내는 맨 위 한 번만, '보조' 뜻을 풀어서(점검 요청 23)
@@ -783,6 +813,162 @@
             undoPaint();
         }
 
+        /* ── 최근 패치에서 바뀐 기술·특성 — 패치 기록이 만든 작은 목록(data/patchnotes/recent.json, 7KB)을 본 서버판에서만 한 번 받는다.
+           영웅 이력 파일(영웅마다 160KB)은 받지 않는다. 특성은 id(nameId) 로, 한국어판이면 이름으로도 맞춘다 */
+        var RECENT = null, recentAsked = false;
+        function loadRecent() {
+            if (recentAsked) return; recentAsked = true;
+            fetch('../data/patchnotes/recent.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+                RECENT = j; if (j && currentHeroId) paintRecent();
+            }).catch(function () {});
+        }
+        /* 목록이 영웅을 그린 뒤에 오면 — 고른 특성은 건드리지 않고 표시만 덧붙인다 */
+        function paintRecent() {
+            var hData = getActiveData()[currentHeroId]; if (!hData) return;
+            var lvs = Object.keys(hData.talents).filter(function (l) { return hData.talents[l].length > 0; }).sort(function (a, b) { return parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, '')); });
+            lvs.forEach(function (lv, i) {
+                document.querySelectorAll('.t-row-' + i).forEach(function (img, ti) {
+                    var t = hData.talents[lv][ti], rc = t && recentOf(t, 'talent'), w = img.parentNode;
+                    if (!rc || !w || w.querySelector('.rc-dot')) return;
+                    w.insertAdjacentHTML('afterbegin', '<i class="rc-dot" aria-hidden="true"></i>');
+                    img.title += currentLang === 'ko' ? ' · 최근 패치(' + rc.date.slice(5) + ')에서 바뀜' : ' · changed in a recent patch (' + rc.date.slice(5) + ')';
+                });
+            });
+            refreshTalentUI(); renderAbilities();
+        }
+        function recentOf(x, kind) {
+            if (currentChannel !== 'live') return null;
+            if (!RECENT) { loadRecent(); return null; }
+            var hid = currentHeroId, list = (RECENT.heroes || {})[hid] || [];
+            /* 특성은 buttonId 가 패치 기록의 특성 id(CTalent)다 — 꼬리 …Talent 만 붙은 것도 같은 것으로 본다. 기술은 buttonId|키 */
+            var key = kind === 'talent' ? x.buttonId : (x.buttonId + '|' + x.abilityType);
+            return list.find(function (r) {
+                if (r.t !== kind) return false;
+                if (r.id && key && (r.id === key || (kind === 'talent' && key === r.id + 'Talent'))) return true;
+                return currentLang === 'ko' && r.name === x.name;
+            }) || null;
+        }
+        function recentLine(rc) {
+            if (!rc) return '';
+            var u = '../patchnotes/?view=hero&id=' + encodeURIComponent(currentHeroId) + '&hv=item';
+            return '<div class="rc-line"><i class="rc-dot in"></i>' + (currentLang === 'ko' ? '최근 패치(' + rc.date + ')에서 바뀜 · <a href="' + u + '">패치 이력 ›</a>' : 'Changed in a recent patch (' + rc.date + ') · <a href="' + u + '">Patch history ›</a>') + '</div>';
+        }
+        /* ── '자세히' — 툴팁만으로는 모자란 것(사거리·판정·피해 표·바꾸는 특성·툴팁 오류)을 그 자리에서 펼쳐 본다.
+           자료는 위키가 만든 영웅 파일(../wiki/data/hero/<id>.json, 30KB 안팎)을 **펼칠 때만** 영웅마다 한 번 받는다 — 앱끼리는 주소·자료로만 잇는다.
+           위키 id 는 기술 = nameId(없으면 buttonId·이름), 특성 = buttonId(없으면 nameId · 같은 레벨 줄의 같은 자리) */
+        var WD = {}, WDASK = {}, TIPIDX = null, TIPASK = false, TIPFULL = null, TIPFULLASK = null;
+        function wdLoad(hid) {
+            if (!WDASK[hid]) WDASK[hid] = fetch('../wiki/data/hero/' + encodeURIComponent(hid) + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { WD[hid] = j; return j; });
+            return WDASK[hid];
+        }
+        function tipIdxLoad() {   // 툴팁 오류 색인(2KB) — 본 서버판에서만
+            if (TIPASK || currentChannel !== 'live') return; TIPASK = true;
+            fetch('../data/builds/tiperr.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { TIPIDX = j; if (j && currentHeroId) { refreshTalentUI(); renderAbilities(); } }).catch(function () {});
+        }
+        function tipFullLoad() {
+            if (!TIPFULLASK) TIPFULLASK = fetch('../data/tooltip_errors.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { TIPFULL = j; return j; });
+            return TIPFULLASK;
+        }
+        function wdFind(d, kind, x) {
+            if (!d) return null;
+            if (kind === 'sk') {
+                var L = d['기술'] || [];
+                return L.find(function (a) { return a.id === x.nameId; }) || L.find(function (a) { return a.id === x.buttonId; })
+                    || (currentLang === 'ko' ? L.find(function (a) { return a['이름'] === x.name; }) : null) || null;
+            }
+            var T = d['특성'] || [];
+            var hit = T.find(function (t) { return t.id === x.buttonId; }) || T.find(function (t) { return t.id === x.nameId; });
+            if (hit) return hit;
+            var hData = getActiveData()[currentHeroId], lvs = Object.keys(hData.talents).filter(function (l) { return hData.talents[l].length; })
+                .sort(function (a, b) { return parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, '')); });
+            var wl = Array.from(new Set(T.map(function (t) { return t['레벨']; }))).sort(function (a, b) { return a - b; });
+            for (var i = 0; i < lvs.length; i++) { var k = hData.talents[lvs[i]].indexOf(x); if (k >= 0) { var row = T.filter(function (t) { return t['레벨'] === wl[i]; }); return row[k] || null; } }
+            return null;
+        }
+        function tipHas(kind, x) {
+            tipIdxLoad();
+            var L = TIPIDX && TIPIDX['영웅'] && TIPIDX['영웅'][currentHeroId];
+            return !!(L && (L.indexOf(kind + '-' + x.nameId) >= 0 || L.indexOf(kind + '-' + x.buttonId) >= 0));
+        }
+        function tipBadge(kind, x) {
+            return tipHas(kind, x) ? '<span class="wd-warn" title="' + (currentLang === 'ko' ? '게임 툴팁 숫자가 실제 게임 자료와 다를 수 있습니다 — 자세히를 펼쳐 보세요' : 'The in-game tooltip may differ from the game data — open Details') + '">⚠ ' + (currentLang === 'ko' ? '툴팁 오류 예상' : 'Tooltip may be wrong') + '</span>' : '';
+        }
+        function wdBtn(kind, x) {
+            var id = kind === 'sk' ? x.nameId : x.buttonId;
+            return '<button type="button" class="wd-btn" data-wd="' + kind + '|' + String(id).replace(/"/g, '&quot;') + '" aria-expanded="false">' + (currentLang === 'ko' ? '자세히 ▾' : 'Details ▾') + '</button><div class="wd-box" hidden></div>';
+        }
+        function wdE(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function wdVal(v) {
+            if (v == null || v === '') return '';
+            if (Array.isArray(v)) return v.map(wdVal).filter(Boolean).join(' · ');
+            if (typeof v === 'object') return Object.keys(v).filter(function (k) { return k !== '출처'; }).map(function (k) { return wdE(k) + ' ' + wdVal(v[k]); }).join(' · ');
+            return wdE(v);
+        }
+        var WD_SKIP = { '도형': 1, '도형거리': 1, '범위': 1 };
+        function wdGrow(v) { var m = /^([\d.]+)%$/.exec(String(v || '')); return m ? '(+' + (+m[1]) + '%)' : v; }   // 레벨 성장은 (+4%) 로만
+        function wdHTML(kind, w, hid, x) {
+            var rows = [], ko = currentLang === 'ko';
+            var kv = function (k, v) { if (v !== '' && v != null && v !== '-') rows.push('<tr><th>' + wdE(k) + '</th><td>' + v + '</td></tr>'); };
+            if (kind === 'sk') {
+                if (w['재사용 대기시간'] != null) kv('재사용 대기시간', wdE(w['재사용 대기시간']) + '초');
+                if (w['마나'] != null) kv('마나', wdE(w['마나']));
+            } else {
+                if (w['강화']) kv('바꾸는 기술', wdE(w['강화']));
+                if ((w['바뀌는 값'] || []).length) kv('바뀌는 값', w['바뀌는 값'].map(wdE).join('<br>'));
+            }
+            var ws = w['위키식'] || {};
+            Object.keys(ws).forEach(function (k) { if (!WD_SKIP[k] && !/\(날것\)$/.test(k)) kv(k, k === '성장' ? wdE(wdGrow(ws[k])) : wdVal(ws[k])); });
+            (w['피해'] || []).forEach(function (f) {
+                kv('피해', wdE(f['피해량']) + (f['성장'] ? ' ' + wdE(f['성장']) : '') + (f['종류'] ? ' <small>' + wdE(f['종류']) + '</small>' : '')
+                    + (f['조건부 보정'] || []).map(function (c) { return '<br><small>' + wdE(c['언제']) + ' ' + wdE(c['값']) + '</small>'; }).join(''));
+            });
+            (w['거는 효과'] || []).forEach(function (f) { kv('거는 효과', wdE(f['종류'] || '') + (f['지속 시간'] != null ? ' ' + wdE(f['지속 시간']) + '초' : '') + (f['주기'] != null ? ' <small>주기 ' + wdE(f['주기']) + '초</small>' : '')); });
+            (w['소환'] || []).forEach(function (f) { kv('소환', wdE(f['유닛']) + (f['마리 수'] > 1 ? ' ×' + wdE(f['마리 수']) : '')); });
+            if (w['퀘스트']) kv('퀘스트', wdVal(w['퀘스트']));
+            if (w['예외']) kv('예외', wdVal(w['예외']));
+            if (w['위키'] && w['위키']['메모']) kv('메모', wdE(w['위키']['메모']));
+            var en = (w['특성 강화'] || []);
+            var mods = en.length ? '<div class="wd-sub">' + (ko ? '이 기술을 바꾸는 특성' : 'Talents that change this') + '</div><ul class="wd-mods">' + en.map(function (t) {
+                var lv = (/^(\d+)/.exec(t['단계'] || '') || [])[1];
+                return '<li><b>' + wdE(t['이름']) + '</b>' + (t['내용'] ? ' — ' + wdE(t['내용']) : '') + '</li>';
+            }).join('') + '</ul>' : '';
+            var shape = ws['도형'] ? ' · <a href="../herodex/shapes.html?hero=' + encodeURIComponent(hid) + '&q=' + encodeURIComponent(w['이름'] || '') + '">' + (ko ? '범위 그림 ›' : 'Range shape ›') + '</a>' : '';
+            var link = '<div class="wd-go"><a href="../wiki/#h.' + encodeURIComponent(hid) + '.' + kind + '-' + encodeURIComponent(w.id) + '">' + (ko ? '위키에서 전체 보기 ›' : 'Full page on the wiki ›') + '</a>' + shape
+                + ' · <a href="../patchnotes/?view=hero&id=' + encodeURIComponent(hid) + '&hv=item">' + (ko ? '패치 이력 ›' : 'Patch history ›') + '</a></div>';
+            return '<div class="wd-tip" data-tip="' + wdE(kind + '-' + w.id) + '"></div>'
+                + (rows.length ? '<table class="wd-t">' + rows.join('') + '</table>' : '<p class="wd-none">' + (ko ? '툴팁 밖에 더 적힌 값이 없습니다.' : 'Nothing beyond the tooltip.') + '</p>')
+                + mods + (ko ? '' : '<p class="wd-none">Details are from the Korean wiki data.</p>') + link;
+        }
+        /* 툴팁 오류 — 사용자 표기 규칙: 툴팁 글 뒤 괄호 안(빨강)이 실제 값, 아래에 "( ) 안 내용은 데이터 추출 결과입니다." */
+        function wdTip(box, hid) {
+            var el = box.querySelector('.wd-tip'); if (!el) return;
+            var key = el.dataset.tip, L = TIPIDX && TIPIDX['영웅'] && TIPIDX['영웅'][hid];
+            if (!L || L.indexOf(key) < 0) return;
+            tipFullLoad().then(function (j) {
+                var xs = j && j['영웅'] && j['영웅'][hid] && j['영웅'][hid][key]; if (!xs || !xs.length) return;
+                el.innerHTML = '<div class="wd-tipbox"><b>⚠ ' + (currentLang === 'ko' ? '툴팁 오류 예상' : 'Tooltip may be wrong') + '</b>' + xs.map(function (e) {
+                    return '<div>' + wdE(e['갈래'] || '') + '<br>' + wdE(e['툴팁'] || '') + ' <span class="wd-real">(' + wdE(e['실제'] || '') + ')</span></div>';
+                }).join('') + '<small>( ) 안 내용은 데이터 추출 결과입니다. · <a href="../wiki/#tiperr">툴팁 오류 전체 ›</a></small></div>';
+            });
+        }
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('.wd-btn') : null; if (!b) return;
+            var box = b.nextElementSibling; if (!box) return;
+            var open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', open);
+            b.textContent = currentLang === 'ko' ? (open ? '접기 ▴' : '자세히 ▾') : (open ? 'Hide ▴' : 'Details ▾');
+            if (!open || box.dataset.done) return;
+            var p = b.dataset.wd.split('|'), kind = p[0], id = p[1], hid = currentHeroId, hData = getActiveData()[hid];
+            var x = null;
+            if (kind === 'sk') Object.keys(hData.abilities).forEach(function (k) { (hData.abilities[k] || []).forEach(function (a) { if (!x && a.nameId === id) x = a; }); });
+            else Object.keys(hData.talents).forEach(function (k) { hData.talents[k].forEach(function (t) { if (!x && t.buttonId === id) x = t; }); });
+            box.innerHTML = '<p class="wd-none">' + (currentLang === 'ko' ? '위키 자료를 불러오는 중…' : 'Loading…') + '</p>';
+            wdLoad(hid).then(function (d) {
+                if (hid !== currentHeroId) return;
+                var w = x && wdFind(d, kind, x);
+                if (!w) { box.innerHTML = '<p class="wd-none">' + (currentLang === 'ko' ? '위키에서 이 항목을 찾지 못했습니다. ' : 'Not found in the wiki. ') + '<a href="../wiki/#h.' + encodeURIComponent(hid) + '">' + (currentLang === 'ko' ? '영웅 문서 ›' : 'Hero page ›') + '</a></p>'; return; }
+                box.innerHTML = wdHTML(kind, w, hid, x); box.dataset.done = '1'; wdTip(box, hid);
+            });
+        });
         function tierHint() {
             return currentLang==='ko'
                 ? '아이콘을 누르면 <b>메인 특성</b>(금색 테). 메인을 찍은 줄에서 다른 아이콘을 누르면 <b>보조 특성</b>(점선 테) — 상황에 따라 바꿔 찍을 대안으로, 줄마다 하나. 다시 누르면 해제, 오른쪽 클릭(폰은 길게 누르기)은 지우기. 마우스를 올리면 설명이 보입니다.'
@@ -814,7 +1000,7 @@
                 const box = document.getElementById("desc-"+ti);
                 if(tn > 0) {
                     const t = hData.talents[lvs[ti]][tn-1];
-                    box.innerHTML = `<b class="tname" style="font-size:1.1em;">${t.name}</b><div class="tdesc" style="margin-top:2px;">${processTooltip(t.fullTooltip, currentLevel)}</div>`;
+                    box.innerHTML = `<b class="tname" style="font-size:1.1em;">${t.name}</b>${tipBadge('tal', t)}<div class="tdesc" style="margin-top:2px;">${processTooltip(t.fullTooltip, currentLevel)}</div>${recentLine(recentOf(t, 'talent'))}${wdBtn('tal', t)}`;
                 } else { box.innerHTML = ''; }
             });
             updateBuildUI();
@@ -879,7 +1065,7 @@
 
         function renderAbilities() {
             const h = getActiveData()[currentHeroId]; let html = "";
-            const process = (list) => { if(!list) return; list.forEach(s => { html += `<div class="ability-item"><img src="${iconUrl(s.icon)}" class="ability-icon"><div style="flex:1"><b style="color:var(--blue)">[${s.abilityType}] ${s.name}</b><div class="tdesc" style="font-size:0.95em;">${processTooltip(s.fullTooltip||s.description, currentLevel)}</div></div></div>`; }); };
+            const process = (list) => { if(!list) return; list.forEach(s => { html += `<div class="ability-item"><img src="${iconUrl(s.icon)}" class="ability-icon"><div style="flex:1"><b style="color:var(--blue)">[${s.abilityType}] ${s.name}</b>${tipBadge('sk', s)}<div class="tdesc" style="font-size:0.95em;">${processTooltip(s.fullTooltip||s.description, currentLevel)}</div>${recentLine(recentOf(s, 'ability'))}${wdBtn('sk', s)}</div></div>`; }); };
             ["basic", "heroic", "trait", "mount", "activable"].forEach(k => process(h.abilities[k]));
             document.getElementById("ability-container").innerHTML = html;
         }

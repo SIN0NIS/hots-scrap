@@ -258,6 +258,13 @@ i.rdot { display:inline-block; width:9px; height:9px; border-radius:50%; backgro
 .sttabs button { font:inherit; font-size:14px; font-weight:600; background:none; border:0; border-bottom:3px solid transparent; margin-bottom:-2px; color:var(--dim); padding:8px 14px; cursor:pointer; white-space:nowrap; min-height:44px; }
 .sttabs button.on { color:var(--fg); border-bottom-color:var(--gold); }
 .sbar.stmea { margin:0 0 8px; }
+.sbar.stpick { align-items:center; margin:0 0 8px; }
+.sbar.stpick > .note { margin-right:2px; }
+.sbar.stpick button.pk2 { background:none; border-style:dashed; color:var(--dim); }
+.grt td { vertical-align:middle; }
+.grt tr:not(.gfirst) td.hc { border-top-color:transparent; }
+.grt td.godd b { color:var(--gold); }
+.gk { display:inline-block; font-size:11px; padding:0 6px; border-radius:99px; border:1px solid var(--line); color:var(--dim); white-space:nowrap; }
 #stq { font:inherit; font-size:13px; width:100%; max-width:260px; box-sizing:border-box; padding:7px 10px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); color:var(--fg); margin:0 0 8px; }
 .stt { max-height:72vh; overflow:auto; }
 .stt table.t th, .stt table.t td { padding:5px 8px; vertical-align:middle; }
@@ -389,6 +396,7 @@ td.diff { background:var(--blue-soft); }
 html[data-site] #theme, html[data-site] #brand .lock { display:none; }
 .rel { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:6px 0 0; font-size:13.5px; color:var(--dim); }
 .anc { margin-left:6px; font-size:12px; color:var(--dim); text-decoration:none; opacity:.55; }
+.tbg { margin-left:6px; font-size:11.5px; font-weight:400; padding:0 7px; border:1px solid var(--line); border-radius:999px; color:var(--blue, #4a9eff); text-decoration:none; white-space:nowrap; }
 .anc:hover { opacity:1; color:var(--blue); }
 /* 특성·기술 이름 옆 '#'·'공유' 는 마우스를 올리거나 눌러 들어갈 때만 보인다 — 모든 이름에 따라붙어 지저분했다(2026-11-28 점검 요청 21).
    손가락 화면(마우스 없음)은 올릴 수가 없으니 그대로 둔다. */
@@ -1512,6 +1520,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
       const bt = BV.querySelector(".bvbar b"); if (bt) bt.textContent = SHST.B.title;
       const pv = BV.querySelector(".shprev"); if (pv) pv.innerHTML = `<p class="load">그림을 만드는 중…</p>`; shRender(); }
   });
+  /* 패치 기록의 그 항목 이력으로 — 패치 기록은 항목마다 #it-<빈칸 뺀 이름>|<레벨> 자리를 둔다(앱끼리는 주소로만) */
+  const pnGo = (hid, nm, lv) => IN_SITE && nm ? `<a class="tbg" href="../patchnotes/?view=hero&id=${encodeURIComponent(hid)}&hv=item#it-${encodeURIComponent(String(nm).replace(/\s+/g, "") + "|" + (lv || ""))}" title="이 항목이 패치마다 어떻게 바뀌었는지">이력 ›</a>` : "";
   function pHero(id) {
     // 다른 앱(리플레이)은 영웅 내부 id 를 몰라 한글 이름으로 온다(#h.제이나) — 같은 영웅의 id 주소로 바꿔 준다
     if (!hById[id]) { const nm = (() => { try { return decodeURIComponent(id); } catch (e) { return id; } })(), f = H.find(x => x["이름"] === nm);
@@ -1587,7 +1597,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
       const t = cands.find(x => x.id === S[a.id]);
       const res = t ? combine(id, a, t) : null;
       const meta = [["재사용", a["재사용 대기시간"], "초"], ["마나", a["마나"], ""], ...["기력", "분노", "취기", "고철", "생명력 소모"].map(k => [k, a[k], ""]), ["사거리", wk["사거리"] || a["사거리"], ""]].filter(x => x[1] != null && x[1] !== "");
-      return `<div class="skill${t ? " touched" : ""}" id="sk-${esc(a.id)}">${icon(a["아이콘"])}<div><div class="nm">${esc(a["이름"] || a.id)} <span class="key">${esc(a["칸"] || "")}</span><a class="anc" href="#h.${esc(id)}.sk-${esc(a.id)}" title="이 기술로 바로 오는 주소 — 눌러서 주소창의 링크를 복사하세요" aria-label="이 기술 링크">#</a><button type="button" class="shr" data-shot="sk" data-id="${esc(a.id)}" title="이 기술을 그림·글로 공유">공유</button></div>
+      return `<div class="skill${t ? " touched" : ""}" id="sk-${esc(a.id)}">${icon(a["아이콘"])}<div><div class="nm">${esc(a["이름"] || a.id)} <span class="key">${esc(a["칸"] || "")}</span><a class="anc" href="#h.${esc(id)}.sk-${esc(a.id)}" title="이 기술로 바로 오는 주소 — 눌러서 주소창의 링크를 복사하세요" aria-label="이 기술 링크">#</a><button type="button" class="shr" data-shot="sk" data-id="${esc(a.id)}" title="이 기술을 그림·글로 공유">공유</button>${pnGo(id, a["이름"], "")}</div>
         <div class="meta">${meta.map(x => `<span>${x[0]} <b>${num(x[1])}</b>${x[2]}</span>`).join("")}${dmgTxt ? `<span>피해 <b class="calc-v">${esc(dmgTxt)}</b> ${LVN(LV)}</span>` : ""}${pctTxt ? `<span>비례 피해 <b>${capLink(esc(pctTxt))}</b></span>` : ""}</div>
         <p class="desc" style="margin:4px 0">${descHtml(a["설명"], ctx)}</p>
         ${cands.length ? selBlock(h, a.id, cands, res) : ""}
@@ -1596,7 +1606,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     };
     const tl = groupBy(TS, t => t["레벨"] ?? "?");
     const tiers = Object.keys(tl).sort((a, b) => +a - +b).map(lv => `<div class="tier"><div class="lv">${esc(lv)}<small>레벨</small><button type="button" class="shr" data-shot="tier" data-id="${esc(lv)}" title="이 레벨 특성 전부를 그림·글로 공유">공유</button></div><div class="picks">${tl[lv].map(p =>
-      `<div class="pick" id="tal-${esc(p.id)}">${icon(p["아이콘"], "ico sm")}<div><div class="nm">${esc(p["이름"] || p.id)}<a class="anc" href="#h.${esc(id)}.tal-${esc(p.id)}" title="이 특성으로 바로 오는 주소" aria-label="이 특성 링크">#</a><button type="button" class="shr" data-shot="tal" data-id="${esc(p.id)}" title="이 특성을 그림·글로 공유">공유</button></div>${p["강화"] ? `<div class="to">${esc(p["강화"])} 강화</div>` : ""}<div class="desc">${descHtml(p["설명"], ctx)}</div></div>${talentMore(h, p)}${notesBlock(id, p.id)}</div>`).join("")}</div></div>`).join("");
+      `<div class="pick" id="tal-${esc(p.id)}">${icon(p["아이콘"], "ico sm")}<div><div class="nm">${esc(p["이름"] || p.id)}<a class="anc" href="#h.${esc(id)}.tal-${esc(p.id)}" title="이 특성으로 바로 오는 주소" aria-label="이 특성 링크">#</a><button type="button" class="shr" data-shot="tal" data-id="${esc(p.id)}" title="이 특성을 그림·글로 공유">공유</button>${pnGo(id, p["이름"], p["레벨"])}${p["이름"] ? `<a class="tbg" href="../builds/?hero=${encodeURIComponent(id)}&picks=${encodeURIComponent(p["이름"])}" title="이 특성을 고른 채로 특성 찍기를 엽니다">빌드 ›</a>` : ""}</div>${p["강화"] ? `<div class="to">${esc(p["강화"])} 강화</div>` : ""}<div class="desc">${descHtml(p["설명"], ctx)}</div></div>${talentMore(h, p)}${notesBlock(id, p.id)}</div>`).join("")}</div></div>`).join("");
     const info = infobox(h["이름"], icon(h["초상화"], "pic"), [["역할군", esc(h["역할군"] || "")], ["세계관", esc(h["세계관"] || "")], ["자원", esc(st["자원"] || "")],
       ...(MB.length ? [["영웅", esc(MB.map(b => b["이름"]).join(" · ")) + ` <small class="note">따로 조종</small>`],
         ["생명력", esc(mbLine(b => fmt((b["생명력"] || 0) * kL(rLife)))) + ` <small class="note">${LV}레벨</small>`],
@@ -2208,7 +2218,17 @@ window.KS={score:score,mark:mark,esc:esc};})();
   const NEAR = 0.8;           // 한 값이 이 몫 이상이면 '거의 같은 값'
   const ROLES = ["전사", "투사", "근접 암살자", "원거리 암살자", "치유사", "지원가"];
   const rcOf = r => "rc" + Math.max(0, ROLES.indexOf(r));
-  const STTABS = [["base", "능력치"], ["skill", "기술"], ["cc", "군중 제어"], ["self", "자기 효과"]];
+  const STTABS = [["base", "능력치"], ["skill", "기술"], ["cc", "군중 제어"], ["self", "자기 효과"], ["grow", "성장률"]];
+  /* 볼 칸 고르기(사용자 2026-12-09 '다 넣으니 보기 힘들다, 골라서 1개부터 여러 개') — 탭마다 고른 칸 이름을 wiki.stCols 에 남긴다.
+     처음엔 많이 묻는 몇 칸만. 고른 칸이 없으면 표 대신 안내 */
+  const STDEF = { base: ["생명력 (1레벨)", "일반 공격 초당 피해 (1레벨)", "공격 사거리", "이동 속도"] };
+  let STPICK = (() => { try { return JSON.parse(store.get("wiki.stCols") || "{}") || {}; } catch (e) { return {}; } })();
+  function pickOf(tab, names) {
+    const p = STPICK[tab];
+    if (Array.isArray(p)) return names.filter(n => p.includes(n));
+    const d = STDEF[tab]; return d ? names.filter(n => d.includes(n)) : names.slice(0, 6);
+  }
+  const pickSave = () => store.set("wiki.stCols", JSON.stringify(STPICK));
   const STMEAS = ["재사용 대기시간", "마나 비용", "사거리", "시전 시간", "원 범위 반지름", "투사체 속도"];
   const SLOTS = ["Q", "W", "E", "R1", "R2", "R3"];
   fetch("data/stats.json").then(r => r.ok ? r.json() : null).then(j => { STX = j; if (/^#stats/.test(location.hash || "")) route(true); }).catch(() => {});
@@ -2232,6 +2252,8 @@ window.KS={score:score,mark:mark,esc:esc};})();
       ["생명력 재생 (1레벨)", h => at(h["기본"]["생명력 재생"], g(h, /^LifeRegenRate$/), 1), "", "/초"],
       ["마나 재생", h => h["기본"]["자원"] === "마나" ? h["기본"]["마나 재생"] : null, "", "/초"],
       ["생명력 레벨 성장률", h => g(h, /^LifeMax$/) ? +(g(h, /^LifeMax$/) * 100).toFixed(2) : null, "", "%"],
+      ["생명력 재생 성장률", h => g(h, /^LifeRegenRate$/) ? +(g(h, /^LifeRegenRate$/) * 100).toFixed(2) : null, "", "%"],
+      ["일반 공격 성장률", h => w0(h)["공격력"] && gA(h) ? +(gA(h) * 100).toFixed(2) : null, "일반 공격 공격력이 레벨마다 붙는 몫 — 모든 성장률은 '성장률' 탭", "%"],
       ["시야", h => h["기본"]["시야"]],
       ["피격 반지름", h => (h["반지름 둘"] || {})["피격"] || h["기본"]["반지름"], "기술에 맞는 판정"],
       ["충돌 반지름", h => (h["반지름 둘"] || {})["충돌"], "유닛끼리 부딪히는 판정"],
@@ -2344,12 +2366,18 @@ window.KS={score:score,mark:mark,esc:esc};})();
   }
   /* 순위표 본체 — 탭·검색·줄 세우기를 바꿀 때 이 상자만 다시 그린다 */
   function stBox() {
+    if (STTAB === "grow") return growBox();
     const cols0 = stCols(), hs = STTAB === "base" ? splitBodies(HS()) : HS();
     if (STTAB !== "base" && !STX) return `<p class="load">기술 수치를 불러오는 중…</p>`;
     let rows = hs.map(h => ({ h, c: cols0.map(c => c.get(h)) }));
     // 모두 같은 값·값이 하나도 없는 칸은 빼고 아래에 한 줄로
     const same = [], keep = [];
     cols0.forEach((c, i) => { const vs = rows.map(r => r.c[i]).filter(Boolean).map(x => x.v); if (!vs.length) return; if (new Set(vs.map(v => +v.toFixed(3))).size === 1 && vs.length === rows.length) same.push(`${c.n} ${num(vs[0])}${c.u}`); else keep.push(i); });
+    const avail = keep.map(i => cols0[i].n), picked = pickOf(STTAB, avail);
+    const pickBar = `<div class="sbar stpick" role="group" aria-label="볼 칸 고르기"><span class="note">볼 칸 <b>${picked.length}</b>/${avail.length}</span>${avail.map(n => `<button type="button" data-stpick="${esc(n)}" aria-pressed="${picked.includes(n)}" class="${picked.includes(n) ? "on" : ""}">${esc(n)}</button>`).join("")}
+      <button type="button" class="pk2" data-stpall="1">모두</button><button type="button" class="pk2" data-stpall="0">모두 끄기</button><button type="button" class="pk2" data-stpall="">처음대로</button></div>`;
+    if (!picked.length) return pickBar + `<p class="note">위에서 볼 칸을 하나 이상 고르세요.</p>`;
+    keep.splice(0, keep.length, ...keep.filter(i => picked.includes(cols0[i].n)));
     const cols = keep.map(i => cols0[i]);
     rows = rows.map(r => ({ h: r.h, c: keep.map(i => r.c[i]) }));
     const none = rows.filter(r => !r.c.some(Boolean)).length;
@@ -2365,11 +2393,77 @@ window.KS={score:score,mark:mark,esc:esc};})();
     const cell = (x, i) => { if (!x) return `<td class="n nil">—</td>`; const s = stat[i], w = 6 + 94 * (x.v - s.lo) / ((s.hi - s.lo) || 1);   // 가장 낮은 값 6% ~ 가장 높은 값 100%
       return `<td class="n bv" style="--w:${w.toFixed(1)}%"${x.t ? ` title="${esc(x.t)}"` : ""}><b>${num(x.v)}</b>${showT && x.t ? `<small>${esc(x.t.split(" · ")[0].replace(/ [\d.,]+$/, ""))}</small>` : ""}</td>`; };
     const arrow = i => sc === i ? (d > 0 ? " ▲" : " ▼") : "";
-    return `<div class="tbl stt"><table class="t"><thead><tr><th class="hc">영웅 <span class="note">${rows.length}명</span></th>${cols.map((c, i) => `<th class="n"><button type="button" class="sth${sc === i ? " on" : ""}" data-sts="${esc(c.n)}"${c.note ? ` title="${esc(c.note)}"` : ""}><span>${esc(c.n)}${arrow(i)}</span>${c.u ? `<small>${esc(c.u)}</small>` : ""}</button></th>`).join("")}</tr>
+    return pickBar + `<div class="tbl stt"><table class="t"><thead><tr><th class="hc">영웅 <span class="note">${rows.length}명</span></th>${cols.map((c, i) => `<th class="n"><button type="button" class="sth${sc === i ? " on" : ""}" data-sts="${esc(c.n)}"${c.note ? ` title="${esc(c.note)}"` : ""}><span>${esc(c.n)}${arrow(i)}</span>${c.u ? `<small>${esc(c.u)}</small>` : ""}</button></th>`).join("")}</tr>
       <tr class="medr"><th class="hc">가운데 값</th>${stat.map((s, i) => `<th class="n">${s.n ? num(+s.med.toFixed(2)) : "—"}</th>`).join("")}</tr></thead>
       <tbody>${shown.map(r => `<tr class="${rcOf(r.h["역할군"])}"><td class="hc"><span class="hcw"><span class="no">${r.rank}</span><i class="rdot"></i>${face(r.h)}</span></td>${r.c.map(cell).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length + 1}" class="note">'${esc(q)}' 영웅이 없습니다.</td></tr>`}</tbody></table></div>
-      <p class="note">머리칸을 누르면 그 수치로 줄을 세웁니다(한 번 더 누르면 반대로). 막대는 그 칸에서 가장 낮은 값부터 가장 높은 값까지의 자리, 색은 역할군입니다.${showT ? " 칸 아래 작은 글씨는 그 값을 가진 기술이고, 칸에 손을 올리면 같은 수치의 다른 기술도 나옵니다." : ""}${none ? ` 이 갈래에 값이 없는 영웅 ${none}명은 뺐습니다.` : ""}${same.length ? ` 모두 같은 값: ${same.map(esc).join(" · ")}.` : ""}</p>`;
+      <p class="note">위 단추로 볼 칸을 고릅니다(1개부터 여러 개, 고른 것은 이 기기에 남습니다). 머리칸을 누르면 그 수치로 줄을 세웁니다(한 번 더 누르면 반대로). 막대는 그 칸에서 가장 낮은 값부터 가장 높은 값까지의 자리, 색은 역할군입니다.${showT ? " 칸 아래 작은 글씨는 그 값을 가진 기술이고, 칸에 손을 올리면 같은 수치의 다른 기술도 나옵니다." : ""}${none ? ` 이 갈래에 값이 없는 영웅 ${none}명은 뺐습니다.` : ""}${same.length ? ` 모두 같은 값: ${same.map(esc).join(" · ")}.` : ""}</p>`;
   }
+  /* ── 성장률 탭 — 모든 레벨 성장(영웅 본체·일반 공격·기술·특성·소환물). 자료는 탭을 열 때만 받는다(../data/growth.json, pipeline wiki_growth.py).
+     표기는 '(+4%)' 로만(레벨당·per level 금지). 20레벨 배율 = (1+성장)^20 — 파일 값(0레벨)에 곱하는 수 */
+  let GROW = null, growAsked = false, GRV = null, GRK = null, GROFF = false, GRSORT = 0;
+  function loadGrow() {
+    if (growAsked) return; growAsked = true;
+    fetch("../data/growth.json").then(r => r.ok ? r.json() : null).then(j => { GROW = j ? j.rows : []; stRedraw(); }).catch(() => { GROW = []; stRedraw(); });
+  }
+  const pctG = r => "(+" + num(+(r * 100).toFixed(2)) + "%)";
+  const KORD = ["본체", "일반 공격", "기술", "특성", "소환물", "?"];
+  const KNM = { "본체": "영웅 본체", "일반 공격": "일반 공격", "기술": "기술", "특성": "특성", "소환물": "소환물", "?": "주인 모름" };
+  function growBox() {
+    if (!GROW) { loadGrow(); return `<p class="load">성장률을 불러오는 중…</p>`; }
+    const ids = new Set(HS().map(h => h.id)), q = STQ.trim();
+    const base = GROW.filter(r => ids.has(r[0]) && hById[r[0]]);
+    const vals = [...new Set(base.map(r => r[3]))].sort((a, b) => base.filter(r => r[3] === b).length - base.filter(r => r[3] === a).length);
+    const kinds = KORD.filter(k => base.some(r => r[2] === k));
+    const V = GRV ? vals.filter(v => GRV.includes(v)) : vals, K = GRK ? kinds.filter(k => GRK.includes(k)) : kinds;
+    let rows = base.filter(r => V.includes(r[3]) && K.includes(r[2]) && (!GROFF || Math.abs(r[4] - 0.04) > 1e-9)
+      && (!q || hById[r[0]]["이름"].includes(q) || r[1].includes(q)));
+    const nm = r => hById[r[0]]["이름"];
+    rows.sort(GRSORT ? (a, b) => (b[4] - a[4]) * GRSORT || nm(a).localeCompare(nm(b), "ko")
+      : (a, b) => nm(a).localeCompare(nm(b), "ko") || KORD.indexOf(a[2]) - KORD.indexOf(b[2]) || a[1].localeCompare(b[1], "ko") || a[3].localeCompare(b[3], "ko"));
+    // 같은 영웅·주인·값·성장이 여럿(피해 효과가 여러 갈래)이면 한 줄로 — 몇 개인지만
+    const m = new Map(); rows.forEach(r => { const k = [r[0], r[1], r[2], r[3], r[4]].join("|"); const x = m.get(k); if (x) { x.n++; x.ids.push(r[5]); x.g = x.g && r[6]; } else m.set(k, { r, n: 1, ids: [r[5]], g: r[6] }); });
+    const list2 = [...m.values()];
+    const dist = new Map(); base.forEach(r => { const k = +(r[4] * 100).toFixed(2); dist.set(k, (dist.get(k) || 0) + 1); });
+    const distTxt = [...dist].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<b>(+${num(k)}%)</b> ${n}`).join(" · ");
+    const odd = [...new Set(base.filter(r => Math.abs(r[4] - 0.04) > 1e-9 && r[2] === "본체").map(nm))];
+    const chip = (attr, v, on, lab) => `<button type="button" ${attr}="${esc(v)}" aria-pressed="${on}" class="${on ? "on" : ""}">${esc(lab)}</button>`;
+    let prev = "";
+    const body = list2.slice(0, 1200).map(({ r, n, ids, g }) => {
+      const h = hById[r[0]], first = GRSORT || prev !== r[0]; prev = r[0];
+      return `<tr class="${rcOf(h["역할군"])}${first ? " gfirst" : ""}"><td class="hc">${first ? face(h) : ""}</td><td><span class="gk gk${KORD.indexOf(r[2])}">${esc(KNM[r[2]] || r[2])}</span>${r[1] === (KNM[r[2]] || r[2]) ? "" : " " + esc(r[1])}${g ? ` <span class="note" title="자료 id 의 낱말로 짐작한 주인">(짐작)</span>` : ""}</td>
+        <td>${esc(r[3])}${n > 1 ? ` <span class="note">×${n}</span>` : ""}</td><td class="n${Math.abs(r[4] - 0.04) > 1e-9 ? " godd" : ""}" title="${esc(ids.join(", "))}"><b>${pctG(r[4])}</b></td><td class="n">×${num(+Math.pow(1 + r[4], 20).toFixed(2))}</td></tr>`;
+    }).join("");
+    return `<p class="note">레벨이 오를 때 커지는 값 <b>전부</b>입니다(${base.length}개). 성장이 붙는 값은 영웅 본체(생명력·재생)·일반 공격만이 아니라 기술 피해·회복·보호막·소환물까지 있습니다. 갈래: ${distTxt}.${odd.length ? ` 본체 성장이 4%가 아닌 영웅: <b>${odd.map(esc).join(" · ")}</b>.` : ""}</p>
+      <div class="sbar stpick" role="group" aria-label="값 종류"><span class="note">값</span>${vals.map(v => chip("data-grv", v, V.includes(v), v)).join("")}<button type="button" class="pk2" data-grv="*">모두</button></div>
+      <div class="sbar stpick" role="group" aria-label="누구 것"><span class="note">누구 것</span>${kinds.map(k => chip("data-grk", k, K.includes(k), KNM[k])).join("")}<button type="button" class="pk2" data-grk="*">모두</button>
+        <label class="note" style="display:inline-flex;align-items:center;gap:4px;margin-left:6px"><input type="checkbox" id="groff"${GROFF ? " checked" : ""}> 4%가 아닌 것만</label></div>
+      <div class="tbl stt grt"><table class="t"><thead><tr><th class="hc">영웅 <span class="note">${new Set(list2.map(x => x.r[0])).size}명</span></th><th>누구 것</th><th>값</th>
+        <th class="n"><button type="button" class="sth${GRSORT ? " on" : ""}" data-grsort="1" title="누르면 성장이 큰 것부터 · 한 번 더 누르면 작은 것부터 · 세 번째는 영웅 순"><span>성장${GRSORT > 0 ? " ▼" : GRSORT < 0 ? " ▲" : ""}</span></button></th>
+        <th class="n" title="자료(0레벨) 값에 곱하는 수 — (1+성장)^20">20레벨 배율</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="5" class="note">맞는 성장이 없습니다.</td></tr>`}</tbody></table></div>
+      <p class="note">${list2.length > 1200 ? `너무 많아 앞 1200줄만 보입니다 — 값·누구 것·영웅 이름으로 좁혀 보세요. ` : ""}게임 자료의 값은 0레벨 값이라 1레벨 값은 ×(1+성장), 20레벨 값은 ×(1+성장)^20 입니다(<a href="#s.hero_level_scaling">영웅 레벨 성장</a>). 같은 기술에 같은 성장이 여러 효과로 나뉘어 있으면 한 줄로 묶고 ×개수를 붙였습니다. '(짐작)' 은 자료 id 의 낱말로 주인을 짐작한 것이고, 성장 칸에 손을 올리면 자료 id 가 나옵니다.</p>`;
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest && e.target.closest("[data-stpick], [data-stpall], [data-grv], [data-grk], [data-grsort]"); if (!t) return;
+    if (t.dataset.grsort) GRSORT = GRSORT === 0 ? 1 : GRSORT === 1 ? -1 : 0;
+    else if (t.dataset.grv != null || t.dataset.grk != null) {
+      const isV = t.dataset.grv != null, v = isV ? t.dataset.grv : t.dataset.grk;
+      const all = [...new Set((GROW || []).map(r => r[isV ? 3 : 2]))];
+      let cur = (isV ? GRV : GRK) || all.slice();
+      if (v === "*") cur = null;
+      else if (cur.length === all.length) cur = [v];                       // 모두 켜진 데서 누르면 그것만
+      else cur = cur.includes(v) ? cur.filter(x => x !== v) : cur.concat(v);
+      if (cur && !cur.length) cur = null;
+      if (isV) GRV = cur; else GRK = cur;
+    } else {
+      const cols = stCols().map(c => c.n), now = pickOf(STTAB, cols);
+      if (t.dataset.stpall != null) { if (t.dataset.stpall === "") delete STPICK[STTAB]; else STPICK[STTAB] = t.dataset.stpall === "1" ? cols : []; }
+      else { const n = t.dataset.stpick; STPICK[STTAB] = now.includes(n) ? now.filter(x => x !== n) : now.concat(n); }
+      pickSave();
+    }
+    stRedraw();
+  });
+  document.addEventListener("change", e => { if (e.target.id === "groff") { GROFF = e.target.checked; stRedraw(); } });
   const stRedraw = () => { const b = document.getElementById("stbox"); if (b) b.innerHTML = stBox(); };
   function stHead() {
     return `<div class="sttabs" role="tablist">${STTABS.map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === STTAB}" class="${k === STTAB ? "on" : ""}" data-sttab="${k}">${n}</button>`).join("")}</div>
@@ -2541,6 +2635,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
     if (t.dataset.sttab) { STTAB = t.dataset.sttab; STSORT = { n: "", d: -1 }; }
     else if (t.dataset.stmea) { STMEA = t.dataset.stmea; }
     else if (t.dataset.stgo) { const [tab, mea, n, d] = JSON.parse(t.dataset.stgo); STTAB = tab; if (mea) STMEA = mea; STSORT = { n, d }; STQ = "";
+      const now = pickOf(tab, stCols(tab, mea).map(c => c.n)); if (!now.includes(n)) { STPICK[tab] = now.concat(n); pickSave(); }
       const sec = document.getElementById("sthead"); if (sec) sec.scrollIntoView({ block: "start" }); }
     else { const n = t.dataset.sts; STSORT = { n, d: STSORT.n === n ? -STSORT.d : -1 }; }   // 처음엔 큰 것부터
     if (!t.dataset.sts) { const hd = document.getElementById("sthead"); if (hd) hd.innerHTML = stHead(); }
@@ -2803,6 +2898,7 @@ window.KS={score:score,mark:mark,esc:esc};})();
 
   // ── 길 ──
   let lastKey = "";
+  let ancDone = "";
   function route(keepScroll) {
     if (!M) return;
     const raw = decodeURIComponent((location.hash || "#home").slice(1));
@@ -2821,8 +2917,10 @@ window.KS={score:score,mark:mark,esc:esc};})();
     markTree(pk.includes(".") ? pk : pk + ".");
     const t = $("#doc .title"), tt = t ? t.textContent : "";
     document.title = tt && tt !== "HotS 자료 위키" ? tt + " — HotS 자료 위키" : "HotS 자료 위키";
-    const el = anc && document.getElementById(anc);
-    if (el && !keepScroll) { el.scrollIntoView({ block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    /* 다른 화면이 단추 id(MedivhPortal)로 오면 위키 id(MedivhPortalInstant)는 앞부분만 같다 — 앞부분이 맞는 첫 카드로 */
+    const el = anc && (document.getElementById(anc) || (/^(sk|tal)-[\w]+$/.test(anc) ? document.querySelector(`#doc [id^="${anc}"]`) : null));
+    /* 기술·특성 카드는 영웅 세부 자료가 온 뒤(다시 그리기 route(true))에야 생긴다 — 그 자리로 아직 못 갔으면 그때 간다 */
+    if (el && (!keepScroll || ancDone !== raw)) { ancDone = raw; el.scrollIntoView({ block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     else if (!keepScroll && raw !== lastKey) window.scrollTo(0, 0);
     lastKey = raw;
     document.body.classList.remove("tree-open", "search-open");

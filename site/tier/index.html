@@ -106,6 +106,12 @@
               display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
               min-height:calc(2.5em + 5px); }
   .hero.picked { opacity:.32; }
+  #herogo { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    max-width:calc(100vw - 24px); padding:8px 12px; border:1px solid var(--line, rgba(128,128,128,.4)); border-radius:12px; background:var(--card, #1b2333); box-shadow:0 6px 24px rgba(0,0,0,.35); font-size:13px; }
+  #herogo[hidden] { display:none; }
+  #herogo a { padding:2px 9px; border:1px solid var(--line, rgba(128,128,128,.4)); border-radius:999px; text-decoration:none; }
+  #herogo button { margin-left:4px; background:none; border:0; color:inherit; cursor:pointer; font-size:14px; }
+  body.shooting #herogo { display:none; }
   .hero mark { background:transparent; color:var(--hit); font-weight:700; }
   /* 끌고 다니는 동안 손가락을 따라다니는 복제본 */
   #ghost { position:fixed; z-index:9999; pointer-events:none; opacity:.92;
@@ -198,6 +204,7 @@
     줄 오른쪽 <kbd>↑</kbd><kbd>↓</kbd> 로 줄 차례를 바꾸고 <kbd>×</kbd> 로 줄을 지웁니다(그 줄 영웅은 보관함으로 돌아갑니다).
   </p>
 </div>
+<div id="herogo" hidden></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -480,6 +487,20 @@
   document.addEventListener('contextmenu', function (e) {
     if (e.target.closest && e.target.closest('.hero')) e.preventDefault();
   });
+
+  /* 한 번 누르기 — 아래에 그 영웅 바로가기 띠(특성 찍기·위키·패치 이력). 앱끼리는 주소로만 잇는다. 사진 찍을 땐 숨긴다 */
+  document.addEventListener('click', function (e) {
+    var bar = document.getElementById('herogo');
+    if (!bar || (e.target.closest && e.target.closest('#herogo'))) return;
+    var card = e.target.closest ? e.target.closest('.hero') : null;
+    if (!card || !HEROES || !HEROES[card.dataset.id]) { bar.hidden = true; return; }
+    var id = card.dataset.id, u = encodeURIComponent(id);
+    bar.innerHTML = '<b>' + esc(HEROES[id].name) + '</b>'
+      + '<a href="../builds/?hero=' + u + '">특성 찍기 ›</a><a href="../wiki/#h.' + u + '">위키 ›</a><a href="../patchnotes/?view=hero&id=' + u + '">패치 이력 ›</a>'
+      + '<button type="button" aria-label="닫기">✕</button>';
+    bar.hidden = false;
+  });
+  document.getElementById('herogo').addEventListener('click', function (e) { if (e.target.closest('button')) this.hidden = true; });
 
   /* 두 번 누르기 — 보관함이면 맨 위 줄로, 줄에 있으면 보관함으로 */
   document.addEventListener('dblclick', function (e) {

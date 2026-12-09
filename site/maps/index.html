@@ -158,6 +158,8 @@ h2 { font-size:17px; font-weight:700; margin:26px 0 10px; padding-bottom:6px;
      border-bottom:2px solid var(--line); display:flex; align-items:baseline; gap:8px; }
 h2 .cnt { font-family:var(--mono); font-size:12px; color:var(--faint); font-weight:400; }
 .note { color:var(--dim); font-size:12.5px; margin:0 0 10px; }
+.xgo { display:flex; flex-wrap:wrap; gap:6px; margin:-4px 0 10px; }
+.xgo a { font-size:12px; padding:2px 9px; border:1px solid var(--line, rgba(128,128,128,.35)); border-radius:999px; text-decoration:none; color:var(--accent, #4a9eff); }
 .cols { display:grid; gap:16px; }
 @media (min-width:900px) { .cols { grid-template-columns:minmax(0,1fr) 290px; align-items:start; } }
 .mapfig { width:100%; height:auto; border:1px solid var(--line); border-radius:10px;
@@ -834,7 +836,24 @@ function 규칙절(m) {
 }
 
 /* ── 한 전장 그리기 */
-let 고른 = MAPS.전장[0].키;
+/* 주소로 전장 고르기 — ?bg=<키>. 패치 기록·자료실의 키(blackheart_s_bay · hanamura_temple)도 밑줄을 떼고 앞부분으로 받는다 */
+const LIBMAP = { alteracpass: 'alterac_pass', battlefieldofeternity: 'battlefield_of_eternity', blackheartsbay: 'blackheart_s_bay',
+  braxisholdout: 'braxis_holdout', cursedhollow: 'cursed_hollow', dragonshire: 'dragon_shire', gardenofterror: 'garden_of_terror',
+  hanamura: 'hanamura_temple', hauntedmines: 'haunted_mines', infernalshrines: 'infernal_shrines', skytemple: 'sky_temple',
+  tombofthespiderqueen: 'tomb_of_the_spider_queen', towersofdoom: 'towers_of_doom', volskaya: 'volskaya_foundry', warheadjunction: 'warhead_junction' };
+function 주소전장() {
+  const n = (new URLSearchParams(location.search).get('bg') || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!n) return null;
+  const m = MAPS.전장.find(x => x.키 === n) || MAPS.전장.find(x => n.startsWith(x.키));
+  return m ? m.키 : null;
+}
+function 주소맞춤() {
+  const u = new URL(location.href);
+  if (u.searchParams.get('bg') === 고른) return;
+  u.searchParams.set('bg', 고른);
+  history.replaceState(null, '', u);
+}
+let 고른 = 주소전장() || MAPS.전장[0].키;
 let 공통열림 = false;   // 슬라이더를 움직여 다시 그려도 펼친 채로 둔다
 document.getElementById('body').addEventListener('toggle', e => {
   if (e.target.matches && e.target.matches('#s-공통')) 공통열림 = e.target.open;
@@ -923,6 +942,7 @@ function 설명그리기() {
   document.getElementById('body').innerHTML = `
     ${단계띠('기본', '처음 보는 사람용 — 무엇을 하면 무엇을 받는지, 언제 · 어디서')}
     <h2 id="s-개요">${esc(m.이름)}<span class="cnt">한눈에 · 지도 기호</span></h2>
+    <div class="xgo"><a href="../patchnotes/?view=bg&id=${encodeURIComponent(m.키)}" title="이 전장이 바뀐 공식 패치 노트 항목">패치 이력 ›</a>${LIBMAP[m.키] ? `<a href="../library/maps.html?map=${LIBMAP[m.키]}" title="게임 화면 그대로의 고화질 전장 그림">고화질 지도 ›</a>` : ''}</div>
     ${한눈에(m)}
     ${배치범례(m.키)}
     ${흐름절(m)}
@@ -952,6 +972,7 @@ document.getElementById('picker').addEventListener('click', e => {
   연출멈춤();
   고른 = b.dataset.k;
   강조번호 = null;
+  주소맞춤();
   그리기();
   document.getElementById('sidebody').scrollTop = 0;
 });

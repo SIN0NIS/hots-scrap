@@ -171,6 +171,47 @@ def write_notice(rows):
                             ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+RECENT_DAYS = 45
+
+
+def write_recent(hist_h):
+    """recent.json — 최근 라이브 패치(마지막 라이브 날부터 45일 안)에서 바뀐 기술·특성만. 특성 찍기가 '최근 패치에서 바뀜' 꼬리표에 쓴다.
+    영웅 이력 파일(영웅마다 평균 160KB)을 받지 않게 작게 따로 둔다. 공식 노트 줄(이름만)과 데이터 변경점(id·이름) 둘 다."""
+    import datetime as _dt
+    live = [e for m in hist_h.values() for e in m.values() if not e["isPtr"]]
+    if not live:
+        return
+    last = max(e["date"] for e in live)
+    since = (_dt.date.fromisoformat(last) - _dt.timedelta(days=RECENT_DAYS)).isoformat()
+    out = {}
+    for hid, m in hist_h.items():
+        seen = {}
+        for e in m.values():
+            if e["isPtr"] or e["date"] < since:
+                continue
+            items = []
+            for o in e["official"]:
+                if "버그" in o["section"] or "수집품" in o["section"]:
+                    continue
+                for c in o.get("changes") or []:
+                    if c.get("name") and c.get("group") in ("talent", "base", "heroic", "trait"):
+                        items.append(("talent" if c["group"] == "talent" else "ability", None, c["name"], c.get("level")))
+            for c in (e.get("data") or {}).get("changes") or []:
+                t = c.get("type") or ""
+                if t in ("talent", "ability", "talent_added", "ability_added") and c.get("name") and " → " not in c["name"]:
+                    items.append(("talent" if t.startswith("talent") else "ability", c.get("id"), c["name"], c.get("level")))
+            for t, i, n, lv in items:
+                k = (t, n)
+                if k not in seen or seen[k]["date"] < e["date"]:
+                    seen[k] = {"t": t, "name": n, "date": e["date"], **({"id": i} if i else {}), **({"level": lv} if lv else {})}
+                elif i and "id" not in seen[k]:
+                    seen[k]["id"] = i
+        if seen:
+            out[hid] = sorted(seen.values(), key=lambda x: (x["t"], x.get("level") or 0, x["name"]))
+    (PN / "recent.json").write_text(json.dumps({"last": last, "since": since, "heroes": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"recent.json: 최근 {RECENT_DAYS}일 라이브 변경 영웅 {len(out)}명 · {(PN / 'recent.json').stat().st_size // 1024}KB")
+
+
 def main():
     builds = json.loads((PN / "builds.json").read_text(encoding="utf-8"))
     diffs = {}  # (toBuild, isPtr) → 파일
@@ -372,6 +413,7 @@ def main():
         entries = [m[k] for k in sorted(m, reverse=True)]
         (PN / "battlegrounds" / f"{slug}.json").write_text(json.dumps({"id": slug, "entries": entries}, ensure_ascii=False), encoding="utf-8")
     print(f"영웅 이력 {len(hist_h)}개, 전장 이력 {len(hist_b)}개")
+    write_recent(hist_h)
     (PN / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     write_notice(rows)
     try:   # 영어판 영웅별·전장별 이력(heroes_en/) — 영어 원문·영어 변경점이 있는 만큼

@@ -193,9 +193,34 @@
     "site/data/patchnotes/tips/",
     "site/data/patchnotes/heroes_en/",
     "site/data/patchnotes/battlegrounds_en/",
-    "site/data/notice.json"
+    "site/data/notice.json",
+    "site/data/patchnotes/recent.json"
    ],
    "chains": "index (모든 묶음의 끝)"
+  },
+  {
+   "file": "wiki_growth.py",
+   "where": "server",
+   "what": "레벨 성장률 전부를 누구 것(본체·일반 공격·기술·특성·소환물)·무슨 값(피해·생명력·보호막…)으로 풀기 — 위키 통계 '성장률' 탭",
+   "reads": [
+    "site/wiki/data/hero/"
+   ],
+   "writes": [
+    "site/data/growth.json"
+   ],
+   "chains": "index builds notes-ko translate-finish"
+  },
+  {
+   "file": "tiperr_index.py",
+   "where": "server",
+   "what": "툴팁 오류 예상 목록의 작은 색인(특성 찍기 꼬리표용)",
+   "reads": [
+    "site/data/tooltip_errors.json"
+   ],
+   "writes": [
+    "site/data/builds/tiperr.json"
+   ],
+   "chains": "index builds notes-ko translate-finish"
   },
   {
    "file": "build_hero_history_en.py",

@@ -97,3 +97,10 @@
     게임 화면에서 직접 확인한 것이 아니라서 이름이 '예상' 이다. 기준 판은 글이 있는 2.57.0.98348.
     ⚠ `wiki/index.html` 에는 `<script src="../shared/tiperr.js" defer></script>` **한 줄**을 직접 넣었다 — 생성기(`../hots_extract/wiki_page.py`)에도
     같은 줄을 넣어야 위키를 다시 만들 때 안 사라진다. 카드 id 가 바뀌면 `evidence.py` 를 다시 돌린다(영웅·이름으로 짝짓는다).
+- 2026-12-09 화면끼리 잇기·통계 개편 — 생성기(`../hots_extract/wiki_page.py`)가 이 PC 에 없어 `wiki/index.html` 을 **직접 고쳤다. 생성기에도 넣을 것**:
+    - 통계 순위표 **볼 칸 고르기**(`STPICK` · localStorage `wiki.stCols` · 단추 `data-stpick`/`data-stpall`, 처음엔 `STDEF`). 능력치 탭에 '생명력 재생 성장률'·'일반 공격 성장률' 칸.
+    - 통계 **'성장률' 탭**(`growBox`) — `../data/growth.json`(PC 단계 `pipeline/steps/wiki_growth.py` 가 `wiki/data/hero/*.json` 의 `레벨 성장` 을 주인·값 이름으로 풀어 만든다, 탭을 열 때만 받는다).
+    - 특성 카드 '빌드 ›'(`.tbg`, 특성 찍기 `?hero=&picks=`) · 기술·특성 카드 '이력 ›'(`pnGo`, 패치 기록 `hv=item#it-<빈칸 뺀 이름>|<레벨>`).
+    - `route` 의 자리 찾기: `#h.<영웅>.sk-<id>` 가 없으면 **앞부분이 맞는 첫 카드**로(패치 기록은 단추 id `MedivhPortal`, 위키는 `MedivhPortalInstant`),
+      영웅 세부 자료가 늦게 와 다시 그릴 때(`route(true)`)도 아직 못 간 자리면 그때 간다(`ancDone`). 예전엔 처음 들어오면 카드까지 안 내려갔다.
+    - 다른 화면이 읽는 것: 특성 찍기 '자세히' 칸이 `wiki/data/hero/<id>.json` 의 `기술`·`특성`(id · 위키식 · 피해 · 거는 효과 · 소환 · 특성 강화 · 바뀌는 값)을 읽는다 — **이 칸 이름을 바꾸면 특성 찍기가 비어 보인다.**
