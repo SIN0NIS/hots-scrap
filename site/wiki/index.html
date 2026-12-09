@@ -2792,7 +2792,9 @@ window.KS={score:score,mark:mark,esc:esc};})();
   }
   const PKINDS = { live: "라이브", balance: "밸런스", hotfix: "핫픽스", patch: "패치", ptr: "테스트 서버", data: "자료 변경" };
   const pid = x => `${x.date}.${x.kind}${x.build ? "." + x.build : x.newsId ? ".n" + x.newsId : ""}`;
-  const pnHtml = h => String(h || "").replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+="[^"]*"/gi, "");
+  /* 공식 노트 원문에 <style>img{display:block} · p{display:inline}</style> 이 들어 있다 — 그대로 넣으면 페이지 전체에 퍼져
+     공유 그림(html2canvas)이 글자 기준선을 잘못 재 글자가 아래로 밀렸다(2026-12-09, 자리야). style 도 뺀다 */
+  const pnHtml = h => String(h || "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/\son\w+="[^"]*"/gi, "");
   const pLoading = (crumb, title, what) => page({ crumb, title, lede: "패치", sections: [{ html: `<p class="load">${what} 불러오는 중…</p>` }] });
   const pOnlySite = (crumb, title) => page({ crumb, title, lede: "패치 · 사이트에서만",
     sections: [{ html: `<p>패치 기록은 HotS Scrap 사이트에 있는 공식 패치 노트 자료를 읽어 보여 줍니다(자료가 커서 이 비공개 판에는 넣지 않았습니다).</p><p><a class="leg" href="${SITE_URL}#patches">사이트의 위키에서 보기 →</a></p>` }] });

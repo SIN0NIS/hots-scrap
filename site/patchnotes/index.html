@@ -622,7 +622,8 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     cache[path] = (async () => {
       const r = await fetch(DATA + path);
       if (!r.ok) throw new Error(path + ' ' + r.status);
-      return r.json();
+      // 공식 노트 원문에 <style>img{display:block} · p{display:inline}</style> 이 섞여 있다 — 넣으면 화면 전체에 퍼지므로 받을 때 뺀다
+      return JSON.parse((await r.text()).replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ''));
     })();
     cache[path].catch(() => { delete cache[path]; });
     return cache[path];

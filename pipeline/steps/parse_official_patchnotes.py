@@ -151,6 +151,8 @@ def clean_html(nodes):
         frag.append(NavigableString(str(el)) if isinstance(el, NavigableString) else BeautifulSoup(str(el), "html.parser"))
     for c in frag.find_all(string=lambda t: isinstance(t, Comment)):
         c.extract()
+    for t in frag.find_all(["style", "script", "link"]):   # 원문의 <style>img{display:block}</style> 이 사이트 전체에 퍼졌다(위키 공유 그림 글자가 밀림)
+        t.decompose()
     for a in frag.find_all("a"):
         if a.get("name") or a.get("id") or a.get("href", "").startswith("#"):
             a.unwrap() if a.get_text(strip=True) and not a.get("href", "").startswith("#") else a.decompose()

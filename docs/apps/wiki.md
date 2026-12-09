@@ -104,3 +104,9 @@
     - `route` 의 자리 찾기: `#h.<영웅>.sk-<id>` 가 없으면 **앞부분이 맞는 첫 카드**로(패치 기록은 단추 id `MedivhPortal`, 위키는 `MedivhPortalInstant`),
       영웅 세부 자료가 늦게 와 다시 그릴 때(`route(true)`)도 아직 못 간 자리면 그때 간다(`ancDone`). 예전엔 처음 들어오면 카드까지 안 내려갔다.
     - 다른 화면이 읽는 것: 특성 찍기 '자세히' 칸이 `wiki/data/hero/<id>.json` 의 `기술`·`특성`(id · 위키식 · 피해 · 거는 효과 · 소환 · 특성 강화 · 바뀌는 값)을 읽는다 — **이 칸 이름을 바꾸면 특성 찍기가 비어 보인다.**
+
+### 공유 그림 글자 밀림 (2026-12-09) — 생성기에도 넣을 것
+- 공식 패치 노트 원문에 `<style>img{display:block}</style>`·`p{display:inline}` 이 들어 있다. 영웅 문서의 패치 이력(`.pn`)에 그대로 넣으면 페이지 전체 `img` 가 block 이 되고,
+  html2canvas 가 글자 기준선을 잴 때 쓰는 1px 그림까지 block 이 되어 공유 그림의 글자가 아래로 밀렸다(알약 글자 잘림, 표 글자가 줄 아래로).
+- `pnHtml` 이 `<script>` 와 함께 `<style>` 도 지운다. 생성기의 같은 함수에도 넣을 것.
+- 패치 기록은 `getJSON` 이 받을 때 `<style>` 을 빼고, `parse_official_patchnotes.py` 도 앞으로 `style·script·link` 를 버린다.
