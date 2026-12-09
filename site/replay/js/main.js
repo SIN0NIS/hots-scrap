@@ -218,6 +218,7 @@ function setMapLock(on){
 const closeRep=document.getElementById('closeRep');
 closeRep.onclick=()=>{
   G=null; repSlug=null; tCur=0; playing=false; logCount=-1;
+  routeReset();
   playBtn.textContent='▶ 재생'; seek.value=0; clock.firstChild.textContent='00:00';
   document.getElementById('mapName').textContent='';
   logEl.innerHTML='<div class="empty">리플레이를 열면 이벤트가 여기에 표시됩니다</div>';
@@ -339,6 +340,7 @@ async function openFiles(fs){
   if(!hsdF && !rep){ alert('.StormReplay · .hsd · .json 파일만 열 수 있어요'); return; }
   try{
     const hsd = hsdF ? await readHsd(hsdF) : null;
+    const hsdBuf = hsdF && hsd && hsd.rv ? await hsdF.arrayBuffer() : null;   // 동선 통계 패널에 넘길 원본(route.js)
     if(!rep && hsd){
       if(hsd.rv){                         // 재생 자료(make_rv)가 들었으면 해석 없이 바로
         load(hsd.rv);
@@ -355,6 +357,7 @@ async function openFiles(fs){
       } else load(JSON.parse(await rep.text()));
     }
     if(hsd) useHsd(hsd, hsdF.name);
+    if(hsdBuf && G) routeKeep(hsdBuf, hsdF.name);
   }catch(err){ alert('읽기 실패: '+err.message); setStatus(''); }
 }
 document.getElementById('file').onchange=ev=>{
@@ -448,9 +451,9 @@ const SRC_ALLOW=[
 ];
 window.addEventListener('load', async function(){
   if(location.protocol==='file:') return;
-  let url=null;
+  let url=null, q=new URLSearchParams();
   try{
-    const q=new URLSearchParams(location.search);
+    q=new URLSearchParams(location.search);
     url=q.get('src')||q.get('replay');
   }catch(e){}
   if(!url) return;
@@ -466,6 +469,14 @@ window.addEventListener('load', async function(){
     const blob=await res.blob();
     hideLoading();
     const name=decodeURIComponent(u.pathname.split('/').pop()||'replay.StormReplay');
+    // 세부 통계 프로그램의 [동선 통계…] — 자기 PC 서버(127.0.0.1)의 .hsd. 통계 패널은 바로 펴지 않는다
+    // (보고 싶은 사람이 [📊 세부 통계] 를 누를 때만 — 사용자 결정 2026-12-10)
+    if(/\.hsd$/i.test(name)){
+      history.replaceState(null,'',location.pathname);
+      await openFiles([new File([blob], name)]);
+      if(G && routeHsd) setStatus('세부 통계가 든 경기입니다 — 아래 [📊 세부 통계] 를 누르면 구간 통계·동선을 볼 수 있어요');
+      return;
+    }
     const raw=await parseReplay(new File([blob], name));
     load(raw);
     setStatus('파싱 완료: '+name+' — 재생을 누르세요');

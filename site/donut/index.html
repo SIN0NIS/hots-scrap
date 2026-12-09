@@ -316,7 +316,7 @@ h1#title{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px;lin
  #zoom button{min-height:34px}
  .teams{display:flex;flex-wrap:wrap;gap:6px}.teams span{flex:1 1 auto}
 }
-</style><style>#langb{display:none}</style><script>window.DONUT_SITE=1;try{localStorage.setItem('donut.lang',localStorage.getItem('scrap.lang')==='en'?'en':'ko')}catch(e){}</script></head>
+</style><style>#langb{display:none}html.embed #scrap-bar,html.embed #loadbar,html.embed #scrap-fb,html.embed #scrap-help{display:none!important}html.embed body{padding-top:0!important}</style><script>window.DONUT_SITE=1;if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');try{localStorage.setItem('donut.lang',localStorage.getItem('scrap.lang')==='en'?'en':'ko')}catch(e){}</script></head>
 <body><div class="viz-root" data-no-i18n>
 <div id="zoom"><span id="zl">글자</span> <button data-z="-1">A−</button><span id="zv">100%</span><button data-z="1">A+</button><button data-z="0" id="z0">기본</button><button id="langb" title="언어 / Language">English</button><button id="themeb" title="다크/라이트 · Dark/Light">☀</button><button id="snapb">그림 저장</button><button id="covb">집계 범위</button></div>
 <h1 id="title">리플레이 세부 통계</h1>
@@ -601,7 +601,15 @@ function rangeUI(){
  if(g.mode!=="all"){el.insertAdjacentHTML("beforeend",'<span class="team" style="margin-left:14px">'+tr("표시","Show")+'</span>');
   [[false,tr("절대값","Absolute")],[true,tr("비율 (범위 / 전체)","Share (range / whole)")]].forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;if(cur.rel===v)b.className="on";b.onclick=()=>{cur.rel=v;refresh()};el.appendChild(b)})}
 }
-function refresh(){board();show()}
+function refresh(){board();show();routeTell()}
+// inside the 2D replay (hotscrap.com/replay, its route stats panel), by messages only (apps share no functions):
+// {donut:"open",buf} opens a game, {donut:"range",r:[a,b]|null} sets the range (seconds from the gates, null = whole
+// game); ours goes back as {donut:"range",r} (undefined: a level / per-team range the replay can't mark)
+let routeQuiet=false;
+addEventListener("message",async e=>{const m=e.data;if(e.origin!==location.origin||!m||!m.donut)return;
+ if(m.donut==="open"){try{await openBytes(m.buf);e.source.postMessage({donut:"opened"},location.origin)}catch(x){e.source.postMessage({donut:"error",msg:String(x&&x.message||x)},location.origin)}}
+ else if(m.donut==="range"&&D){const g=cur.rg;if(!m.r)g.mode="all";else{g.mode="time";g.lo=m.r[0]/60;g.hi=m.r[1]/60}cur.a=cur.b=null;routeQuiet=true;try{refresh()}finally{routeQuiet=false}}});
+function routeTell(){if(routeQuiet||window.parent===window)return;const g=cur.rg;try{window.parent.postMessage({donut:"range",r:g.mode==="all"?null:g.mode==="time"?[g.lo*60,g.hi*60]:undefined},location.origin)}catch(e){}}
 // what the panel shows on the stats tab: one hero (view "one") or the picked heroes of each team side by side ("cmp")
 function show(){if(cur.tab==="death")return;if(CMP())drawCmp();else if(cur.h!==null)draw();save()}
 // the open panel is kept: across tabs, other games (same player, else same hero) and page reloads

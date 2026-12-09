@@ -158,6 +158,7 @@ function draw(){
       drawLeap(S, L, col, a, ss);
     }
   }
+  if(typeof drawRouteTrails==='function') drawRouteTrails(S, ss);   // 구간 동선(route.js) — 영웅 아래에
   // 영웅 — 화면상 크기가 늘 일정하도록 ss(=DPR)만 곱한다
   for(const lab in G.heroes){
     const hh=G.heroes[lab], col = hh.team===0?'#339fee':'#e64343';
