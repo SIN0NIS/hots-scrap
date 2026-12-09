@@ -7,7 +7,9 @@
   var src = (document.currentScript && document.currentScript.src) || "";
   var url = src ? new URL("../data/tooltip_hidden.json", src).href : "../data/tooltip_hidden.json";
   var autoUrl = src ? new URL("../data/tooltip_hidden_auto.json", src).href : "../data/tooltip_hidden_auto.json";
+  var allUrl = src ? new URL("../data/tooltip_hidden_all.json", src).href : "../data/tooltip_hidden_all.json";
   var DATA = null, CARDS = {}, KIND = "", queued = false, AUTO = null, autoReq = null;
+  var RAW = null, rawReq = null, SHOWALL = false, WHY = "";
   var UNIT = { "지속 시간": "초", "주기": "초", "거리": "", "속도": "" };
 
   function esc(s) {
@@ -44,7 +46,16 @@
       ".tiphid-list .th{border-left:3px solid var(--blue,#2f6fb3);padding-left:10px;margin-top:4px}" +
       ".tiphid-list .th.auto{border-left-color:var(--line,#bbb)}" +
       ".tiphid-list .tg.a{border-style:dashed}" +
-      ".tiphid-list .autosec{margin-top:28px;border-top:2px solid var(--line,#ccc);padding-top:6px}";
+      ".tiphid-list .autosec{margin-top:28px;border-top:2px solid var(--line,#ccc);padding-top:6px}" +
+      ".tiphid-list .thsw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}" +
+      ".tiphid-list .tg.why{border-color:var(--dim,#999);color:var(--fg,#222)}" +
+      ".tiphid-list .tg.ok{border-color:var(--blue,#2f6fb3);color:var(--blue,#2f6fb3);font-weight:600}" +
+      ".tiphid-list .rb{margin:10px 0 2px}.tiphid-list .rb>summary{cursor:pointer;font-weight:700;list-style:none}" +
+      ".tiphid-list .rb>summary::-webkit-details-marker{display:none}" +
+      ".tiphid-list .rb>summary small{font-weight:400;color:var(--dim,#777);margin-left:6px}" +
+      ".tiphid-list .rb .tip{font-size:12.5px;color:var(--dim,#777);margin:4px 0 4px 2px;line-height:1.5}" +
+      ".tiphid-list .rr{border-left:3px solid var(--line,#bbb);padding:3px 0 3px 10px;margin:4px 0;font-size:13px;line-height:1.55}" +
+      ".tiphid-list .rr .src{display:block;overflow-wrap:anywhere}";
     document.head.appendChild(st);
   }
   function vals(c) {
@@ -156,14 +167,67 @@
     var by = {}, order = [];
     show.forEach(function (x) { var n = x.c["영웅"] || x.h; if (!by[n]) { by[n] = []; order.push(n); } by[n].push(x); });
     order.sort(function (a, b) { return a.localeCompare(b, "ko"); });
-    var html = '<div class="autosec"><h2 class="sec">자동 감지 · 검토 전 <small>' + show.length + (KIND ? " / " + all.length : "") + "건</small></h2>" +
+    var tot = AUTO["효과 전체"], raw = AUTO["미표기"];
+    var html = '<div class="autosec"><h2 class="sec">자동 감지 · 검토 전 <small>' + (KIND ? show.length + " / " : "") + all.length + "건</small></h2>" +
+      (tot ? '<div class="thsw"><button type="button" class="thf' + (SHOWALL ? "" : " on") + '" data-thall="0">걸러 낸 것 ' + all.length + " / " + tot + "</button>" +
+        '<button type="button" class="thf' + (SHOWALL ? " on" : "") + '" data-thall="1">거르기 전 전부 ' + raw + " / " + tot + "</button></div>" : "") +
       '<p class="thl">모든 기술·특성의 효과 사슬을 게임 자료(XML, ' + esc(AUTO["판"] || "") + ")에서 끝까지 따라가 툴팁과 맞대어 자동으로 찾은 것입니다. " +
       "앞으로 내려가는 조사와 뒤로 거슬러 오르는 조사가 둘 다 이 기술에 닿고, 한국어·영어 툴팁 어디에도 그 말이 없는 것만 남겼습니다. " +
       "사람이 하나하나 확인한 것은 아니라 잘못 잡힌 것이 섞여 있을 수 있습니다. 패치마다 다시 조사합니다.</p>";
+    if (SHOWALL) { box.innerHTML = html + '<div id="tiphid-raw"></div></div>'; rawSec(seen); return; }
     order.forEach(function (n) {
       html += '<h2 class="sec">' + esc(n) + " <small>" + by[n].length + "</small></h2>" + by[n].map(autoOne).join("");
     });
     box.innerHTML = html + "</div>";
+  }
+  /* 거르기 전 전부 — 툴팁에 안 나오는 효과를 모두, 왜 걸렀는지와 함께. 단추를 눌렀을 때만 받는다(130KB) */
+  function rawSec(seen) {
+    var box = document.getElementById("tiphid-raw");
+    if (!box) return;
+    if (!RAW) {
+      box.innerHTML = '<p class="thl">거르기 전 목록 불러오는 중…</p>';
+      if (!rawReq) rawReq = fetch(allUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      rawReq.then(function (j) { RAW = j || { "목록": [], "단추": {} }; rawSec(seen); });
+      return;
+    }
+    var L = RAW["목록"].map(function (x) {
+      var w = x["이유"] === "표시" ? ((x["출처"] || []).some(function (s) { return seen[s]; }) ? "사람이 확인함(위 목록)" : "자동 감지에 실림") : x["이유"];
+      return { x: x, w: w, g: w.split(" — ")[0] };
+    }).filter(function (o) { return !KIND || o.x["갈래"] === KIND; });
+    var cnt = {};
+    L.forEach(function (o) { cnt[o.g] = (cnt[o.g] || 0) + 1; });
+    if (WHY && !cnt[WHY]) WHY = "";
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    var html = '<p class="thl">툴팁에 그 말이 없는 효과 ' + L.length + "건을 거르기 전 그대로 보여 줍니다. 꼬리표는 자동 감지 목록에서 뺀 까닭입니다. " +
+      "거르는 기준은 잘못 잡힌 것을 줄이는 쪽이라, 여기에 진짜 숨은 효과가 남아 있을 수 있습니다.</p><div class=\"thfs\">" +
+      '<button type="button" class="thf' + (WHY ? "" : " on") + '" data-thwhy="">전체 ' + L.length + "</button>" +
+      keys.map(function (k) { return '<button type="button" class="thf' + (WHY === k ? " on" : "") + '" data-thwhy="' + esc(k) + '">' + esc(k) + " " + cnt[k] + "</button>"; }).join("") + "</div>";
+    var by = {}, order = [];
+    L.forEach(function (o) {
+      if (WHY && o.g !== WHY) return;
+      var b = o.x["단추"];
+      if (!by[b]) { by[b] = []; order.push(b); }
+      by[b].push(o);
+    });
+    var B = RAW["단추"] || {};
+    order.sort(function (a, b) {
+      var A1 = B[a] || {}, B1 = B[b] || {};
+      return (A1["영웅"] || a).localeCompare(B1["영웅"] || b, "ko") || (A1["이름"] || "").localeCompare(B1["이름"] || "", "ko");
+    });
+    order.forEach(function (b) {
+      var m = B[b] || {}, hk = b.split("|");
+      html += '<details class="rb"><summary>' + esc(m["영웅"] || hk[0]) + " · " + esc(m["이름"] || hk[1]) + " <small>" + by[b].length + "</small></summary>" +
+        '<div class="tip">툴팁: ' + esc(m["툴팁"] || "") + ' <a href="#h.' + esc(hk[0]) + "." + esc(hk[1]) + '">' + (hk[1].indexOf("tal-") === 0 ? "특성" : "기술") + " 카드로 →</a></div>" +
+        by[b].map(function (o) {
+          var x = o.x, v = [];
+          if (typeof x["지속 시간"] === "number") v.push("지속 시간 " + num(x["지속 시간"]) + "초");
+          if (typeof x["이동 속도"] === "number") v.push("이동 속도 " + (x["이동 속도"] > 0 ? "+" : "") + num(x["이동 속도"] * 100) + "%");
+          return '<div class="rr"><span class="tg k">' + esc(x["갈래"]) + '</span><span class="tg">' + esc(x["누구"]) + "</span>" +
+            '<span class="tg ' + (x["이유"] === "표시" ? "ok" : "why") + '">' + esc(o.w) + "</span>" + (v.length ? " " + esc(v.join(" · ")) : "") +
+            '<span class="src">' + esc((x["출처"] || []).join(", ")) + "</span></div>";
+        }).join("") + "</details>";
+    });
+    box.innerHTML = html;
   }
   function nav() {
     var n = document.getElementById("nav");
@@ -195,6 +259,13 @@
     });
     css();
     document.addEventListener("click", function (e) {
+      var sw = e.target.closest && e.target.closest("[data-thall],[data-thwhy]");
+      if (sw) {
+        if (sw.dataset.thall != null) SHOWALL = sw.dataset.thall === "1";
+        else WHY = sw.dataset.thwhy;
+        autoSec();
+        return;
+      }
       var b = e.target.closest && e.target.closest("[data-thk]");
       if (!b) return;
       KIND = b.dataset.thk;
