@@ -246,6 +246,11 @@
   .chg .hd .tp.warn { background:var(--warn-bg); color:var(--warn); }
   .chg .hd .lv.unit { color:var(--gold-solid); border-color:var(--gold-line); }
   .chg .f.old { color:var(--dim); text-decoration:line-through; }
+  .chg .f.tipgap { display:flex; gap:8px; align-items:flex-start; }
+  .chg .f.tipgap .tg { display:grid; gap:3px; min-width:0; }
+  .chg .f.tipgap .tgk { display:inline-block; min-width:72px; margin-right:6px; font-size:12px; color:var(--dim); }
+  .chg .f.tipgap .dim { color:var(--dim); font-size:12px; }
+  .chg .f.tipgap mark.stale { background:var(--warn-bg); color:var(--warn); border-radius:3px; padding:0 2px; font-weight:600; }
   .chg .f .carried { display:inline-block; margin-left:8px; font-size:11px; color:var(--dim); }
   .unk { display:inline-block; min-width:1.1em; text-align:center; font-weight:700; color:var(--warn); background:var(--warn-bg); border-radius:3px; padding:0 3px; }
   ins { background:var(--ins-bg); color:var(--ins); text-decoration:none; border-radius:3px; padding:0 2px; }
@@ -1035,10 +1040,26 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     if (c.type === 'ability_moved') b.push(`<span class="tp mv">슬롯 이동 ${esc(c.typeFrom)} → ${esc(c.typeTo)}</span>`);
     else if (c.typeFrom) b.push(`<span class="tp mv">${esc(c.typeFrom)} → ${esc(c.abilityType)}</span>`);
     if (c.xml || c.xmlPart) b.push(`<span class="tp mv" title="툴팁 글에는 안 나오는 변경입니다. 두 빌드의 게임 원본 자료(XML)를 견줘 찾았습니다">게임 자료에서 찾음</span>`);
+    if (c.tipGap) b.push(`<span class="tp warn" title="툴팁 글과 실제 게임 자료가 어긋난 자리입니다. 아래에 실제 값과 한국어·영어 툴팁을 나란히 적었습니다">툴팁과 실제 다름</span>`);
     if (c.suspect) b.push(`<span class="tp warn" title="게임 자료 추출기가 수식을 못 풀어 값이 비거나 이상한 자리가 있습니다. 이 회차의 실제 값이 아닐 수 있습니다">값 불확실 · 원본에서 못 읽음</span>`);
     return `<div class="hd">${unit}${par}<span class="nm">${esc(c.name || '')}</span>${lv}${abt}${kind}${b.join('')}</div>`;
   }
+  // 툴팁과 실제 게임 자료가 어긋난 자리(diff_xml.merge_tips) — 실제 · 영어 툴팁 · 한국어 툴팁을 나란히
+  function tipGapHTML(f) {
+    const stale = new Set(f.koStale || []);
+    const ko = esc(f.ko || '').replace(/\d+(?:\.\d+)?/g, n => stale.has(n) ? `<mark class="stale" title="영어 툴팁은 고쳐졌는데 한국어 툴팁은 아직 이 값">${n}</mark>` : n);
+    const pr = f.pairs || [];
+    const real = pr.length
+      ? (f.real ? `<span>바뀜</span> <b>${pr.map(p => `<del>${esc(p[0])}</del> → <ins>${esc(p[1])}</ins>`).join(', ')}</b> <span class="dim">(두 빌드의 게임 원본 자료로 확인)</span>`
+                : `바뀌지 않음 — 원래부터 <b>${pr.map(p => esc(p[1])).join(', ')}</b> <span class="dim">(게임 원본 자료 그대로, 툴팁 숫자만 틀렸던 것)</span>`)
+      : `바뀌지 않음 <span class="dim">(게임 원본 자료 그대로, 툴팁 글만 고침)</span>`;
+    return `<div class="f tipgap"><span class="k">${esc(f.field)}</span><div class="tg">
+      <div><span class="tgk">실제 게임</span>${real}</div>
+      <div><span class="tgk">영어 툴팁</span><span>${markDiff(f.enDiff || '')}</span></div>
+      <div><span class="tgk">한국어 툴팁</span><span>${ko}</span> <span class="dim">— 이번 빌드에서 안 고쳐짐</span></div></div></div>`;
+  }
   function fieldHTML(f, suspect) {
+    if (f.tipGap) return tipGapHTML(f);
     let body = f.diff != null ? markDiff(f.diff) : `<del>${esc(fmt(f.before))}</del> → <ins>${esc(fmt(f.after))}</ins>`;
     if (suspect) body = unk(body);
     const note = f.carried ? `<span class="carried" title="원본이 값을 못 읽은 자리는 앞 빌드 값을 이어 썼습니다">일부 값은 앞 빌드 값을 이어 씀</span>` : '';
@@ -1133,6 +1154,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
       case 'ability_replaced': case 'talent_replaced': out.push(`<span class="bit mv">${esc(c.nameFrom || '?')} → ${esc(c.nameTo || '?')} 로 교체</span>`); break;
       default:
         (c.changes || []).forEach(f => {
+          if (f.tipGap) { out.push(`<span class="bit warn" title="${esc(f.after || '')}">${esc(f.field)} · ${esc(f.after || '')}</span>`); return; }
           if (f.behavior) { out.push(`<span class="bit" title="${esc(f.xml || '')}">${esc(f.field)} · ${esc(f.after)}</span>`); return; }
           if (f.diff == null) { out.push(pairBit(FIELD[f.field] || f.field, f.before, f.after)); return; }
           const bits = diffBits(f.diff);

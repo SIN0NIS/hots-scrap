@@ -399,7 +399,123 @@ def merge(heroes, name, norm, lang="ko"):
              "xml": " · ".join(g["ids"][:8]) + (f" … +{n - 8}" if n > 8 else ""), "behavior": True}
         put(heroes, hid, norm[hid], g["item"], [f])
         added += 1
+    added += merge_tips(heroes, doc, norm, ko)
     return added
+
+
+# ---------------- 툴팁과 실제가 다른 자리 ----------------
+# 블리자드가 영어 툴팁 글만 고치고 한국어는 그대로 두는 일이 있다(2.57.1.98858: 가즈로 '폭탄 던지기' 3→2초는
+# 실제 너프인데 한국어는 3초 그대로, 스투코프 '악취의 손길' 은 실제 6초 그대로인데 영어만 5→6 으로 바로잡음).
+# 한국어 글만 견주는 변경점은 둘 다 못 본다. 영어 글이 바뀌고 한국어 글이 한 글자도 안 바뀐 자리를 모아
+# xml/<a>-<b>.json 의 tips 에 둔다 — 서버에는 게임 글 자료가 없어 여기서 만들어 커밋한다.
+TIPNUM = re.compile(r'hlt-name="#TooltipNumbers">([^<]*)<')
+NUMV = re.compile(r"\d+(?:\.\d+)?")
+TIP_FIELDS = ("fullText", "shortText", "cooldownText", "energyText")
+
+
+def _nums(t):
+    out = []
+    for s in TIPNUM.findall(t or ""):
+        m = NUMV.search(s)
+        if m:
+            out.append(m.group())
+    return out
+
+
+def tip_gaps(pa, pb):
+    try:
+        import build_talent_data as BT
+        import diff_heroes_data as D
+        va, vb = folder(pa), folder(pb)
+        _, ka = BT.resolve(va, "kokr"); _, ea = BT.resolve(va, "enus")
+        _, kb = BT.resolve(vb, "kokr"); _, eb = BT.resolve(vb, "enus")
+    except (SystemExit, Exception) as e:            # 게임 글 자료(heroes-data2)가 없는 PC
+        print(f"  툴팁 비교 건너뜀: {e}")
+        return []
+    g = lambda r: r.get("items", r)
+    ka, ea, kb, eb = g(ka), g(ea), g(kb), g(eb)
+    out = []
+    for tab in ("ability", "talent"):
+        for f in TIP_FIELDS:
+            K0, E0 = (ka.get(tab) or {}).get(f) or {}, (ea.get(tab) or {}).get(f) or {}
+            K1, E1 = (kb.get(tab) or {}).get(f) or {}, (eb.get(tab) or {}).get(f) or {}
+            for k, e1 in E1.items():
+                e0, k0, k1 = E0.get(k), K0.get(k), K1.get(k)
+                if not all(isinstance(x, str) and x for x in (e0, e1, k0, k1)):
+                    continue
+                if e0 == e1 or k0 != k1 or D.plain(e0) == D.plain(e1):
+                    continue
+                n0, n1, nk = _nums(e0), _nums(e1), _nums(k1)
+                pairs = []
+                if len(n0) == len(n1):
+                    m = {}
+                    if not any(m.setdefault(x, y) != y for x, y in zip(n0, n1)):
+                        pairs = sorted([x, y] for x, y in m.items() if x != y)
+                out.append({"tab": tab, "key": k, "field": f, "pairs": pairs,
+                            "enBefore": D.plain(e0), "enAfter": D.plain(e1), "ko": D.plain(k1),
+                            "koStale": sorted({x for x, _ in pairs if x in nk})})
+    return out
+
+
+def merge_tips(heroes, doc, norm, ko):
+    """tips → 변경점의 '툴팁과 실제 다름' 줄. 게임 자료(XML)에 같은 숫자 변경이 있으면 '실제로 바뀜'."""
+    import diff_heroes_data as D
+    real = {}
+    for rec in doc.get("changes", []):
+        hid = hero_id_of(rec["heroDir"], norm)
+        for v in rec.get("values") or []:
+            try:
+                real.setdefault(hid, set()).add((abs(float(v["before"])), abs(float(v["after"]))))
+            except ValueError:
+                pass
+    n = 0
+    for t in doc.get("tips") or []:
+        parts = t["key"].split("|")
+        hit = None
+        for hid, H in norm.items():
+            if t["tab"] == "talent" and parts[0] in (H.get("talents") or {}):
+                r = H["talents"][parts[0]]
+                hit = (hid, {"type": "talent", "id": parts[0], "name": r.get("name") or parts[0], "level": r.get("level")})
+            elif t["tab"] == "ability" and len(parts) >= 3:
+                key = f"{parts[1]}|{parts[2]}"
+                for sec in ("abilities", "subs"):
+                    if key in (H.get(sec) or {}):
+                        r = H[sec][key]
+                        hit = (hid, {"type": "ability", "id": key, "name": r.get("name") or key, "abilityType": r.get("type")})
+            if hit:
+                break
+        if not hit:
+            continue
+        hid, item = hit
+        pr = t["pairs"]
+        is_real = bool(pr) and all((abs(float(a)), abs(float(b))) in real.get(hid, set()) for a, b in pr)
+        o = ", ".join(a for a, _ in pr); nn = ", ".join(b for _, b in pr)
+        if ko:
+            if pr and is_real:
+                s = f"실제 게임에서 바뀜({o} → {nn}, 게임 자료 확인) · 영어 툴팁은 고쳐졌고 한국어 툴팁은 아직 {o}"
+            elif pr:
+                s = f"게임 자료는 그대로 · 영어 툴팁 숫자만 바로잡음({o} → {nn}) · 한국어 툴팁은 아직 {o}"
+            else:
+                s = "게임 자료는 그대로 · 영어 툴팁 글만 고침 · 한국어 툴팁은 그대로"
+        else:
+            if pr and is_real:
+                s = f"Changed {o} → {nn} in game data · Korean client tooltip still says {o}"
+            elif pr:
+                s = f"Game data unchanged · English tooltip corrected {o} → {nn} · Korean client tooltip still says {o}"
+            else:
+                s = "Game data unchanged · English tooltip wording only"
+        f = {"field": "툴팁과 실제 다름" if ko else "Tooltip vs game", "after": s, "tipGap": True, "real": is_real,
+             "pairs": pr, "koStale": t["koStale"], "ko": t["ko"],
+             "enDiff": D.text_diff(t["enBefore"], t["enAfter"])}
+        entry = heroes.setdefault(hid, {"name": norm[hid]["name"], "changes": []})
+        same = next((c for c in entry["changes"] if c.get("type") == item["type"] and c.get("id") == item["id"]), None)
+        if same is not None:
+            same.setdefault("changes", []).append(f)
+            same["tipGap"] = True
+        else:
+            entry["changes"].append({**item, "tipGap": True, "changes": [f]})
+        n += 1
+    return n
 
 
 # ---------------- 실행 ----------------
@@ -451,7 +567,7 @@ def main():
             continue
         ch = compare(da.parent, db.parent)
         doc = {"from": pa["version"], "to": pb["version"], "fromBuild": pa["build"], "toBuild": pb["build"],
-               "toPtr": pb["isPtr"], "changes": ch}
+               "toPtr": pb["isPtr"], "changes": ch, "tips": tip_gaps(pa, pb)}
         (OUT / name).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
         nv = sum(len(c.get("values") or []) for c in ch)
         print(f"{name:26s} 항목 {len(ch):3d} · 값 {nv:3d}")
