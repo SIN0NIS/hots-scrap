@@ -60,15 +60,15 @@ def main():
         if not r["특성id"] and r["기술id"]:
             own[r["영웅id"]].add(TOK(r["기술id"]))
     every = set().union(*own.values())
-    sufs = defaultdict(dict)
+    sufs = defaultdict(dict)                         # 특성 → 이름 조각들(scan.py 의 talent_names)
     for r in R:
-        t, h = r["특성id"], r["영웅id"]
-        if t:
-            hp = TOK(h)
-            sf = t[len(hp):] if hp and t.startswith(hp) else t
-            sf = re.sub(r"^(Mastery|Talent|Hero)", "", sf)
-            if len(sf) >= 6:
-                sufs[h][t] = sf
+        if r["특성id"] and r.get("이름표"):
+            sufs[r["영웅id"]][r["특성id"]] = r["이름표"]
+    bname = {}                                       # 버프 id → 그 버프를 거는 단추 이름(조건부 까닭에 쓴다)
+    for r in R:
+        for e in r["효과"]:
+            for i in e["ids"]:
+                bname.setdefault((r["영웅id"], i), r["이름"])
     WD = wiki_desc()
     res, n = defaultdict(dict), 0
     ALL, BTN = [], {}                                # 거르기 전 전부(툴팁에 안 나오는 것) — 왜 걸렀는지와 함께
@@ -102,14 +102,17 @@ def main():
                     why = "다른 영웅의 효과(공용 특성을 따라감)"
             if not why:
                 if r["특성id"]:
-                    sf = sufs[h].get(r["특성id"])
-                    ids = [i for i in ids if sf and sf in i]
+                    vs = sufs[h].get(r["특성id"]) or []
+                    ids = [i for i in ids if any(v in i for v in vs)]
                     if not ids:
                         why = "기술의 기본 효과가 특성에 따라 들어옴"
                 else:
-                    ids = [i for i in ids if not any(sf in i for sf in sufs[h].values())]
+                    ids = [i for i in ids if not any(v in i for vs in sufs[h].values() for v in vs)]
                     if not ids:
                         why = "특성을 찍어야 켜지는 효과"
+            cond = [c[1:] for c in e.get("조건", []) if c.startswith("~")]
+            if not why and cond:
+                why = "조건부 — " + (bname.get((h, cond[0])) or cond[0]) + " 이(가) 걸려 있을 때만"
             L = res[h].setdefault(key, [])
             if not why:
                 same = next((x for x in L if x["갈래"] == e["종류"] and set(x["출처"]) & set(ids)), None)
@@ -124,12 +127,12 @@ def main():
             if why and e["적힘"]:
                 continue                             # 처음부터 툴팁에 있던 것(307 밖)
             ALL.append({"단추": h + "|" + key, "갈래": e["종류"], "누구": e["누구"], "지속 시간": e.get("지속 시간"),
-                        "이동 속도": e.get("이동 속도"), "출처": (ids or e["ids"])[:4], "이유": why or "표시"})
+                        "이동 속도": e.get("이동 속도"), "최대": e.get("최대", False), "출처": (ids or e["ids"])[:4], "이유": why or "표시"})
             BTN.setdefault(h + "|" + key, {"영웅": r["영웅"], "이름": name, "툴팁": tip[:300]})
             if why:
                 continue
             res[h].setdefault(key, []).append({"영웅": r["영웅"], "이름": name, "단추": r["단추"], "갈래": e["종류"], "누구": e["누구"],
-                      "지속 시간": e.get("지속 시간"), "이동 속도": e.get("이동 속도"), "출처": ids[:6],
+                      "지속 시간": e.get("지속 시간"), "이동 속도": e.get("이동 속도"), "최대": e.get("최대", False), "출처": ids[:6],
                       "툴팁": tip[:400]})
             n += 1
     res = defaultdict(dict, {h: M for h, M in res.items() if M})

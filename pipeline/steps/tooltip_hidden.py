@@ -32,11 +32,11 @@ PICKS = [
     ("Abathur", "AbathurDeepTunnel", "AbathurDeepTunnelTravelBehavior", "거는 효과", "저지 불가", "굴로 들어가 이동하는 동안 잠깐 저지 불가", "자료"),
     ("Barbarian", "BarbarianLeap", "BarbarianLeap", "거는 효과", "저지 불가", "도약해 날아가는 동안 저지 불가", "자료"),
     ("Barbarian", "BarbarianLeap", "BarbarianLeapNoDistanceUnstoppable", "거는 효과", "저지 불가", "제자리(거리 0)로 써도 잠깐 저지 불가", "자료"),
-    ("Chen", "ChenBreathOfFire", "BreathofFireArmorReduction", "거는 효과", "방어력", "맞은 적의 방어력 감소", "추정"),
+    # (2026-12-09 뺌) 첸 불의 숨결 방어력 감소 — 퀘스트(불꽃 80) + 술통 휘두르기로 젖은 대상일 때만. 특성·연계 효과
     ("Dehaka", "DehakaBrushstalker", "DehakaBrushstalkerTravelBehavior", "거는 효과", "무적", "수풀로 파고드는 순간 잠깐 무적", "자료"),
     ("Greymane", "GreymaneGoForTheThroat", "GreymaneGoForTheThroatUnstoppable", "거는 효과", "저지 불가", "적에게 도약하는 동안 저지 불가", "자료"),
     ("Hogger", "HoggerHoardapult", "HoggerHoardapultUnstoppableBuff", "거는 효과", "저지 불가", "날아가는 동안 저지 불가", "자료"),
-    ("Illidan", "IllidanDive", "IllidanDiveSlow", "거는 효과", "감속", "맞은 대상을 아주 잠깐 크게 느려지게 함", "추정"),
+    # (2026-12-09 뺌) 일리단 습격 감속 — 아군에게 습격(DiveFlip)할 때만 걸림 = 특성 '친구든 적이든' 효과
     ("Illidan", "IllidanTheHunt", "IllidanTheHuntMissile", "거는 효과", "저지 불가", "돌진하는 동안 저지 불가", "자료"),
     ("Kaelthas", "KaelthasPyroblast", "KaelthasPyroblastCastingReveal / KaelthasPyroblastMissileReveal", "거는 효과", "드러냄", "시전하는 동안과 화염구가 날아가는 동안 대상이 드러남", "추정"),
     ("KelThuzad", "KelThuzadFrozenTomb", "KelThuzadFrozenTombPrepReveal / KelThuzadFrozenTombCastReveal", "거는 효과", "드러냄", "준비·시전하는 동안 대상이 드러남", "추정"),

@@ -131,10 +131,17 @@
     window.scrollTo(0, 0);
   }
   /* 자동 감지 · 검토 전 — 전수 조사(hots_xml/tooltip_hidden) 결과. 받는 것은 모음 화면을 열었을 때 한 번만 */
+  /* 지속 시간·이동 속도 — '최대' 는 조건이 끝나면 먼저 풀리는 버프(예: 띄워진 동안만 드러냄. 적힌 값은 다른 기술과 함께 쓸 때의 최대치일 수 있다) */
+  function durSpeed(c) {
+    var v = [];
+    if (typeof c["지속 시간"] === "number") v.push("지속 시간 " + (c["최대"] ? "최대 " : "") + num(c["지속 시간"]) + "초" + (c["최대"] ? "(조건이 끝나면 풀림)" : ""));
+    else if (c["최대"]) v.push("조건이 이어지는 동안");
+    if (typeof c["이동 속도"] === "number") v.push("이동 속도 " + (c["이동 속도"] > 0 ? "+" : "") + num(c["이동 속도"] * 100) + "%");
+    return v;
+  }
   function autoOne(x) {
     var c = x.c, v = [];
-    if (typeof c["지속 시간"] === "number") v.push("지속 시간 " + num(c["지속 시간"]) + "초");
-    if (typeof c["이동 속도"] === "number") v.push("이동 속도 " + (c["이동 속도"] > 0 ? "+" : "") + num(c["이동 속도"] * 100) + "%");
+    v = durSpeed(c);
     var path = c["검증"] && c["검증"]["경로"];
     return '<div class="thh">' + esc(c["이름"]) + '<small><a href="#h.' + esc(x.h) + "." + esc(x.k) + '">' +
       (x.k.indexOf("tal-") === 0 ? "특성" : "기술") + ' 카드로 →</a></small></div><div class="th auto"><div>' +
@@ -219,9 +226,7 @@
       html += '<details class="rb"><summary>' + esc(m["영웅"] || hk[0]) + " · " + esc(m["이름"] || hk[1]) + " <small>" + by[b].length + "</small></summary>" +
         '<div class="tip">툴팁: ' + esc(m["툴팁"] || "") + ' <a href="#h.' + esc(hk[0]) + "." + esc(hk[1]) + '">' + (hk[1].indexOf("tal-") === 0 ? "특성" : "기술") + " 카드로 →</a></div>" +
         by[b].map(function (o) {
-          var x = o.x, v = [];
-          if (typeof x["지속 시간"] === "number") v.push("지속 시간 " + num(x["지속 시간"]) + "초");
-          if (typeof x["이동 속도"] === "number") v.push("이동 속도 " + (x["이동 속도"] > 0 ? "+" : "") + num(x["이동 속도"] * 100) + "%");
+          var x = o.x, v = durSpeed(x);
           return '<div class="rr"><span class="tg k">' + esc(x["갈래"]) + '</span><span class="tg">' + esc(x["누구"]) + "</span>" +
             '<span class="tg ' + (x["이유"] === "표시" ? "ok" : "why") + '">' + esc(o.w) + "</span>" + (v.length ? " " + esc(v.join(" · ")) : "") +
             '<span class="src">' + esc((x["출처"] || []).join(", ")) + "</span></div>";

@@ -166,9 +166,44 @@ def talent_gate(cat, vid, depth=0):
             if typ == "And":
                 return set().union(*gs) if gs else set()
             return set.intersection(*gs) if gs and all(gs) else set()
-        if el.tag == "CValidatorUnitCompareBehaviorCount" and re.search(r"Talent", vid):
-            return {"?" + vid}
+        if el.tag == "CValidatorUnitCompareBehaviorCount":
+            # '이 버프가 있을 때만' — 그 버프를 특성이 주면 그 특성, 아니면 '~버프'(다른 기술·효과가 켜져 있을 때만)
+            beh = cat.raw("Validator", vid, "Behavior")
+            try:
+                val = float(cat.raw("Validator", vid, "Value") or 0)
+            except ValueError:
+                val = 0
+            cmp_ = cat.raw("Validator", vid, "Compare") or "GE"
+            has = (val >= 1 and cmp_ in ("GE", "EQ", "GT")) or (val == 0 and cmp_ in ("GT", "NE"))
+            if not beh or not has:
+                return set()
+            if beh in TALBEH:
+                return set(TALBEH[beh])
+            return {"?" + vid} if re.search(r"Talent", vid) else {"~" + beh}
     return set()
+
+
+TALBEH = {}      # 버프 id → 그 버프를 주는 특성들(영웅마다 main 이 채운다)
+
+
+def talent_names(tid, face, hp, skill_parts, hid=""):
+    """특성을 가리키는 이름 조각들 — 블리자드는 효과 id 에 특성 이름을 넣는다.
+    특성 id·단추 id 둘 다에서 영웅 이름·앞뒤 꼬리(Mastery·Talent…)를 떼고, 기술 이름을 앞에서 뗀 것도 넣는다
+    (LeoricWraithWalkOminousWraithTalent → WraithWalkOminousWraith · OminousWraith)."""
+    out = set()
+    for x in (tid, face):
+        if not x:
+            continue
+        # 영웅 앞머리: 영웅 id 전체(MeiOW) 먼저, 아니면 첫 낱말(Mei)
+        sf = x[len(hid):] if hid and x.startswith(hid) else (x[len(hp):] if x.startswith(hp) else x)
+        sf = re.sub(r"^(Mastery|Talent|Hero)", "", sf)
+        sf = re.sub(r"(Talent|Passive|Quest|Button)$", "", sf)
+        out.add(sf)
+        for sp in skill_parts:
+            if sp and sf.startswith(sp):
+                out.add(sf[len(sp):])
+    common = {"Damage", "Duration", "Cooldown", "Passive", "Reduction", "Increase", "MoveSpeed", "Movement", "Armor", "Healing", "Shield", "Empowered", "Upgrade", "Range"}
+    return sorted(v for v in out if len(v) >= 6 and v not in common)
 
 
 NEG = re.compile(r"Not|DoesNot|Without|Lacks|Missing")
@@ -178,7 +213,7 @@ def name_gate(eid, sufs, own):
     """id 에 특성 고유 이름(영웅 이름을 뗀 특성 id)이 들어 있으면 그 특성들 — 블리자드 이름 짓기가 한결같다."""
     if not sufs or not eid:
         return set()
-    return {t for t, sf in sufs.items() if sf in eid and sf not in own}
+    return {t for t, vs in sufs.items() if any(v in eid and v not in own for v in vs)}
 
 
 def walk(cat, starts, skip_inert, max_depth=9, sufs=None, own=""):
@@ -198,11 +233,13 @@ def walk(cat, starts, skip_inert, max_depth=9, sufs=None, own=""):
             el = els[-1]
             if f in ("Actor", "Model", "Sound", "Button", "Requirement", "Validator", "Footprint", "Accumulator", "Upgrade"):
                 continue
-            ch0 = el.find("Chance")
+            if el.tag.startswith(("CEffectRemoveBehavior", "CEffectModifyBehavior")):
+                continue                                  # 버프를 지우거나 시간만 바꾸는 효과 — 거는 것이 아니다
+            ch0 = next((e.find("Chance") for e in reversed(els) if e.find("Chance") is not None), None)   # 덮어쓴 정의 중 마지막으로 적힌 Chance
             if skip_inert and ch0 is not None and (ch0.get("value") or "").strip() in ("0", "0.000000"):
                 continue
             g = set(gate) | name_gate(eid, sufs, own)
-            for v in el.iter("ValidatorArray"):
+            for v in list(el.iter("ValidatorArray")) + list(el.iter("DisableValidatorArray")):   # 버프의 '켜짐 조건' 도
                 vid = v.get("value")
                 g |= talent_gate(cat, vid)
                 if vid and not NEG.search(vid):
@@ -274,12 +311,17 @@ def main():
             tal_ids = {tid for _f, _k, _a, tid in btns if tid}
             skill_abils = {ab for _f, _k, ab, tid in btns if not tid and ab}
             hp = re.match(r"[A-Z][a-z]+", h).group() if re.match(r"[A-Z][a-z]+", h) else h
-            sufs = {}
+            skill_parts = sorted({(ab[len(h):] if ab.startswith(h) else ab[len(hp):] if ab.startswith(hp) else ab) for ab in skill_abils if ab},
+                                 key=len, reverse=True)
+            faces = {tid: fc for fc, _k, _a, tid in btns if tid}
+            sufs = {t: talent_names(t, faces.get(t), hp, skill_parts, h) for t in tal_ids}
+            sufs = {t: v for t, v in sufs.items() if v}
+            TALBEH.clear()
             for t in tal_ids:
-                sf = t[len(hp):] if t.startswith(hp) else t
-                sf = re.sub(r"^(Mastery|Talent|Hero)", "", sf)
-                if len(sf) >= 6:
-                    sufs[t] = sf
+                for te in cat.entries.get(("Talent", t), []):
+                    for b in te.iter("BehaviorArray"):
+                        if b.get("value"):
+                            TALBEH.setdefault(b.get("value"), set()).add(t)
             items = defaultdict(list)        # (단추) → 효과들
             meta = {}
             for face, kind, abil, tid in btns:
@@ -293,7 +335,7 @@ def main():
                     k = "밀침" if el.tag == "CEffectApplyForce" else kind_of(cat, eid)
                     if not k:
                         continue
-                    real = {x for x in gate if not x.startswith("?")}
+                    real = {x for x in gate if not x.startswith(("?", "~"))}
                     owner = face
                     if real and not tid:
                         # 특성 조건 가지 → 그 특성으로(이 영웅의 특성일 때만), 아니면 버린다
@@ -305,7 +347,9 @@ def main():
                     rec = {"종류": k, "id": eid, "누구": who, "깊이": d,
                            "지속 시간": fnum(cat, eid, "Duration") if f == "Behavior" else None,
                            "이동 속도": fnum(cat, eid, "Modification.UnifiedMoveSpeedFactor") if f == "Behavior" else None,
-                           "조건": sorted(gate)}
+                           "조건": sorted(gate),
+                           # 조건이 끝나면 풀리는 버프(예: 띄워진 동안만 드러냄) — 지속 시간은 '최대'
+                           "최대": bool(f == "Behavior" and any(e.find("RemoveValidatorArray") is not None for e in cat.entries.get(("Behavior", eid), [])))}
                     items[owner].append(rec)
             # 여러 단추에 같이 붙은 효과(고유 능력·영웅 전체) 표시
             seen_in = Counter()
@@ -318,10 +362,15 @@ def main():
                 uniq = {}
                 for r in L:
                     k2 = (r["종류"], r["누구"])
+                    # 자기 자신이 걸려 있나 보는 검사(갱신·중첩용)는 '다른 효과 조건' 이 아니다
+                    r["조건"] = [c for c in r["조건"] if c != "~" + r["id"]]
                     if k2 in uniq:
                         u = uniq[k2]
                         if r["id"] not in u["ids"]:
                             u["ids"].append(r["id"])
+                        # 같은 효과에 여러 길로 닿으면 조건은 **모든 길에 공통인 것만** — 한 길이라도 조건이 없으면 조건 없음
+                        u["조건"] = sorted(set(u["조건"]) & set(r["조건"]))
+                        u["최대"] = u.get("최대") and r.get("최대")
                         if (r["지속 시간"] or 0) > (u["지속 시간"] or 0):
                             u["지속 시간"] = r["지속 시간"]
                     else:
@@ -331,7 +380,8 @@ def main():
                     r["적힘"] = bool(re.search(SAID.get(r["종류"], "$^"), tip))
                     r["여러 단추"] = max(seen_in[i] for i in r["ids"])
                     effs.append(r)
-                rows.append({"영웅id": h, "영웅": ko.get(f"Hero/Name/{h}", h), "단추": face, "종류": kind, "기술id": abil,
+                rows.append({"이름표": sufs.get(tid, []) if tid else [],
+                             "영웅id": h, "영웅": ko.get(f"Hero/Name/{h}", h), "단추": face, "종류": kind, "기술id": abil,
                              "특성id": tid, "이름": ko.get("Button/Name/" + face, face), "툴팁": tip, "효과": effs})
         say(f"[{gi}/{len(groups)}] {mod:<16} {len(hs)}명 · {time.time() - t0:.0f}초")
         del cat
