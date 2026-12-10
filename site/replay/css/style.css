@@ -366,6 +366,10 @@ body.mode-replay.has-replay #timeline{display:flex}
 /* 재생 헤드 — 위에 마름모 */
 .tlnow{position:absolute;top:2px;bottom:8px;width:1px;background:var(--gold);
   pointer-events:none;margin-left:0}
+/* 재생 헤드 끌기(route.js) — 선 양옆 7px 를 잡는 자리로 */
+.tlnow::after{content:'';position:absolute;top:-6px;bottom:0;left:-7px;width:15px;pointer-events:auto;cursor:ew-resize}
+body.tl-scrub,body.tl-scrub *{cursor:ew-resize!important;user-select:none}
+#seekStep{padding:1px 4px}
 .tlnow::before{content:'';position:absolute;top:-3px;left:-3px;width:7px;height:7px;
   background:var(--gold);transform:rotate(45deg)}
 

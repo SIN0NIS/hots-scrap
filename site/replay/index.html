@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=59">
+<link rel="stylesheet" href="css/style.css?v=60">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -210,6 +210,7 @@
       <button class="spd on" data-s="4">×4</button>
       <button class="spd" data-s="8">×8</button>
       <button class="spd" data-s="16">×16</button>
+      <select id="seekStep" class="mini" title="키보드 ← → 로 몇 초씩 앞뒤로 갈지"><option value="5">← → 5초</option><option value="10">← → 10초</option><option value="30">← → 30초</option></select>
       <span class="csep"></span>
       <button class="evnav" id="spanA" title="구간 시작을 지금 시각에 찍는다 ( [ )">⟦</button>
       <button class="evnav" id="spanB" title="구간 끝을 지금 시각에 찍는다 ( ] )">⟧</button>
@@ -303,8 +304,8 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/route.js?v=13"></script>
-<script src="js/main.js?v=58"></script>
+<script src="js/route.js?v=14"></script>
+<script src="js/main.js?v=59"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>
 </html>

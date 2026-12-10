@@ -419,9 +419,14 @@ window.addEventListener('keydown',function(e){
      && uiMode==='replay'){ e.preventDefault(); setBoardState(boardState+1); return; }
   if(e.code==='Space'){ e.preventDefault(); playBtn.onclick(); }
   // preventDefault 가 없으면 타임라인에 포커스가 있을 때 range 기본 스텝과 겹쳐 서로 덮어쓴다
-  else if(e.key==='ArrowRight'){ e.preventDefault(); tCur=Math.min(G.maxT,tCur+5); logCount=-1; markDirty(); }
-  else if(e.key==='ArrowLeft'){ e.preventDefault(); tCur=Math.max(0,tCur-5); logCount=-1; markDirty(); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); tCur=Math.min(G.maxT,tCur+seekStep); logCount=-1; markDirty(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); tCur=Math.max(0,tCur-seekStep); logCount=-1; markDirty(); }
 });
+/* ← → 한 번에 움직이는 초 — 재생 막대의 고르개, 브라우저에 기억(replay.seekStep) */
+let seekStep = +localStorage.getItem('replay.seekStep') || 5;
+{ const sel = document.getElementById('seekStep');
+  if(sel){ sel.value = String(seekStep);
+    sel.onchange = () => { seekStep = +sel.value || 5; localStorage.setItem('replay.seekStep', seekStep); sel.blur(); }; } }
 
 /* --- 부트: 맵 보기로 시작한다 (리플레이를 열면 재생 모드로 바뀐다) ---
    부트가 중간에 걸려도 재생 루프만은 반드시 돌게 한다. 예전에 여기서 예외가

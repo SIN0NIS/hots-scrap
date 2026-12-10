@@ -92,7 +92,7 @@ window.addEventListener('message', e => {
   const tAt = x => { const r = tlRows[0].getBoundingClientRect();
     return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
   wrap.addEventListener('pointerdown', e => {
-    if(!G || e.button !== 0 || e.target.closest('button,a,input,.sbh')) return;
+    if(!G || e.button !== 0 || e.target.closest('button,a,input,select,.sbh,.tlnow')) return;
     x0 = e.clientX; drag = false;
   });
   window.addEventListener('pointermove', e => {
@@ -779,4 +779,22 @@ function routeHoverDraw(S, ss){
   ctx.font = `bold ${Math.round(10 * ss + 3)}px ui-monospace,monospace`; ctx.textBaseline = 'bottom';
   ctx.lineWidth = 3 * DPR; ctx.strokeStyle = 'rgba(10,14,22,.95)'; ctx.strokeText(s, x + 10 * ss, y - 6 * ss);
   ctx.fillStyle = '#fff'; ctx.fillText(s, x + 10 * ss, y - 6 * ss);
+}
+
+
+/* ---- 타임라인 재생 헤드(금색 선·마름모)를 끌어 재생 위치 옮기기 ---- */
+{
+  const now = document.getElementById('tlNow');
+  let on = false;
+  const tAt = x => { const r = tlRows[0].getBoundingClientRect(); return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
+  now.addEventListener('pointerdown', e => {
+    if(!G || e.button !== 0) return;
+    on = true; now.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation();
+    document.body.classList.add('tl-scrub');
+  });
+  now.addEventListener('pointermove', e => { if(on) seekTo(tAt(e.clientX)); });
+  const up = e => { if(!on) return; on = false; document.body.classList.remove('tl-scrub'); seekTo(tAt(e.clientX));
+    const stop = ev => ev.stopPropagation();
+    window.addEventListener('click', stop, {capture: true, once: true}); setTimeout(() => window.removeEventListener('click', stop, {capture: true}), 0); };
+  now.addEventListener('pointerup', up); now.addEventListener('pointercancel', up);
 }
