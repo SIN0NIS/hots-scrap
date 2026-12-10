@@ -92,7 +92,7 @@ window.addEventListener('message', e => {
   const tAt = x => { const r = tlRows[0].getBoundingClientRect();
     return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
   wrap.addEventListener('pointerdown', e => {
-    if(!G || e.button !== 0 || e.target.closest('button,a,input,select,.sbh,.tlnow')) return;
+    if(!G || e.button !== 0 || e.target.closest('button,a,input,select,.sbh,.tlnow,.tlaxis')) return;
     x0 = e.clientX; drag = false;
   });
   window.addEventListener('pointermove', e => {
@@ -782,19 +782,22 @@ function routeHoverDraw(S, ss){
 }
 
 
-/* ---- 타임라인 재생 헤드(금색 선·마름모)를 끌어 재생 위치 옮기기 ---- */
+/* ---- 재생 위치를 마우스로 끌어 옮기기 (사용자: «이게 핵심») ----
+   잡는 곳 두 군데: 금색 재생 헤드(선·마름모, 양옆 10px) · 시간 눈금 줄(00:00 02:00 … 줄 아무 데나 — 누르는 순간 그리로 가고 끄는 대로 따라감).
+   트랙(1팀·2팀 줄)을 끄는 것은 예전처럼 구간 정하기. */
 {
-  const now = document.getElementById('tlNow');
-  let on = false;
+  let on = null;
   const tAt = x => { const r = tlRows[0].getBoundingClientRect(); return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
-  now.addEventListener('pointerdown', e => {
-    if(!G || e.button !== 0) return;
-    on = true; now.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation();
-    document.body.classList.add('tl-scrub');
-  });
-  now.addEventListener('pointermove', e => { if(on) seekTo(tAt(e.clientX)); });
-  const up = e => { if(!on) return; on = false; document.body.classList.remove('tl-scrub'); seekTo(tAt(e.clientX));
-    const stop = ev => ev.stopPropagation();
-    window.addEventListener('click', stop, {capture: true, once: true}); setTimeout(() => window.removeEventListener('click', stop, {capture: true}), 0); };
-  now.addEventListener('pointerup', up); now.addEventListener('pointercancel', up);
+  for(const el of [document.getElementById('tlNow'), document.getElementById('tlAxis')]){
+    el.addEventListener('pointerdown', e => {
+      if(!G || e.button !== 0) return;
+      on = el; el.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation();
+      document.body.classList.add('tl-scrub'); seekTo(tAt(e.clientX));
+    });
+    el.addEventListener('pointermove', e => { if(on === el) seekTo(tAt(e.clientX)); });
+    const up = e => { if(on !== el) return; on = null; document.body.classList.remove('tl-scrub'); seekTo(tAt(e.clientX));
+      const stop = ev => ev.stopPropagation();
+      window.addEventListener('click', stop, {capture: true, once: true}); setTimeout(() => window.removeEventListener('click', stop, {capture: true}), 0); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
 }
