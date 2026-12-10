@@ -145,8 +145,46 @@ function routePaths(){
   routeCache = {key, G, paths};
   return paths;
 }
-function routeShown(P){ return routeWho === 'all' || routeWho === 't' + P.team; }
+/* 누구의 동선을 그리나: 위 초상화 줄에서 고른 영웅들 > 선수 카드로 고른 한 명 > [동선: 모두·팀] */
+const routeSet = new Set();
+function routeShown(P){
+  if(routeSet.size) return routeSet.has(P.lab);
+  if(selPlayer != null && G.heroes[selPlayer]) return P.lab === selPlayer;
+  return routeWho === 'all' || routeWho === 't' + P.team;
+}
 const routeRGB = team => team === 0 ? '51,159,238' : '230,67,67';
+/* 영웅마다 색: 파랑 팀은 찬 색, 빨강 팀은 따뜻한 색 다섯 가지 — 팀은 색 계열로, 영웅은 색으로 가른다 */
+const ROUTE_PAL = [['64,156,255', '40,214,200', '160,130,255', '120,220,90', '225,235,255'],
+                   ['240,72,72', '255,150,40', '245,215,60', '255,110,190', '200,130,85']];
+function routeCol(lab){
+  const hh = G.heroes[lab]; if(!hh) return '216,178,96';
+  const mates = Object.keys(G.heroes).filter(l => G.heroes[l].team === hh.team);
+  return ROUTE_PAL[hh.team ? 1 : 0][Math.max(0, mates.indexOf(lab)) % 5];
+}
+/* 패널 머리 아래 초상화 줄: 누르면 그 영웅 동선 켬/끔(여럿 가능), 테두리 = 지도 위 선 색 */
+let routeChipsG = null;
+function routeChips(){
+  const box = document.getElementById('routeHeroes');
+  if(!box || !G || !G.heroes) return;
+  if(routeChipsG !== G){
+    routeChipsG = G; routeSet.clear(); box.innerHTML = '';
+    const labs = Object.keys(G.heroes).sort((a, b) => G.heroes[a].team - G.heroes[b].team);
+    labs.forEach((lab, i) => {
+      const hh = G.heroes[lab], b = document.createElement('button');
+      b.className = 'rchip t' + hh.team; b.dataset.lab = lab; b.title = lab + ' — 이 영웅 동선만 (여러 명 고를 수 있음)';
+      b.style.setProperty('--rc', `rgb(${routeCol(lab)})`);
+      if(hh.img && hh.img.src) b.innerHTML = `<img src="${hh.img.src}" alt="">`; else b.textContent = lab.slice(0, 2);
+      b.onclick = () => { routeSet.has(lab) ? routeSet.delete(lab) : routeSet.add(lab); routeChips(); markDirty(); };
+      if(i && hh.team !== G.heroes[labs[i - 1]].team) box.appendChild(Object.assign(document.createElement('span'), {className: 'rsep'}));
+      box.appendChild(b);
+    });
+    const clr = document.createElement('button'); clr.className = 'mini rclr'; clr.textContent = '모두';
+    clr.title = '고른 영웅을 지우고 [동선: …] 대로'; clr.onclick = () => { routeSet.clear(); routeChips(); markDirty(); };
+    box.appendChild(clr);
+  }
+  box.querySelectorAll('.rchip').forEach(b => b.classList.toggle('on', routeSet.has(b.dataset.lab)));
+  box.classList.toggle('picked', routeSet.size > 0);
+}
 function routeLine(S, P, w, alpha, bands){
   for(let k = 0; k < bands; k++){
     ctx.beginPath();
@@ -163,19 +201,22 @@ function routeLine(S, P, w, alpha, bands){
     if(!any) continue;
     const f = bands > 1 ? 0.3 + 0.7 * (k + 1) / bands : 1;
     ctx.strokeStyle = `rgba(10,14,22,${0.55 * alpha})`; ctx.lineWidth = w + 3 * DPR; ctx.stroke();
-    ctx.strokeStyle = `rgba(${routeRGB(P.team)},${f * alpha})`; ctx.lineWidth = w; ctx.stroke();
+    ctx.strokeStyle = `rgba(${routeCol(P.lab)},${f * alpha})`; ctx.lineWidth = w; ctx.stroke();
   }
 }
 function routeEnds(S, P, ss, alpha){
-  const rgb = routeRGB(P.team);
+  const rgb = routeCol(P.lab), img = G.heroes[P.lab] && G.heroes[P.lab].img;
   const first = P.pts.find(Array.isArray), last = [...P.pts].reverse().find(Array.isArray);
   ctx.globalAlpha = alpha;
   if(first){ const [x, y] = S(first[0], first[1]);
     ctx.beginPath(); ctx.arc(x, y, 6 * ss, 0, 7);
     ctx.lineWidth = 3 * ss; ctx.strokeStyle = `rgba(${rgb},.95)`; ctx.fillStyle = 'rgba(10,14,22,.85)'; ctx.fill(); ctx.stroke(); }
-  if(last){ const [x, y] = S(last[0], last[1]);
-    ctx.beginPath(); ctx.arc(x, y, 7 * ss, 0, 7);
-    ctx.fillStyle = `rgb(${rgb})`; ctx.fill(); ctx.lineWidth = 2.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke(); }
+  if(last){ const [x, y] = S(last[0], last[1]), r = 9 * ss;   // 끝: 그 영웅 초상화 + 선 색 테두리 — 누구 길인지
+    if(img && img.complete && img.naturalWidth){
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip(); ctx.drawImage(img, x - r, y - r, r * 2, r * 2); ctx.restore();
+    } else { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = `rgb(${rgb})`; ctx.fill(); }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.lineWidth = 4.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke();
+    ctx.lineWidth = 2.5 * ss; ctx.strokeStyle = `rgb(${rgb})`; ctx.stroke(); }
   // 죽은 자리: 살아 있던 마지막 점에 ✕
   for(let i = 1; i < P.pts.length; i++){
     if(P.pts[i] === 'd' && Array.isArray(P.pts[i - 1])){
@@ -196,7 +237,7 @@ function routeTicks(S, P, ss){
     const q = P.pts[i], p = P.pts[i - 1];
     if(!Array.isArray(q) || !Array.isArray(p)) continue;
     const t = q[3];
-    if(t >= nextA){
+    if(false && t >= nextA){     // 화살표는 routeArrows 가 그린다
       nextA += step;
       const a = S(p[0], p[1]), b = S(q[0], q[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), r = 6 * ss;
       if(Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5){
@@ -216,13 +257,37 @@ function routeTicks(S, P, ss){
     }
   }
 }
+/* 진행 방향 화살표: 길을 따라 걸은 거리 ARROW_GAP 칸마다 하나, 그 영웅 색. 순간이동(점프) 구간은 건너뛴다.
+   (바라보는 방향은 기록에 없어 움직인 방향으로 그린다) */
+const ARROW_GAP = 9;
+function routeArrows(S, P, ss, size){
+  const rgb = routeCol(P.lab), r = size * ss;
+  let acc = ARROW_GAP / 2;
+  for(let i = 1; i < P.pts.length; i++){
+    const q = P.pts[i], p = P.pts[i - 1];
+    if(!Array.isArray(q) || !Array.isArray(p)) continue;
+    const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if(d > ROUTE_JUMP) continue;
+    acc += d;
+    if(acc < ARROW_GAP) continue;
+    acc = 0;
+    // 방향은 조금 앞뒤 점으로(0.25초 한 칸은 흔들림)
+    const a0 = P.pts[Math.max(0, i - 2)], b0 = P.pts[Math.min(P.pts.length - 1, i + 2)];
+    const A = Array.isArray(a0) ? a0 : p, B = Array.isArray(b0) ? b0 : q;
+    const sa = S(A[0], A[1]), sb = S(B[0], B[1]), at = S(q[0], q[1]);
+    if(Math.hypot(sb[0] - sa[0], sb[1] - sa[1]) < 0.5) continue;
+    ctx.save(); ctx.translate(at[0], at[1]); ctx.rotate(Math.atan2(sb[1] - sa[1], sb[0] - sa[0]));
+    ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(-r, -r * 0.85); ctx.lineTo(-r * 0.35, 0); ctx.lineTo(-r, r * 0.85); ctx.closePath();
+    ctx.fillStyle = `rgb(${rgb})`; ctx.strokeStyle = 'rgba(10,14,22,.95)'; ctx.lineWidth = 1.6 * ss; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
 /* 머문 곳: 구간 동안 5칸 격자마다 머문 시간(0.25초 표본 수). 고른 영웅이 있으면 그 영웅만, 없으면 [동선] 고르기의 영웅 모두.
    가장 오래 머문 칸 = 진하게. 팀이 하나면 그 팀 색, 섞이면 금색. */
 let routeHeat = false;
 const HEAT_CELL = 5;
 function drawRouteHeat(S, ss){
-  const one = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
-  const ps = routePaths().filter(P => one != null ? P.lab === one : routeShown(P));
+  const ps = routePaths().filter(routeShown);
   if(!ps.length) return;
   const grid = new Map(); let mx = 0;
   for(const P of ps) for(const q of P.pts){
@@ -241,24 +306,23 @@ function drawRouteHeat(S, ss){
   ctx.restore();
 }
 function drawRouteTrails(S, ss){
+  if(routeChipsG !== G && document.body.classList.contains('route-on')) routeChips();
   routePickDraw(S, ss);
   if(!routeTrails || markA == null || markB == null || markB - markA < 1) return;
   if(routeHeat){ drawRouteHeat(S, ss); return; }
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const one = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
   const all = routePaths().filter(routeShown);
-  for(const P of all){
-    if(one != null && P.lab === one) continue;
-    routeLine(S, P, (one != null ? 1.6 : 3.4) * ss, one != null ? 0.35 : 1, one != null ? 1 : 6);
-  }
-  for(const P of all) if(one == null || P.lab !== one) routeEnds(S, P, ss, one != null ? 0.35 : 1);
-  const P = one != null ? routePaths().find(p => p.lab === one) : null;
-  if(P){ routeLine(S, P, 5 * ss, 1, 6); routeTicks(S, P, ss); routeEnds(S, P, ss * 1.2, 1); }
+  // 보이는 영웅이 적을수록 굵게, 셋 이하면 30초 눈금·방향 화살표도
+  const w = (all.length <= 1 ? 5 : all.length <= 3 ? 4 : 3) * ss;
+  for(const P of all) routeLine(S, P, w, 1, 6);
+  for(const P of all) routeArrows(S, P, ss, all.length <= 3 ? 6 : 4.5);
+  if(all.length <= 3) for(const P of all) routeTicks(S, P, ss);
+  for(const P of all) routeEnds(S, P, ss * (all.length <= 3 ? 1.2 : 1), 1);
   ctx.restore();
 }
 document.getElementById('routeTgl').onchange = e => { routeTrails = e.target.checked; markDirty(); };
-document.getElementById('routeWho').onchange = e => { routeWho = e.target.value; markDirty(); };
+document.getElementById('routeWho').onchange = e => { routeWho = e.target.value; routeSet.clear(); routeChips(); markDirty(); };
 document.getElementById('routeHeat').onchange = e => { routeHeat = e.target.checked; markDirty(); };
 { const _as = applySel; applySel = function(){ _as(); markDirty(); }; }   // 선수 카드로 한 명 고르기 → 다시 그림
 
@@ -306,7 +370,7 @@ function routePasses(lab, w, R){
 function routePickAt(e, commit){
   const w = routeToWorld(e), R = Math.max(2.5, 16 * w.unit);
   let lab = selPlayer != null && G.heroes[selPlayer] ? selPlayer : null;
-  const labs = lab != null ? [lab] : Object.keys(G.heroes).filter(l => routeShown({team: G.heroes[l].team}));
+  const labs = lab != null ? [lab] : Object.keys(G.heroes).filter(l => routeShown({lab: l, team: G.heroes[l].team}));
   let best = null;
   for(const l of labs){
     let ps = routePasses(l, w, R);
