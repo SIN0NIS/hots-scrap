@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=58">
+<link rel="stylesheet" href="css/style.css?v=59">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -222,8 +222,16 @@
       <div class="tlrow t0"><span class="tag">1팀</span><div class="track" id="tl0"></div></div>
       <div class="tlaxis" id="tlAxis"></div>
       <div class="tlrow t1"><span class="tag">2팀</span><div class="track" id="tl1"></div></div>
-      <div class="spanband" id="spanBand" hidden></div>
+      <div class="spanband" id="spanBand" hidden><i class="sbh a" title="끌어서 구간 시작 옮기기"></i><i class="sbh b" title="끌어서 구간 끝 옮기기"></i></div>
       <div class="tlnow" id="tlNow"></div>
+    </div>
+    <!-- 구간 세밀 조절: 구간 앞뒤만 크게 펼친 막대(route.js). 양끝 손잡이를 끌거나 ◀ ▶ 로 1초씩, 막대를 누르면 그 시각으로 이동 -->
+    <div id="spanFine" hidden>
+      <span class="sfl">구간</span>
+      <button class="mini" data-n="a,-1" title="시작 1초 앞으로 (Shift: 0.25초)">◀</button><span id="sfA" class="sft"></span><button class="mini" data-n="a,1" title="시작 1초 뒤로 (Shift: 0.25초)">▶</button>
+      <div id="sfTrack" title="양끝 손잡이를 끌어 구간 조절 · 다른 곳을 누르거나 끌면 그 시각으로 이동"><div id="sfTicks"></div><div id="sfBand"></div><i class="sfh a"></i><i class="sfh b"></i><div id="sfNow"></div></div>
+      <button class="mini" data-n="b,-1" title="끝 1초 앞으로 (Shift: 0.25초)">◀</button><span id="sfB" class="sft"></span><button class="mini" data-n="b,1" title="끝 1초 뒤로 (Shift: 0.25초)">▶</button>
+      <button class="mini" id="sfPlay" title="구간 시작으로 가서 재생">▶ 구간 재생</button>
     </div>
   </section>
 </main>
@@ -295,7 +303,7 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/route.js?v=12"></script>
+<script src="js/route.js?v=13"></script>
 <script src="js/main.js?v=58"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>

@@ -92,7 +92,7 @@ window.addEventListener('message', e => {
   const tAt = x => { const r = tlRows[0].getBoundingClientRect();
     return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
   wrap.addEventListener('pointerdown', e => {
-    if(!G || e.button !== 0 || e.target.closest('button,a,input')) return;
+    if(!G || e.button !== 0 || e.target.closest('button,a,input,.sbh')) return;
     x0 = e.clientX; drag = false;
   });
   window.addEventListener('pointermove', e => {
@@ -353,6 +353,7 @@ function drawRouteTrails(S, ss){
   if(all.length <= 3) for(const P of all) routeTicks(S, P, ss);
   for(const P of all) routeEnds(S, P, ss * (all.length <= 3 ? 1.2 : 1), 1);
   routeHandlesDraw(S, ss);
+  routeHoverDraw(S, ss);
   ctx.restore();
 }
 document.getElementById('routeTgl').onchange = e => { routeTrails = e.target.checked; markDirty(); };
@@ -645,3 +646,137 @@ function drawVitalsTop(){
 }
 const VIT_CC = [['st', '기절', '#ffd27a'], ['ts', '시간 정지', '#ffd27a'], ['sx', '정지', '#ffd27a'], ['zz', '수면', '#ffd27a'], ['fe', '공포', '#ffd27a'],
   ['ta', '도발', '#ff9a7a'], ['ro', '속박', '#7fe0a0'], ['si', '침묵', '#c79bff'], ['bl', '실명', '#d0d0d0'], ['sl', '둔화', '#8cc8ff'], ['vu', '취약', '#ff8a8a']];
+
+
+/* ---- 구간 세밀 조절 (사용자 요청 2026-12-10) ----
+   1) 타임라인 금색 띠 양끝 손잡이(.sbh)를 끌어 시작·끝 옮기기
+   2) 구간이 있으면 타임라인 아래 #spanFine: 구간 앞뒤만 크게 펼친 막대. 양끝 손잡이 끌기 · ◀ ▶ 1초(Shift 0.25초) ·
+      막대의 다른 곳을 누르거나 끌면 재생 위치 이동 · [▶ 구간 재생] = 구간 시작으로 가서 재생
+   보이는 범위(sfLo~sfHi)는 끄는 동안 고정 — 손잡이가 손을 따라가게. 놓을 때 패널 통계를 맞춘다(routeSync). */
+let sfLo = 0, sfHi = 1, sfDrag = null;
+const sfEl = document.getElementById('spanFine'), sfTrack = document.getElementById('sfTrack');
+function sfRange(){
+  const pad = Math.max(10, (markB - markA) * 0.15);
+  sfLo = Math.max(0, markA - pad); sfHi = Math.min(G.maxT, markB + pad);
+  if(sfHi - sfLo < 5) sfHi = Math.min(G.maxT, sfLo + 5);
+}
+function sfTicks(){
+  const box = document.getElementById('sfTicks'), span = sfHi - sfLo;
+  const step = [1, 2, 5, 10, 15, 30, 60, 120, 300].find(s => span / s <= 12) || 600;
+  let h = '';
+  for(let t = Math.ceil(sfLo / step) * step; t <= sfHi; t += step){
+    const x = (t - sfLo) / span * 100;
+    h += `<i style="left:${x}%"></i><b style="left:${x}%">${fmtT(t)}</b>`;
+  }
+  box.innerHTML = h;
+}
+function sfUpdate(){
+  const on = !!(G && markA != null && markB != null && markB - markA >= 1);
+  if(sfEl.hidden === on){ sfEl.hidden = !on; window.dispatchEvent(new Event('resize')); }
+  if(!on) return;
+  if(!sfDrag || sfDrag.which === 'now'){
+    const lo = sfLo, hi = sfHi; sfRange();
+    if(lo !== sfLo || hi !== sfHi) sfTicks();
+  }
+  const X = t => Math.max(0, Math.min(100, (t - sfLo) / (sfHi - sfLo) * 100));
+  const band = document.getElementById('sfBand');
+  band.style.left = X(markA) + '%'; band.style.width = (X(markB) - X(markA)) + '%';
+  sfTrack.querySelector('.sfh.a').style.left = X(markA) + '%';
+  sfTrack.querySelector('.sfh.b').style.left = X(markB) + '%';
+  document.getElementById('sfNow').style.left = X(tCur) + '%';
+  document.getElementById('sfA').textContent = fmtT(markA);
+  document.getElementById('sfB').textContent = fmtT(markB);
+}
+{ const _d = drawSpanBand; drawSpanBand = function(){ _d(); sfUpdate(); }; }   // 띠를 그릴 때(재생 중 매 프레임 포함) 같이
+function routeSpanMoved(){ routeCache = null; drawSpanBand(); routeLabel(); markDirty(); }
+function routeSetEnd(which, t){
+  if(which === 'a') markA = Math.max(0, Math.min(markB - 1, t));
+  else markB = Math.min(G.maxT, Math.max(markA + 1, t));
+  routeSpanMoved();
+}
+const sfT = e => { const r = sfTrack.getBoundingClientRect(); return sfLo + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (sfHi - sfLo); };
+sfTrack.addEventListener('pointerdown', e => {
+  if(!G || e.button !== 0 || markA == null || markB == null) return;
+  const h = e.target.closest('.sfh');
+  sfDrag = {which: h ? (h.classList.contains('a') ? 'a' : 'b') : 'now'};
+  sfTrack.setPointerCapture(e.pointerId); e.preventDefault();
+  if(sfDrag.which === 'now') seekTo(sfT(e));
+});
+sfTrack.addEventListener('pointermove', e => {
+  if(!sfDrag) return;
+  if(sfDrag.which === 'now') seekTo(sfT(e)); else routeSetEnd(sfDrag.which, sfT(e));
+});
+const sfUp = () => { if(!sfDrag) return; const w = sfDrag.which; sfDrag = null; if(w !== 'now'){ sfRange(); sfTicks(); drawSpanBand(); routeSync(); } };
+sfTrack.addEventListener('pointerup', sfUp); sfTrack.addEventListener('pointercancel', sfUp);
+sfEl.querySelectorAll('[data-n]').forEach(b => b.onclick = e => {
+  if(markA == null || markB == null) return;
+  const [w, d] = b.dataset.n.split(','), step = (e.shiftKey ? 0.25 : 1) * +d;
+  routeSetEnd(w, (w === 'a' ? markA : markB) + step); routeSync();
+});
+document.getElementById('sfPlay').onclick = () => {
+  if(markA == null) return;
+  seekTo(markA);
+  if(!playing) document.getElementById('play').click();
+};
+/* 타임라인 띠 손잡이 */
+{
+  let which = null;
+  document.querySelectorAll('#spanBand .sbh').forEach(h => h.addEventListener('pointerdown', e => {
+    if(e.button !== 0 || markA == null) return;
+    which = h.classList.contains('a') ? 'a' : 'b';
+    h.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation();
+  }));
+  const tAt = x => { const r = tlRows[0].getBoundingClientRect(); return Math.max(0, Math.min(G.maxT, (x - r.left) / r.width * G.maxT)); };
+  document.querySelectorAll('#spanBand .sbh').forEach(h => {
+    h.addEventListener('pointermove', e => { if(which) routeSetEnd(which, tAt(e.clientX)); });
+    const up = e => { if(!which) return; which = null; e.stopPropagation(); routeSync();
+      const stop = ev => ev.stopPropagation();   // 놓을 때의 click 이 «그 시각으로 이동» 하지 않게
+      window.addEventListener('click', stop, {capture: true, once: true}); setTimeout(() => window.removeEventListener('click', stop, {capture: true}), 0); };
+    h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+  });
+}
+
+/* ---- 지도 위 동선에 마우스를 대면 그 시각 표시 — 누르면 그 시각으로 이동, Shift+누르기 = 구간 시작, Ctrl+누르기 = 구간 끝 ---- */
+let routeHover = null;
+function routeHoverAt(e){
+  if(!G || routePick || routeDrag || !routeTrails || routeHeat || markA == null || markB == null) return null;
+  const r = stage.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null;
+  for(const P of routePaths().filter(routeShown)) for(const q of P.pts){
+    if(!Array.isArray(q)) continue;
+    const s = proj(q[0], q[1]), d = Math.hypot(s[0] * z + ox - mx, s[1] * z + oy - my);
+    if(d < 9 && (!best || d < best.d)) best = {d, lab: P.lab, t: q[3], x: q[0], y: q[1]};
+  }
+  return best;
+}
+{
+  let down = null, raf = 0;
+  stage.addEventListener('pointermove', e => {
+    if(raf || e.buttons) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const h = routeHoverAt(e);
+      if(!!h !== !!routeHover || (h && routeHover && (h.t !== routeHover.t))){ routeHover = h; markDirty(); }
+      stage.classList.toggle('over-route', !!h);
+    });
+  });
+  stage.addEventListener('pointerleave', () => { if(routeHover){ routeHover = null; markDirty(); } stage.classList.remove('over-route'); });
+  stage.addEventListener('pointerdown', e => { down = routeHover && e.button === 0 ? {x: e.clientX, y: e.clientY, h: routeHover} : null; });
+  stage.addEventListener('pointerup', e => {
+    if(!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4){ down = null; return; }
+    const h = down.h; down = null;
+    if(e.shiftKey){ routeSetEnd('a', h.t); routeSync(); setStatus(`구간 시작 ${fmtT(markA)}`); }
+    else if(e.ctrlKey || e.metaKey){ routeSetEnd('b', h.t); routeSync(); setStatus(`구간 끝 ${fmtT(markB)}`); }
+    else { seekTo(h.t); setStatus(`${fmtT(h.t)} 로 이동 — Shift+누르기: 구간 시작 · Ctrl+누르기: 구간 끝`); }
+  });
+}
+function routeHoverDraw(S, ss){
+  const h = routeHover; if(!h || !G.heroes[h.lab]) return;
+  const [x, y] = S(h.x, h.y), rgb = routeCol(h.lab);
+  ctx.beginPath(); ctx.arc(x, y, 7 * ss, 0, 7); ctx.fillStyle = `rgba(${rgb},.5)`; ctx.fill();
+  ctx.lineWidth = 2.5 * ss; ctx.strokeStyle = '#fff'; ctx.stroke();
+  const s = `${fmtT(h.t)} · ${h.lab.replace(/^.*\(|\)$/g, '')}`;
+  ctx.font = `bold ${Math.round(10 * ss + 3)}px ui-monospace,monospace`; ctx.textBaseline = 'bottom';
+  ctx.lineWidth = 3 * DPR; ctx.strokeStyle = 'rgba(10,14,22,.95)'; ctx.strokeText(s, x + 10 * ss, y - 6 * ss);
+  ctx.fillStyle = '#fff'; ctx.fillText(s, x + 10 * ss, y - 6 * ss);
+}
