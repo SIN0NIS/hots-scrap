@@ -153,9 +153,11 @@ function routeShown(P){
   return routeWho === 'all' || routeWho === 't' + P.team;
 }
 const routeRGB = team => team === 0 ? '51,159,238' : '230,67,67';
-/* 영웅마다 색: 파랑 팀은 찬 색, 빨강 팀은 따뜻한 색 다섯 가지 — 팀은 색 계열로, 영웅은 색으로 가른다 */
-const ROUTE_PAL = [['64,156,255', '40,214,200', '160,130,255', '120,220,90', '225,235,255'],
-                   ['240,72,72', '255,150,40', '245,215,60', '255,110,190', '200,130,85']];
+/* 영웅마다 색: 팀마다 한 계열(파랑 팀 = 파랑 바탕 5가지, 빨강 팀 = 빨강 바탕 5가지)에서 조금씩 다르게.
+   팀은 선 모양으로도 가른다 — 파랑 팀 실선, 빨강 팀 점선(사용자 요청 2026-12-10) */
+const ROUTE_PAL = [['45,125,255', '0,190,255', '125,110,255', '0,210,200', '160,200,255'],
+                   ['240,50,50', '255,125,40', '255,85,150', '190,30,85', '255,180,120']];
+const routeDash = (team, w) => team ? [w * 2.4, w * 1.5] : [];
 function routeCol(lab){
   const hh = G.heroes[lab]; if(!hh) return '216,178,96';
   const mates = Object.keys(G.heroes).filter(l => G.heroes[l].team === hh.team);
@@ -184,24 +186,55 @@ function routeChips(){
   }
   box.querySelectorAll('.rchip').forEach(b => b.classList.toggle('on', routeSet.has(b.dataset.lab)));
   box.classList.toggle('picked', routeSet.size > 0);
+  routeWhoLabel();
+}
+/* 지도 아래 [구간 동선] 옆 [영웅 ▾]: 어떤 영웅의 동선을 그릴지 — 패널을 안 펴도 고를 수 있게. 위 초상화 줄과 같은 고르기(routeSet) */
+const routeWhoBtn = document.getElementById('routeWhoBtn'), routeWhoPop = document.getElementById('routeWhoPop');
+function routeWhoLabel(){
+  if(!routeWhoBtn) return;
+  routeWhoBtn.textContent = (routeSet.size ? `영웅 ${routeSet.size}명` : routeWho === 't0' ? '파랑 팀' : routeWho === 't1' ? '빨강 팀' : '모든 영웅') + ' ▾';
+}
+function routeWhoBuild(){
+  if(!G || !G.heroes) return;
+  const labs = Object.keys(G.heroes).sort((a, b) => G.heroes[a].team - G.heroes[b].team);
+  const sw = lab => { const t = G.heroes[lab].team;
+    return `<svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="rgb(${routeCol(lab)})" stroke-width="3"${t ? ' stroke-dasharray="7 4"' : ''}/></svg>`; };
+  routeWhoPop.innerHTML = `<div class="rwrow">${[['all', '모두'], ['t0', '파랑 팀'], ['t1', '빨강 팀']].map(([v, n]) =>
+      `<button class="mini${!routeSet.size && routeWho === v ? ' on' : ''}" data-who="${v}">${n}</button>`).join('')}</div>`
+    + labs.map(lab => `<label class="rwh t${G.heroes[lab].team}"><input type="checkbox" data-lab="${lab.replace(/"/g, '&quot;')}"${routeSet.has(lab) ? ' checked' : ''}>${sw(lab)}<span>${lab}</span></label>`).join('');
+  routeWhoPop.querySelectorAll('[data-who]').forEach(b => b.onclick = () => {
+    routeWho = b.dataset.who; const sel = document.getElementById('routeWho'); if(sel) sel.value = routeWho;
+    routeSet.clear(); routeChips(); routeWhoBuild(); markDirty(); });
+  routeWhoPop.querySelectorAll('input[data-lab]').forEach(c => c.onchange = () => {
+    c.checked ? routeSet.add(c.dataset.lab) : routeSet.delete(c.dataset.lab);
+    if(!routeTrails){ routeTrails = true; document.getElementById('routeTgl').checked = true; }
+    routeChips(); routeWhoBuild(); markDirty(); });
+}
+if(routeWhoBtn){
+  routeWhoBtn.onclick = e => { e.stopPropagation(); routeWhoPop.hidden = !routeWhoPop.hidden; if(!routeWhoPop.hidden) routeWhoBuild(); };
+  document.addEventListener('pointerdown', e => { if(!routeWhoPop.hidden && !e.target.closest('#routeWhoPop,#routeWhoBtn')) routeWhoPop.hidden = true; });
 }
 function routeLine(S, P, w, alpha, bands){
   for(let k = 0; k < bands; k++){
     ctx.beginPath();
-    let prev = null, any = false;
+    let prev = null, any = false, pen = false;      // 이어진 길은 한 줄로(점선 무늬가 끊기지 않게)
     for(const q of P.pts){
-      if(!Array.isArray(q)){ prev = null; continue; }
+      if(!Array.isArray(q)){ prev = null; pen = false; continue; }
       const band = Math.min(bands - 1, Math.floor(q[2] * bands));
       if(prev && band === k && Math.hypot(q[0] - prev[0], q[1] - prev[1]) <= ROUTE_JUMP){
-        const a = S(prev[0], prev[1]), b = S(q[0], q[1]);
-        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); any = true;
-      }
+        const b = S(q[0], q[1]);
+        if(!pen){ const a = S(prev[0], prev[1]); ctx.moveTo(a[0], a[1]); pen = true; }
+        ctx.lineTo(b[0], b[1]); any = true;
+      } else pen = false;
       prev = q;
     }
     if(!any) continue;
     const f = bands > 1 ? 0.3 + 0.7 * (k + 1) / bands : 1;
+    ctx.setLineDash([]);
     ctx.strokeStyle = `rgba(10,14,22,${0.55 * alpha})`; ctx.lineWidth = w + 3 * DPR; ctx.stroke();
+    ctx.setLineDash(routeDash(P.team, w));
     ctx.strokeStyle = `rgba(${routeCol(P.lab)},${f * alpha})`; ctx.lineWidth = w; ctx.stroke();
+    ctx.setLineDash([]);
   }
 }
 function routeEnds(S, P, ss, alpha){
@@ -306,7 +339,7 @@ function drawRouteHeat(S, ss){
   ctx.restore();
 }
 function drawRouteTrails(S, ss){
-  if(routeChipsG !== G && document.body.classList.contains('route-on')) routeChips();
+  if(routeChipsG !== G) routeChips();
   routePickDraw(S, ss);
   if(!routeTrails || markA == null || markB == null || markB - markA < 1) return;
   if(routeHeat){ drawRouteHeat(S, ss); return; }
@@ -319,6 +352,7 @@ function drawRouteTrails(S, ss){
   for(const P of all) routeArrows(S, P, ss, all.length <= 3 ? 6 : 4.5);
   if(all.length <= 3) for(const P of all) routeTicks(S, P, ss);
   for(const P of all) routeEnds(S, P, ss * (all.length <= 3 ? 1.2 : 1), 1);
+  routeHandlesDraw(S, ss);
   ctx.restore();
 }
 document.getElementById('routeTgl').onchange = e => { routeTrails = e.target.checked; markDirty(); };
@@ -332,6 +366,8 @@ document.getElementById('routeHeat').onchange = e => { routeHeat = e.target.chec
    고른 영웅(선수 카드)이 없으면 누른 곳에 가장 가까이 지나간 영웅을 고른다. 켜 있는 동안은 그 영웅의
    경기 전체 길이 옅게 깔린다. 세 번째 누름은 새 시작. Esc 또는 단추로 끈다. */
 let routePick = false, routePickStage = 0, routePickHover = null;
+let routeAnchor = null;                       // 시작·끝 손잡이를 놓을 영웅(고르기로 정한 영웅)
+let routePickOne = false, routePickPrev = null;                     // [📍 끝] 또는 끝이 이미 있을 때 [📍 시작]: 한 번만 고르고 끝
 const routePickBtn = document.getElementById('routePick');
 let routeFull = null;                         // {G, lab -> 0.5초 간격 [x,y,_,t]|'d'|null}
 function routeFullPath(lab){
@@ -376,35 +412,132 @@ function routePickAt(e, commit){
     let ps = routePasses(l, w, R);
     if(routePickStage === 1) ps = ps.filter(p => p.t > markA + 1);
     if(!ps.length) continue;
-    const pick = routePickStage === 1 ? ps[0]                                     // 끝: 시작 뒤 처음 지나감
-      : ps.reduce((a, b) => Math.abs(b.t - tCur) < Math.abs(a.t - tCur) ? b : a);  // 시작: 지금 시각에 가까운 지나감
+    // 끝만·시작만 다시 고르면 원래 끝·시작에 가까운 지나감, 처음 고를 땐 끝 = 시작 뒤 처음, 시작 = 지금 재생 시각에 가까운 지나감
+    const near = c => ps.reduce((a, b) => Math.abs(b.t - c) < Math.abs(a.t - c) ? b : a);
+    const pick = routePickStage === 1 ? (routePickOne && routePickPrev != null ? near(routePickPrev) : ps[0])
+      : near(routePickOne && routePickPrev != null ? routePickPrev : tCur);
     const score = lab != null ? 0 : pick.d;
     if(!best || score < best.score) best = {lab: l, t: pick.t, score};
   }
   if(!commit){ routePickHover = best; markDirty(); return; }
   if(!best){ setStatus(routePickStage === 1 ? '시작 뒤로 그 자리를 지나간 적이 없어요 — 길 위(옅은 선)를 누르세요' : '여기를 지나간 영웅이 없어요 — 길 위를 누르세요'); return; }
-  if(lab == null){ selPlayer = best.lab; applySel(); }
+  if(lab == null && !routeSet.size){ selPlayer = best.lab; applySel(); }
+  routeAnchor = best.lab;
   if(routePickStage !== 1){
-    markA = best.t; markB = null; routePickStage = 1;
-    seekTo(best.t);
+    markA = best.t; seekTo(best.t);
+    if(routePickOne && markB != null && markB > markA + 1){      // 시작만 옮김
+      routeCache = null; drawSpanBand(); routeSync(); routePickSet(false);
+      setStatus(`구간 ${fmtT(markA)} ~ ${fmtT(markB)} (${Math.round(markB - markA)}초) — 시작·끝 원을 끌어 옮길 수 있어요`);
+      routeLabel(); markDirty(); return;
+    }
+    markB = null; routePickStage = 1;
     drawSpanBand();
     setStatus(`시작 ${fmtT(best.t)} — 이제 끝낼 곳을 길 위에서 누르세요`);
   } else {
     markB = best.t; routePickStage = 2;
     if(!routeTrails){ routeTrails = true; document.getElementById('routeTgl').checked = true; }
     routeCache = null; drawSpanBand(); routeSync();
-    setStatus(`구간 ${fmtT(markA)} ~ ${fmtT(markB)} (${Math.round(markB - markA)}초) — 다시 누르면 새 시작`);
+    routePickSet(false);
+    setStatus(`구간 ${fmtT(markA)} ~ ${fmtT(markB)} (${Math.round(markB - markA)}초) — 시작·끝 원을 끌어 옮길 수 있어요`);
   }
   routePickHover = null; routeLabel(); markDirty();
 }
-function routePickSet(on){
-  routePick = on; routePickStage = 0; routePickHover = null;
-  routePickBtn.classList.toggle('on', on);
+function routePickSet(on, which){
+  routePick = on; routePickHover = null;
+  routePickStage = on && which === 'end' ? 1 : 0;
+  routePickOne = on && (which === 'end' || (markA != null && markB != null && markB > markA + 1));
+  routePickPrev = which === 'end' ? markB : markA;
+  routePickBtn.classList.toggle('on', on && which !== 'end');
+  routePickEndBtn.classList.toggle('on', on && which === 'end');
   stage.classList.toggle('picking', on);
   if(on) setStatus(selPlayer != null ? '동선 위를 눌러 시작을 고르세요 (Esc: 그만)' : '영웅이 지나간 길 위를 눌러 시작을 고르세요 — 선수 이름을 먼저 누르면 그 영웅만 (Esc: 그만)');
   markDirty();
 }
-routePickBtn.onclick = () => { if(!G) return; routePickSet(!routePick); };
+const routePickEndBtn = document.getElementById('routePickEnd');
+routePickBtn.onclick = () => { if(!G) return; routePickSet(!(routePick && !routePickEndBtn.classList.contains('on')), 'start'); };
+routePickEndBtn.onclick = () => {
+  if(!G) return;
+  if(markA == null){ routePickSet(true, 'start'); return; }       // 시작이 없으면 시작부터
+  const on = !(routePick && routePickEndBtn.classList.contains('on'));
+  routePickSet(on, 'end');
+  if(on) setStatus(`끝을 고르세요 — 시작 ${fmtT(markA)} 뒤에 지나간 길 위 (Esc: 그만)`);
+};
+
+/* ---- 시작·끝 손잡이: 구간이 있으면 그 영웅 길 위 시작(초록)·끝(빨강) 원. 끌면 그 영웅이 지나간 길을 따라 옮겨진다 ----
+   손잡이 영웅 = 보이는 영웅이 하나면 그 영웅, 아니면 고르기로 정한 영웅(routeAnchor). 놓으면 패널 통계를 다시 맞춘다. */
+function routeHandleLab(){
+  if(!G || markA == null || markB == null || markB - markA < 1 || !routeTrails || routeHeat) return null;
+  const shown = Object.keys(G.heroes).filter(l => routeShown({lab: l, team: G.heroes[l].team}));
+  if(shown.length === 1) return shown[0];
+  return routeAnchor && shown.includes(routeAnchor) ? routeAnchor : null;
+}
+function routeHandlePos(lab, t){
+  // 죽어 있던 때면 가까운 살아 있던 때로
+  for(const d of [0, -0.25, 0.25, -0.5, 0.5, -1, 1, -2, 2]){ const p = posAt(G.heroes[lab], t + d); if(p && !p.dead) return p; }
+  return null;
+}
+let routeDrag = null;
+function routeHandleHit(e){
+  const lab = routeHandleLab(); if(!lab) return null;
+  const r = stage.getBoundingClientRect(), mx = (e.clientX - r.left) * DPR, my = (e.clientY - r.top) * DPR;
+  let best = null;
+  for(const [which, t] of [['end', markB], ['start', markA]]){
+    const p = routeHandlePos(lab, t); if(!p) continue;
+    const q = proj(p.x, p.y), x = (q[0] * z + ox) * DPR, y = (q[1] * z + oy) * DPR, d = Math.hypot(x - mx, y - my);
+    if(d < 16 * DPR && (!best || d < best.d)) best = {which, lab, d};
+  }
+  return best;
+}
+function routeDragTo(e){
+  const D = routeDrag, w = routeToWorld(e), pts = routeFullPath(D.lab);
+  const cur = D.which === 'start' ? markA : markB;
+  const lo = D.which === 'start' ? 0 : markA + 1, hi = D.which === 'start' ? markB - 1 : G.maxT;
+  let best = null;
+  for(const q of pts){
+    if(!Array.isArray(q) || q[3] < lo || q[3] > hi) continue;
+    const sc = Math.hypot(q[0] - w.x, q[1] - w.y) + 0.04 * Math.abs(q[3] - cur);   // 같은 곳을 여러 번 지났으면 지금 시각에 가까운 쪽
+    if(!best || sc < best.sc) best = {sc, t: q[3]};
+  }
+  if(!best) return;
+  let t = best.t, bd = Infinity;                       // 0.5초 표본 사이를 1/8초로
+  for(let u = best.t - 0.5; u <= best.t + 0.5; u += 0.125){
+    if(u < lo || u > hi) continue;
+    const p = posAt(G.heroes[D.lab], u);
+    if(p && !p.dead){ const d = Math.hypot(p.x - w.x, p.y - w.y); if(d < bd){ bd = d; t = u; } }
+  }
+  if(D.which === 'start') markA = t; else markB = t;
+  routeCache = null; drawSpanBand(); routeLabel(); markDirty();
+}
+window.addEventListener('pointerdown', e => {
+  if(e.button !== 0 || !G || !e.target.closest || !e.target.closest('#stage') || e.target.closest('#zbar,#tgl,#tbar,#quickmenu')) return;
+  const h = routeHandleHit(e); if(!h) return;
+  routeDrag = h; e.stopPropagation(); e.preventDefault();
+  stage.classList.add('dragging-mark');
+}, true);
+window.addEventListener('pointermove', e => {
+  if(routeDrag){ e.stopPropagation(); if(!routeDrag.raf) routeDrag.raf = requestAnimationFrame(() => { if(routeDrag){ routeDrag.raf = 0; routeDragTo(e); } }); return; }
+  if(G && e.target.closest && e.target.closest('#stage')) stage.classList.toggle('over-mark', !!routeHandleHit(e));
+}, true);
+window.addEventListener('pointerup', e => {
+  if(!routeDrag) return;
+  e.stopPropagation(); routeDragTo(e); routeDrag = null; stage.classList.remove('dragging-mark');
+  routeSync(); setStatus(`구간 ${fmtT(markA)} ~ ${fmtT(markB)} (${Math.round(markB - markA)}초)`);
+}, true);
+function routeHandlesDraw(S, ss){
+  const lab = routeHandleLab(); if(!lab) return;
+  for(const [which, t, col, txt] of [['start', markA, '70,200,110', '시작'], ['end', markB, '235,80,80', '끝']]){
+    const p = routeHandlePos(lab, t); if(!p) continue;
+    const [x, y] = S(p.x, p.y), r = 11 * ss, on = routeDrag && routeDrag.which === which;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+    ctx.fillStyle = `rgba(${col},${on ? .55 : .3})`; ctx.fill();
+    ctx.lineWidth = 4.5 * ss; ctx.strokeStyle = 'rgba(10,14,22,.9)'; ctx.stroke();
+    ctx.lineWidth = 2.6 * ss; ctx.strokeStyle = `rgb(${col})`; ctx.stroke();
+    const s = `${txt} ${fmtT(t)}`;
+    ctx.font = `bold ${Math.round(10 * ss + 3)}px ui-monospace,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.lineWidth = 3 * DPR; ctx.strokeStyle = 'rgba(10,14,22,.95)'; ctx.strokeText(s, x, y - r - 3 * ss);
+    ctx.fillStyle = `rgb(${col})`; ctx.fillText(s, x, y - r - 3 * ss); ctx.textAlign = 'start';
+  }
+}
 {
   let down = null;
   stage.addEventListener('pointerdown', e => { if(routePick && e.button === 0 && !e.target.closest('#zbar,#tgl,#tbar,#quickmenu')) down = {x: e.clientX, y: e.clientY}; }, true);
@@ -426,7 +559,7 @@ function routePickDraw(S, ss){
   const lab = selPlayer != null && G.heroes[selPlayer] ? selPlayer : routePickHover && routePickHover.lab;
   if(lab != null){                             // 그 영웅의 경기 전체 길 — 어디를 누를 수 있는지
     const pts = routeFullPath(lab).map(q => Array.isArray(q) ? [q[0], q[1], 1, q[3]] : q);
-    routeLine(S, {team: G.heroes[lab].team, pts}, 2.2 * ss, 0.28, 1);
+    routeLine(S, {lab, team: G.heroes[lab].team, pts}, 2.2 * ss, 0.28, 1);
   }
   const h = routePickHover;
   if(h){

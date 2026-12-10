@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=57">
+<link rel="stylesheet" href="css/style.css?v=58">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -140,7 +140,7 @@
         <label class="dev-only" title="15초마다 오는 실측 위치에서 멀수록 흐리게 + 불확실 반경을 점선으로 — 어디가 «확실»하고 어디가 «짐작»인지 보여 준다"><input type="checkbox" id="confTgl" checked> 신뢰도</label>
         <label title="이동기·귀환·부활 직후 순간이동, 추정이 빗나가 실측으로 크게 고쳐진 «위치 보정»(점선)처럼 걸어서는 못 가는 먼 이동을 1.5초 전부터 화살표로 미리 보여 준다"><input type="checkbox" id="leapTgl" checked> 먼 이동</label>
         <span class="estb" title="지도 위 영웅 위치는 15초 간격 스냅샷과 이동·조준 명령으로 되살린 값입니다 — 표본 검증 오차 평균 3.3 · 중앙값 2.2 타일. 스냅샷이 있는 순간만 «사실» 입니다.">위치 추정치</span>
-        <label title="구간(⟦ ⟧ 또는 타임라인을 끌어 정함) 동안 영웅이 움직인 길 — 빈 원에서 시작해 찬 원에서 끝난다"><input type="checkbox" id="routeTgl"> 구간 동선</label>
+        <label title="구간(⟦ ⟧ 또는 타임라인을 끌어 정함) 동안 영웅이 움직인 길 — 빈 원에서 시작해 찬 원에서 끝난다"><input type="checkbox" id="routeTgl"> 구간 동선</label><button id="routeWhoBtn" class="mini" title="구간 동선을 그릴 영웅 고르기">모든 영웅 ▾</button><div id="routeWhoPop" hidden></div>
         <button id="snapBoard" class="mini" title="지금 화면의 영웅 위치를 전술 보드 말로 옮긴다 (맵 보기에서도 남는다)">📌 현재 배치를 보드로</button>
         <span class="sep2"></span>
       </span>
@@ -189,7 +189,7 @@
   <!-- 동선 통계: .hsd 를 열었을 때 [📊 세부 통계] 로 펼치는 세부 통계 보기 화면(route.js) -->
   <section id="routeDock" class="frame">
     <h2 class="panhd"><span class="hd lbl">📊 세부 통계</span><span id="routeTitle">경기 전체</span>
-      <button id="routePick" class="mini" title="지도에서 영웅이 지나간 길 위를 눌러 시작·끝을 고른다 (선수 이름을 먼저 누르면 그 영웅만)">📍 지도에서 고르기</button>
+      <button id="routePick" class="mini" title="지도에서 영웅이 지나간 길 위를 눌러 시작을 고른다 — 끝이 없으면 이어서 끝도 (선수 이름을 먼저 누르면 그 영웅만)">📍 시작</button><button id="routePickEnd" class="mini" title="지도에서 길 위를 눌러 끝만 다시 고른다 — 구간이 있으면 지도 위 시작·끝 원을 끌어 옮겨도 된다">📍 끝</button>
       <select id="routeWho" class="mini" title="지도에 동선을 그릴 영웅 — 아래 초상화나 선수 이름을 누르면 그 영웅만"><option value="all">동선: 모두</option><option value="t0">파랑 팀</option><option value="t1">빨강 팀</option></select>
       <label class="mini" title="선 대신, 구간 동안 오래 머문 곳을 진하게 (5칸 격자)"><input type="checkbox" id="routeHeat"> 머문 곳</label>
       <button id="routeAll" class="mini" title="구간을 지우고 경기 전체로">전체</button>
@@ -295,7 +295,7 @@
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/route.js?v=11"></script>
+<script src="js/route.js?v=12"></script>
 <script src="js/main.js?v=58"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>

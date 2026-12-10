@@ -302,6 +302,15 @@ body.route-on #side{display:none}
 #routeHeroes .rchip.on{opacity:1!important;filter:none!important;box-shadow:0 0 0 2px var(--gold)}
 #routeHeroes .rsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #routeHeroes .rclr{margin-left:auto}
+#routeHeroes .rchip.t1{border-style:dashed}
+#routePickEnd.on{color:var(--gold);border-color:var(--gold)}
+#stage.over-mark{cursor:grab}#stage.dragging-mark{cursor:grabbing}
+#calbar{position:relative}
+#routeWhoBtn{margin-left:4px}
+#routeWhoPop{position:absolute;bottom:100%;left:0;z-index:30;min-width:240px;max-height:340px;overflow:auto;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#routeWhoPop .rwrow{display:flex;gap:4px;margin-bottom:6px}#routeWhoPop .rwrow .on{color:var(--gold);border-color:var(--gold)}
+#routeWhoPop .rwh{display:flex;align-items:center;gap:6px;padding:2px 0;white-space:nowrap;cursor:pointer}
+#routeWhoPop .rwh.t1 span{color:#f08a8a}#routeWhoPop .rwh.t0 span{color:#8ac2f0}
 /* 폰: 패널까지 펴면 지도가 2px 로 눌렸다(375px). 패널은 40%, 지도 옵션줄(#calbar)은 패널이 켜진 동안 접는다 */
 @media (max-width:860px){ #routeDock{width:100%;height:40%} body.route-on #calbar{display:none} }
 
