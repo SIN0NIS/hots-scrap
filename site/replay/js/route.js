@@ -604,12 +604,17 @@ function vitAt(v, t){
   return lo;
 }
 /* 퀘스트: 목표가 있는 첫 퀘스트의 진행을 초상화 둘레 금색 호로(다 채우면 초록) */
+/* q = [talent, target, cap, [[loop, n], ...] or null (not countable), flag, {x: loop} (exact completion, in the replay)] */
 function questAt(q, t){
   const T0 = (G.raw && G.raw.gates_open_loop) || 0;
+  if(q[5] && q[5].x) return (q[5].x - T0) / 16 <= t ? q[1] : (Array.isArray(q[3]) ? questRaw(q, t, T0) : 0);
+  return Array.isArray(q[3]) ? questRaw(q, t, T0) : 0;
+}
+function questRaw(q, t, T0){
   let v = 0; for(const [l, n] of q[3]){ if((l - T0) / 16 > t) break; v = n; } return v;
 }
 function drawQuest(hh, px, py, r, ss){
-  const q = (hh.quest || []).find(q => q[1]); if(!q) return;
+  const q = (hh.quest || []).find(q => q[1] && (Array.isArray(q[3]) || (q[5] && q[5].x))); if(!q) return;
   const f = Math.min(1, questAt(q, tCur) / q[1]); if(f <= 0) return;
   ctx.beginPath(); ctx.arc(px, py, r + 6.5 * ss, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2);
   ctx.lineWidth = 3.2 * ss; ctx.strokeStyle = f >= 1 ? '#4dbc92' : '#d8b260'; ctx.stroke();
