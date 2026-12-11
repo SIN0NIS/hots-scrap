@@ -153,6 +153,11 @@ function applyFs(pct){
 uiFs.oninput=e=>applyFs(e.target.value);
 applyFs((()=>{ try{ return localStorage.getItem('hots_ui_fs')||110; }catch(_){ return 110; } })());
 document.getElementById('showStruct').onchange=e=>{ showStruct=e.target.checked; markDirty(); };
+for(const [id,key] of [['minionTgl','replay.minion'],['mercTgl','replay.merc']]){ const el=document.getElementById(id); if(!el) continue;
+  try{ const v=localStorage.getItem(key); if(v!==null) el.checked=v==='1'; }catch(_){}
+  if(id==='minionTgl') showMinion=el.checked; else showMerc=el.checked;
+  el.onchange=e=>{ if(id==='minionTgl') showMinion=e.target.checked; else showMerc=e.target.checked;
+    try{ localStorage.setItem(key, e.target.checked?'1':'0'); }catch(_){} markDirty(); }; }
 document.getElementById('heroIconTgl').onchange=e=>{ showHeroIcons=e.target.checked; markDirty(); };
 { const dt=document.getElementById('deathTgl');
   try{ showDeaths = localStorage.getItem('replay.deathMap')==='1'; }catch(_){}
@@ -310,8 +315,13 @@ async function readHsd(f){
 }
 function useHsd(hsd, name){
   if(!G){ alert('리플레이를 먼저 열어 주세요 (.hsd 는 리플레이와 같이 고르거나, 리플레이를 연 뒤에 고릅니다)'); return false; }
+  if(hsd && hsd.mt && hsd.mt.u){                 // 돌격병·용병 (실측 좌표가 없는 .hsd 여도 그린다)
+    G.mt=decodeMt(hsd.mt, (G.raw && G.raw.gates_open_loop)||0);
+    const mo=document.getElementById('mtToggles'); if(mo) mo.hidden=false;
+    markDirty();
+  }
   const r=applyLive(G, hsd);
-  if(!r.ok){ alert(r.err); return false; }
+  if(!r.ok){ if(G.mt){ setStatus(`돌격병·용병 ${G.mt.length}개 표시 — 영웅 실측 좌표는 없음: ${r.err}`); return true; } alert(r.err); return false; }
   if(typeof routeExtras==='function') routeExtras(G, hsd);   // 체력·퀘스트(route.js) — 그 기록이 든 .hsd 만
   markDirty();
   const ndrop=Object.keys(r.drop||{}).length;

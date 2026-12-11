@@ -12,6 +12,7 @@ let tCur = 0, playing = false, speed = 4, lastTs = 0;
 let bgImg = null, bgAlpha = 0.7, showStruct = true, showHeroIcons = true;
 let showConf = true;             // 위치 신뢰도를 흐림·점선 원으로 표시
 let showLeaps = true;            // 먼 이동(이동기·귀환·위치 보정)을 화살표로 표시
+let showMinion = true, showMerc = true;   // 돌격병·용병 점 (.hsd 의 mt 가 있을 때)
 let showDeaths = false;          // 사망 위치 지도 — 지금까지 죽은 자리 전부 (PlayerDeath 의 실제 좌표)
 const DEATH_RECENT = 30;         // 이 초 안에 죽은 것은 진하게 + 얼굴
 const LEAP_PRE=1.5, LEAP_POST=2.5;   // 화살표를 이동 몇 초 전부터 띄우고 몇 초 뒤까지 남기나
@@ -144,6 +145,7 @@ function draw(){
     ctx.lineWidth=4*ws; ctx.stroke();
   }
   if(showDeaths) drawDeaths(S, ss);
+  if(G.mt && (showMinion||showMerc)) drawMt(S, ws);
   // 먼 이동 화살표 — 영웅 아래에 깐다. 이동 LEAP_PRE 초 전부터 옅게 «미리» 보여 주고,
   // 옮겨 가는 동안 진하게, 도착 뒤 LEAP_POST 초에 걸쳐 사라진다.
   // «위치 보정»(추정이 빗나가 실측이 고친 것)은 실제 이동이 아니므로 점선으로 구분한다.
@@ -276,4 +278,24 @@ function drawLeap(S, L, col, a, ss){
   ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(txt, px, py+0.5*DPR);
   ctx.restore();
+}
+
+/* 돌격병·용병 점: 편 색(파랑·빨강, 중립 용병은 금색), 크기는 지도에 붙는다(확대하면 커짐).
+   근접 = 채운 원, 원거리 = 작은 원, 마법사 = 마름모, 투석기 = 네모, 용병 = 금테 원. */
+function drawMt(S, ws){
+  const r=Math.max(2.2*DPR, 1.1*ws);
+  const col=s=>s===0?'#339fee':s===1?'#e64343':'#d8b260';
+  ctx.lineWidth=Math.max(1, .35*ws);
+  for(const u of G.mt){
+    if(u.merc ? !showMerc : !showMinion) continue;
+    const p=mtAt(u, tCur); if(!p) continue;
+    const [x,y]=S(p[0],p[1]);
+    ctx.fillStyle=col(u.side); ctx.strokeStyle='#06101c';
+    ctx.beginPath();
+    if(u.merc){ ctx.arc(x,y,r*1.5,0,7); ctx.fill(); ctx.strokeStyle='#d8b260'; ctx.stroke(); continue; }
+    if(u.k===3){ ctx.rect(x-r*1.3,y-r*1.3,r*2.6,r*2.6); }
+    else if(u.k===2){ ctx.moveTo(x,y-r*1.4); ctx.lineTo(x+r*1.4,y); ctx.lineTo(x,y+r*1.4); ctx.lineTo(x-r*1.4,y); ctx.closePath(); }
+    else ctx.arc(x,y,u.k===1?r*.85:r,0,7);
+    ctx.fill(); ctx.stroke();
+  }
 }

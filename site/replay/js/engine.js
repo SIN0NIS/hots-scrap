@@ -348,6 +348,33 @@ function canGo(x0,y0,x1,y1){
     return walkable(x1,y1) || ((x1|0)===(x0|0) && (y1|0)===(y0|0));
   return clearLine(x0,y0,x1,y1);
 }
+/* ── 돌격병·용병(.hsd 의 mt) ────────────────────────────────────────
+   세부 통계(minion_track.export)가 담은 라인 돌격병·용병의 «아는 자리»: 태어난 곳·죽은 곳(리플 기록, 1타일),
+   게임이 10초마다 저장한 정확한 자리(그 재생이 남겼을 때), 같은 웨이브 동료의 자리. 그 사이는 직선으로 잇는다.
+   형식: types[], u[[종류, 편(0 파랑 1 빨강 -1 중립), 태어난 루프, 죽은 루프(-1 끝까지), 루프0, x0, y0, d루프, x, y, …]],
+   x·y 는 ×q(10). 화면 시각 = (루프 − 성문 열린 루프)/16 초. */
+function decodeMt(mt, T0){
+  const q=mt.q||10, out=[];
+  for(const r of mt.u||[]){
+    const n=(r.length-4)/3, L=new Float32Array(n), X=new Float32Array(n), Y=new Float32Array(n);
+    let lp=0;
+    for(let i=0;i<n;i++){ lp+=r[4+3*i]; L[i]=(lp-T0)/16; X[i]=r[5+3*i]/q; Y[i]=r[6+3*i]/q; }
+    const ty=(mt.types||[])[r[0]]||'';
+    out.push({ty, side:r[1], b:(r[2]-T0)/16, d:r[3]<0?Infinity:(r[3]-T0)/16, L, X, Y,
+      merc:/^Merc/.test(ty), k:/Catapult/.test(ty)?3:/Wizard/.test(ty)?2:/Ranged/.test(ty)?1:0});
+  }
+  return out;
+}
+function mtAt(u, t){
+  if(t<u.b || t>u.d || !u.L.length) return null;
+  const L=u.L; let lo=0, hi=L.length-1;
+  if(t<=L[0]) return [u.X[0],u.Y[0]];
+  if(t>=L[hi]) return [u.X[hi],u.Y[hi]];
+  while(hi-lo>1){ const m=(lo+hi)>>1; if(L[m]<=t) lo=m; else hi=m; }
+  const f=(t-L[lo])/((L[hi]-L[lo])||1);
+  return [u.X[lo]+(u.X[hi]-u.X[lo])*f, u.Y[lo]+(u.Y[hi]-u.Y[lo])*f];
+}
+
 /* ── 실측 좌표(.hsd 의 pos.live) ─────────────────────────────────────
    세부 통계(HotSDonut 위치 보강판)가 재생 중에 게임에서 직접 받아 적은 영웅 좌표.
    살아 있는 영웅마다 2게임루프(1/8초) 간격, 게임 속 값 그대로(×4096)다.
