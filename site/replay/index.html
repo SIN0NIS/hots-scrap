@@ -134,7 +134,7 @@
     </div>
     <div id="calbar">
       <span id="repToggles">
-        <label><input type="checkbox" id="showStruct" checked> 구조물</label>
+        <label title="전장 배경 그림을 켜고 끈다 (끄면 외곽선·점만 남는다)"><input type="checkbox" id="bgTgl" checked> 배경</label><label title="게임 속 길 표시처럼 지형·건물 둘레(못 가는 곳의 경계)를 흰 선으로 — 전장의 통행 격자에서 그린다"><input type="checkbox" id="outlineTgl"> 외곽선</label><label><input type="checkbox" id="showStruct" checked> 구조물</label>
         <label><input type="checkbox" id="heroIconTgl" checked> 영웅 아이콘</label>
         <span id="mtToggles" hidden title="세부 통계 .hsd 가 담은 라인 돌격병·용병 — 태어난 곳·죽은 곳은 리플 기록(1타일), 10초마다 게임이 저장한 자리는 정확, 그 사이는 직선으로 이은 추정"><label><input type="checkbox" id="minionTgl" checked> 돌격병</label><button id="minionHiBtn" class="mini" type="button" title="돌격병 점을 크고 진하게(강조) 또는 작고 옅게(흐리게) — 영웅을 가리지 않게 기본은 흐리게">흐리게</button>
         <label><input type="checkbox" id="mercTgl" checked> 용병</label></span>
@@ -292,11 +292,12 @@
 <script src="js/data_talents.js?v=51"></script>
 <script src="js/data_samples.js?v=51"></script>
 <script src="js/data_pathing.js?v=51"></script>
+<script src="js/data_footprints.js?v=1"></script>
 <script src="js/demo_replay.js?v=51"></script>
 <script src="js/py_bundle.js?v=51"></script>
 <script src="js/pathing.js?v=51"></script>
 <script src="js/engine.js?v=56"></script>
-<script src="js/render.js?v=56"></script>
+<script src="js/render.js?v=59"></script>
 <script src="js/log.js?v=51"></script>
 <script src="js/teambar.js?v=51"></script>
 <script src="js/timeline.js?v=51"></script>
@@ -307,7 +308,7 @@
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
 <script src="js/route.js?v=16"></script>
-<script src="js/main.js?v=60"></script>
+<script src="js/main.js?v=61"></script>
 <script src="../shared/scrap.js" defer></script>
 </body>
 </html>

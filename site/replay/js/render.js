@@ -10,6 +10,7 @@
 let G = null;
 let tCur = 0, playing = false, speed = 4, lastTs = 0;
 let bgImg = null, bgAlpha = 0.7, showStruct = true, showHeroIcons = true;
+let showBg = true, showOutline = false;   // 배경 그림 · 지형 외곽선(통행 격자의 경계, 건물 발판 포함) — replay.bg / replay.outline
 let showConf = true;             // 위치 신뢰도를 흐림·점선 원으로 표시
 let showLeaps = true;            // 먼 이동(이동기·귀환·위치 보정)을 화살표로 표시
 let showMinion = true, showMerc = true, minionHi = false;   // minionHi: 돌격병 강조(크고 진하게) — 기본은 흐리게   // 돌격병·용병 점 (.hsd 의 mt 가 있을 때)
@@ -75,12 +76,44 @@ function ensureOverlaySize(){
 }
 /* 배경 SVG 를 월드 좌표에 맞춰 CSS 로 앉힌다 (캔버스에 굽지 않는다) */
 function placeBg(){
-  if(!bgImg||!cal){ bgEl.style.display='none'; return; }
+  if(!bgImg||!cal||!showBg){ bgEl.style.display='none'; return; }
   const [x1,y1]=proj(cal.L,cal.T), [x2,y2]=proj(cal.R,cal.B);
   bgEl.style.display='block';
   bgEl.style.left=x1+'px'; bgEl.style.top=y1+'px';
   bgEl.style.width=(x2-x1)+'px'; bgEl.style.height=(y2-y1)+'px';
   bgEl.style.opacity=bgAlpha;
+}
+/* 지형 외곽선 — 통행 격자(WALK)에서 «걸을 수 있는 칸 ↔ 못 가는 칸» 경계를 흰 선으로. 게임 안 길 표시처럼
+   낭떠러지·벽·건물 발판 둘레가 다 나온다. 격자가 바뀔 때만 Path2D 로 한 번 만들고(같은 줄의 이웃 변은 한 선으로
+   이어 붙인다), 그릴 때는 월드→화면 변환을 setTransform 으로 얹어 선 굵기만 화면 px 로 맞춘다. */
+let WALK_EDGE = null, WALK_EDGE_SRC = null, WALK_EDGE_KEY = '';
+/* 서 있는 구조물이 막는 칸 — 발판(FOOTPRINTS, tools/build_footprints.py)을 유닛 자리에 찍는다. 부서지면 빠진다 */
+function structBlocked(W){
+  const blk=new Set(); if(typeof FOOTPRINTS==='undefined' || !G || !G.structures) return blk;
+  for(const s of G.structures){ if(s.deathT<=tCur) continue; const f=FOOTPRINTS[s.unit]; if(!f) continue;
+    const [x0,y1,rows]=f, bx=Math.round(s.x), by=Math.round(s.y);
+    rows.forEach((r,j)=>{ for(let i=0;i<r.length;i++) if(r[i]==='x') blk.add((by+y1-1-j)*W + bx+x0+i); }); }
+  return blk;
+}
+function outlinePath(){
+  if(!WALK) return null;
+  const key = G && G.structures ? G.structures.filter(s=>s.deathT<=tCur).length + '/' + G.structures.length : '';
+  if(WALK_EDGE_SRC === WALK && WALK_EDGE_KEY === key) return WALK_EDGE;
+  const {W,H}=WALK, P=new Path2D(), blk=structBlocked(W), w=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!blk.has(y*W+x)&&walkable(x+.5,y+.5);
+  for(let y=0;y<=H;y++){ let x0=-1;            // 가로 변: (x,y-1) 과 (x,y) 사이
+    for(let x=0;x<=W;x++){ const e = x<W && w(x,y-1)!==w(x,y);
+      if(e&&x0<0) x0=x; else if(!e&&x0>=0){ P.moveTo(x0,y); P.lineTo(x,y); x0=-1; } } }
+  for(let x=0;x<=W;x++){ let y0=-1;            // 세로 변: (x-1,y) 와 (x,y) 사이
+    for(let y=0;y<=H;y++){ const e = y<H && w(x-1,y)!==w(x,y);
+      if(e&&y0<0) y0=y; else if(!e&&y0>=0){ P.moveTo(x,y0); P.lineTo(x,y); y0=-1; } } }
+  WALK_EDGE=P; WALK_EDGE_SRC=WALK; WALK_EDGE_KEY=key; return P;
+}
+function drawOutline(S){
+  const P=outlinePath(); if(!P) return;
+  const [ex,ey]=S(0,0), [ax]=S(1,0), [,dy]=S(0,1), sx=ax-ex, sy=dy-ey;
+  ctx.save(); ctx.setTransform(sx,0,0,sy,ex,ey);
+  ctx.lineWidth=Math.max(1,1.2*DPR)/Math.abs(sx); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineJoin='round';
+  ctx.stroke(P); ctx.restore();
 }
 /* 월드 좌표 -> #world 안의 px */
 function proj(x,y){ const B=VB;
@@ -105,6 +138,7 @@ function draw(){
      가려짐). 맞춤에서는 55% 로 줄이고, 1.8배 이상 확대하면 원래 크기로 돌아온다. */
   const fz = (typeof fitZ==='function') ? fitZ() : zz;
   const ss = DPR * Math.max(0.55, Math.min(1, zz/(fz*1.8)));
+  if(showOutline) drawOutline(S);
   if(showStruct && G.structures){
     for(const s of G.structures){
       const [px,py]=S(s.x,s.y), dead = s.deathT<=tCur;

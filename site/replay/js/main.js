@@ -152,6 +152,11 @@ function applyFs(pct){
 }
 uiFs.oninput=e=>applyFs(e.target.value);
 applyFs((()=>{ try{ return localStorage.getItem('hots_ui_fs')||110; }catch(_){ return 110; } })());
+for(const [id,key,def] of [['bgTgl','replay.bg',true],['outlineTgl','replay.outline',false]]){ const el=document.getElementById(id); if(!el) continue;
+  let v=def; try{ const s=localStorage.getItem(key); if(s!==null) v=s==='1'; }catch(_){}
+  el.checked=v; if(id==='bgTgl') showBg=v; else showOutline=v;
+  el.onchange=e=>{ if(id==='bgTgl'){ showBg=e.target.checked; placeBg(); } else showOutline=e.target.checked;
+    try{ localStorage.setItem(key, e.target.checked?'1':'0'); }catch(_){} markDirty(); }; }
 document.getElementById('showStruct').onchange=e=>{ showStruct=e.target.checked; markDirty(); };
 for(const [id,key] of [['minionTgl','replay.minion'],['mercTgl','replay.merc']]){ const el=document.getElementById(id); if(!el) continue;
   try{ const v=localStorage.getItem(key); if(v!==null) el.checked=v==='1'; }catch(_){}
