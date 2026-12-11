@@ -158,6 +158,11 @@ for(const [id,key] of [['minionTgl','replay.minion'],['mercTgl','replay.merc']])
   if(id==='minionTgl') showMinion=el.checked; else showMerc=el.checked;
   el.onchange=e=>{ if(id==='minionTgl') showMinion=e.target.checked; else showMerc=e.target.checked;
     try{ localStorage.setItem(key, e.target.checked?'1':'0'); }catch(_){} markDirty(); }; }
+{ const b=document.getElementById('minionHiBtn');   // 돌격병 강조/흐리게 (기본 흐리게, replay.minionHi)
+  if(b){ try{ minionHi = localStorage.getItem('replay.minionHi')==='1'; }catch(_){}
+    const show=()=>{ b.textContent = minionHi ? '강조' : '흐리게'; b.classList.toggle('on', minionHi); };
+    show();
+    b.onclick=()=>{ minionHi=!minionHi; show(); try{ localStorage.setItem('replay.minionHi', minionHi?'1':'0'); }catch(_){} markDirty(); }; } }
 document.getElementById('heroIconTgl').onchange=e=>{ showHeroIcons=e.target.checked; markDirty(); };
 { const dt=document.getElementById('deathTgl');
   try{ showDeaths = localStorage.getItem('replay.deathMap')==='1'; }catch(_){}

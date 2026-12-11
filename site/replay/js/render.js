@@ -12,7 +12,7 @@ let tCur = 0, playing = false, speed = 4, lastTs = 0;
 let bgImg = null, bgAlpha = 0.7, showStruct = true, showHeroIcons = true;
 let showConf = true;             // 위치 신뢰도를 흐림·점선 원으로 표시
 let showLeaps = true;            // 먼 이동(이동기·귀환·위치 보정)을 화살표로 표시
-let showMinion = true, showMerc = true;   // 돌격병·용병 점 (.hsd 의 mt 가 있을 때)
+let showMinion = true, showMerc = true, minionHi = false;   // minionHi: 돌격병 강조(크고 진하게) — 기본은 흐리게   // 돌격병·용병 점 (.hsd 의 mt 가 있을 때)
 let showDeaths = false;          // 사망 위치 지도 — 지금까지 죽은 자리 전부 (PlayerDeath 의 실제 좌표)
 const DEATH_RECENT = 30;         // 이 초 안에 죽은 것은 진하게 + 얼굴
 const LEAP_PRE=1.5, LEAP_POST=2.5;   // 화살표를 이동 몇 초 전부터 띄우고 몇 초 뒤까지 남기나
@@ -293,9 +293,12 @@ function drawMt(S, ws){
     ctx.fillStyle=col(u.side); ctx.strokeStyle='#06101c';
     ctx.beginPath();
     if(u.merc){ ctx.arc(x,y,r*1.5,0,7); ctx.fill(); ctx.strokeStyle='#d8b260'; ctx.stroke(); continue; }
-    if(u.k===3){ ctx.rect(x-r*1.3,y-r*1.3,r*2.6,r*2.6); }
-    else if(u.k===2){ ctx.moveTo(x,y-r*1.4); ctx.lineTo(x+r*1.4,y); ctx.lineTo(x,y+r*1.4); ctx.lineTo(x-r*1.4,y); ctx.closePath(); }
-    else ctx.arc(x,y,u.k===1?r*.85:r,0,7);
-    ctx.fill(); ctx.stroke();
+    // 흐리게(기본): 작고 옅게, 테두리 없이 — 영웅을 가리지 않게. 강조: 크고 진하게 + 테두리
+    const q=minionHi ? r*1.6 : r*.6;
+    if(u.k===3){ ctx.rect(x-q*1.3,y-q*1.3,q*2.6,q*2.6); }
+    else if(u.k===2){ ctx.moveTo(x,y-q*1.4); ctx.lineTo(x+q*1.4,y); ctx.lineTo(x,y+q*1.4); ctx.lineTo(x-q*1.4,y); ctx.closePath(); }
+    else ctx.arc(x,y,u.k===1?q*.85:q,0,7);
+    if(minionHi){ ctx.fill(); ctx.stroke(); }
+    else { ctx.globalAlpha=.45; ctx.fill(); ctx.globalAlpha=1; }
   }
 }
