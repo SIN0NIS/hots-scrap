@@ -14,8 +14,10 @@
 
 성장표 읽는 법 — 여기서 자주 틀린다
   * 시계: 문이 열린 때(0:00)부터 60초마다 1씩, 60에서 멈춘다(libGame scalingTicks, dataScalingMaxScalingTicks 60).
-  * 첫 칸에 MinVeterancyXP 가 **없으면**(=0) m분의 값은 칸 0..m 의 합 — 첫 칸은 처음부터 받는 빈 칸이라 1분부터 오른다.
-    첫 칸에 MinVeterancyXP="1" 이 **있으면** 칸 0..m-1 의 합. (근거: 하늘 사원 화면 피해 = 450 + (급-1)×20)
+    목표가 생길 때 그 수만큼 경험치를 한 번에 준다(libGame_gf_UpdateScalingForUnit → UnitXPAddXP).
+  * 칸마다 MinVeterancyXP 만큼 **더** 있어야 받는다. 없으면 0 이라 앞 칸과 함께 바로 받는다. 그래서
+    첫 칸에 MinVeterancyXP 가 없으면(대부분) m분의 값 = 칸 0..m 의 합(첫 칸은 빈 칸, 1분부터 오른다),
+    첫 칸이 MinVeterancyXP="1" 이면 칸 0..m-1 의 합(하늘 사원: 화면 피해 = 450 + (급-1)×20).
   * 값은 유닛이 생기는 순간(탈것은 타는 순간)의 시각으로 정해지고 그 뒤로는 안 오른다.
   * 성장표만 있고 적용하는 코드가 없는 것(지금 판 공포의 정원의 과성장 식물)은 안 오르는 것으로 적는다.
 """
@@ -38,10 +40,22 @@ def xml_root():
     sys.exit("게임 원본 XML(hots_xml/<판>/mods)을 못 찾았습니다.")
 
 
+def by_minute(cells):
+    """[(필요한 경험치, {칸: 몫})] → {칸: [0~60분 누적]} — 1분에 경험치 1, 칸마다 앞 칸 다음에 그만큼 더 있어야 받는다."""
+    out = {k: [0] * (MIN + 1) for _, c in cells for k in c}
+    need = 0
+    for xp, c in cells:
+        need += xp
+        for k, v in c.items():
+            for m in range(need, MIN + 1):
+                out[k][m] += v
+    return out
+
+
 # ───────────── 원본 읽기 ─────────────
 class Data:
     def __init__(self, root):
-        self.ver, self.const, self.el = root.name, {}, {}
+        self.ver, self.const, self.el, self.src = root.name, {}, {}, {}
         for d in ("core.stormmod", "heroesdata.stormmod", "heroesmapmods"):
             for f in sorted((root / "mods" / d).rglob("*.xml")):
                 s = f.as_posix().lower()
@@ -57,6 +71,7 @@ class Data:
                         self.const[i] = e.get("value")
                     elif i:
                         self.el.setdefault((e.tag, i), []).append(e)
+                        self.src[id(e)] = s
 
     def num(self, v):
         v = v.strip()
@@ -107,14 +122,12 @@ class Data:
                 mult[a] = round(1 + self.num(v), 4)
         return amt, kind, mult
 
-    def growth(self, i):
-        """성장표 → {칸: [0~60분 누적]}. 칸은 'DamageDealtScaled/Basic' 처럼."""
-        cells, first = [], None
-        for c in self.get("CBehaviorVeterancy", i)[-1]:
+    def cells(self, e):
+        """성장표 한 정의 → [(필요한 경험치, {칸: 몫})]"""
+        out = []
+        for c in e:
             if c.tag != "VeterancyLevelArray":
                 continue
-            if first is None:
-                first = c.get("MinVeterancyXP") is None
             add = {}
             for m in c.iter("Modification"):
                 for x in m:
@@ -125,16 +138,12 @@ class Data:
                         add[k] = add.get(k, 0) + self.num(x.get("value"))
                     except ValueError:
                         pass
-            cells.append(add)
-        out = {}
-        for k in {k for c in cells for k in c}:
-            acc, s = [], 0
-            for c in cells:
-                s += c.get(k, 0)
-                acc.append(s)
-            at = lambda m: (m if first else m - 1)
-            out[k] = [0 if at(m) < 0 else acc[min(at(m), len(acc) - 1)] for m in range(MIN + 1)]
+            out.append((int(c.get("MinVeterancyXP") or 0), add))
         return out
+
+    def growth(self, i):
+        """성장표 → {칸: [0~60분 누적]}. 칸은 'DamageDealtScaled/Basic' 처럼."""
+        return by_minute(self.cells(self.get("CBehaviorVeterancy", i)[-1]))
 
     def upgrade(self, i, effect, field="Amount"):
         for e in self.get("CUpgrade", i):
