@@ -2,8 +2,8 @@
 """전장 목표 강화 — 전장 목표(골렘·용기사·저그…)가 시간과 조건에 따라 무엇이 얼마나 세지는지(site/data/map_power.json).
 
 사용자 요청(2026-12-12): "시간이 흐르면 오브젝트가 강해진다는데 그게 체력만인지 공격력만인지, 해골 수 0~55개에 따라
-뭐가 어떻게 강해지는지 없네. 오브젝트별로 싹 다 조사해서 넣어줘." 위키 전장 문서(#m.<전장>)의 '전장 목표 강화' 절이
-읽는다(site/shared/mappower.js).
+뭐가 어떻게 강해지는지 없네. 오브젝트별로 싹 다 조사해서 넣어줘." 위키 전장 문서(#m.<전장>)의 '맵 고유 유닛' 절이
+읽는다(site/shared/mappower.js). 강해지는 유닛이 없는 전장 넷은 '전장 목표 강화' 절이 따로 선다.
 
     python pipeline/steps/map_power.py            만들기(가장 새 hots_xml/<판> 을 읽는다, 몇 초)
     python pipeline/steps/map_power.py --check    고치지 않고 지금 파일과 같은지만
@@ -218,9 +218,22 @@ class Unit:
         self.o["그대로"] = list(xs)
         return self
 
+    def body(self, unit, weapon="", period=True):
+        """강해지지 않는 몸 수치(이동 속도·사거리·공격 주기) — '늘 그대로인 것' 맨 앞 한 줄"""
+        t = [f"이동 속도 {rnd(self.D.unit(unit, 'Speed')):g}"]
+        if weapon:
+            self.D.get("CWeaponLegacy", weapon)
+            t.append(f"일반 공격 사거리 {self.D.num(self.D.field('CWeaponLegacy', weapon, 'Range') or '5'):g}")   # 안 적혀 있으면 5(게임 기본값)
+            if period:
+                t.append(f"공격 주기 {rnd(self.D.period(weapon)):g}초")
+        self.o["몸"] = " · ".join(t)
+        return self
+
     def done(self):
         for r in self.o["줄"]:
             r["오름"] = r["값"][-1] != r["값"][0]
+        if self.o.get("몸"):
+            self.o["그대로"] = [self.o.pop("몸")] + self.o.get("그대로", [])
         return self.o
 
 
@@ -252,16 +265,20 @@ def haunted_mines(D):
     g.hit("지면 박살(2초 기절)", "UnderworldSummonedBossStunDamage", sec(10))
     g.hit("구속의 뿌리 — 첫 피해", "UnderworldSummonedBossRootsImpactDamage", sec(15))
     g.hit("구속의 뿌리 — 1초마다", "UnderworldSummonedBossRootsPeriodicDamage", "3초 동안")
-    g.same("공격 주기", "기절 시간 2초", "뿌리로 묶는 시간 3초", "기술 재사용 대기시간")
+    g.body("UnderworldSummonedBoss", "UnderworldSummonedBoss").same("기절 시간 2초", "뿌리로 묶는 시간 3초", "기술 재사용 대기시간")
     a = g.done()
-    a["조건"] = {"이름": "우리 팀이 모은 해골", "단위": "개", "처음": 55, "점": list(range(56)), "배": mult, "줄": [0, 1, 2, 3, 4], "간격": 5,
-               "제목": "해골 수에 따른 골렘 (0~55개)", "배이름": "배율"}
+    a["조건"] = {"이름": "우리 팀이 모은 해골", "짧게": "해골", "머리": "해골 수", "단위": "개", "처음": 55, "점": list(range(56)), "배": mult, "줄": [0, 1, 2, 3, 4], "간격": 5,
+               "제목": "해골 수에 따른 골렘 (0~55개)", "배이름": "배율", "함께": "해골 수와 경기 시각을 함께 보기"}
     b = Unit(D, "지하 광산의 무덤 골렘", "UnderworldBossScaling", "광산이 열려 나올 때의 시각으로 정해집니다.")
     b.life("UnderworldBoss").hit("일반 공격", "UnderworldBossWeaponDamage", sec(P("UnderworldBoss")))
     b.hit("지면 박살(2초 기절)", "UnderworldBossStunDamage").hit("구속의 뿌리 — 첫 피해", "UnderworldBossRootsImpactDamage").hit("구속의 뿌리 — 1초마다", "UnderworldBossRootsPeriodicDamage")
-    b.same("해골 수 — 생명력 75%·50%·25%에서 8개씩, 잡으면 14개(모두 38개)")
+    b.body("UnderworldBoss", "UnderworldBoss").same("떨어뜨리는 해골 수 — 생명력 75%·50%·25%에서 8개씩, 잡으면 14개(모두 38개)")
+    n, q = D.effect("UnderworldMinionWeaponDamage"), D.effect("UnderworldRangedMinionWeaponDamage")
+    assert n[:2] == q[:2] and D.unit("UnderworldMinion") == D.unit("UnderworldRangedMinion"), "근접·원거리 광부가 달라졌습니다 — 카드를 나누세요"
+    far = q[2]["Structure"]
     c = Unit(D, "되살아난 광부", "UnderworldMinionScaling", "광산이 열려 나올 때의 시각으로 정해집니다.")
-    c.life("UnderworldMinion").hit("일반 공격", "UnderworldMinionWeaponDamage", sec(P("UnderworldMinion"))).same("해골 수 — 하나에 2개")
+    c.life("UnderworldMinion").hit("일반 공격", "UnderworldMinionWeaponDamage", sec(P("UnderworldMinion")))
+    c.body("UnderworldMinion", "UnderworldMinion").same(f"원거리 광부도 같은 값 · 사거리 5 · 구조물에는 {far:g}배", "떨어뜨리는 해골 수 — 하나에 2개")
     return {
         "요약": ["골렘은 두 가지로 강해집니다.",
                "① 시간 — 생명력·일반 공격·기술 피해가 모두 오르고 25분에서 멈춥니다.",
@@ -281,7 +298,7 @@ def dragon_shire(D):
     u.hit("화염 숨결 — 첫 피해", "DragonFireBreathDamage", sec(6), up=up)
     u.hit("화염 숨결 — 불길", "VehicleDragonDragonFireBreathNapalmDamage", "0.25초마다 16번", up=up)
     u.add("지속 시간", "30초마다 +1초 · 멈추지 않음", [55 + 2 * m for m in range(MIN + 1)], "초")
-    u.same("기술 재사용 대기시간", "받는 군중 제어 50% 감소")
+    u.body("VehicleDragon", "GardensDragonKnightWeapon").same("기술 재사용 대기시간", "받는 군중 제어 50% 감소")
     return {"요약": ["생명력·일반 공격·기술 피해·지속 시간이 모두 시간에 따라 오릅니다. 60분까지 멈추지 않습니다.",
                    "신단을 얼마나 오래 쥐고 있었는지는 용기사의 세기와 상관없습니다."], "목표": [u.done()]}
 
@@ -291,7 +308,7 @@ def garden_of_terror(D):
     u.life("GardenTerror", note="구조물에게 받는 피해 절반")
     u.hit("일반 공격", "GardenTerrorWeaponAttackDamage", sec(D.period("GardenTerrorWeapon")), "구조물을 먼저 노림 · 돌격병은 한 대에 죽음")
     u.hit("일반 공격 — 둘레 피해", "GardenTerrorWeaponSplashDamage", "둘레 1.75", area=0.5)
-    u.same("공격할 때마다 스스로 잃는 생명력 180", "거대 기절 2초", f"과성장 식물의 생명력 {D.unit('OvergrowthPlant'):,.0f} · 피해(구조물 110 · 돌격병 80)")
+    u.body("GardenTerror", "GardenTerrorWeapon").same("공격할 때마다 스스로 잃는 생명력 180", "거대 기절 2초", f"과성장 식물의 생명력 {D.unit('OvergrowthPlant'):,.0f} · 피해(구조물 110 · 돌격병 80)")
     top = [r["값"][-1] / r["값"][0] for r in u.o["줄"]]
     return {"요약": [f"생명력과 일반 공격이 처음 값의 몇 %씩 오르고 35분에서 멈춥니다(생명력 최대 ×{top[0]:.2f}, 일반 공격 최대 ×{top[1]:.2f}).",
                    "씨앗은 3개만 채우면 되고, 더 모은다고 강해지지 않습니다."], "목표": [u.done()]}
@@ -301,9 +318,9 @@ def tomb(D):
     u = Unit(D, "거미 시종(공격로마다 하나)", "SpectralMinionScaling", "소환되는 순간의 시각으로 정해집니다.")
     u.life("SoulEater", note="1초마다 스스로 100씩 잃음 · 포탑에게 받는 피해 절반")
     u.hit("일반 공격", "SoulEaterRangedWeaponDamage", sec(D.period("SoulEaterRangedWeapon")))
-    u.hit("죽음의 물결", "SoulEaterDeathWaveDamage", sec(7)).same("스스로 잃는 생명력(1초마다 100)", "기술 재사용 대기시간")
+    u.hit("죽음의 물결", "SoulEaterDeathWaveDamage", sec(7)).body("SoulEater", "SoulEaterRangedWeapon").same("스스로 잃는 생명력(1초마다 100)", "기술 재사용 대기시간")
     m = Unit(D, "거미", "SoulEaterMinionScaling", "거미 시종이 20초마다 부르는 거미입니다. 나오는 순간의 시각으로 정해집니다.")
-    m.life("SoulEaterMinion").hit("일반 공격", "SoulEaterMinionWeaponDamage", sec(D.period("SoulEaterMinionWeapon")))
+    m.life("SoulEaterMinion").hit("일반 공격", "SoulEaterMinionWeaponDamage", sec(D.period("SoulEaterMinionWeapon"))).body("SoulEaterMinion", "SoulEaterMinionWeapon")
     need = [min(80, 50 + 5 * i) for i in range(8)]
     return {"요약": ["생명력·일반 공격·기술 피해가 모두 오르고 59분까지 이어집니다.",
                    "보석을 요구량보다 많이 바쳐도 강해지지 않습니다 — 남는 보석은 다음 차례로 넘어갑니다."],
@@ -318,9 +335,9 @@ def infernal(D):
     u.life("MercPunisherLaner").hit("일반 공격", "MercPunisherLanerWeaponDamage", sec(1), "둘레 돌격병은 바로 죽음")
     u.hit("시선 고정으로 영웅을 쫓을 때의 공격", "MercPunisherLanerFixateWeaponDamage", sec(0.5))
     f, a, m = (D.effect(x)[0] for x in ("DiabloFrozenDamage", "DiabloArcaneDamage", "DiabloMortarDamage"))
-    u.same(f"냉기 응징자의 구슬 {f:g}", f"비전 응징자의 광선 {a:g}(구조물에는 절반)", f"포격 응징자의 포탄 {m:g}", "도약해 내려앉을 때의 기절")
+    u.body("MercPunisherLaner", "MercPunisherLanerWeapon").same(f"냉기 응징자의 구슬 {f:g}", f"비전 응징자의 광선 {a:g}(구조물에는 절반)", f"포격 응징자의 포탄 {m:g}", "도약해 내려앉을 때의 기절")
     g = Unit(D, "신단의 수호자", "CursedShrineMinionScaling", "나오는 순간의 시각으로 정해집니다.")
-    g.life("CursedShrineMinion").hit("일반 공격", "CursedShrineMinionWeaponDamage", sec(1))
+    g.life("CursedShrineMinion").hit("일반 공격", "CursedShrineMinionWeaponDamage", sec(1)).body("CursedShrineMinion", "CursedShrineMinionWeapon")
     return {"요약": ["생명력과 일반 공격만 오르고 30분에서 멈춥니다. 냉기·비전·포격 기술 피해는 처음부터 끝까지 그대로입니다.",
                    "수호자를 얼마나 크게 앞섰는지는 응징자의 세기와 상관없습니다."], "목표": [u.done(), g.done()]}
 
@@ -329,11 +346,11 @@ def eternity(D):
     u = Unit(D, "진격하는 불멸자", "DuelBossLanerScaling", "공격로로 나오는 순간의 시각으로 정해집니다.")
     u.add("보호막(최대)", "공격할 때마다 최대치의 2%씩 스스로 잃음 · 생명력은 50뿐", u.grow(D.unit("BossDuelLaner"), "VitalMaxArray/Life", "-"))
     u.hit("일반 공격", "LanerAngelWeaponMainTargetDamage", sec(D.period("BossDuelLanerMeleeWeaponHeaven")))
-    u.hit("가르기(밀쳐냄)", "AngelicCleaveLanerDamage", sec(16)).hit("폭발(기절)", "AngelicExplosionsLanerDamage", sec(16))
+    u.hit("가르기(밀쳐냄)", "AngelicCleaveLanerDamage", sec(16)).hit("폭발(기절)", "AngelicExplosionsLanerDamage", sec(16)).body("BossDuelLaner")
     a = u.done()
     pts = list(range(10, 101, 5))
-    a["조건"] = {"이름": "이긴 불멸자의 남은 생명력", "단위": "%", "처음": 100, "점": pts, "배": [round(p / 100, 4) for p in pts], "줄": [0], "간격": 2,
-               "제목": "남은 생명력에 따른 보호막", "배이름": "보호막 비율"}
+    a["조건"] = {"이름": "이긴 불멸자의 남은 생명력", "짧게": "남은 생명력", "머리": "남은 생명력", "단위": "%", "처음": 100, "점": pts, "배": [round(p / 100, 4) for p in pts], "줄": [0], "간격": 2,
+               "제목": "남은 생명력에 따른 보호막", "배이름": "보호막 비율", "함께": "남은 생명력과 경기 시각을 함께 보기"}
     j = Unit(D, "결투 중인 불멸자", "DuelBossJungleScaling", "전장 가운데로 내려오는 순간의 시각으로 정해집니다.")
     j.life("BossDuelBoss").hit("가르기(밀쳐냄)", "AngelicCleaveJungleDamage").hit("폭발(기절)", "AngelicExplosionsJungleDamage")
     return {"요약": ["진격하는 불멸자는 보호막·일반 공격·기술 피해가 모두 시간에 따라 오르고 60분까지 이어집니다.",
@@ -344,9 +361,9 @@ def eternity(D):
 def alterac(D):
     u = Unit(D, "기병대(공격로마다 하나)", "SuperCavalryScaling", "소환되는 순간의 시각으로 정해집니다.")
     u.life("AllianceCavalry", note="구조물·돌격병에게 받는 피해 40% 감소").hit("일반 공격", "AlteracSuperCavalryWeaponDamage", sec(1))
-    u.same("둘레 우리 영웅의 피해 +10% · 이동 속도 +30%")
+    u.body("AllianceCavalry", "AllianceSuperCavalryWeapon").same("둘레 우리 영웅의 피해 +10% · 이동 속도 +30%")
     g = Unit(D, "수용소 경비병", "AVCapturePointDefenderScaling", "나오는 순간의 시각으로 정해집니다.")
-    g.life("AVCapturePointDefender").hit("일반 공격", "AVCapturePointDefenderWeaponDamage", sec(D.period("AVCapturePointDefenderWeapon")))
+    g.life("AVCapturePointDefender").hit("일반 공격", "AVCapturePointDefenderWeaponDamage", sec(D.period("AVCapturePointDefenderWeapon"))).body("AVCapturePointDefender", "AVCapturePointDefenderWeapon")
     rows = [[f"{i + 1}번째" + ("부터" if i == 3 else ""), f"{i + 1}명", f"{25 + 10 * i}초"] for i in range(4)]
     return {"요약": ["기병대는 생명력과 일반 공격이 오르고 60분까지 이어집니다.",
                    "둘레 영웅에게 주는 강화(피해·이동 속도)는 시간과 상관없이 그대로입니다."], "목표": [u.done(), g.done()],
@@ -364,7 +381,7 @@ def volskaya(D):
     u.hit("입자포(사수)", "VolskayaVehicleParticleCannonDamage", sec(4), up=g)
     u.hit("파열 레이저(사수) — 첫 피해", "VolskayaVehicleSkyLaserInitialDamage", sec(10), up=g).hit("파열 레이저(사수) — 폭발", "VolskayaVehicleSkyLaserSecondaryDamage", up=g)
     u.hit("개틀링 포(사수)", "VolskayaVehicleTacticalStrikesDamage", sec(0.5), up=g)
-    u.add("지속 시간", "1분마다 +3초 · 멈추지 않음", [50 + 3 * m for m in range(MIN + 1)], "초")
+    u.add("지속 시간", "1분마다 +3초 · 멈추지 않음", [50 + 3 * m for m in range(MIN + 1)], "초").body("VolskayaVehicle", "VolskayaVehiclePilot")
     return {"요약": ["생명력·일반 공격·조종수와 사수의 모든 기술·보호막·지속 시간이 시간에 따라 오릅니다. 60분까지 멈추지 않습니다.",
                    "점령 점수를 얼마나 앞섰는지는 수호자의 세기와 상관없습니다."], "목표": [u.done()]}
 
@@ -375,10 +392,10 @@ def braxis(D):
     for n, unit, eff, sc, ev in (("저글링", "ZergZergling", "ZergZerglingWeaponDamage", "ZergZerglingScaling", ""), ("맹독충", "ZergBaneling", "ZergBanelingDamage", "ZergBanelingScaling", "터질 때"),
                                  ("히드라리스크", "ZergHydralisk", "ZergHydraliskRangedDamage", "ZergHydraliskScaling", ""), ("수호군주", "ZergGuardian", "ZergGuardianWeaponDamage", "ZergGuardianScaling", ""),
                                  ("울트라리스크", "ZergUltralisk", "ZergUltraliskWeaponDamage", "ZergUltraliskScaling", "")):
-        if not ev:
-            w = next(c.get("Link") for e in D.get("CUnit", unit) for c in e if c.tag == "WeaponArray" and c.get("Link"))
-            ev = sec(round(D.period(w), 2))
-        L.append(Unit(D, n, sc, when).life(unit).hit("폭발 피해" if n == "맹독충" else "일반 공격", eff, ev).done())
+        ws = [c.get("Link") for e in D.get("CUnit", unit) for c in e if c.tag == "WeaponArray" and c.get("Link")]
+        w = next((x for x in ws if x.endswith("Ranged")), ws[0])       # 히드라리스크는 근접 무기가 앞에 있다
+        hold = not ev
+        L.append(Unit(D, n, sc, when).life(unit).hit("폭발 피해" if n == "맹독충" else "일반 공격", eff, ev or sec(round(D.period(w), 2))).body(unit, w if hold else "").done())
     step = {"맹독충": 10, "히드라리스크": 24, "수호군주": 30, "울트라리스크": 45}
     pts = sorted({0, 100} | {k * s for s in step.values() for k in range(1, 100 // s + 1)})
     rows = [[f"{p}%", "6"] + [str(p // s + (1 if n == "울트라리스크" else 0)) for n, s in step.items()] for p in pts]
@@ -395,9 +412,9 @@ def sky_temple(D):
     u.add("사원 하나가 쏘는 45발 모두", "40발 + 마지막 5발", [v * 45 for v in one] + [one[-1] * 45] * (MIN + 1 - len(one)), total=True)
     u.same("쏘는 발 수(사원 하나 45발)", "쏘는 빠르기")
     b = Unit(D, "큰 방어병", "TempleGuardianScaling", "사원이 켜지며 깨어나는 순간의 시각으로 정해집니다.")
-    b.life("TempleGuardianBoss").hit("일반 공격", "TempleGuardianBossWeaponDamage", sec(D.period("TempleGuardianBossWeapon"))).hit("강력한 휘두르기", "TempleGuardianMightySwingDamage")
+    b.life("TempleGuardianBoss").hit("일반 공격", "TempleGuardianBossWeaponDamage", sec(D.period("TempleGuardianBossWeapon"))).hit("강력한 휘두르기", "TempleGuardianMightySwingDamage").body("TempleGuardianBoss", "TempleGuardianBossWeapon")
     r = Unit(D, "작은 방어병", "TempleDefenderRangedScaling", "사원이 켜지며 깨어나는 순간의 시각으로 정해집니다.")
-    r.life("TempleDefenderRanged").hit("일반 공격", "TempleDefenderRangedWeaponDamage", sec(D.period("TempleDefenderRangedWeaponRanged")))
+    r.life("TempleDefenderRanged").hit("일반 공격", "TempleDefenderRangedWeaponDamage", sec(D.period("TempleDefenderRangedWeaponRanged"))).body("TempleDefenderRanged", "TempleDefenderRangedWeaponRanged")
     return {"요약": ["사원 포격은 한 발의 피해만 1분마다 +20씩 오르고 60분까지 이어집니다. 발 수와 빠르기는 그대로입니다.",
                    "사원을 지키는 방어병은 생명력·일반 공격·기술 피해가 오르고 31분에서 멈춥니다."], "목표": [u.done(), b.done(), r.done()]}
 
