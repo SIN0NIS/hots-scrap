@@ -281,13 +281,26 @@ body.mode-replay.has-replay.board-off #boardShow{display:inline-block}
 #side.collapsed .panhd{padding:0 4px;justify-content:center}
 
 /* ---- 동선 통계 패널 (route.js) — .hsd 를 열고 [📊 세부 통계] 를 누르면 오른쪽 레일 자리에 ---- */
-#routeDock{display:none;width:min(46%,900px);flex:none;flex-direction:column;min-height:0;
+#routeDock{display:none;width:var(--dock,50%);min-width:0;flex:none;flex-direction:column;min-height:0;
   border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
 body.route-on #routeDock{display:flex}
 body.route-on #side{display:none}
 #routeDock #routeTitle{font-family:var(--mono);color:var(--gold);font-weight:400;font-size:calc(11px * var(--fs))}
 #routeDock #routeAll{margin-left:auto}
-#routeFrame{flex:1;width:100%;min-height:0;border:0;background:var(--bg)}
+#routeFit{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--bg)}
+#routeFrame{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:var(--bg);transform-origin:0 0}
+#routeSplit{display:none;flex:none;width:8px;margin:0 -4px;cursor:col-resize;touch-action:none;border-radius:4px}
+body.route-on #routeSplit{display:block}#routeSplit:hover,body.dock-drag #routeSplit{background:var(--gold)}
+body.dock-drag iframe{pointer-events:none}body.dock-drag{cursor:col-resize;user-select:none}
+body.route-on.dock-full #mapwrap,body.route-on.dock-full #routeSplit{display:none}body.route-on.dock-full #routeDock{flex:1;width:auto}
+#shotModal{position:fixed;inset:0;z-index:72;background:color-mix(in oklab,var(--bg) 80%,transparent);display:flex;align-items:center;justify-content:center;padding:12px}
+#shotModal[hidden]{display:none}
+#shotModal .xmbox{width:min(1000px,96vw);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+#shotModal .xmhd{display:flex;align-items:center;margin-bottom:8px}#shotModal #shotClose{margin-left:auto}
+#shotModal .shrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;font-size:calc(12px * var(--fs))}
+#shotModal .shrow[hidden],#shotModal [hidden]{display:none}#shotParts{display:flex;flex-wrap:wrap;gap:6px 12px}
+#shotModal button,#shotModal select{font-size:calc(12px * var(--fs));padding:5px 11px}#shotCopy{border-color:var(--gold);color:var(--gold);font-weight:700}
+#shotMsg{color:var(--dim)}#shotPrev{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:6px}#shotPrev img{display:block;max-width:100%;margin:0 auto}
 #routeBtn.on{color:var(--gold);border-color:var(--gold-dim)}
 #routePick.on{color:var(--gold);border-color:var(--gold)}
 #routeDock #routePick{margin-left:auto}#routeDock #routeAll{margin-left:0}
@@ -332,7 +345,9 @@ body.route-on #side{display:none}
 #sfNow{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 3px #000;pointer-events:none}
 #stage.over-route{cursor:pointer}
 /* 폰: 패널까지 펴면 지도가 2px 로 눌렸다(375px). 패널은 40%, 지도 옵션줄(#calbar)은 패널이 켜진 동안 접는다 */
-@media (max-width:860px){ #routeDock{width:100%;height:40%} body.route-on #calbar{display:none} }
+@media (max-width:860px){ #routeDock{width:100%;height:auto;flex:3 1 0;min-height:300px} body.route-on #mapwrap{flex:1 1 0;min-height:150px}
+  #routeDock .panhd,#routeHeroes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#routeDock .panhd>*,#routeHeroes>*{flex:none}
+  #shotModal{align-items:flex-start;padding-top:58px}#shotModal .xmbox{max-height:calc(100vh - 70px)} #routeSplit,#routeW{display:none!important} body.route-on #calbar{display:none} }
 
 /* ---- 하단 이벤트 타임라인 ---- */
 #timeline{flex:none;display:none;flex-direction:column;

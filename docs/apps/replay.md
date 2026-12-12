@@ -29,6 +29,9 @@
 - 재생 위치 끌기(사용자: «이게 핵심»): 금색 재생 헤드(마름모 11px, 잡는 자리 양옆 10px) 또는 시간 눈금 줄(#tlAxis) 아무 데나 누르고 끌기.
   트랙(1팀·2팀 줄) 끌기는 구간 정하기 그대로 — 그래서 .tlnow·.tlaxis 는 구간 끌기 시작에서 뺀다.
   키보드 ← → 한 칸 = 재생 막대 [← → 5초/10초/30초] 고르개(main.js seekStep, localStorage replay.seekStep).
+- 통계 칸(2026-12-12): 안쪽 iframe 은 늘 1040px 이상으로 두고 transform 으로 줄인다(routeFitFrame) — 1023px 아래면 세부 통계가 폰용 배치로
+  바뀌어 비교·여러 도넛이 사라지기 때문. 폰(860px 이하)만 폰용. 폭은 #routeSplit·#routeW(`replay.dock`).
+- [📷 그림 복사](shot.js): 지도는 DPR_FORCE 로 고른 배율에 다시 그리고, 통계는 패널이 `{donut:'shot'}` 메시지로 PNG 를 건넨다.
 - 지도 위 동선에 마우스: 가까운 점(화면 9px)에 «시각 · 영웅» 표시, 누르기 = 그 시각으로 이동, Shift = 구간 시작, Ctrl = 구간 끝.
 - 체력 막대: .hsd 영웅에 `vit`(1초마다 체력·최대·보호막·기력 — 세부 통계 «passq» 재생에서 읽은 값)가 있으면 초상화 아래에 그린다
   (route.js routeExtras/drawVitals, render.js 가 부름). `quest`(퀘스트 스택 변화)도 영웅에 붙여 둔다.

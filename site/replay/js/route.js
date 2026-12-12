@@ -41,6 +41,33 @@ function routeLoad(){
 }
 routeFrame.onload = () => { if(routeHsd && routeFrame.dataset.loaded) routeLoad(); };
 
+/* 통계 칸 = 세부 통계 화면과 똑같은 PC 배치. 칸이 좁으면 화면이 폰용으로 바뀌어 비교·여러 도넛이 사라지므로,
+   안쪽 화면은 늘 1040px 이상으로 두고 칸 폭에 맞춰 줄여 보여 준다. 폰(860px 이하)은 폰용 그대로. */
+const DOCK_MIN = 1040, routeFit = document.getElementById('routeFit'), routeW = document.getElementById('routeW');
+function routeFitFrame(){
+  const w = routeFit.clientWidth, h = routeFit.clientHeight; if(!w || !h) return;
+  const s = innerWidth <= 860 ? 1 : Math.min(1, w / DOCK_MIN);
+  routeFrame.style.width = w / s + 'px'; routeFrame.style.height = h / s + 'px'; routeFrame.style.transform = s < 1 ? `scale(${s})` : 'none';
+}
+new ResizeObserver(routeFitFrame).observe(routeFit);
+function routeDockW(p, keep){
+  p = p >= 95 ? 100 : Math.max(30, Math.min(80, p));
+  document.documentElement.style.setProperty('--dock', p + '%'); document.body.classList.toggle('dock-full', p === 100);
+  const o = [...routeW.options].find(o => +o.value === Math.round(p));
+  let c = routeW.querySelector('.cus'); if(c) c.remove();
+  if(!o){ c = new Option(`폭 ${Math.round(p)}%`, Math.round(p)); c.className = 'cus'; routeW.prepend(c); }
+  routeW.value = Math.round(p);
+  if(keep){ try{ localStorage.setItem('replay.dock', p); }catch(_){} window.dispatchEvent(new Event('resize')); }
+}
+routeW.onchange = () => routeDockW(+routeW.value, true);
+{ let v = 50; try{ v = +localStorage.getItem('replay.dock') || 50; }catch(_){} routeDockW(v);
+  const sp = document.getElementById('routeSplit'); let on = false;
+  const at = e => { const r = document.getElementById('mid').getBoundingClientRect(); return (r.right - e.clientX) / r.width * 100; };
+  sp.addEventListener('pointerdown', e => { on = true; sp.setPointerCapture(e.pointerId); document.body.classList.add('dock-drag'); e.preventDefault(); });
+  sp.addEventListener('pointermove', e => { if(on) routeDockW(Math.min(80, at(e))); });
+  const up = e => { if(!on) return; on = false; document.body.classList.remove('dock-drag'); routeDockW(Math.min(80, at(e)), true); };
+  sp.addEventListener('pointerup', up); sp.addEventListener('pointercancel', up); }
+
 function routeToggle(on){
   routeOn = on == null ? !routeOn : on;
   document.body.classList.toggle('route-on', routeOn);

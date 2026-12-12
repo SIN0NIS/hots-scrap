@@ -29,7 +29,7 @@ const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 const dc=document.getElementById('dc'), dctx=dc.getContext('2d');
 const objsEl=document.getElementById('objs');
 let CW=1600, CH=1350;
-let DPR=1;
+let DPR=1, DPR_FORCE=0;          // DPR_FORCE: 그림 복사(shot.js)가 잠깐 정하는 배율
 
 /* 정지 중 불필요한 다시 그리기를 막는 신호. 화면에 영향을 주는 값이
    바뀔 때 markDirty() 를 부르면 다음 프레임에 한 번 그린다. */
@@ -53,7 +53,7 @@ function setupCanvas(){
 }
 /* 화면 해상도 오버레이 크기 맞추기 (창 크기·패널 접힘·DPI 변화) */
 function resizeOverlay(){
-  DPR=Math.min(2, window.devicePixelRatio||1);
+  DPR=DPR_FORCE||Math.min(2, window.devicePixelRatio||1);
   const w=Math.max(1,stage.clientWidth), h=Math.max(1,stage.clientHeight);
   const bw=Math.round(w*DPR), bh=Math.round(h*DPR);
   if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
@@ -70,7 +70,7 @@ if(typeof ResizeObserver!=='undefined'){
   new ResizeObserver(()=>resizeOverlay()).observe(stage);
 }
 function ensureOverlaySize(){
-  const d=Math.min(2, window.devicePixelRatio||1);
+  const d=DPR_FORCE||Math.min(2, window.devicePixelRatio||1);
   if(cv.width!==Math.round(stage.clientWidth*d) ||
      cv.height!==Math.round(stage.clientHeight*d)) resizeOverlay();
 }
