@@ -48,6 +48,7 @@ OWNED = [
     ("site/data/herodex/", "도감 자료(노트북 update_wiki.py)"),
     ("site/data/tooltip_hidden_auto.json", "툴팁 미표기 자동 감지(노트북 herodex_update → tooltip_hidden_auto.py)"),
     ("site/data/tooltip_hidden_all.json", "툴팁 미표기 자동 감지(노트북 herodex_update → tooltip_hidden_auto.py)"),
+    ("site/data/map_power.json", "전장 목표 강화(노트북 herodex_update → map_power.py)"),
     ("site/maps/book/", "그림 길잡이 생성기(노트북 그림책.py)"),
     ("site/donut/code/", "세부 통계 코드 팩(프로그램 저장소의 make_dist)"),
 ]

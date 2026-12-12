@@ -15,6 +15,7 @@
 
 **위키 갱신에 같이 묶인 것(2026-12-09)** — `herodex_update.py` 가 도감 뒤에 `tooltip_hidden_auto.py`(툴팁 미표기 자동 감지, 몇 분) 와 `tooltip_hidden.py`(사람이 고른 목록 다시 맞대기)를 부른다.
 노트북이 위키를 다시 만들 때마다 `site/data/tooltip_hidden_auto.json`·`tooltip_hidden_all.json`·`tooltip_hidden.json` 도 바뀐다 — 함께 올린다. 자세히는 [apps/wiki.md](apps/wiki.md).
+2026-12-12 부터 `map_power.py`(전장 목표 강화, 몇 초)도 같이 돈다 — `site/data/map_power.json` 도 함께 올린다.
 
 **서버(GitHub Actions)가 하는 일** — `.github/workflows/update-patchnotes.yml`, **6시간마다** — cron 은 UTC 00:10·06:10·12:10·18:10 = 한국 09:10·15:10·21:10·03:10
 - 확인은 요청 **3개**로 끝난다(한국어 뉴스 1 + 영어 뉴스 1 + GitHub 빌드 목록 1). 새 것이 없으면 그대로 끝난다.

@@ -333,6 +333,11 @@ def main():
         if code:
             say("   (툴팁 미표기 자동 감지 실패 — 지난 목록이 그대로 남습니다)")
         run(["pipeline/steps/tooltip_hidden.py"], ROOT)   # 사람이 고른 목록도 새 자료에 다시 맞댄다
+        # 전장 목표 강화(위키 전장 문서) — 같은 XML 에서 몇 초. 이름이 바뀌어 멈추면 지난 자료가 남는다
+        say("\n── ⑤-3 전장 목표 강화 ───────────────────────")
+        code, _ = run(["pipeline/steps/map_power.py"], ROOT)
+        if code:
+            say("   (전장 목표 강화 실패 — 지난 자료가 그대로 남습니다)")
 
     say("\n── ⑥ 무엇이 바뀌었나 ───────────────────────")
     lines = report_changes()
