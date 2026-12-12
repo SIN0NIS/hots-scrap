@@ -48,14 +48,31 @@ function fitZ(){
   const B=contentBox();
   return Math.min(stage.clientWidth/B.w, stage.clientHeight/B.h)*0.98;
 }
-function fit(){
-  z=fitZ();
-  ox=(stage.clientWidth-CW*z)/2; oy=(stage.clientHeight-CH*z)/2;
+/* 실제 전장(걸을 수 있는 칸)이 차지하는 상자, #world px. 그림은 둘레의 빈 바탕까지 담고 있어 그대로 맞추면
+   전장이 화면의 절반만 쓴다(용의 둥지: 그림 384×216 칸 중 전장 203×135). 격자가 없으면 null. */
+let _gbSrc=null, _gb=null;
+function groundBox(){
+  if(typeof WALK==='undefined' || !WALK) return null;
+  if(_gbSrc!==WALK){
+    _gbSrc=WALK; let a=1e9,b=1e9,c=-1,d=-1;
+    for(let y=0;y<WALK.H;y++) for(let x=0;x<WALK.W;x++) if(walkable(x+.5,y+.5)){ if(x<a)a=x; if(x>c)c=x; if(y<b)b=y; if(y>d)d=y; }
+    _gb = c<0 ? null : [a-5,b-5,c+6,d+8];         // 둘레 여유: 벽·핵 그림, 위쪽은 초상화 몫까지
+  }
+  if(!_gb) return null;
+  const [x1,y1]=proj(_gb[0],_gb[3]), [x2,y2]=proj(_gb[2],_gb[1]);
+  return {x0:x1, y0:y1, w:x2-x1, h:y2-y1};
+}
+/* 맞춤: 전장이 꽉 차게. whole=true 면 예전처럼 그림 전체 */
+function fit(whole){
+  const g = whole===true ? null : groundBox(), W=stage.clientWidth, H=stage.clientHeight;
+  if(g){ const Hf=H>300?H-46:H;                    // 아래 단추 줄(#zbar)이 전장을 가리지 않게
+    z=Math.min(W/g.w, Hf/g.h); ox=(W-g.w*z)/2-g.x0*z; oy=Math.min((H-g.h*z)/2, Hf-g.h*z)-g.y0*z; }
+  else { z=fitZ(); ox=(W-CW*z)/2; oy=(H-CH*z)/2; }
   apply();
 }
 document.getElementById('zi').onclick=()=>{z*=1.25;apply();};
 document.getElementById('zo').onclick=()=>{z/=1.25;apply();};
-document.getElementById('fitb').onclick=fit;
+document.getElementById('fitb').onclick=()=>{ const p=[z,ox,oy]; fit(); if(Math.abs(p[0]-z)<1e-4 && Math.abs(p[1]-ox)<1 && Math.abs(p[2]-oy)<1) fit(true); };   // 이미 맞춰져 있으면 그림 전체
 stage.addEventListener('wheel',function(e){
   if(e.target.closest('#tbar')||e.target.closest('#tgl')||e.target.closest('#zbar'))return;
   e.preventDefault();

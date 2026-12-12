@@ -463,6 +463,30 @@ try{
 }
 startLoop();
 
+/* --- 지도 넓게(F) · 표시 설정(⚙) · 세부 통계 여닫기(D) --- */
+{
+  const wide=document.getElementById('wideBtn'), cal_=document.getElementById('calTgl'), toast=document.getElementById('mapToast'), hint=document.getElementById('calHint');
+  const refit=()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  const setWide=on=>{ document.body.classList.toggle('wide',on); wide.classList.toggle('on',on); wide.textContent=on?'⛶ 원래대로':'⛶ 넓게';
+    try{ localStorage.setItem('replay.wide',on?'1':'0'); }catch(_){} refit(); };
+  const setCal=on=>{ document.body.classList.toggle('cal-on',on); cal_.classList.toggle('on',on); };
+  wide.onclick=()=>setWide(!document.body.classList.contains('wide'));
+  cal_.onclick=()=>setCal(!document.body.classList.contains('cal-on'));
+  try{ if(localStorage.getItem('replay.wide')==='1') setWide(true); }catch(_){}
+  document.addEventListener('pointerdown',e=>{ if(document.body.classList.contains('cal-on') && !e.target.closest('#calbar,#calTgl')) setCal(false); });
+  // 설정 줄이 접혀 있으면 안내 글이 안 보인다 — 지도 위에 잠깐 띄운다
+  let tt=0;
+  new MutationObserver(()=>{ const s=hint.textContent.trim(); clearTimeout(tt);
+    if(!s || hint.offsetParent || uiMode!=='replay'){ toast.hidden=true; return; }
+    toast.textContent=s; toast.hidden=false; tt=setTimeout(()=>{ toast.hidden=true; },5000); }).observe(hint,{childList:true,characterData:true,subtree:true});
+  window.addEventListener('keydown',e=>{
+    if(isTypingTarget() || !G || uiMode!=='replay' || e.ctrlKey || e.metaKey || e.altKey || innerWidth<=860) return;
+    if(e.code==='KeyF') setWide(!document.body.classList.contains('wide'));
+    else if(e.code==='KeyD' && !routeBtn.hidden) routeToggle();
+    else if(e.key==='Escape') setCal(false);
+  });
+}
+
 /* --- 외부 연동: ?replay=<파일URL> ---------------------------------------
    다른 사이트(예: 리플레이 수집 사이트)가 자기 서버의 .StormReplay 주소를
    붙여 링크하면 뷰어가 바로 그 판을 연다.

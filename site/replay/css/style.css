@@ -291,6 +291,12 @@ body.route-on #side{display:none}
 #routeFrame{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:var(--bg);transform-origin:0 0}
 #routeSplit{display:none;flex:none;width:8px;margin:0 -4px;cursor:col-resize;touch-action:none;border-radius:4px}
 body.route-on #routeSplit{display:block}#routeSplit:hover,body.dock-drag #routeSplit{background:var(--gold)}
+#routeStrip{display:none}
+@media (min-width:861px){
+  body.route-on.dock-min #routeDock{width:36px;flex:none}body.route-on.dock-min #routeDock>*{display:none}body.route-on.dock-min #routeSplit{display:none}
+  body.route-on.dock-min #routeDock>#routeStrip{display:block;flex:1;writing-mode:vertical-rl;padding:12px 6px;border:0;background:none;color:var(--gold);text-align:left}
+  body.route-on.dock-min.dock-full #mapwrap{display:flex}
+}
 body.dock-drag iframe{pointer-events:none}body.dock-drag{cursor:col-resize;user-select:none}
 body.route-on.dock-full #mapwrap,body.route-on.dock-full #routeSplit{display:none}body.route-on.dock-full #routeDock{flex:1;width:auto}
 #shotModal{position:fixed;inset:0;z-index:72;background:color-mix(in oklab,var(--bg) 80%,transparent);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -345,9 +351,10 @@ body.route-on.dock-full #mapwrap,body.route-on.dock-full #routeSplit{display:non
 #sfNow{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 3px #000;pointer-events:none}
 #stage.over-route{cursor:pointer}
 /* 폰: 패널까지 펴면 지도가 2px 로 눌렸다(375px). 패널은 40%, 지도 옵션줄(#calbar)은 패널이 켜진 동안 접는다 */
-@media (max-width:860px){ #routeDock{width:100%;height:auto;flex:3 1 0;min-height:300px} body.route-on #mapwrap{flex:1 1 0;min-height:150px}
+@media (max-width:860px){ #routeDock{width:100%;height:auto;flex:3 1 0;min-height:280px} body.route-on #mapwrap{flex:1 1 0;min-height:150px}
+  body.route-on.mode-replay.has-replay #board{display:none}
   #routeDock .panhd,#routeHeroes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#routeDock .panhd>*,#routeHeroes>*{flex:none}
-  #shotModal{align-items:flex-start;padding-top:58px}#shotModal .xmbox{max-height:calc(100vh - 70px)} #routeSplit,#routeW{display:none!important} body.route-on #calbar{display:none} }
+  #shotModal{align-items:flex-start;padding-top:58px}#shotModal .xmbox{max-height:calc(100vh - 70px)} #routeSplit,#routeW,#routeMinBtn,#routePopBtn{display:none!important} body.route-on #calbar{display:none} }
 
 /* ---- 하단 이벤트 타임라인 ---- */
 #timeline{flex:none;display:none;flex-direction:column;
@@ -529,6 +536,20 @@ button:focus-visible{outline:2px solid var(--gold)}
 #seek{appearance:none;height:4px;background:var(--line2);border-radius:2px;cursor:pointer}
 #seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;
   background:var(--gold);border:2px solid var(--bg)}
+/* 리플레이를 볼 때 표시 설정 줄은 접어 두고 지도 위 [⚙ 표시] 로 띄운다 — 두세 줄(100px)이 지도 몫으로 돌아온다 */
+@media (min-width:861px){
+  body.mode-replay.has-replay #mapwrap{position:relative}
+  body.mode-replay.has-replay:not(.cal-on) #calbar{display:none}
+  body.mode-replay.has-replay.cal-on #calbar{position:absolute;left:14px;right:14px;bottom:56px;z-index:8;padding:10px 12px;background:var(--panel);
+    border:1px solid var(--gold-dim);border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  body.wide.mode-replay.has-replay #modebar,body.wide.mode-replay.has-replay #board{display:none}
+  body.wide.mode-replay.has-replay main{padding:4px;gap:4px}
+}
+body:not(.has-replay) #wideBtn,body:not(.has-replay) #calTgl,body.mode-map #wideBtn,body.mode-map #calTgl{display:none}
+@media (max-width:860px){#wideBtn,#calTgl{display:none}}
+#wideBtn.on,#calTgl.on{color:var(--gold)!important;border-color:var(--gold)!important}
+#mapToast{position:absolute;left:10px;top:10px;max-width:60%;z-index:6;pointer-events:none;background:rgba(22,28,40,.92);color:#e8edf5;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:calc(11px * var(--fs))}
+#mapToast[hidden]{display:none}
 #calbar{flex:none;display:flex;align-items:center;gap:8px;font-size:calc(11px * var(--fs));color:var(--dim);flex-wrap:wrap}
 #calbar input[type=number]{width:58px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
   border-radius:3px;padding:3px 5px;font-family:var(--mono);font-size:calc(11px * var(--fs))}

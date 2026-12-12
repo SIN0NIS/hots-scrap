@@ -31,6 +31,10 @@
   키보드 ← → 한 칸 = 재생 막대 [← → 5초/10초/30초] 고르개(main.js seekStep, localStorage replay.seekStep).
 - 통계 칸(2026-12-12): 안쪽 iframe 은 늘 1040px 이상으로 두고 transform 으로 줄인다(routeFitFrame) — 1023px 아래면 세부 통계가 폰용 배치로
   바뀌어 비교·여러 도넛이 사라지기 때문. 폰(860px 이하)만 폰용. 폭은 #routeSplit·#routeW(`replay.dock`).
+- 맞춤(2026-12-12, panzoom.js fit): 그림이 아니라 걸을 수 있는 칸의 상자(groundBox)에 맞춘다 — 그림 둘레 빈 바탕이 절반이라 전장이 작아 보였다.
+  표시 설정 줄(#calbar)은 리플레이 때 접고 [⚙ 표시] 로 띄움, 안내 글은 #mapToast. [⛶ 넓게]=F(`replay.wide`), D=통계 칸.
+- 통계 칸(route.js): [▸ 줄이기]=`dock-min` 얇은 띠(`replay.dockMin`), [⧉ 새 창]=routePop(`/donut/?embed=1&pop=1`). 메시지는 늘 routeWin() 으로 보낸다(routeFrame 직접 쓰지 말 것).
+  새 창은 다 뜨면 `{donut:'ready'}` 를 보내고, 닫으면 오른쪽 칸으로 돌아온다. 내장 브라우저는 팝업을 같은 탭에 열어 시험 불가 — playwright 로.
 - [📷 그림 복사](shot.js): 지도는 DPR_FORCE 로 고른 배율에 다시 그리고, 통계는 패널이 `{donut:'shot'}` 메시지로 PNG 를 건넨다.
 - 지도 위 동선에 마우스: 가까운 점(화면 9px)에 «시각 · 영웅» 표시, 누르기 = 그 시각으로 이동, Shift = 구간 시작, Ctrl = 구간 끝.
 - 체력 막대: .hsd 영웅에 `vit`(1초마다 체력·최대·보호막·기력 — 세부 통계 «passq» 재생에서 읽은 값)가 있으면 초상화 아래에 그린다

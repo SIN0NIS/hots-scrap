@@ -9,14 +9,14 @@ let shotSeq = 0, shotNow = null, shotId = 0;
 const shotWait = new Map();
 window.addEventListener('message', e => {
   const m = e.data;
-  if(e.origin !== location.origin || e.source !== routeFrame.contentWindow || !m || m.donut !== 'shot') return;
+  if(e.origin !== location.origin || e.source !== routeWin() || !m || m.donut !== 'shot') return;
   const f = shotWait.get(m.id); if(f){ shotWait.delete(m.id); m.err ? f[1](new Error(m.err)) : f[0](m); }
 });
 function shotAsk(o){
   return new Promise((ok, no) => {
     if(!routeOn || !routeReady) return no(new Error('세부 통계가 열려 있지 않음'));
     const id = ++shotId; shotWait.set(id, [ok, no]);
-    routeFrame.contentWindow.postMessage({donut: 'shot', id, ...o}, location.origin);
+    routeWin().postMessage({donut: 'shot', id, ...o}, location.origin);
     setTimeout(() => { if(shotWait.delete(id)) no(new Error('세부 통계가 대답하지 않음')); }, 20000);
   });
 }
@@ -40,7 +40,7 @@ async function shotMap(k){
     routeHover = null; DPR_FORCE = k; resizeOverlay();
     if(SHOT.area === 'all') fit();
     draw(); zz = [z, ox, oy];
-    const w = stage.clientWidth, h = stage.clientHeight, c = contentBox();
+    const w = stage.clientWidth, h = stage.clientHeight, c = groundBox() || contentBox();
     B = SHOT.area === 'all' ? {x: Math.max(0, ox + c.x0 * z), y: Math.max(0, oy + c.y0 * z), w: Math.min(w, c.w * z), h: Math.min(h, c.h * z)} : {x: 0, y: 0, w, h};
     out = document.createElement('canvas'); out.width = Math.round(B.w * k); out.height = Math.round(B.h * k);
     const g = out.getContext('2d'); g.fillStyle = '#0d1119'; g.fillRect(0, 0, out.width, out.height);

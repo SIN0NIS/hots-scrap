@@ -26,11 +26,17 @@ function routeKeep(buf, name){
 }
 function routeReset(){
   routeHsd = null; routeReady = false; routeBtn.hidden = true;
+  if(routePopped()) routePop.close();
   if(routeOn) routeToggle(false);
 }
+/* 통계 화면은 오른쪽 칸(iframe) 아니면 따로 띄운 창(routePop). 어느 쪽이든 주고받는 메시지는 같다 */
+let routePop = null;
+const routePopped = () => !!routePop && !routePop.closed;
+const routeWin = () => routePopped() ? routePop : routeFrame.contentWindow;
 function routeLoad(){
   if(!routeHsd) return;
   routeReady = false;
+  if(routePopped()){ routePop.postMessage({donut: 'open', buf: routeHsd.buf.slice(0)}, location.origin); return; }
   if(!routeFrame.dataset.loaded){            // 처음: 패널 페이지를 띄우고, 다 뜨면(onload) 다시 여기로
     routeFrame.dataset.loaded = '1';
     routeFrame.src = '../donut/?embed=1';
@@ -70,23 +76,48 @@ routeW.onchange = () => routeDockW(+routeW.value, true);
 
 function routeToggle(on){
   routeOn = on == null ? !routeOn : on;
-  document.body.classList.toggle('route-on', routeOn);
+  document.body.classList.toggle('route-on', routeOn && !routePopped());
   routeBtn.classList.toggle('on', routeOn);
   if(routeOn && !routeReady) routeLoad();
   if(routeOn && !routeTrails){ routeTrails = true; document.getElementById('routeTgl').checked = true; markDirty(); }
   window.dispatchEvent(new Event('resize'));         // 지도 칸 폭이 바뀌었다 — 맞춤·오버레이 다시
   requestAnimationFrame(drawSpanBand);
 }
-routeBtn.onclick = () => routeToggle();
+routeBtn.onclick = () => { if(routePopped()) routePop.focus(); else if(routeOn && document.body.classList.contains('dock-min')) routeMin(false); else routeToggle(); };
+/* 줄이기: 얇은 띠만 남기고 지도를 넓게. 경기·구간은 그대로 이어진다 */
+function routeMin(on){
+  document.body.classList.toggle('dock-min', on);
+  try{ localStorage.setItem('replay.dockMin', on ? '1' : '0'); }catch(_){}
+  window.dispatchEvent(new Event('resize'));
+}
+document.getElementById('routeMinBtn').onclick = () => routeMin(true);
+document.getElementById('routeStrip').onclick = () => routeMin(false);
+try{ document.body.classList.toggle('dock-min', localStorage.getItem('replay.dockMin') === '1'); }catch(_){}
+/* 새 창: 다른 모니터에 띄워도 구간·영웅이 지도와 같이 움직인다. 그 창을 닫으면 오른쪽 칸으로 돌아온다 */
+document.getElementById('routePopBtn').onclick = () => {
+  const w = window.open('../donut/?embed=1&pop=1', 'hotscrap-donut', `popup,width=${Math.min(1280, screen.availWidth - 60)},height=${Math.min(960, screen.availHeight - 80)}`);
+  if(!w){ setStatus('브라우저가 새 창을 막았어요 — 주소창의 팝업 차단을 풀고 다시 누르세요'); return; }
+  routePop = w; routeReady = false; document.body.classList.remove('route-on'); routeBtn.textContent = '📊 세부 통계 (새 창)';
+  window.dispatchEvent(new Event('resize'));
+  const iv = setInterval(() => { if(!w.closed) return; clearInterval(iv); if(routePop !== w) return;
+    routePop = null; routeReady = false; routeBtn.textContent = '📊 세부 통계'; if(routeHsd) routeToggle(true); }, 500);
+};
+window.addEventListener('pagehide', () => { if(routePopped()) routePop.close(); });
 document.getElementById('routeClose').onclick = () => routeToggle(false);
 document.getElementById('routeAll').onclick = () => { clearMarks(); };
 
+/* 고른 영웅 → 패널에 그 영웅의 도넛. lab = 선수(영웅) */
+function routeHero(lab){
+  if(!routeOn || !routeReady || !G || !G.heroes[lab]) return;
+  const m = /^(.*)\(([^()]*)\)$/.exec(lab);
+  routeWin().postMessage({donut: 'hero', player: m ? m[1] : lab, team: G.heroes[lab].team}, location.origin);
+}
 /* 이쪽 구간 → 패널 */
 function routeSync(){
   routeLabel();
   if(!routeOn || !routeReady) return;
   const r = markA != null && markB != null && markB - markA >= 1 ? [markA, markB] : null;
-  routeFrame.contentWindow.postMessage({donut: 'range', r}, location.origin);
+  routeWin().postMessage({donut: 'range', r}, location.origin);
 }
 function routeLabel(){
   routeTitle.textContent = markA != null && markB != null
@@ -95,7 +126,8 @@ function routeLabel(){
 /* 패널 구간 → 이쪽 (패널의 [범위] 시간·타임라인 끌기). undefined = 레벨·팀별 범위라 시각으로 못 찍음 */
 window.addEventListener('message', e => {
   const m = e.data;
-  if(e.origin !== location.origin || e.source !== routeFrame.contentWindow || !m || !m.donut) return;
+  if(e.origin !== location.origin || e.source !== routeWin() || !m || !m.donut) return;
+  if(m.donut === 'ready'){ if(routePopped()) routeLoad(); return; }       // 따로 띄운 창이 다 떴다
   if(m.donut === 'opened'){ routeReady = true; routeSync(); return; }
   if(m.donut === 'error'){ setStatus('세부 통계 패널이 파일을 읽지 못했어요: ' + m.msg); return; }
   // 패널이 처음 그릴 때 보내는 «전체» 는 무시한다(열린 뒤 이쪽 구간을 먼저 보낸다)
@@ -200,10 +232,10 @@ function routeChips(){
     const labs = Object.keys(G.heroes).sort((a, b) => G.heroes[a].team - G.heroes[b].team);
     labs.forEach((lab, i) => {
       const hh = G.heroes[lab], b = document.createElement('button');
-      b.className = 'rchip t' + hh.team; b.dataset.lab = lab; b.title = lab + ' — 이 영웅 동선만 (여러 명 고를 수 있음)';
+      b.className = 'rchip t' + hh.team; b.dataset.lab = lab; b.title = lab + ' — 이 영웅 동선만 + 오른쪽에 이 영웅 도넛 (여러 명 고를 수 있음)';
       b.style.setProperty('--rc', `rgb(${routeCol(lab)})`);
       if(hh.img && hh.img.src) b.innerHTML = `<img src="${hh.img.src}" alt="">`; else b.textContent = lab.slice(0, 2);
-      b.onclick = () => { routeSet.has(lab) ? routeSet.delete(lab) : routeSet.add(lab); routeChips(); markDirty(); };
+      b.onclick = () => { if(routeSet.has(lab)) routeSet.delete(lab); else { routeSet.add(lab); routeHero(lab); } routeChips(); markDirty(); };
       if(i && hh.team !== G.heroes[labs[i - 1]].team) box.appendChild(Object.assign(document.createElement('span'), {className: 'rsep'}));
       box.appendChild(b);
     });
@@ -386,7 +418,7 @@ function drawRouteTrails(S, ss){
 document.getElementById('routeTgl').onchange = e => { routeTrails = e.target.checked; markDirty(); };
 document.getElementById('routeWho').onchange = e => { routeWho = e.target.value; routeSet.clear(); routeChips(); markDirty(); };
 document.getElementById('routeHeat').onchange = e => { routeHeat = e.target.checked; markDirty(); };
-{ const _as = applySel; applySel = function(){ _as(); markDirty(); }; }   // 선수 카드로 한 명 고르기 → 다시 그림
+{ const _as = applySel; applySel = function(){ _as(); markDirty(); if(selPlayer) routeHero(selPlayer); }; }   // 선수 카드로 한 명 고르기 → 다시 그림
 
 /* ---- 지도에서 동선 위를 눌러 구간 정하기 ----
    [📍 지도에서 고르기] 를 켜고: 영웅이 지나간 길 위를 한 번 = 시작, 한 번 더 = 끝.

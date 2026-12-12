@@ -677,10 +677,15 @@ function refresh(){board();show();routeTell()}
 let routeQuiet=false;
 addEventListener("message",async e=>{const m=e.data;if(e.origin!==location.origin||!m||!m.donut)return;
  if(m.donut==="open"){try{await openBytes(m.buf);e.source.postMessage({donut:"opened"},location.origin)}catch(x){e.source.postMessage({donut:"error",msg:String(x&&x.message||x)},location.origin)}}
+ // {donut:"hero",player,team}: that player's donuts (a hero picked on the replay's side)
+ else if(m.donut==="hero"&&D){const c=D.heroes.map((h,i)=>[h,i]).filter(([h])=>h.player===m.player),x=c.find(([h])=>h.team===m.team)||c[0];
+  if(x&&cur.h!==x[1]&&cur.tab!=="death"){if(!PN().includes("donut"))cur.panes=[PN()[0],"donut"];cur.h=x[1];cur.a=cur.b=null;cur.view="one";refresh()}}
  // {donut:"shot",id,ask|parts,k,cap,clear}: what can be drawn now / that picture, for the replay's own "그림 복사"
  else if(m.donut==="shot"){const a={donut:"shot",id:m.id};try{if(!D)throw new Error("empty");if(m.ask)a.avail=shAvail();else a.blob=await shDraw(m.parts,m)}catch(x){a.err=String(x&&x.message||x)}e.source.postMessage(a,location.origin)}
  else if(m.donut==="range"&&D){const g=cur.rg;if(!m.r)g.mode="all";else{g.mode="time";g.lo=m.r[0]/60;g.hi=m.r[1]/60}cur.a=cur.b=null;routeQuiet=true;try{refresh()}finally{routeQuiet=false}}});
-function routeTell(){if(routeQuiet||window.parent===window)return;const g=cur.rg;try{window.parent.postMessage({donut:"range",r:g.mode==="all"?null:g.mode==="time"?[g.lo*60,g.hi*60]:undefined},location.origin)}catch(e){}}
+const ROUTE_HOST=document.documentElement.classList.contains("embed")?window.parent!==window?window.parent:window.opener:null;   // the replay page: around this one, or the one that opened it as a window
+if(ROUTE_HOST&&ROUTE_HOST===window.opener)addEventListener("load",()=>{try{ROUTE_HOST.postMessage({donut:"ready"},location.origin)}catch(e){}});
+function routeTell(){if(routeQuiet||!ROUTE_HOST)return;const g=cur.rg;try{ROUTE_HOST.postMessage({donut:"range",r:g.mode==="all"?null:g.mode==="time"?[g.lo*60,g.hi*60]:undefined},location.origin)}catch(e){}}
 // what the panel shows on the stats tab: one hero (view "one") or the picked heroes of each team side by side ("cmp")
 function show(){if(cur.tab==="death"){undoMark();return}if(CMP())drawCmp();else if(cur.h!==null)draw();save();undoMark()}
 /* undo: every change of the view (picks, metric, tab, range, open panel ...) is remembered as a copy of `cur`;

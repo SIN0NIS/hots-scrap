@@ -9,7 +9,7 @@
 <meta property="og:title" content="리플레이 뷰어 · HotS Scrap">
 <meta property="og:description" content="히어로즈 오브 더 스톰 리플레이(.StormReplay) 파일을 브라우저에서 바로 다시 보기 — 지도 위 전황, 분석">
 <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=62">
+<link rel="stylesheet" href="css/style.css?v=63">
 <style id="scrap-theme">
 /* 재생줄의 맨 시간 슬라이더는 이벤트 타임라인(클릭 탐색 지원)과 역할이 겹쳐 숨긴다 */
 #seek { display:none; }
@@ -92,7 +92,7 @@
         <div id="objs"></div>
       </div>
       <canvas id="cv"></canvas>
-      <div id="zbar"><button id="zo">−</button><span id="zv">100%</span><button id="zi">+</button><button id="fitb">맞춤</button><span class="zsep"></span><button id="hires">🔍 고화질</button><a id="photoMap" class="mini" hidden target="_blank" rel="noopener" title="같은 전장을 실제 게임 그림(가로 8000px)으로 — 자료실 고화질 지도" style="text-decoration:none;margin-left:4px">🖼 그림 지도</a></div>
+      <div id="zbar"><button id="zo">−</button><span id="zv">100%</span><button id="zi">+</button><button id="fitb" title="전장이 꽉 차게 — 한 번 더 누르면 그림 전체">맞춤</button><button id="wideBtn" title="지도 넓게 — 위쪽 막대와 스코어보드를 접는다 (F)">⛶ 넓게</button><button id="calTgl" title="지도 표시 설정 — 배경·영웅 아이콘·동선·투명도·글씨 크기">⚙ 표시</button><span class="zsep"></span><button id="hires">🔍 고화질</button><a id="photoMap" class="mini" hidden target="_blank" rel="noopener" title="같은 전장을 실제 게임 그림(가로 8000px)으로 — 자료실 고화질 지도" style="text-decoration:none;margin-left:4px">🖼 그림 지도</a></div>
       <div id="loading"></div>
       <div id="needRep"><b>리플레이를 열어 주세요</b>
         상단의 «리플레이 열기» 로 .StormReplay 파일을 고르거나<br>«예제 ▾» 에서 하나 골라 보세요
@@ -131,6 +131,7 @@
         <input type="file" id="herofile" accept="image/*" multiple hidden>
       </div>
       <div id="trash">🗑</div>
+      <div id="mapToast" hidden></div>
     </div>
     <div id="calbar">
       <span id="repToggles">
@@ -192,6 +193,7 @@
   <!-- 동선 통계: .hsd 를 열었을 때 [📊 세부 통계] 로 펼치는 세부 통계 보기 화면(route.js) -->
   <div id="routeSplit" title="끌어서 통계 칸 폭 조절"></div>
   <section id="routeDock" class="frame">
+    <button id="routeStrip" title="통계 칸 다시 펴기">◂ 📊 세부 통계</button>
     <h2 class="panhd"><span class="hd lbl">📊 세부 통계</span><span id="routeTitle">경기 전체</span>
       <button id="routePick" class="mini" title="지도에서 영웅이 지나간 길 위를 눌러 시작을 고른다 — 끝이 없으면 이어서 끝도 (선수 이름을 먼저 누르면 그 영웅만)">📍 시작</button><button id="routePickEnd" class="mini" title="지도에서 길 위를 눌러 끝만 다시 고른다 — 구간이 있으면 지도 위 시작·끝 원을 끌어 옮겨도 된다">📍 끝</button>
       <select id="routeWho" class="mini" title="지도에 동선을 그릴 영웅 — 아래 초상화나 선수 이름을 누르면 그 영웅만"><option value="all">동선: 모두</option><option value="t0">파랑 팀</option><option value="t1">빨강 팀</option></select>
@@ -199,6 +201,7 @@
       <button id="routeAll" class="mini" title="구간을 지우고 경기 전체로">전체</button>
       <button class="mini shotBtn" title="지도(동선·영웅 포함)와 세부 통계를 그림 한 장으로 복사하거나 저장">📷 그림 복사</button>
       <select id="routeW" class="mini" title="통계 칸 폭 — 왼쪽 경계선을 끌어도 된다"><option value="40">폭 40%</option><option value="50">폭 50%</option><option value="60">폭 60%</option><option value="70">폭 70%</option><option value="100">통계만</option></select>
+      <button id="routePopBtn" class="mini" title="통계를 따로 창으로 — 다른 모니터에 띄워도 구간·영웅이 지도와 같이 움직인다. 그 창을 닫으면 여기로 돌아온다">⧉ 새 창</button><button id="routeMinBtn" class="mini" title="통계 칸을 얇은 띠로 줄이기">▸ 줄이기</button>
       <button id="routeClose" class="mini" title="패널 닫기">✕</button></h2>
     <div id="routeHeroes" title="누르면 그 영웅 동선만 — 여러 명 고를 수 있음"></div>
     <div id="routeFit"><iframe id="routeFrame" title="세부 통계" allow="clipboard-write"></iframe></div>
@@ -321,11 +324,11 @@
 <script src="js/timeline.js?v=51"></script>
 <script src="js/stats.js?v=53"></script>
 <script src="js/score.js?v=51"></script>
-<script src="js/panzoom.js?v=51"></script>
+<script src="js/panzoom.js?v=52"></script>
 <script src="js/tools.js?v=51"></script>
 <script src="js/maps.js?v=52"></script>
 <script src="js/parser.js?v=51"></script>
-<script src="js/route.js?v=17"></script>
+<script src="js/route.js?v=18"></script>
 <script src="js/shot.js?v=1"></script>
 <script src="js/main.js?v=62"></script>
 <script src="../shared/scrap.js" defer></script>
