@@ -30,8 +30,8 @@ const ground = () => S.b === 'auto' ? (theme() === 'dark' ? 'dark' : 'gray') : S
 
 // ---- 받기: 영웅은 처음 보일 때
 const grab = (path, v) => DOT.load('data/' + path + (v ? '?v=' + v : ''));
-function load(i) {
-  const o = D[i];
+function load(i) {                                          // i 영웅 번호, 또는 짝의 자료(pair)
+  const o = D[i] || i;
   if (!o.H && !o.wait) o.wait = grab(o.id + '.dot', o.v)
     .then(h => { o.H = h; o.bad = false; if (S.h === i) show(); dirty = true; })
     .catch(e => { console.warn(o.id, e); o.bad = true; if (S.h === i) show(); setTimeout(() => { o.wait = null; dirty = true; if (S.h === i) show(); }, 5000); });
@@ -62,7 +62,7 @@ function build() {
   for (const [name, key, opts, only] of PANEL) {
     const s = document.createElement('section'); if (only === 0) s.dataset.all = '';
     s.innerHTML = `<h2>${name}</h2><div class="row"></div>`; panel.append(s);
-    chips(s.lastElementChild, key, opts || (key === 'r' ? uniq('role', ['전사', '투사', '원거리 암살자', '근접 암살자', '치유사', '지원가', '소환수'])
+    chips(s.lastElementChild, key, opts || (key === 'r' ? uniq('role', ['전사', '투사', '원거리 암살자', '근접 암살자', '치유사', '지원가'])
       : uniq('type', ['인간형', '아인형', '천사형', '괴물형', '동물형', '기계형'])));
     if (key === 'l') { const l = document.createElement('label'); l.innerHTML = '<span>직접 고르기</span><input type="color" id="pick" value="#4099ff">'; s.append(l);
       l.lastElementChild.oninput = e => { S.l = e.target.value; press(); }; }
@@ -217,7 +217,7 @@ function draw() {
   }
 }
 // 늘 함께 다니는 짝(렉사르의 미샤): 같은 때에 제 동작을 한다. 끝난 동작 뒤에는 선다
-function mate(c, H, t) { const h = D[c.i], M = h.pair && load(h.mate); if (!M) return null;
+function mate(c, H, t) { const h = D[c.i], M = h.pair && load(h.pair); if (!M) return null;
   const words = [c.k, ...(c.said || [])],
     a = Object.entries(h.pair.play).filter(([k]) => words.some(s => ` ${s} `.includes(` ${k} `))).sort((a, b) => b[0].length - a[0].length)[0];   // 가장 자세한 이름
   let k = a ? M.find(a[1]) : -1; const s = M.find(h.pair.stand);
@@ -281,7 +281,7 @@ addEventListener('keydown', e => { if (e.key === '/' && !/input|select|textarea/
 const sheet = open => { $('#panel').classList.toggle('open', open); $('#set').setAttribute('aria-expanded', open); $('#set').setAttribute('aria-pressed', open); };
 $('#set').onclick = () => sheet(!$('#panel').classList.contains('open'));
 $('#all').onclick = () => go(-1);
-const turnTo = d => { let i = S.h; do i = (i + d + D.length) % D.length; while (D[i].role === '소환수'); go(i, true, one); };
+const turnTo = d => go((S.h + d + D.length) % D.length, true, one);
 $('#prev').onclick = () => turnTo(-1); $('#next').onclick = () => turnTo(1);
 find.oninput = () => { const q = find.value.trim(); if (S.h >= 0) { home = 0; go(-1); } S.q = q; view.scrollTop = 0; show(); };
 find.onkeydown = e => { if (e.key !== 'Enter' || e.isComposing || !S.q) return; const h = search(S.q)[0]; if (h) { find.blur(); go(D.indexOf(h)); } };
@@ -295,7 +295,7 @@ cv.addEventListener('webglcontextrestored', () => location.reload());
 say('받는 중…');
 fetch('list.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
   D = j.heroes; ver = j.v; count = j.count;
-  for (const h of D) if (h.pair) { h.mate = D.findIndex(o => o.id === h.pair.id);                                  // 짝이 설 자리만큼 넓게
+  for (const h of D) if (h.pair) {                                             // 짝이 설 자리만큼 넓게
     for (const f of Object.values(h.slot)) { for (const k of [1, 2]) f[k] = Math.max(f[k], 14) + Math.abs(h.pair.at[0]) / 2; f[3] = Math.max(f[3], 22) + Math.abs(h.pair.at[1]) / 2; } }
   P = new DOT.Painter(cv); build();
   go(at(new URLSearchParams(location.search).get('hero')), false); requestAnimationFrame(tick);
