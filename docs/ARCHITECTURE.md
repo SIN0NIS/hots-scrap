@@ -85,6 +85,7 @@
 | `replay/js/data_*.js` `replay/maps_lite/` | 은퇴한 `_끝남/전장도구_옛판/hots_map_replay_viewer/tools/` — 고정. 새 영웅만 `run.py new-hero` 가 덧붙임 | — | PC | 부분만 — git 것 |
 | `replay/samples/` | 손으로 둔 예제 리플레이 | — | — | git |
 | `donut/` | `…세부통계/tools/make_repo.py`(보기 화면·팩) · `make_dist.py --code`(서명한 코드 팩) | 프로그램 소스 · `catalog_cal` · 서명 열쇠 | PC | 프로그램 폴더와 열쇠가 있어야 |
+| `dots/data/` `dots/list.json` `dots/dot3d.js` | `30_voxel/만들기/make_site.py` | 도트 작업 폴더(`02_뷰어/best_qual_m3_date260829/30_voxel`) | PC | 작업 폴더가 있어야 |
 | `guide/shots/` | `tools/guide_shots.py` · `guide_app_shot.py` | 돌아가는 사이트 + 크롬 | PC | 예 |
 | 그 밖(`index.html`·`builds/`·`patchnotes/`·`replay/`·`tier/`·`library/`·`herodex/*.html`·`shared/*.js`·`apps.json`·`sitemap.xml`) | 손으로 쓴 화면 코드 | — | 사람·Claude | git |
 
@@ -103,6 +104,7 @@
 | `patchnotes/` | 패치 기록 | `data/patchnotes/` | [apps/patchnotes.md](apps/patchnotes.md) |
 | `replay/` | 리플레이 뷰어 | 자기 폴더 · `/cdn/assets/maps/` | [apps/replay.md](apps/replay.md) |
 | `donut/` | 리플레이 세부 통계 보기(.hsd) + 프로그램이 받는 팩 | 자기 폴더 | [apps/guide.md](apps/guide.md) 의 자료실 절 |
+| `dots/` | 도트 3D 뷰어(동작 9개) | 자기 폴더 | [apps/dots.md](apps/dots.md) |
 | `tier/` · `library/` | 티어표 만들기 · 자료실 | `data/patchnotes/heroes.json` | — |
 | `guide/` | 사용법 · 간이 메뉴얼 | `guide/shots*` | [apps/guide.md](apps/guide.md) |
 | `/hero3d/` · `/cdn/…` · `/downloads/` | 3D 뷰어 · 그림 · 내려받기 | 다른 저장소 | 2절 |

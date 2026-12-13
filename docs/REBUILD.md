@@ -96,6 +96,7 @@ git 의 자료와 내용이 같음을 확인했다(1~7번은 PC 부하 때문에
 | 10 | 세부 통계 팩·보기 화면 | PC `03_도구/히오스_리플레이_세부통계/tools`: `python make_pack.py <빌드>` → `python make_dist.py --code` → `python make_repo.py`(거울의 site/donut 에 쓴다 → 작업 사본으로 옮겨 `ship --data`) | `catalog_cal` · 서명 열쇠 · `hots_archive` | `donut/` |
 | 11 | 고화질 전장 타일 | `python pipeline/steps/build_map_tiles.py` → `hotscrap_xyz/_src/hots-scrap-assets` 에서 commit·push | best_qual `imag_map_hires`(775MB) | `/cdn/assets/maps_hires/` |
 | 12 | 3D 뷰어 | PC `hots_hero_web`: `build_heroes.py` → `build_variations.py` → `tools/build_web.py` → `build_icons.py` → push(hots_hero_m3) | `01_추출/mods`(53GB) · `02_뷰어/hots_hero` | `/hero3d/` |
+| 12-1 | 도트 3D 뷰어 | PC `30_voxel`: `만들기/build.py` → `만들기/make_site.py <작업 사본>/site` → `ship` | `best_qual_m3_date260829`(원본 m3) | `site/dots/` |
 | 13 | 아이콘 저장소 | 저절로(images 워크플로). 통째로 잃었으면 `hots_archive/mirrors/images.git` 에서 되살린다 | 보관소 거울 | `/cdn/images/` |
 | 14 | 사용법 사진 | 개발 서버를 띄우고 `python tools/guide_shots.py`(전부) · `python tools/guide_app_shot.py` | 크롬 · `GUIDE_HSD`(이름 가린 경기) · 프로그램 폴더 | `guide/shots/` |
 

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도트 3D 뷰어 · HotS Scrap</title>
+<meta name="description" content="히어로즈 오브 더 스톰 영웅을 3D 도트(복셀)로 — 돌려 보며 걷기·공격·기술·죽음까지 모든 동작을 봅니다">
+<meta property="og:site_name" content="HotS Scrap">
+<meta property="og:title" content="도트 3D 뷰어 · HotS Scrap">
+<meta property="og:description" content="히어로즈 오브 더 스톰 영웅을 3D 도트(복셀)로 — 돌려 보며 걷기·공격·기술·죽음까지 모든 동작을 봅니다">
+<link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
+<style>
+  :root {
+    --bg:#f3f6fb; --card:#ffffff; --line:#cdd9ea; --fg:#122036; --dim:#5d6d84;
+    --blue:#1758a8; --on:#ffffff; --gold:#8a6414;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0b1526; --card:#101f38; --line:#233a5c; --fg:#eaf1fa; --dim:#8fa2bd;
+      --blue:#5aa8ff; --on:#0b1526; --gold:#e8c268; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0b1526; --card:#101f38; --line:#233a5c; --fg:#eaf1fa; --dim:#8fa2bd;
+    --blue:#5aa8ff; --on:#0b1526; --gold:#e8c268; color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; height:100%; }
+  body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; background:var(--bg);
+         color:var(--fg); font:14px/1.45 "Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif; }
+  #scrap-bar { flex:0 0 auto; }
+
+  /* 머리줄: 이름 · 앞뒤 영웅 · 찾기 · 설정, 그 아래 동작 */
+  #heads { flex:0 0 auto; background:var(--card); border-bottom:1px solid var(--line); }
+  #top { display:flex; align-items:center; gap:8px; padding:8px 14px 0; }
+  body.one #top { padding-bottom:8px; }                        /* 영웅 화면에는 동작 줄이 없다 */
+  h1 { margin:0; font-size:19px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #about { color:var(--dim); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 0; min-width:0; }
+  #find { font:inherit; width:170px; min-width:0; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:99px; padding:6px 13px; }
+  #find::placeholder { color:var(--dim); opacity:1; }
+  .b { font:inherit; font-size:13px; line-height:1.3; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:99px;
+       padding:6px 12px; cursor:pointer; white-space:nowrap; flex:0 0 auto; }
+  .b:hover { border-color:var(--blue); }
+  .b[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:var(--on); font-weight:600; }
+  .b:focus-visible, a:focus-visible, #view:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  #view:focus-visible { outline-offset:-3px; }
+  #acts { display:flex; gap:6px; padding:8px 14px; overflow-x:auto; scrollbar-width:none; }
+  #acts::-webkit-scrollbar { display:none; }
+
+  /* 설정 칸 + 보는 자리 */
+  #body { flex:1 1 auto; min-height:0; display:flex; position:relative; }
+  #panel { flex:0 0 250px; overflow:auto; padding:6px 14px 18px; background:var(--card); border-right:1px solid var(--line); }
+  #panel section { padding:9px 0 0; }
+  #panel h2 { margin:0 0 6px; font-size:12px; font-weight:700; color:var(--gold); }
+  .row { display:flex; flex-wrap:wrap; gap:5px; }
+  #panel .b { padding:5px 10px; font-size:12.5px; }
+  #panel label { display:flex; align-items:center; gap:8px; margin-top:6px; color:var(--dim); font-size:12.5px; }
+  #panel label span { flex:0 0 74px; }
+  #panel select { flex:1 1 0; min-width:0; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:5px 6px; }
+  #panel input[type=color] { width:44px; height:28px; padding:0 2px; border:1px solid var(--line); border-radius:8px; background:var(--bg); cursor:pointer; }
+  #view { flex:1 1 0; min-width:0; min-height:0; position:relative; overflow:hidden auto; cursor:grab; scrollbar-gutter:stable; overscroll-behavior:contain;
+          user-select:none; -webkit-user-select:none; }
+  #view:active { cursor:grabbing; }
+  canvas { position:sticky; top:0; display:block; width:100%; height:100%; }
+  #tags { position:absolute; inset:0 0 auto; pointer-events:none; color:#f5f7fc; }
+  #tags > * { position:absolute; display:block; text-align:center; padding:6px 4px 0; font-size:13.5px; line-height:1.3; font-weight:700; color:inherit; text-decoration:none; }
+  #tags a { pointer-events:auto; }
+  #tags a:hover { text-decoration:underline; }
+  #tags .t, #tags i { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #tags i { font-style:normal; font-weight:400; font-size:12px; opacity:.88; }
+  #tags u { text-decoration:none; padding:0 5px; border-radius:4px; }
+  #tags u.on { color:#2c3040; background:#ffd97a; font-weight:700; }
+  #tags.ink { color:#1c2536; }
+  #msg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; pointer-events:none; }
+  #hint { flex:0 0 auto; margin:0; padding:6px 14px; background:var(--card); border-top:1px solid var(--line); color:var(--dim); font-size:12.5px; text-align:center; }
+  #set { display:none; }
+
+  /* 폰: 설정은 아래 절반에. 위 절반에 모델이 남아 바뀌는 모습이 보인다 */
+  @media (max-width:820px) {
+    #set { display:inline-block; }
+    #body { flex-direction:column; }
+    #panel { display:none; order:2; flex:0 0 52%; border-right:0; border-top:1px solid var(--line); padding-bottom:24px; }
+    #panel.open { display:block; }
+    #top { padding:8px 10px 0; gap:6px; } #acts { padding:8px 10px; }
+    #about { display:none; } h1 { flex:1 1 0; min-width:0; font-size:17px; }
+    #find { width:118px; }
+  }
+  @media (max-width:560px) { #all span { display:none; } body.one #find { display:none; } #hint { font-size:12px; padding:6px 8px; } }   /* 영웅을 열면 찾기보다 이름 */
+  @media (any-pointer:coarse) { .b, #find, #panel select { min-height:44px; } #panel .b { min-height:40px; } #panel input[type=color] { width:56px; height:40px; } }
+  /* 눕힌 폰: 머리 두 줄을 한 줄로 */
+  @media (max-height:480px) {
+    #heads { display:flex; align-items:center; } #top, body.one #top { padding:5px 8px; flex:0 0 auto; } #acts { padding:5px 8px; flex:1 1 0; min-width:0; }
+    h1 { flex:0 1 auto; max-width:130px; } #about, #hint { display:none; } #body { flex-direction:row; } #panel { flex:0 0 min(46%, 300px); order:0; border-top:0; border-right:1px solid var(--line); }
+  }
+</style>
+<script src="../shared/search.js"></script>
+<script src="../shared/scrap.js" defer></script>
+</head>
+<body data-scrap-back-bottom="46px">
+<div id="heads">
+  <div id="top">
+    <button class="b" id="all" type="button" hidden aria-label="전체 영웅">‹<span> 전체 영웅</span></button>
+    <h1 id="who">도트 3D 뷰어</h1>
+    <span id="about"></span>
+    <button class="b" id="prev" type="button" hidden aria-label="이전 영웅">◀</button>
+    <button class="b" id="next" type="button" hidden aria-label="다음 영웅">▶</button>
+    <input id="find" type="search" placeholder="영웅 찾기" aria-label="영웅 이름 찾기" autocomplete="off">
+    <button class="b" id="set" type="button" aria-expanded="false" aria-controls="panel">설정</button>
+  </div>
+  <nav id="acts" aria-label="동작"></nav>
+</div>
+<div id="body">
+  <aside id="panel" aria-label="설정"></aside>
+  <div id="view" tabindex="0" aria-label="3D 도트 — 끌거나 화살표 키로 돌립니다"><canvas id="c"></canvas><div id="tags"></div><div id="msg" hidden></div></div>
+</div>
+<p id="hint"></p>
+<script src="dot3d.js"></script>
+<script src="dots.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@
     ['builds/?ch=live', '특성 찍기', ['builds'], 'talent', '특성'],
     ['wiki/', '위키', ['wiki', 'herodex', 'encyclopedia', 'maps', 'patchnotes'], 'codex', '위키'],
     ['replay/', '리플레이', ['replay'], 'replay', '리플레이'],
-    ['library/', '자료실', ['library', 'donut', 'tier', 'hero3d', 'hots_hero_m3'], 'viewer', '자료실']   /* 티어표는 2026-12-05 위키에서 자료실로 */
+    ['library/', '자료실', ['library', 'donut', 'tier', 'dots', 'hero3d', 'hots_hero_m3'], 'viewer', '자료실']   /* 티어표는 2026-12-05 위키에서 자료실로 */
   ];
 
   function navLinks() {
@@ -67,7 +67,7 @@
     [/\/herodex\/shapes/, 'herodex-shapes'], [/\/herodex\/stats/, 'herodex-stats'], [/\/herodex\//, 'herodex'], [/\/wiki\//, 'wiki'],
     [/\/builds\//, 'builds'], [/\/encyclopedia\//, 'ency'], [/\/maps\/book\//, 'maps-book'], [/\/maps\//, 'maps'], [/\/patchnotes\//, 'patch'],
     [/\/tier\//, 'tier'], [/\/replay\//, 'replay'], [/\/library\/maps/, 'lib-maps'], [/\/library\//, 'viewer'],
-    [/\/donut\//, 'lib-donut'], [/\/hero3d\//, 'lib-3d'], [/hots_hero_m3/, 'lib-3d']
+    [/\/donut\//, 'lib-donut'], [/\/dots\//, 'lib-dots'], [/\/hero3d\//, 'lib-3d'], [/hots_hero_m3/, 'lib-3d']
   ];
   function helpLink() {
     var here = location.pathname;
@@ -86,7 +86,7 @@
      간이 메뉴얼(#quickList .qc[data-for])을 **누를 때만** 받아 그대로 쓴다(글을 두 군데에 적지 않는다).
      못 받으면 예전처럼 사용법의 그 단락으로 간다. */
   var QMAP = { 'herodex-shapes': ['herodex'], 'herodex-stats': ['herodex'],
-               'viewer': ['lib-3d', 'lib-maps', 'lib-obs', 'lib-view', 'lib-donut'] };
+               'viewer': ['lib-3d', 'lib-dots', 'lib-maps', 'lib-obs', 'lib-view', 'lib-donut'] };
   var QDOC = null;
   function quickDoc() {
     if (!QDOC) QDOC = fetch(BASE + 'guide/').then(function (r) { if (!r.ok) throw 0; return r.text(); })

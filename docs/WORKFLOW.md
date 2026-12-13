@@ -81,6 +81,7 @@ python tools/work.py publish -m "패치 기록: … (PC 자동 갱신)" site/dat
 | `site/maps/book/**` | **노트북**(`그림책.py`) | 생성기 |
 | `site/maps/index.html` · `site/maps/img/` | **PC**(`raw/maps_art_src/make_site.py`) | 그 스크립트 |
 | `site/donut/code/**` · `site/donut/packs/**` · `site/donut/index.html` | **세부 통계 프로그램 쪽**(`03_도구/…/tools/make_repo.py`·`make_dist`) | 프로그램 폴더에서 고치고 그 도구로 내보낸다(작업 사본에 내보낸 뒤 `ship --data`) |
+| `site/dots/data/**` · `list.json` · `dot3d.js` | **PC**(도트 작업 폴더 `30_voxel/만들기/make_site.py`) | 그 폴더에서 고치고 그 도구로 내보낸다. 화면(`index.html`·`dots.js`)은 사람·Claude |
 | `site/guide/shots/**` · `shots.json` | **`tools/guide_shots.py`**(사람이 돌림) | 화면을 바꾼 세션이 그 장면만 다시 찍는다 |
 | 그 밖의 `site/**`(화면 코드) · `pipeline/` · `tools/` · `docs/` · `cloudflare/` · `.github/` | **사람·Claude**(작업 사본 → `ship`) | — |
 

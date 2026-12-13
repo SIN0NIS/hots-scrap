@@ -1,0 +1,578 @@
+/* 완전한 3D 도트 재생기 — .dot 파일(dots.py 가 구움)을 읽어 장면마다 도트를 만들고 그린다.
+   페이지에 script 태그(src="dot3d.js")로 넣으면 DOT 이 생긴다. 다른 준비물은 없다.
+
+   const hero = await DOT.load('Raynor.dot');            // 영웅 하나 (DOT.open(바이트) 도 된다)
+   hero.mini    [{ko:'이동', c:동작 번호, loop, up, mount}]     미니게임 칸
+   hero.skill   [{names:[['Q','관통 사격']], when, hit, step}]  스킬 (하위 동작을 게임 차례대로)
+   hero.clip    [{n:'Walk A', ko:'걷기', k:'걷기', loop, ms}]   모든 동작
+   hero.frameAt(c, t, loop)   동작 c 를 시작한 지 t ms 뒤에 보일 장면 번호
+   hero.grid(c, f)            그 장면의 칸 {lo, n, v}: v[(x*n[1]+y)*n[2]+z] = 0 빈칸 · 1~30 색
+   hero.faces(c, f)           그 장면의 겉면 (그래픽카드에 보낼 꼴, 한 번 만들면 적어 둔다)
+   hero.line(skill)           스킬 하나의 시간줄 {list:[{c, f, e 끝나는 때, s 단계}], total}
+   hero.type    '인간형' '아인형' '천사형' '괴물형' '동물형' '기계형'
+   hero.limb    부위마다 이름: '머리' '몸통' '윗팔 R' … '무기' '방패' '등짐' '날개' '망토' '옷'
+
+   hero.pair    늘 함께 다니는 유닛 {id:'RexxarMisha', ko:'미샤', at:[옆에 설 자리], stand:'서 있는 동작', play:{'공격':'Attack', …}} (렉사르만)
+
+   const tools = await DOT.gears('장비.dot');            // 모든 영웅의 무기·방패 [{ko:'무라딘', kind:'무기', hand:'R', …}]
+   const knight = hero.wear({off:['망토'], R:tools[12], shield:tools[3]});
+        장비를 바꿔 낀 영웅 — hero 와 똑같이 쓴다(원래 hero 는 그대로다). off 벗길 갈래들 · R L 그 손의 무기(null = 빈손) · shield 방패
+
+   const p = new DOT.Painter(canvas);
+   p.view({x,y,w,h, az,el, px, at:[x,y,z]});             // 화면 네모 · 보는 각도 · 한 칸의 화소 · 가운데 볼 칸
+   p.draw([{hero, c, f, at:[x,y,z], yaw, mount:{hero,c,f}}], {ink:'own', rim:1.8, inner:.45});
+
+   좌표는 칸: x 오른쪽 · y 뒤 · z 위, 바닥 z=0, 영웅은 -y(앞)를 본다. 게임 속 길이 2.6 이 32칸(보통 영웅의 키). */
+const DOT = (() => {
+  const SUB = [], T3 = [-1 / 3, 0, 1 / 3];
+  for (const x of T3) for (const y of T3) for (const z of T3) SUB.push([x, y, z]);
+  const FILL = 10, GAP = 2, VOTE = 2, APART = 3, TINY = 1e-6, INNER = 31;   // dots.py 와 같아야 한다
+
+  const SIDE = .5, NOD = .5, ROLL = .25, HAIR = 16, DEEP_LOOK = -3, AHEAD = [], HIDE = /^(윗팔|아래팔|무기|방패)/;
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x > 0 || !x && (y > 0 || !y && z > 0)) AHEAD.push([x, y, z]);
+
+  const near = x => Math.floor(x + .5 + TINY), slip = x => Math.sign(x) * Math.floor(Math.abs(x) + .5 - TINY);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], axis = e => [0, 1, 2].map(i => +(i == e));
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const lean = (x, d, t) => { const v = cross(d, t), a = cross(v, x), b = cross(v, a), k = 1 + dot(d, t); return x.map((q, e) => q + a[e] + b[e] / k); };
+  const QUARTER = [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0]];
+  // 쿼터니언 → 부위의 점 p(가운데에서)를 장면의 점 M p 로 옮기는 M
+  const unquat = t => {
+    const L = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2] + t[3] * t[3]), x = t[0] / L, y = t[1] / L, z = t[2] / L, w = t[3] / L;
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]];
+  };
+
+  /* 얼굴 조각을 놓는 법 (dots.py 의 Slide): 가장 가까운 반듯한 쪽을 보게 놓고, 남은 각도는 줄을 통째로 정수 칸만큼 밀어 나타낸다.
+     칸 하나가 꼭 칸 하나로 가서, 앞에서 본 얼굴은 어느 장면에서나 처음 찍은 도트 그대로다. t 각도 · way [위아래 축, 가로 축, 앞뒤 축, 얼굴 쪽] · n 크기 */
+  class Slide {
+    constructor(t, [l, u, f, face], n) {
+      const Q = unquat(t), d = Q.map(m => m[l]), far = d.map(Math.abs), top = Math.max(...far), W = far.findIndex(x => x > top - TINY);
+      const A = (W + 1) % 3, B = (W + 2) % 3, s = d[W] > 0 ? 1 : -1, x = lean(Q.map(m => m[u]), d, axis(W).map(e => e * s));
+      let a = Math.atan2(x[B], x[A]), j = Math.floor(a / (Math.PI / 2) + .5 + TINY);
+      a -= j * Math.PI / 2; j = (j % 4 + 4) % 4;
+      const g = s * ((u + 1) % 3 == f ? 1 : -1), p = QUARTER[j], cut = (x, most) => Math.min(Math.max(near(x * 4) / 4, -most), most), odd = j % 2;
+      const lean2 = [cut(d[A] / d[W], odd ? NOD : ROLL), cut(d[B] / d[W], odd ? ROLL : NOD)], twist = cut(Math.tan(a), SIDE);
+      this.s = t[4] / 4; this.n = n; this.m = n.map(x => Math.max(1, near(x * this.s)));
+      this.off = [0, 0, 0]; this.front = [0, 0, 0]; this.M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      for (const [w, i] of [[W, l], [A, odd ? f : u], [B, odd ? u : f]]) this.off[w] = this.m[i] % 2 / 2;
+      const M = this.M;
+      M[A][u] = p[0] + p[1] * twist; M[B][u] = p[2] + p[3] * twist; M[A][f] = p[1] * g; M[B][f] = p[3] * g;
+      M[W][l] = s; M[A][l] = s * lean2[0]; M[B][l] = s * lean2[1];
+      this.front[A] = p[1] * g * face; this.front[B] = p[3] * g * face;      // 얼굴이 보는 쪽 (축 하나)
+      Object.assign(this, { l, u, f, W, A, B, g, p, lean: lean2, twist, up: s });
+    }
+    fit(c, e) { return this.m[e] == this.n[e] ? c : Math.floor((c + .5) * this.m[e] / this.n[e] + TINY); }
+    put(c) {                                              // 늘이거나 줄인 부위의 칸 → 장면의 칸 (그림의 가운데 칸에서)
+      const { m, l, u, f, g, p, off, A, B, W, up } = this, q = [0, 0, 0];
+      const x = c[u] - (m[u] - 1) / 2, w = up * (c[l] - (m[l] - 1) / 2), y = g * (c[f] - (m[f] - 1) / 2) + slip(this.twist * x);
+      q[A] = p[0] * x + p[1] * y + slip(this.lean[0] * w); q[B] = p[2] * x + p[3] * y + slip(this.lean[1] * w); q[W] = w;
+      return q.map((a, e) => Math.round(a - .5 + off[e]));
+    }
+    move(c) { return this.put(c.map((a, e) => this.fit(a, e))); }
+  }
+
+  class Hero {
+    constructor(raw) {
+      const len = new DataView(raw.buffer, raw.byteOffset).getUint32(0, true);
+      Object.assign(this, JSON.parse(new TextDecoder().decode(raw.subarray(4, 4 + len))));
+      let p = 4 + len;
+      const take = n => raw.subarray(p, p += n);
+      const wide = n => {                                 // 아래 바이트들, 위 바이트들 → int16
+        const a = take(n), b = take(n), o = new Int16Array(n);
+        for (let i = 0; i < n; i++) o[i] = a[i] | b[i] << 8;
+        return o;
+      };
+      const K = this.K = this.part.length, tot = this.clip.reduce((a, c) => a + c.ms.length, 0);
+      this.vox = this.part.map(n => take(n[0] * n[1] * n[2]));
+      this.joints = wide(this.joint * 11);
+      this.turns = this.turn.map(n => { const b = take(n * 5); return new Int8Array(b.buffer, b.byteOffset, n * 5); });
+      const code = wide(tot * K), step = wide(tot * K * 3), root = wide(tot * 3);
+      let a = 0, b = 0, d = 0;
+      for (const c of this.clip) {
+        const F = c.ms.length, pic = c.pic = new Int16Array(F * K), at = c.at = new Int32Array(F * K * 3);
+        for (let k = 0; k < K; k++) for (let f = 0, v = -1; f < F; f++) {
+          const x = code[a++];
+          if (x) v = x - 2;
+          pic[f * K + k] = v;                             // -1 = 안 보임
+        }
+        for (let i = 0; i < 3; i++) for (let k = 0; k < K; k++) for (let f = 0, v = 0; f < F; f++)
+          at[(f * K + k) * 3 + i] = v += step[b++];
+        for (let i = 0; i < 3; i++) for (let f = 0, v = 0; f < F; f++) {
+          v += root[d++];
+          for (let k = 0; k < K; k++) at[(f * K + k) * 3 + i] += v;
+        }
+        let t = 0;
+        c.end = c.ms.map(m => t += m);
+        c.total = t;
+      }
+      this.solid = []; this.rods = [];
+      this.pics = this.turns.map(() => []);
+      this.seen = new Map();
+    }
+
+    find(name) { return this.clip.findIndex(c => c.n == name); }
+
+    frameAt(c, t, loop = this.clip[c].loop) {
+      const o = this.clip[c];
+      if (loop) t %= o.total;
+      const f = o.end.findIndex(e => t < e);
+      return f < 0 ? o.end.length - 1 : f;
+    }
+
+    // 한 칸 굵기의 줄: 2x2 네모에 하나도 안 드는 칸 [x,y,z,…]
+    rod(k) {
+      if (this.rods[k]) return this.rods[k];
+      const v = this.vox[k], [X, Y, Z] = this.part[k], out = [], on = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < X && y < Y && z < Z && v[(x * Y + y) * Z + z] > 0;
+      for (let x = 0; x < X; x++) for (let y = 0; y < Y; y++) for (let z = 0; z < Z; z++) {
+        if (!on(x, y, z)) continue;
+        let flat = false;
+        for (const a of [-1, 1]) for (const b of [-1, 1]) flat ||= on(x + a, y, z) && on(x, y + b, z) && on(x + a, y + b, z) ||
+          on(x + a, y, z) && on(x, y, z + b) && on(x + a, y, z + b) || on(x, y + a, z) && on(x, y, z + b) && on(x, y + a, z + b);
+        if (!flat) out.push(x, y, z);
+      }
+      return this.rods[k] = out;
+    }
+
+    // 속 칸(INNER)을 가장 가까운 겉칸의 색으로 바꾼 부위 (돌려 찍는 부위는 가는 줄을 빼고)
+    near(k) {
+      if (this.solid[k]) return this.solid[k];
+      const v = this.vox[k], [X, Y, Z] = this.part[k], u = v.slice(), shell = [];
+      for (let x = 0, i = 0; x < X; x++) for (let y = 0; y < Y; y++) for (let z = 0; z < Z; z++, i++)
+        if (v[i] && v[i] < INNER) shell.push([x, y, z, v[i]]);
+      for (let x = 0, i = 0; x < X; x++) for (let y = 0; y < Y; y++) for (let z = 0; z < Z; z++, i++) {
+        if (v[i] != INNER) continue;
+        let best = 1e9;
+        for (const s of shell) {
+          const e = (s[0] - x) ** 2 + (s[1] - y) ** 2 + (s[2] - z) ** 2;
+          if (e < best) { best = e; u[i] = s[3]; }
+        }
+      }
+      const r = this.way[k] ? [] : this.rod(k);
+      for (let i = 0; i < r.length; i += 3) u[(r[i] * Y + r[i + 1]) * Z + r[i + 2]] = 0;
+      return this.solid[k] = u;
+    }
+
+    // 부위 k 의 i 번째 그림 = 각도별 도트. 칸을 27조각으로 나눠 거꾸로 모델을 찾는다
+    sprite(k, i) {
+      if (this.pics[k][i]) return this.pics[k][i];
+      const t = this.turns[k].subarray(i * 5, i * 5 + 5);
+      if (this.way[k]) return this.pics[k][i] = this.slide(k, t);
+      const s = t[4] / 4, M = unquat(t);
+      const n = this.part[k], v = this.vox[k], u = this.near(k);
+      const r = M.map(m => Math.ceil((Math.abs(m[0]) * n[0] + Math.abs(m[1]) * n[1] + Math.abs(m[2]) * n[2]) / 2 * s + .5));
+      const off = M.map(m => Math.floor((Math.abs(m[0]) * n[0] + Math.abs(m[1]) * n[1] + Math.abs(m[2]) * n[2]) * s + .5 + TINY) % 2 / 2);   // 크기가 홀수인 축은 반 칸 비킨다
+      const D = r.map(a => 2 * a + 1), G = new Uint8Array(D[0] * D[1] * D[2]), tone = new Uint8Array(INNER + 1);
+      const h = n.map(a => a / 2 + 1e-6), far = .87 / s;
+      const sub = SUB.map(d => [0, 1, 2].map(j => (M[0][j] * d[0] + M[1][j] * d[1] + M[2][j] * d[2]) / s));
+      const cell = (g, a, b, c) => {
+        a = Math.floor(a); b = Math.floor(b); c = Math.floor(c);
+        return a < 0 || b < 0 || c < 0 || a >= n[0] || b >= n[1] || c >= n[2] ? 0 : g[(a * n[1] + b) * n[2] + c];
+      };
+      for (let X = 0, g = 0; X < D[0]; X++) for (let Y = 0; Y < D[1]; Y++) for (let Z = 0; Z < D[2]; Z++, g++) {
+        const e = [X - r[0] + .5 - off[0], Y - r[1] + .5 - off[1], Z - r[2] + .5 - off[2]];
+        const [a, b, c] = [0, 1, 2].map(j => (M[0][j] * e[0] + M[1][j] * e[1] + M[2][j] * e[2]) / s + h[j]);
+        if (a < -far || b < -far || c < -far || a > n[0] + far || b > n[1] + far || c > n[2] + far) continue;
+        tone.fill(0);
+        for (const q of sub) tone[cell(u, a + q[0], b + q[1], c + q[2])]++;
+        if (27 - tone[0] < FILL) continue;
+        const mid = cell(v, a, b, c);
+        if (mid && mid < INNER && cell(u, a, b, c)) { G[g] = mid; continue; }
+        let best = 1;
+        for (let j = 2; j < INNER; j++) if (tone[j] > tone[best]) best = j;
+        G[g] = best;
+      }
+      this.lines(k, G, D, r, off, M, s);
+      return this.pics[k][i] = { out: this.list(G, D, r), M, s, off };
+    }
+
+    // 찬 칸의 목록: 가운데에서 본 자리 x,y,z · 색 · 속 칸인가(여섯 이웃이 다 참)
+    list(G, D, r) {
+      const out = [], sx = D[1] * D[2], sy = D[2];
+      for (let X = 0, g = 0; X < D[0]; X++) for (let Y = 0; Y < D[1]; Y++) for (let Z = 0; Z < D[2]; Z++, g++)
+        if (G[g]) out.push(X - r[0], Y - r[1], Z - r[2], G[g], +(X > 0 && Y > 0 && Z > 0 && X < D[0] - 1 && Y < D[1] - 1 && Z < D[2] - 1 &&
+          !!(G[g - sx] && G[g + sx] && G[g - sy] && G[g + sy] && G[g - 1] && G[g + 1])));
+      return Int16Array.from(out);
+    }
+
+    // 얼굴 조각의 그림: 칸을 하나씩 그대로 옮긴다
+    slide(k, t) {
+      const n = this.part[k], v = this.near(k), P = new Slide(t, this.way[k], n), m = P.m, at = [], r = [0, 0, 0];
+      const back = m.map((a, e) => Array.from({ length: a }, (_, i) => a == n[e] ? i : Math.min(Math.floor((i + .5) * n[e] / a + TINY), n[e] - 1)));
+      for (let x = 0; x < m[0]; x++) for (let y = 0; y < m[1]; y++) for (let z = 0; z < m[2]; z++) {
+        const c = v[(back[0][x] * n[1] + back[1][y]) * n[2] + back[2][z]];
+        if (!c) continue;
+        const q = P.put([x, y, z]);
+        for (let e = 0; e < 3; e++) r[e] = Math.max(r[e], Math.abs(q[e]));
+        at.push(q, c);
+      }
+      const D = r.map(a => 2 * a + 1), G = new Uint8Array(D[0] * D[1] * D[2]);
+      for (let i = 0; i < at.length; i += 2) { const q = at[i]; G[((q[0] + r[0]) * D[1] + q[1] + r[1]) * D[2] + q[2] + r[2]] = at[i + 1]; }
+      return { out: this.list(G, D, r), M: P.M, s: P.s, off: P.off, P };
+    }
+
+    // 가는 줄(활·시위·사슬·자루)은 칸의 가운데를 옮겨 찍고, 이웃하던 두 칸이 떨어지면 사이를 메운다
+    lines(k, G, D, r, off, M, s) {
+      const R = this.rod(k);
+      if (!R.length) return;
+      const v = this.vox[k], n = this.part[k], rod = new Uint8Array(v.length), id = (x, y, z) => (x * n[1] + y) * n[2] + z;
+      const put = (x, y, z) => { const p = [x + .5 - n[0] / 2, y + .5 - n[1] / 2, z + .5 - n[2] / 2]; return M.map((m, e) => (m[0] * p[0] + m[1] * p[1] + m[2] * p[2]) * s + off[e]); };
+      const ink = (p, col) => {
+        const c = p.map((x, e) => Math.floor(x + TINY) + r[e]);
+        if (c.some((x, e) => x < 0 || x >= D[e])) return;
+        const g = (c[0] * D[1] + c[1]) * D[2] + c[2];
+        if (!G[g]) G[g] = col;
+      };
+      for (let i = 0; i < R.length; i += 3) { const j = id(R[i], R[i + 1], R[i + 2]); rod[j] = 1; ink(put(R[i], R[i + 1], R[i + 2]), v[j]); }
+      for (let x = 0, i = 0; x < n[0]; x++) for (let y = 0; y < n[1]; y++) for (let z = 0; z < n[2]; z++, i++) if (v[i]) for (const d of AHEAD) {
+        const a = x + d[0], b = y + d[1], c = z + d[2];
+        if (a < 0 || b < 0 || c < 0 || a >= n[0] || b >= n[1] || c >= n[2]) continue;
+        const j = id(a, b, c);
+        if (!v[j] || !(rod[i] || rod[j])) continue;
+        const p = put(x, y, z), q = put(a, b, c);
+        if (p.some((e, t) => Math.abs(Math.floor(e + TINY) - Math.floor(q[t] + TINY)) > 1)) ink(p.map((e, t) => (e + q[t]) / 2), v[rod[i] ? i : j]);
+      }
+    }
+
+    // 줄(시위·사슬): 부위에 묶은 매듭점 사이를 장면마다 곧게 긋는다(빈 칸에만)
+    lace(use, V, lo, n, st) {
+      for (const h of this.cord || []) {
+        if (h.p.some(q => !use[q[0]])) continue;
+        const P = h.p.map(([k, ...x]) => { const { M, s, off } = use[k].S; return M.map((m, e) => (m[0] * x[0] + m[1] * x[1] + m[2] * x[2]) / 16 * s + use[k].a[e] + off[e] - lo[e]); });
+        let i = 0;
+        for (let j = 1; j < P.length; j++) {
+          const p = P[j - 1], way = P[j].map((x, e) => x - p[e]), far = way.map(Math.abs), top = Math.max(...far), a = far.findIndex(x => x > top - TINY), N = Math.max(1, Math.ceil(top - TINY));
+          for (let t = j > 1 ? 1 : 0; t <= N; t++) {
+            const c = p.map((x, e) => Math.floor(x + way[e] * t / N + TINY)), all = [c];
+            i++;
+            if (h.fat && i % h.fat) for (let e = 0; e < 3; e++) if (e != a) for (const d of [1, -1]) all.push(c.map((x, q) => q == e ? x + d : x));
+            for (const w of all) {
+              if (w.some((x, e) => x < GAP || x >= n[e] - GAP)) continue;
+              const g = w[0] * st[0] + w[1] * st[1] + w[2];
+              if (!V[g]) V[g] = h.c[i % h.c.length];
+            }
+          }
+        }
+      }
+    }
+
+    // 얼굴의 칸을 장면에 찍는다: 깃·수염이 얼굴 앞을 덮었으면 그 겉에. front: 1 앞을 가리는 부위(팔·무기)의 칸, 2 머리채의 칸
+    spots(use, V, lo, n, front) {
+      const rows = this.mark.filter(h => use[h.k]?.S.P).map(h => {
+        const { S: { P }, a } = use[h.k], at = [];
+        for (let i = 0; i < h.c.length; i += 4) at.push([P.move([h.c[i], h.c[i + 1], h.c[i + 2]]).map((x, e) => x + a[e] - lo[e]), h.c[i + 3]]);
+        return { t: h.t, F: P.front, at };
+      });
+      const see = (w, F, t) => {                          // 얼굴의 칸에서 앞으로 t 칸: 찬 칸이면 그 번호
+        const x = w[0] + F[0] * t, y = w[1] + F[1] * t, z = w[2] + F[2] * t;
+        if (x < 0 || y < 0 || z < 0 || x >= n[0] || y >= n[1] || z >= n[2]) return -1;
+        const g = (x * n[1] + y) * n[2] + z;
+        return V[g] ? g : -1;
+      };
+      for (const { F, at } of rows) for (const [w] of at) for (let t = 1; t <= HAIR; t++) {      // 얼굴 앞으로 쏟아진 머리채는 걷어낸다
+        const g = see(w, F, t);
+        if (g >= 0 && front[g] == 2) V[g] = 0;
+      }
+      for (const { t: ahead, F, at } of rows) for (const [w, col] of at) for (let t = ahead; t >= DEEP_LOOK; t--) {   // 앞에서 안으로, 처음 만나는 칸
+        const g = see(w, F, t);
+        if (g < 0) continue;
+        if (front[g] != 1) V[g] = col;
+        break;
+      }
+    }
+
+    /* 장비를 바꿔 낀 영웅. 벗긴 부위는 안 그리고, 새로 쥔 것은 쥐는 자리(hold)의 부위를 따라 움직인다 */
+    wear({ off = [], R, L, shield } = {}) {
+      const H = Object.create(this), add = [];
+      if (R !== undefined || L !== undefined) off = [...off, '무기'];       // 한 손을 바꾸면 두 손 무기도 내려놓는다
+      if (shield !== undefined) off = [...off, '방패'];
+      for (const [t, at] of [[R, '무기R'], [L, '무기L'], [shield, this.hold['방패L'] ? '방패L' : this.hold['방패R'] ? '방패R' : '무기L']])
+        if (t && this.hold[at]) add.push([t, this.hold[at]]);
+      H.base = this; H.bare = this.limb.map(n => off.includes(n));
+      H.pal = this.pal.slice(); H.tint = null; H.seen = new Map();
+      H.part = this.part.slice(); H.vox = this.vox.slice(); H.more = [];
+      H.turns = this.turns.slice(); H.pics = this.pics.slice(); H.solid = this.solid.slice(); H.rods = this.rods.slice(); H.way = this.way.slice();
+      for (const [t, { k, at, axis: M }] of add) {
+        // 표준 자리의 칸 i → 부위의 축으로 (M 은 줄마다 표준의 x,y,z 축이 부위의 어느 쪽인가)
+        const turn = p => [0, 1, 2].map(e => p[0] * M[0][e] + p[1] * M[1][e] + p[2] * M[2][e]);
+        const n = turn(t.n).map(Math.abs), V = new Uint8Array(n[0] * n[1] * n[2]), to = new Map();
+        const tone = c => {                               // 공용 색 번호 → 이 영웅의 색 번호 (없으면 더하고, 꽉 차면 가까운 것)
+          if (to.has(c)) return to.get(c);
+          const q = t.pal[c - 1], far = H.pal.map(p => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2);
+          let i = far.indexOf(Math.min(...far));
+          if (far[i] > 12 && H.pal.length < INNER - 1) i = H.pal.push(q) - 1;
+          to.set(c, i + 1);
+          return i + 1;
+        };
+        for (let x = 0, i = 0; x < t.n[0]; x++) for (let y = 0; y < t.n[1]; y++) for (let z = 0; z < t.n[2]; z++, i++) if (t.vox[i]) {
+          const q = turn([x + .5 - t.n[0] / 2, y + .5 - t.n[1] / 2, z + .5 - t.n[2] / 2]).map((a, e) => Math.round(a + n[e] / 2 - .5));
+          V[(q[0] * n[1] + q[1]) * n[2] + q[2]] = tone(t.vox[i]);
+        }
+        const mid = turn(t.n.map((a, e) => a / 2 - t.grip[e])).map((a, e) => a + at[e]);
+        H.more.push({ k, mid, j: H.part.length });
+        H.part.push(n); H.vox.push(V); H.way.push(0); H.turns.push(this.turns[k]); H.pics.push([]);
+      }
+      return H;
+    }
+
+    grid(c, f) {
+      const K = this.K, o = this.clip[c], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, 1], use = [];
+      for (let k = 0; k < K; k++) {
+        const i = o.pic[f * K + k];
+        if (i < 0 || this.bare?.[k]) continue;
+        use[k] = { S: this.sprite(k, i), a: o.at.subarray((f * K + k) * 3, (f * K + k) * 3 + 3) };
+      }
+      for (const m of this.more || []) {                  // 새로 쥔 것: 따라가는 부위의 자리 + 쥐는 자리만큼
+        const i = o.pic[f * K + m.k];
+        if (i < 0) continue;
+        const S = this.sprite(m.j, i), B = this.sprite(m.k, i), a = o.at.subarray((f * K + m.k) * 3, (f * K + m.k) * 3 + 3);
+        use[m.j] = { S, a: S.M.map((r, e) => Math.round(a[e] + B.off[e] + (r[0] * m.mid[0] + r[1] * m.mid[1] + r[2] * m.mid[2]) * S.s - S.off[e])) };
+      }
+      for (const u of use) {
+        if (!u) continue;
+        const { S, a } = u;
+        for (let j = 0; j < S.out.length; j += 5) if (S.out[j + 2] + a[2] >= 0) for (let e = 0; e < 3; e++) {     // 바닥 아래는 버린다
+          const q = S.out[j + e] + a[e];
+          if (q < lo[e]) lo[e] = q;
+          if (q >= hi[e]) hi[e] = q + 1;
+        }
+      }
+      lo[2] = Math.max(lo[2], 0);
+      if (lo[0] > hi[0] || lo[2] >= hi[2]) return { lo: [0, 0, 0], n: [1, 1, 1], v: new Uint8Array(1) };
+      // 둘레에 GAP 칸의 빈 자리를 두면 이웃을 볼 때 끝을 안 따져도 된다
+      for (let e = 0; e < 3; e++) { lo[e] -= GAP; hi[e] += GAP; }
+      const n = hi.map((b, e) => b - lo[e]), st = [n[1] * n[2], n[2], 1], V = new Uint8Array(n[0] * n[1] * n[2]), front = new Uint8Array(V.length);
+      for (const [k, u] of use.entries()) {
+        if (!u) continue;
+        const { S, a } = u, A = S.out, hide = k >= K || HIDE.test(this.limb[k]) ? 1 : this.hair.includes(k) ? 2 : 0;
+        for (let j = 0; j < A.length; j += 5) {
+          const z = A[j + 2] + a[2];
+          if (z < 0) continue;
+          const g = (A[j] + a[0] - lo[0]) * st[0] + (A[j + 1] + a[1] - lo[1]) * st[1] + z - lo[2];
+          if (!A[j + 4] || !V[g]) { V[g] = A[j + 3]; front[g] = hide; }        // 속 칸은 다른 부위의 겉칸을 덮지 않는다
+        }
+      }
+      this.mend(use, V, lo, n, st);
+      this.lace(use, V, lo, n, st);
+      this.spots(use, V, lo, n, front);
+      return { lo, n, v: V };
+    }
+
+    // 관절: 꺾여 벌어진 자리를 관절 구슬로 채우고, 그 둘레의 작은 틈은 마주 보는 두 쪽이 다 찬 축이 둘이면 메운다
+    mend(use, V, lo, n, st) {
+      const J = this.joints;
+      for (let j = 0; j < J.length; j += 11) {
+        const A = use[J[j]], B = use[J[j + 1]];
+        if (!A || !B) continue;
+        const end = (u, q) => [0, 1, 2].map(e => (u.S.M[e][0] * J[q] + u.S.M[e][1] * J[q + 1] + u.S.M[e][2] * J[q + 2]) / 16 * u.S.s + u.a[e] + u.S.off[e] - lo[e]);
+        const a = end(A, j + 2), b = end(B, j + 5), m = a.map((x, e) => (x + b[e]) / 2), way = b.map((x, e) => x - a[e]);
+        const core = J[j + 9] / 16 * Math.min(1, A.S.s, B.S.s), far = Math.sqrt(way[0] ** 2 + way[1] ** 2 + way[2] ** 2);
+        if (far > core + APART + TINY) continue;                 // 일부러 떨어뜨린 부위(쇠사슬·던진 무기)
+        const r = J[j + 8] / 16 + far / 2, R = Math.max(r, core + far / 2), hit = [], long = Math.max(far * far, 1e-9);
+        const s = m.map(x => Math.max(GAP, Math.floor(x - R))), e = m.map((x, i) => Math.min(n[i] - GAP, Math.ceil(x + R) + 1));
+        for (let x = s[0]; x < e[0]; x++) for (let y = s[1]; y < e[1]; y++) for (let z = s[2]; z < e[2]; z++) {
+          const g = x * st[0] + y * st[1] + z;
+          if (V[g]) continue;
+          const q = [x + .5, y + .5, z + .5];
+          if ((q[0] - m[0]) ** 2 + (q[1] - m[1]) ** 2 + (q[2] - m[2]) ** 2 < r * r - TINY) {
+            let votes = 0, col = 0;
+            for (const d of st) {
+              const up = V[g + d] || V[g + 2 * d], dn = V[g - d] || V[g - 2 * d];
+              if (up && dn) { votes++; col ||= up; }
+            }
+            if (votes >= VOTE) { hit.push(g, col); continue; }
+          }
+          const p = q.map((x, e) => x - a[e]), t = Math.min(1, Math.max(0, (p[0] * way[0] + p[1] * way[1] + p[2] * way[2]) / long));
+          if ((p[0] - t * way[0]) ** 2 + (p[1] - t * way[1]) ** 2 + (p[2] - t * way[2]) ** 2 < core * core - TINY) hit.push(g, J[j + 10]);
+        }
+        for (let i = 0; i < hit.length; i += 2) V[hit[i]] = hit[i + 1];
+      }
+    }
+
+    // 겉면: 면 하나 = 네 바이트 (칸 x,y,z · 방향*32+색). 방향 0 +x 1 -x 2 +y 3 -y 4 +z 5 -z
+    faces(c, f) {
+      const key = c * 4096 + f;
+      let o = this.seen.get(key);
+      if (o) return o;
+      const { lo, n, v } = this.grid(c, f), dirs = [n[1] * n[2], n[2], 1].flatMap(d => [d, -d]);
+      let a = new Uint8Array(1 << 14), w = 0;
+      for (let x = GAP; x < n[0] - GAP; x++) for (let y = GAP; y < n[1] - GAP; y++)
+        for (let z = GAP, g = (x * n[1] + y) * n[2] + GAP; z < n[2] - GAP; z++, g++) {
+          if (!v[g]) continue;
+          if (w + 24 > a.length) { const b = new Uint8Array(a.length * 2); b.set(a); a = b; }
+          for (let d = 0; d < 6; d++) if (!v[g + dirs[d]]) { a[w] = x; a[w + 1] = y; a[w + 2] = z; a[w + 3] = d << 5 | v[g]; w += 4; }
+        }
+      o = { lo, a: a.slice(0, w), n: w / 4 };
+      this.seen.set(key, o);
+      return o;
+    }
+
+    // 스킬의 시간줄. 되풀이 도막은 정해진 시간만큼(없으면 두 번), 끝나면 전투 자세로 rest ms
+    line(skill, rest = 700) {
+      const list = [];
+      let e = 0, s = -1, was = null;
+      const run = (c, ms, loop, s) => {
+        const o = this.clip[c];
+        for (let i = 0; ms > 0; i++) {
+          const F = o.ms.length, d = !loop && i >= F - 1 ? ms : Math.min(ms, o.ms[i % F]);
+          list.push({ c, f: loop ? i % F : Math.min(i, F - 1), e: e += d, s });
+          ms -= d;
+        }
+      };
+      for (const t of skill.step) {
+        const back = t.role == '돌아오기';
+        if (!back && t.ko != was) { s++; was = t.ko; }
+        if (t.c < 0) list.push({ c: -1, f: 0, e: e += t.ms, s });
+        else run(t.c, t.ms || this.clip[t.c].total * (t.loop ? 2 : 1), t.loop, back ? -1 : s);
+      }
+      const r = this.mini.find(m => m.ko == '서 있기');
+      if (rest && r) run(r.c, rest, true, -1);
+      return { list, total: e };
+    }
+  }
+
+  const open = async bytes => new Hero(new Uint8Array(await new Response(
+    new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()));
+  const load = async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(url + ' 을(를) 못 읽음: ' + r.status);
+    return open(await r.arrayBuffer());
+  };
+  // 장비 묶음 (gear.py 가 만든다). 주소나 바이트
+  const gears = async src => {
+    const b = typeof src == 'string' ? await (await fetch(src)).arrayBuffer() : src;
+    const raw = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+    const len = new DataView(raw.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(raw.subarray(4, 4 + len)));
+    let p = 4 + len;
+    return h.item.map(t => ({ ...t, pal: h.pal, vox: raw.subarray(p, p += t.n[0] * t.n[1] * t.n[2]) }));
+  };
+
+  // ------------------------------------------------------------------ 그리기 (WebGL2)
+  const VS = `#version 300 es
+precision highp float;precision highp int;
+in uvec4 a;uniform mat4 m;uniform vec3 off,lo,at;uniform vec2 yaw;uniform vec3 pal[31];out vec3 v;
+const vec2 Q[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
+vec3 turn(vec3 p){return vec3(yaw.x*p.x-yaw.y*p.y,yaw.y*p.x+yaw.x*p.y,p.z);}
+void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID];
+  if((f&1)==0)q[x]+=1.;q[(x+1)%3]+=c.x;q[(x+2)%3]+=c.y;
+  vec3 n=vec3(0);n[x]=(f&1)==0?1.:-1.;n=turn(n);       // 밝기: 위 1 · 앞뒤 .9 · 옆 .78 · 아래 .55
+  v=pal[int(a.w&31u)]*dot(n*n,vec3(.78,.9,n.z>0.?1.:.55));
+  gl_Position=m*vec4(turn(q+lo)+at,1);gl_Position.xyz+=off;}`;
+  const FS = `#version 300 es
+precision mediump float;in vec3 v;uniform vec4 paint;out vec4 o;
+void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
+  const rgb = s => [1, 3, 5].map(i => parseInt(s.substr(i, 2), 16) / 255);
+
+  class Painter {
+    constructor(canvas, opt = {}) {
+      const gl = this.gl = canvas.getContext('webgl2', { antialias: true, stencil: true, ...opt });
+      const p = gl.createProgram();
+      for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+        const o = gl.createShader(t);
+        gl.shaderSource(o, s); gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+        gl.attachShader(p, o);
+      }
+      gl.linkProgram(p); gl.useProgram(p);
+      this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint'].map(n => [n, gl.getUniformLocation(p, n)]));
+      this.la = gl.getAttribLocation(p, 'a');
+      gl.enableVertexAttribArray(this.la); gl.vertexAttribDivisor(this.la, 1);
+      this.tile = this.buffer(new Uint8Array([0, 0, 0, 4 << 5]));
+      this.deep = 400;                                    // 앞뒤로 이만큼(칸)까지 그린다
+    }
+
+    buffer(data) {
+      const gl = this.gl, b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return b;
+    }
+
+    clear(color = [.361, .38, .459]) {
+      const gl = this.gl;
+      gl.disable(gl.SCISSOR_TEST); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.clearColor(...color, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    }
+
+    // x,y,w,h: 캔버스 화소(왼쪽 위부터) · az 옆으로 도는 각 · el 위에서 보는 각(라디안) · px 한 칸의 화소 · at 화면 가운데의 칸
+    view({ x = 0, y = 0, w, h, az = .49, el = .24, px, at = [0, 0, 12] }) {
+      const gl = this.gl, H = gl.canvas.height, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
+      const d = [sa * ce, -ca * ce, se], R = [[ca, sa, 0].map(e => e * 2 * px / w), [-sa * se, ca * se, ce].map(e => e * 2 * px / h), d.map(e => -e / this.deep)];
+      const m = new Float32Array(16);
+      for (let a = 0; a < 3; a++) {
+        for (let b = 0; b < 3; b++) m[b * 4 + a] = R[a][b];
+        m[12 + a] = -(R[a][0] * at[0] + R[a][1] * at[1] + R[a][2] * at[2]);
+      }
+      m[15] = 1;
+      gl.enable(gl.SCISSOR_TEST); gl.viewport(x, H - y - h, w, h); gl.scissor(x, H - y - h, w, h);
+      gl.uniformMatrix4fv(this.u.m, false, m);
+      // 안쪽 선은 비스듬히 볼 때만: 앞·옆·뒤·위에서 15도 안이면 없고 22도를 넘으면 다 나온다
+      const lean = Math.acos(Math.min(1, Math.max(...d.map(Math.abs)))) * 180 / Math.PI;
+      this.now = { w, h, px, d, lean: Math.max(0, Math.min(1, (lean - 15) / 7)) };
+    }
+
+    // 바닥 네모 (가운데 x,y · 한 변 size 칸)
+    floor(size, color, x = 0, y = 0) {
+      const gl = this.gl, u = this.u;
+      gl.depthMask(false); gl.uniform3f(u.off, 0, 0, 0); gl.uniform4f(u.paint, ...color, 1);
+      gl.uniform2f(u.yaw, size, 0); gl.uniform3f(u.lo, -.5, -.5, -1.02); gl.uniform3f(u.at, x, y, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.tile); gl.vertexAttribIPointer(this.la, 4, gl.UNSIGNED_BYTE, 0, 0);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 1);
+      gl.depthMask(true);
+    }
+
+    skin({ hero, c, f }, at, yaw) {                       // 도트 한 덩이를 그리는 함수
+      if (c < 0) return () => {};
+      const gl = this.gl, u = this.u, o = hero.faces(c, f), own = o.gpu ??= new Map();
+      if (!own.has(this)) own.set(this, this.buffer(o.a));
+      const b = own.get(this), tint = hero.tint ??= new Float32Array([0, 0, 0, ...hero.pal.flat().map(e => e / 255)]);
+      return () => {
+        gl.uniform3fv(u.pal, tint); gl.uniform3f(u.lo, ...o.lo); gl.uniform3f(u.at, ...at);
+        gl.uniform2f(u.yaw, Math.cos(yaw), Math.sin(yaw));
+        gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribIPointer(this.la, 4, gl.UNSIGNED_BYTE, 0, 0);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, o.n);
+      };
+    }
+
+    /* units: [{hero, c, f, at:[x,y,z], yaw(라디안), mount:{hero,c,f}}]. 먼 것부터 그린다.
+       ink 선 색: 'own' 이웃한 도트의 색을 어둡게(dark 배) | '#rrggbb' 한 색으로 · rim 바깥 선 굵기(1.8 = 도트 0.8칸) · inner 안쪽 선은 바깥의 몇 배 ·
+       line: 'auto' 방향 따라 | 'out' 바깥만 | 'both' 바깥+안쪽 | 'none' */
+    draw(units, { ink = 'own', dark = .26, rim = 1.8, inner = .45, line = 'auto', min = 1.2 } = {}) {
+      const gl = this.gl, u = this.u, { w, h, px, d, lean } = this.now, own = ink == 'own', pen = own ? [0, 0, 0, 1 - dark] : [...rgb(ink), 1];
+      const depth = q => { const a = q.at || [0, 0, 0]; return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; };
+      const t = Math.max(px * 24 * rim / 55, min), cell = 1 / this.deep, thin = inner * ({ auto: lean, both: 1 }[line] ?? 0);
+      const n = t > 3 ? 12 : 8;
+      const ring = (t, z, what) => {
+        for (let i = 0; i < n; i++) {
+          const e = i * 2 * Math.PI / n;
+          gl.uniform3f(u.off, Math.cos(e) * t * 2 / w, Math.sin(e) * t * 2 / h, z * cell); what();
+        }
+      };
+      for (const q of [...units].sort((a, b) => depth(a) - depth(b))) {
+        const at = q.at || [0, 0, 0], yaw = q.yaw || 0, hero = this.skin(q, at, yaw);
+        const mount = q.mount && this.skin(q.mount, [at[0], at[1], at[2] - (q.up || 0)], yaw);
+        const all = () => { mount?.(); hero(); };
+        if (line != 'none') {
+          gl.uniform4f(u.paint, ...pen);
+          if (own) {                                      // 제 색의 선은 앞에 있는 도트의 색을 따라야 하므로 깊이를 본다
+            gl.clear(gl.DEPTH_BUFFER_BIT); gl.depthRange(.998, 1); ring(t, 0, all); gl.depthRange(0, 1);
+          } else { gl.disable(gl.DEPTH_TEST); ring(t, 0, all); gl.enable(gl.DEPTH_TEST); }
+          if (thin) ring(t * thin, 2.2, all);
+        }
+        gl.uniform3f(u.off, 0, 0, 0); gl.uniform4f(u.paint, 0, 0, 0, 0);
+        if (!mount) { hero(); continue; }
+        // 말과 사람의 경계는 바깥 선과 같은 굵기: 화소마다 누구인지 적어 두고(1 말, 2 사람)
+        // 앞에 있는 쪽의 선을 뒤쪽 위에만 긋는다. 같은 칸에 겹치면 사람이 앞
+        const who = (f, v) => gl.stencilFunc(f, v, 3);
+        gl.enable(gl.STENCIL_TEST); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+        who(gl.ALWAYS, 1); mount(); gl.uniform3f(u.off, 0, 0, -.08 * cell); who(gl.ALWAYS, 2); hero();
+        if (line != 'none') {
+          gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); gl.depthMask(false); gl.uniform4f(u.paint, ...pen);
+          who(gl.EQUAL, 1); ring(t, -.08, hero); who(gl.EQUAL, 2); ring(t, 0, mount); gl.depthMask(true);
+        }
+        gl.disable(gl.STENCIL_TEST);
+      }
+    }
+  }
+  return { Hero, Painter, open, load, gears };
+})();
+if (typeof module != 'undefined') module.exports = DOT;

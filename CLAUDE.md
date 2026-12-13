@@ -73,6 +73,7 @@
 | 패치 기록 `site/patchnotes/` · 변경점 엔진 · 번역 | [docs/apps/patchnotes.md](docs/apps/patchnotes.md) · [docs/patchnotes-guide.md](docs/patchnotes-guide.md) |
 | 리플레이 뷰어 `site/replay/` · 외부 연동 주소 | [docs/apps/replay.md](docs/apps/replay.md) |
 | 전장 도감·그림 길잡이 `site/maps/` | [docs/apps/maps.md](docs/apps/maps.md) |
+| 도트 3D 뷰어 `site/dots/`(자료는 PC 의 도트 작업 폴더가 만든다) | [docs/apps/dots.md](docs/apps/dots.md) |
 | 사용법 `site/guide/` · 간이 메뉴얼 · 사진 찍기 | [docs/apps/guide.md](docs/apps/guide.md) |
 | 전역 바·테마·검색기·범위 그림 `site/shared/` · 화면 비율 점검 | [docs/apps/shared.md](docs/apps/shared.md) |
 | 배포(Cloudflare)·건의함 `cloudflare/` | [docs/cloudflare.md](docs/cloudflare.md) |

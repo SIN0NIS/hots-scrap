@@ -18,6 +18,11 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=86400
 /images/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# 3D pixel heroes: every .dot is asked for with ?v=<content hash>, so a file can be kept for good
+/dots/data/*
+  Cache-Control: public, max-age=31536000, immutable
+/dots/list.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
 /admin/*
   X-Robots-Tag: noindex
 # icons and map pictures hardly ever change: reuse them for a day instead of asking on every load
