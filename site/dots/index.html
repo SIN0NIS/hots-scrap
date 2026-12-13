@@ -66,8 +66,11 @@
   canvas { position:sticky; top:0; display:block; width:100%; height:100%; }
   #tags { position:absolute; inset:0 0 auto; pointer-events:none; color:#f5f7fc; }
   #tags > * { position:absolute; display:block; text-align:center; padding:6px 4px 0; font-size:13.5px; line-height:1.3; font-weight:700; color:inherit; text-decoration:none; }
-  #tags a { pointer-events:auto; }
-  #tags a:hover { text-decoration:underline; }
+  #tags .box::before { content:''; position:absolute; inset:3px; border:1px solid currentColor; border-radius:10px; opacity:.28; }      /* 칸막이 */
+  #tags a { display:flex; flex-direction:column; justify-content:flex-end; padding:0 6px 8px; }                     /* 전체 화면: 이름은 발밑 */
+  #tags a .t { pointer-events:auto; }
+  #tags a:hover::before { opacity:.55; } #tags a:hover .t { text-decoration:underline; }
+  #tags b.box { padding-top:9px; }
   #tags .t, #tags i { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #tags i { font-style:normal; font-weight:400; font-size:12px; opacity:.88; }
   #tags em { font-style:normal; font-weight:700; font-variant-numeric:tabular-nums; }
@@ -96,15 +99,15 @@
     #top { padding:8px 10px 0; gap:6px; } #acts { padding:8px 10px; }
     #about { display:none; } h1 { flex:1 1 0; min-width:0; font-size:17px; }
     #find { width:118px; }
-    #foot { flex-direction:column; align-items:stretch; padding:6px 10px; } #play { justify-content:center; } #reel { margin-left:2px; } #seek { width:0; } #hint { flex:0 0 auto; text-align:center; }
-    :root { --foot:98px; }
+    #foot { flex-direction:column; align-items:stretch; padding:6px 10px; } #play { justify-content:center; flex-wrap:wrap; } #reel { flex:1 0 100%; order:-1; margin:0 4px; } #seek { width:0; } #hint { flex:0 0 auto; text-align:center; }
+    body { --foot:98px; } body.big { --foot:148px; }
   }
   @media (max-width:560px) { #all span { display:none; } body.one #find { display:none; } #hint { font-size:12px; } }   /* 영웅을 열면 찾기보다 이름 */
   @media (any-pointer:coarse) { .b, #find, #panel select { min-height:44px; } #back1, #next1 { min-width:48px; } #seek { height:44px; } #panel .b { min-height:40px; } #panel input[type=color] { width:56px; height:40px; } }
   /* 눕힌 폰: 머리 두 줄을 한 줄로 */
   @media (max-height:480px) {
     #heads { display:flex; align-items:center; } #top, body.one #top { padding:5px 8px; flex:0 0 auto; } #acts { padding:5px 8px; flex:1 1 0; min-width:0; }
-    h1 { flex:0 1 auto; max-width:130px; } #about, #hint { display:none; } #foot { padding:3px 8px; } :root { --foot:60px; } #body { flex-direction:row; } #panel { flex:0 0 min(46%, 300px); order:0; border-top:0; border-right:1px solid var(--line); }
+    h1 { flex:0 1 auto; max-width:130px; } #about, #hint { display:none; } #foot { padding:3px 8px; } body, body.big { --foot:60px; } #play { flex-wrap:nowrap; } #reel { flex:1 1 auto; order:0; } #body { flex-direction:row; } #panel { flex:0 0 min(46%, 300px); order:0; border-top:0; border-right:1px solid var(--line); }
   }
 </style>
 <script src="../shared/search.js"></script>
@@ -125,13 +128,14 @@
 </div>
 <div id="body">
   <aside id="panel" aria-label="설정"></aside>
-  <div id="view" tabindex="0" aria-label="3D 도트 — 끌거나 화살표 키로 돌립니다"><canvas id="c"></canvas><div id="tags"></div><div id="msg" hidden></div></div>
+  <div id="view" tabindex="0" aria-label="3D 도트 — 끌거나 Shift+화살표 키로 돌립니다"><canvas id="c"></canvas><div id="tags"></div><div id="msg" hidden></div></div>
 </div>
 <div id="foot">
   <div id="play" role="group" aria-label="재생">
-    <button class="b" id="back1" type="button" aria-label="앞 프레임" title="앞 프레임"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
-    <button class="b" id="pause" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11L13.5 8z"/><path class="st" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>멈춤</span></button>
-    <button class="b" id="next1" type="button" aria-label="다음 프레임" title="다음 프레임"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+    <button class="b" id="back1" type="button" aria-label="앞 프레임" title="앞 프레임 (←)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+    <button class="b" id="pause" type="button" title="재생·멈춤 (스페이스)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11L13.5 8z"/><path class="st" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>멈춤</span></button>
+    <button class="b" id="next1" type="button" aria-label="다음 프레임" title="다음 프레임 (→)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+    <button class="b" id="over" type="button" aria-pressed="false" title="탑뷰 (T)">탑뷰</button>
     <div id="reel" hidden><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="프레임 고르기"><b id="count"></b></div>
   </div>
   <p id="hint"></p>

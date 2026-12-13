@@ -21,7 +21,7 @@ const BACK = { gray: [.361, .380, .459], dark: [.13, .16, .23], light: [.80, .84
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 // h 영웅 번호(-1 전체) · r 역할 · t 분류 · k 동작 · z 크기 · p 방향 · run 재생 중인가 · v 빠르기 · o 외곽선 · l 선 색 · b 배경
 const S = { h: -1, r: '', t: '', k: '서 있기', z: 'real', p: 0, run: !calm, v: 1, o: 'auto', l: 'own', b: 'auto', q: '' };
-let D = [], P, ver = '', one = -1, cells = [], full = 0, back = 0, home = 0, clock = 0, dirty = true, az, el, zm, horse = null;
+let D = [], P, ver = '', count = 0, one = -1, cells = [], full = 0, back = 0, home = 0, clock = 0, dirty = true, az, el, zm, horse = null;
 const reset = () => { [az, el] = VIEW[S.p]; zm = 1; }; reset();
 // 시각은 하나(clock)고, 멈춰 놓고 프레임을 넘기면 칸마다 어긋난 만큼을 shift 에 적는다
 const shift = new Map(), key = c => c.i + c.k, start = () => { clock = 0; shift.clear(); };
@@ -42,7 +42,7 @@ const ride = () => { if (horse === null) { horse = false; grab('Horse.dot', ver)
 // ---- 단추
 const PANEL = [
   ['역할', 'r', null, 0], ['분류', 't', null, 0],
-  ['보는 방향', 'p', [['3D', 0], ['정면', 1], ['옆', 2], ['뒤', 3], ['위에서', 4]]],
+  ['보는 방향', 'p', [['3D', 0], ['정면', 1], ['옆', 2], ['뒤', 3], ['탑뷰', 4]]],
   ['크기', 'z', [['실제 비율', 'real'], ['칸에 맞춤', 'fit']], 0],
   ['빠르기', 'v', [['보통', 1], ['천천히', .3], ['아주 천천히', .1]]],
   ['외곽선', 'o', [['자동', 'auto'], ['바깥만', 'out'], ['바깥+안쪽', 'both'], ['없음', 'none']]],
@@ -52,7 +52,7 @@ function chips(box, key, opts) {
   box.innerHTML = opts.map(([o, v]) => `<button type="button" class="b" data-k="${key}" data-v="${esc(v)}">${esc(o)}</button>`).join('');
   box.querySelectorAll('button').forEach((b, j) => b.onclick = () => {
     S[key] = opts[j][1];
-    if (key === 'p') reset();
+    if (key === 'p') { aim(S.p); return; }
     if ('krzt'.includes(key)) { one = -1; start(); view.scrollTop = 0; show(); } else press();
   });
 }
@@ -74,18 +74,19 @@ function press() {
   document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(S[b.dataset.k]) === b.dataset.v));
   document.querySelectorAll('[data-all]').forEach(s => s.hidden = !!o); $('#acts').hidden = !!o;
   for (const id of ['all', 'prev', 'next']) $('#' + id).hidden = !o;
+  $('#over').setAttribute('aria-pressed', S.p === 4); document.body.classList.toggle('big', one >= 0);
   $('#pause').classList.toggle('run', S.run); const act = S.run ? '멈춤' : '재생'; if (press.act !== act) $('#pause span').textContent = press.act = act;
   document.body.classList.toggle('one', !!o);
   const who = o ? call(o) : '도트 3D 뷰어'; if (press.who !== who) $('#who').textContent = press.who = who;       // 영어판이 바꿔 둔 글을 건드리지 않게 바뀔 때만
-  const a = $('#about'), want = o ? `<span>${esc(o.role)}</span> · <span>${esc(o.type)}</span> · <span>동작 ${Object.keys(o.slot).length}개</span>`
-    : `<span>영웅 ${D.filter(h => h.role !== '소환수').length}명 · 동작 ${SLOTS.length}개</span>`;
+  const a = $('#about'), want = o ? `${[o.role, o.role2].filter(Boolean).map(r => `<span>${esc(r)}</span>`).join(' · ')} · <span>${esc(o.type)}</span> · <span>동작 ${Object.keys(o.slot).length}개</span>`
+    : `<span>영웅 ${count}명 · 동작 ${SLOTS.length}개</span>`;
   if (press.about !== want) a.innerHTML = press.about = want;
   if (/^#/.test(S.l)) $('#pick').value = S.l;
   tags.className = ground() === 'light' ? 'ink' : ''; $('#msg').style.color = ground() === 'light' ? '#1c2536' : '#f5f7fc'; dirty = true;
 }
 
 // ---- 어느 영웅을 보나: 주소 ?hero=<id> 와 늘 같다
-const at = q => { q = (q || '').toLowerCase(); return q ? D.findIndex(h => [h.id, h.ko, h.en].some(n => (n || '').toLowerCase() === q)) : -1; };
+const at = q => { q = (q || '').toLowerCase(); return q ? D.findIndex(h => [h.id, h.ko, h.en, ...h.also || []].some(n => (n || '').toLowerCase() === q)) : -1; };
 function go(i, push = true, keep = -1) {                  // keep: 크게 보던 동작을 다음 영웅에서도
   if (S.h < 0) home = view.scrollTop;
   S.h = i; one = keep; start(); zm = 1;
@@ -101,7 +102,7 @@ const plain = (H, c, loop) => { const o = H.clip[c], list = o.ms.map((m, f) => (
 // 넘길 프레임들: 시간줄에서 처음 나오는 차례대로 한 번씩(되풀이와, 기술 뒤에 잠깐 서 있는 동안은 뺀다) — 적힌 프레임 수와 같다
 function cuts(line, end) { const out = []; let t = 0;
   for (const p of line.list) { if (t >= end) break; if (p.c >= 0 && !out.some(q => q.c === p.c && q.f === p.f)) out.push({ c: p.c, f: p.f, t }); t = p.e; } return out; }
-const flat = f => [f[0], f[2], f[2]], shots = (H, use) => use.reduce((a, c) => a + H.clip[c].ms.length, 0) + '프레임';
+const flat = f => [f[0], f[2], f[2], f[3]], shots = (H, use) => use.reduce((a, c) => a + H.clip[c].ms.length, 0) + '프레임';
 const mini = (H, m) => ({ what: m.sub, sub: [shots(H, [m.c])], names: [], use: [m.c], up: m.up, mount: m.mount, line: plain(H, m.c, m.loop), cut: cuts(plain(H, m.c, true), 1 / 0) });
 function skill(H, s) { const use = [...new Set(s.step.map(t => t.c).filter(c => c >= 0))], names = [];
   for (const t of s.step) if (t.role !== '돌아오기' && names.at(-1) !== t.ko) names.push(t.ko);
@@ -111,12 +112,12 @@ const only = (H, hit) => H.skill.map(s => ({ ...s, names: s.names.filter(n => (n
 function slot(H, k) {                                       // 동작 한 칸
   if (k === '공격' || k === '스킬') { const l = only(H, k === '공격'); return l.length ? skill(H, l[0]) : null; }
   const m = H.mini.find(m => m.ko === k); return m ? mini(H, m) : null; }
-const search = q => scrapSearch.filter(D, q, h => [h.ko, h.en, h.id]);
+const search = q => scrapSearch.filter(D, q, h => [h.ko, h.en, h.id, ...h.also || []]);
 function items() {
   if (S.h >= 0) return load(S.h) ? SLOTS.map(k => ({ i: S.h, k, title: k, sub: [], names: [], fit: flat(D[S.h].slot[k] || stand(S.h)) })) : [];
   const hit = S.q ? new Set(search(S.q)) : null;
   return D.map((h, i) => ({ i, k: S.k, title: call(h), sub: [], names: [] }))
-    .filter(t => { const h = D[t.i]; return (!hit || hit.has(h)) && (!S.r || h.role === S.r) && (!S.t || h.type === S.t); });
+    .filter(t => { const h = D[t.i]; return (!hit || hit.has(h)) && (!S.r || h.role === S.r || h.role2 === S.r) && (!S.t || h.type === S.t); });
 }
 
 // ---- 늘어놓기
@@ -126,7 +127,7 @@ function show() {
   if (!P) return;
   press();
   const all = items().map((t, j) => ({ ...t, j }));
-  if (S.h >= 0 && all.length) { const usual = [0, 1, 2].map(j => all.map(t => t.fit[j]).sort((a, b) => a - b)[Math.floor((all.length - 1) * .7)]);
+  if (S.h >= 0 && all.length) { const usual = [0, 1, 2, 3].map(j => all.map(t => t.fit[j]).sort((a, b) => a - b)[Math.floor((all.length - 1) * .7)]);
     for (const t of all) t.fit = level(t.fit, usual); }
   if (all.length && one >= all.length) one = -1;
   bar(null);
@@ -139,26 +140,38 @@ function show() {
   say(o && !o.H ? (o.bad ? '자료를 받지 못했습니다. 잠시 뒤 다시 받습니다.' : '받는 중…') : !n ? '맞는 영웅이 없습니다.' : '');
   tags.style.height = full + 'px';
   const tag = S.h < 0 ? 'a' : 'b';
-  tags.innerHTML = cells.map(c => `<${tag}${S.h < 0 ? ` href="?hero=${encodeURIComponent(D[c.i].id)}"` : ''} style="left:${c.x}px;top:${c.y}px;width:${c.w}px"></${tag}>`).join('');
+  tags.innerHTML = cells.map(c => `<${tag}${S.h < 0 ? ` href="?hero=${encodeURIComponent(D[c.i].id)}"` : ''} ${one < 0 ? ' class="box"' : ''} style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"></${tag}>`).join('');
   cells.forEach((c, j) => { c.tag = tags.children[j]; if (S.h < 0) c.tag.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); go(c.i); }; label(c); });
   const over = full > Hh + 1;
   view.style.touchAction = over ? 'pan-y' : 'none';          // 넘치면 위아래로 밀기 = 굴리기, 옆으로 밀기 = 돌리기
-  const hint = [S.h < 0 ? '영웅을 누르면 동작 9개' : one >= 0 ? '다시 누르면 9개로' : '하나를 누르면 크게', over && touch ? '옆으로 밀면 돌아갑니다' : '끌면 돌아갑니다', over ? '' : touch ? '두 손가락으로 확대' : '휠로 확대', touch ? '' : '두 번 누르면 각도 처음으로']
+  const hint = [S.h < 0 ? '영웅을 누르면 동작 9개' : one >= 0 ? '다시 누르면 9개로' : '하나를 누르면 크게', over && touch ? '옆으로 밀면 돌아갑니다' : '끌면 돌아갑니다', over ? '' : touch ? '두 손가락으로 확대' : '휠로 확대', touch ? '' : '두 번 누르면 각도 처음으로', touch ? '' : '← → 프레임', touch ? '' : '스페이스 멈춤·재생', touch ? '' : 'T 탑뷰']
     .filter(Boolean).map(s => `<span>${s}</span>`).join(' · ');
   if (show.hint !== hint) $('#hint').innerHTML = show.hint = hint;
   dirty = true;
 }
-const stand = i => { const s = D[i].slot; return (s['서 있기'] || Object.values(s)[0]).map((x, j) => Math.max(x, [10, 6, 6][j])); };
+// 보는 방향을 바꾼다. 전체 화면은 줄 높이가 각도에 따라 달라지므로 다시 늘어놓고, 보던 줄을 그대로 보인다
+function aim(p) { const c = S.h < 0 && view.scrollTop > 0 && cells.find(c => c.y + c.h / 2 > view.scrollTop), gap = c && view.scrollTop - c.y;
+  S.p = p; reset(); show(); if (c) view.scrollTop = cells.find(x => x.i === c.i).y + Math.min(0, gap); }
+// 이름표 자리(화소) [위, 아래]: 영웅 화면은 위, 전체 화면은 발밑 — 어느 모델의 이름인지 헷갈리지 않게
+const room = () => S.h >= 0 ? [47, 3] : S.k === '공격' || S.k === '스킬' ? [8, 58] : [8, 28];
+const deep = se => 1.6 + .45 * se * se;                    // 내려다볼수록 앞뒤 길이가 온전히 보인다(반지름의 몇 배를 높이로 잡나)
+const stand = i => { const s = D[i].slot; return (s['서 있기'] || Object.values(s)[0]).map((x, j) => Math.max(x, [10, 6, 6, 6][j])); };
 // 실제 크기 비율: 도트 하나의 크기가 모두 같다. 작은 영웅부터 줄을 채우고, 한 줄은 바닥을 맞춘다
 function row(W) {
-  const R = W < 600 ? 2.5 : 3.6, se = Math.sin(.24), ce = Math.cos(.24);
+  const R = W < 600 ? 2.5 : 3.6, tall = el > .7, e = tall ? el : .24, se = Math.sin(e), ce = Math.cos(e);
   for (const c of cells) { const s = D[c.i].slot, a = stand(c.i), b = s[S.k] || a;
-    c.fit = c.real = a.map((x, j) => Math.round(Math.max(x, Math.min(b[j], x * 1.6)))); c.need = Math.min(W, Math.max(W < 600 ? 84 : 112, (c.fit[2] * 2 + 3) * R)); }
+    c.fit = c.real = a.map((x, j) => Math.round(Math.max(x, Math.min(b[j], x * 1.6)))); c.need = Math.min(W, Math.max(W < 600 ? 84 : 112, (c.fit[2] * 2 + 6) * R)); }
+  // 길 잃은 바이킹처럼 묶인 영웅은 가장 큰 쪽의 자리에 나란히
+  const most = {}; for (const c of cells) { const g = D[c.i].group; if (g) most[g] = Math.max(most[g] || 0, c.fit[0]); }
+  const band = c => D[c.i].group || '', size = c => most[band(c)] || c.fit[0], [high, low] = room();
   const lack = c => S.k in D[c.i].slot ? 0 : 1;                                      // 그 동작이 없는 영웅은 맨 뒤
-  cells.sort((a, b) => lack(a) - lack(b) || a.fit[0] - b.fit[0]);
+  cells.sort((a, b) => lack(a) - lack(b) || size(a) - size(b) || (band(a) < band(b) ? -1 : band(a) > band(b) ? 1 : 0));
   let y = 0;
-  for (let i = 0; i < cells.length;) { let n = 0, sum = 0; while (i + n < cells.length && (!n || sum + cells[i + n].need <= W)) sum += cells[i + n++].need;
-    const r = cells.slice(i, i + n), top = Math.max(...r.map(c => c.fit[0])), tip = Math.max(...r.map(c => Math.min(c.fit[1], c.fit[2]))), h = (top * ce + tip * 1.6 * se + 3) * R + 50, more = i + n < cells.length || sum > W * .7 ? W / sum : 1;
+  for (let i = 0; i < cells.length;) { let n = 0, sum = 0; while (i + n < cells.length && (!n || sum + cells[i + n].need <= W)) {
+      const g = band(cells[i + n]);                                                  // 묶음이 줄 끝에서 갈라질 것 같으면 다음 줄로
+      if (n && g && band(cells[i + n - 1]) !== g) { const all = cells.slice(i + n).filter(c => band(c) === g).reduce((a, c) => a + c.need, 0); if (all <= W && sum + all > W) break; }
+      sum += cells[i + n++].need; }
+    const r = cells.slice(i, i + n), top = Math.max(...r.map(c => c.fit[0])), tip = Math.max(...r.map(c => tall ? c.fit[3] : Math.min(c.fit[1], c.fit[2]))), h = (top * ce + tip * deep(se) * se + 4) * R + high + low, more = i + n < cells.length || sum > W * .7 ? W / sum : 1;
     let x = 0; for (const c of r) { c.x = x; c.y = y; c.w = c.need * more; c.h = h; c.px = Math.min(R, c.w / (c.fit[2] * 2 + 2)); c.row = top; x += c.w; }
     i += n; y += h; }
   return y;
@@ -192,8 +205,8 @@ function draw() {
     const no = c.cut.findIndex(f => f.c === p.c && f.f === p.f); if (no >= 0) c.no = no;                    // 지금 몇째 프레임
     if (c.em) { const s = S.run ? '' : `${c.no + 1} / `; if (c.em.textContent !== s) c.em.textContent = s; }
     if (one >= 0) bar(c);
-    const w = c.w * q, h = c.h * q, [high, far, tip] = c.fit, top = c.row || high, se = Math.sin(el), ce = Math.cos(el),
-      px = (c.px ? c.px * q : Math.min(w / (far * 2 + 2), (h - 50 * q) / (top * ce + Math.min(far, tip) * 1.6 * se + 3))) * zm, up = 22 * q / px;   // 위쪽 50화소는 이름표
+    const w = c.w * q, h = c.h * q, [high, far, tip] = c.fit, top = c.row || high, [over, under] = room(), se = Math.sin(el), ce = Math.cos(el),
+      px = (c.px ? c.px * q : Math.min(w / (far * 2 + 2), (h - (over + under) * q) / (top * ce + Math.min(far, tip) * deep(se) * se + 4))) * zm, up = (over - under) / 2 * q / px;   // 이름표 자리는 비운다
     const mid = (D[c.i].pair?.at || [0, 0]).map(v => v / 2);       // 짝이 있으면 둘의 가운데를 본다
     P.view({ x: Math.round(c.x * q), y: Math.round((c.y - view.scrollTop) * q), w: Math.round(w), h: Math.round(h), az, el, px, at: [mid[0] - Math.sin(az) * se * up, mid[1] + Math.cos(az) * se * up, top / 2 + ce * up] });
     P.floor(Math.min(far * 1.8, 80), shade);
@@ -218,7 +231,8 @@ function run(on) { S.run = on; press(); }
 function move(d) { if (S.run) run(false); for (const c of cells) if (c.cut) put(c, ((c.no || 0) + d + c.cut.length) % c.cut.length); dirty = true; }
 function bar(c) { if (c) { const n = c.cut.length; if (seek.max !== String(n - 1)) seek.max = n - 1; if (seek.value !== String(c.no)) seek.value = c.no; const s = `${c.no + 1} / ${n}`; if ($('#count').textContent !== s) $('#count').textContent = s; }
   $('#reel').hidden = !c; }
-$('#pause').onclick = () => run(!S.run); $('#back1').onclick = () => move(-1); $('#next1').onclick = () => move(1);
+const over = () => aim(S.p === 4 ? 0 : 4);                      // 탑뷰 ↔ 3D
+$('#over').onclick = over; $('#pause').onclick = () => run(!S.run); $('#back1').onclick = () => move(-1); $('#next1').onclick = () => move(1);
 seek.oninput = () => { if (S.run) run(false); if (cells[0]?.cut) put(cells[0], +seek.value); dirty = true; };
 let prev = 0, step = -1;
 function tick(t) { if (S.run) clock += Math.min(100, t - prev) * S.v; prev = t; const s = Math.floor(clock / 40);
@@ -249,10 +263,17 @@ view.addEventListener('pointerup', e => { if (!on.delete(e.pointerId) || on.size
 function small() { one = -1; zm = 1; show(); view.scrollTop = back; }
 view.addEventListener('scroll', () => dirty = true, { passive: true });
 view.addEventListener('wheel', e => { if (full > view.clientHeight + 1) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .001)); }, { passive: false });   // 넘치면 굴리기
-view.addEventListener('keydown', e => { const k = { ArrowLeft: [.15, 0], ArrowRight: [-.15, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (!k || e.ctrlKey || e.altKey || e.metaKey) return;
-  if (k[1] && full > view.clientHeight + 1) return; e.preventDefault(); turn(...k); });
-addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || /textarea|select/i.test(e.target.tagName) || e.target === find) return;
-  const d = { ',': -1, '.': 1 }[e.key]; if (d) move(d); else if (e.key === ' ' && !/button|^a$|input/i.test(e.target.tagName)) { e.preventDefault(); if (!e.repeat) run(!S.run); } });
+// ---- 글쇠: ← → 앞뒤 프레임(누르고 있으면 계속) · 스페이스 재생·멈춤 · T 탑뷰 · Shift+화살표 돌리기
+const TURN = { ArrowLeft: [.15, 0], ArrowRight: [-.15, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }, STEP = { ArrowLeft: -1, ArrowRight: 1, ',': -1, '.': 1 };
+addEventListener('keydown', e => { const t = e.target;
+  if (e.ctrlKey || e.altKey || e.metaKey || t === find || t.id === 'pick' || document.getElementById('scrap-quick')) return;
+  if (e.shiftKey && TURN[e.key]) turn(...TURN[e.key]);
+  else if (STEP[e.key]) move(STEP[e.key]);
+  else if (e.code === 'KeyT') { if (!e.repeat) over(); }
+  else if (e.key === ' ' && !/button|^a$/i.test(t.tagName)) { if (!e.repeat) run(!S.run); }
+  else return;
+  e.preventDefault(); });
+addEventListener('click', e => { if (e.detail) e.target.closest?.('button')?.blur(); });               // 마우스로 누른 단추가 다음 스페이스를 가로채지 않게
 addEventListener('keydown', e => { if (e.key === '/' && !/input|select|textarea/i.test(e.target.tagName)) { e.preventDefault(); find.focus(); }
   if (e.key === 'Escape' && !document.getElementById('scrap-quick')) { if ($('#panel').classList.contains('open')) sheet(false); else if (one >= 0) small(); else if (find.value) { find.value = S.q = ''; show(); } } });
 
@@ -273,9 +294,9 @@ cv.addEventListener('webglcontextrestored', () => location.reload());
 // ---- 시작
 say('받는 중…');
 fetch('list.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-  D = j.heroes; ver = j.v;
+  D = j.heroes; ver = j.v; count = j.count;
   for (const h of D) if (h.pair) { h.mate = D.findIndex(o => o.id === h.pair.id);                                  // 짝이 설 자리만큼 넓게
-    for (const f of Object.values(h.slot)) for (const k of [1, 2]) f[k] = Math.max(f[k], 14) + Math.abs(h.pair.at[0]) / 2; }
+    for (const f of Object.values(h.slot)) { for (const k of [1, 2]) f[k] = Math.max(f[k], 14) + Math.abs(h.pair.at[0]) / 2; f[3] = Math.max(f[3], 22) + Math.abs(h.pair.at[1]) / 2; } }
   P = new DOT.Painter(cv); build();
   go(at(new URLSearchParams(location.search).get('hero')), false); requestAnimationFrame(tick);
 }).catch(e => { console.error(e); say('자료를 받지 못했습니다. 새로 고쳐 주세요.', true); });
