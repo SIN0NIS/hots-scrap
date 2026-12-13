@@ -270,7 +270,7 @@ SHOTS = [
          marks=[".card >> nth=0", ".card >> nth=1", ".card >> nth=2", ".card >> nth=3", ".card >> nth=4", ".card >> nth=5", ".card >> nth=6"]),
     # 3D 도트는 보이는 만큼 그리느라 첫 장면까지 몇 초 걸린다
     dict(id="lib-dots", url="dots/", do=[lambda pg: pg.wait_for_timeout(5000)], marks=["#acts", "#tags a >> nth=9", "#find", "#panel"]),
-    dict(id="lib-dots-one", url="dots/?hero=Jaina", do=[lambda pg: pg.wait_for_timeout(4000)], marks=["#all", "#tags b >> nth=4", ["#prev", "#next"]]),
+    dict(id="lib-dots-one", url="dots/?hero=Jaina", do=[lambda pg: pg.wait_for_timeout(4000)], marks=["#all", "#tags b >> nth=4", ["#prev", "#next"], "#play"]),
     dict(id="lib-3d", url="https://hotscrap.com/hero3d/h/02_garrosh", do=[lambda pg: pg.wait_for_timeout(9000)],
          marks=["#top", ["#skins", "#vars"], "#views", "#axes", "#anims", "#bar"]),
     dict(id="lib-maps", url="library/maps.html", do=[lambda pg: pg.wait_for_timeout(2500)],

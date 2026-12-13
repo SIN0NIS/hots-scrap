@@ -13,6 +13,7 @@
   :root {
     --bg:#f3f6fb; --card:#ffffff; --line:#cdd9ea; --fg:#122036; --dim:#5d6d84;
     --blue:#1758a8; --on:#ffffff; --gold:#8a6414;
+    --foot:58px;  /* «맨 위로·뒤로» 단추가 설 높이: 아래 줄 위 */
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -69,11 +70,21 @@
   #tags a:hover { text-decoration:underline; }
   #tags .t, #tags i { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #tags i { font-style:normal; font-weight:400; font-size:12px; opacity:.88; }
+  #tags em { font-style:normal; font-weight:700; font-variant-numeric:tabular-nums; }
   #tags u { text-decoration:none; padding:0 5px; border-radius:4px; }
   #tags u.on { color:#2c3040; background:#ffd97a; font-weight:700; }
   #tags.ink { color:#1c2536; }
   #msg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; pointer-events:none; }
-  #hint { flex:0 0 auto; margin:0; padding:6px 14px; background:var(--card); border-top:1px solid var(--line); color:var(--dim); font-size:12.5px; text-align:center; }
+  /* 아래 줄: 재생 단추 · 안내 */
+  #foot { flex:0 0 auto; display:flex; align-items:center; gap:6px 16px; padding:6px 14px; background:var(--card); border-top:1px solid var(--line); }
+  #play { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  #play svg { width:14px; height:14px; fill:currentColor; display:block; }
+  #play .b { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+  #pause { min-width:84px; } #pause.run .go, #pause:not(.run) .st { display:none; }
+  #reel { display:flex; align-items:center; gap:10px; margin-left:6px; flex:1 1 auto; min-width:0; }
+  #seek { width:260px; min-width:0; flex:1 1 auto; margin:0; accent-color:var(--blue); cursor:pointer; }
+  #count { font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; min-width:48px; text-align:right; }
+  #hint { flex:1 1 0; min-width:0; margin:0; color:var(--dim); font-size:12.5px; text-align:right; }
   #set { display:none; }
 
   /* 폰: 설정은 아래 절반에. 위 절반에 모델이 남아 바뀌는 모습이 보인다 */
@@ -85,19 +96,21 @@
     #top { padding:8px 10px 0; gap:6px; } #acts { padding:8px 10px; }
     #about { display:none; } h1 { flex:1 1 0; min-width:0; font-size:17px; }
     #find { width:118px; }
+    #foot { flex-direction:column; align-items:stretch; padding:6px 10px; } #play { justify-content:center; } #reel { margin-left:2px; } #seek { width:0; } #hint { flex:0 0 auto; text-align:center; }
+    :root { --foot:98px; }
   }
-  @media (max-width:560px) { #all span { display:none; } body.one #find { display:none; } #hint { font-size:12px; padding:6px 8px; } }   /* 영웅을 열면 찾기보다 이름 */
-  @media (any-pointer:coarse) { .b, #find, #panel select { min-height:44px; } #panel .b { min-height:40px; } #panel input[type=color] { width:56px; height:40px; } }
+  @media (max-width:560px) { #all span { display:none; } body.one #find { display:none; } #hint { font-size:12px; } }   /* 영웅을 열면 찾기보다 이름 */
+  @media (any-pointer:coarse) { .b, #find, #panel select { min-height:44px; } #back1, #next1 { min-width:48px; } #seek { height:44px; } #panel .b { min-height:40px; } #panel input[type=color] { width:56px; height:40px; } }
   /* 눕힌 폰: 머리 두 줄을 한 줄로 */
   @media (max-height:480px) {
     #heads { display:flex; align-items:center; } #top, body.one #top { padding:5px 8px; flex:0 0 auto; } #acts { padding:5px 8px; flex:1 1 0; min-width:0; }
-    h1 { flex:0 1 auto; max-width:130px; } #about, #hint { display:none; } #body { flex-direction:row; } #panel { flex:0 0 min(46%, 300px); order:0; border-top:0; border-right:1px solid var(--line); }
+    h1 { flex:0 1 auto; max-width:130px; } #about, #hint { display:none; } #foot { padding:3px 8px; } :root { --foot:60px; } #body { flex-direction:row; } #panel { flex:0 0 min(46%, 300px); order:0; border-top:0; border-right:1px solid var(--line); }
   }
 </style>
 <script src="../shared/search.js"></script>
 <script src="../shared/scrap.js" defer></script>
 </head>
-<body data-scrap-back-bottom="46px">
+<body data-scrap-back-bottom="var(--foot)">
 <div id="heads">
   <div id="top">
     <button class="b" id="all" type="button" hidden aria-label="전체 영웅">‹<span> 전체 영웅</span></button>
@@ -114,7 +127,15 @@
   <aside id="panel" aria-label="설정"></aside>
   <div id="view" tabindex="0" aria-label="3D 도트 — 끌거나 화살표 키로 돌립니다"><canvas id="c"></canvas><div id="tags"></div><div id="msg" hidden></div></div>
 </div>
-<p id="hint"></p>
+<div id="foot">
+  <div id="play" role="group" aria-label="재생">
+    <button class="b" id="back1" type="button" aria-label="앞 프레임" title="앞 프레임"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+    <button class="b" id="pause" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11L13.5 8z"/><path class="st" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>멈춤</span></button>
+    <button class="b" id="next1" type="button" aria-label="다음 프레임" title="다음 프레임"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+    <div id="reel" hidden><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="프레임 고르기"><b id="count"></b></div>
+  </div>
+  <p id="hint"></p>
+</div>
 <script src="dot3d.js"></script>
 <script src="dots.js"></script>
 </body>
