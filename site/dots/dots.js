@@ -19,7 +19,7 @@ if (typeof DecompressionStream === 'undefined' || !document.createElement('canva
 
 const SLOTS = ['서 있기', '이동', '빠른 이동', '공격', '스킬', '캐스팅', '기절', '허우적', '죽음'];
 const VIEW = [[.49, .24], [0, 0], [Math.PI / 2, 0], [Math.PI, 0], [0, 65 * Math.PI / 180]];                  // 3D 정면 옆 뒤 위
-const BEAT = 80;                                           // 한 프레임(ms). 굽는 쪽(dots.py 의 TICK)과 같다
+const BEAT = 33, PACE = .99;                               // 한 프레임(ms, 초당 30장). 굽는 쪽(dots.py 의 TICK)과 같다 · 시계를 조금 늦춰 한 프레임이 60Hz 화면의 꼭 두 번이 되게 한다(33.3ms)
 const BACK = { gray: [.361, .380, .459], dark: [.13, .16, .23], light: [.80, .84, .90] };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 // h 영웅 번호(-1 전체) · r 역할 · t 분류 · k 동작 · z 크기 · p 방향 · run 재생 중인가 · v 빠르기 · o 외곽선 · l 선 색 · b 배경
@@ -281,7 +281,7 @@ seek.oninput = () => { if (S.run) run(false); if (cells[0]?.cut) put(cells[0], +
 let prev = 0, step = -1, soft = 1, fine = 1, turning = false, spin = 0, slow = 0;
 function tick(t) { requestAnimationFrame(tick);
   const d = t - prev; if (d < 8.4) return;                  // 120Hz 넘는 화면에서는 두세 번에 한 번(60~80fps)
-  prev = t; if (S.h < 0 ? hot && !calm : S.run) clock += Math.min(100, d) * S.v;
+  prev = t; if (S.h < 0 ? hot && !calm : S.run) clock += Math.min(100, d) * S.v * PACE;
   const was = turning; turning = on.size > 0 && moved >= 4 || t < spin; if (was !== turning) { dirty = true; slow = 0; }
   const to = turning ? 0 : 1; if (soft !== to) { soft = S.h < 0 ? to : to ? Math.min(1, soft + d / 160) : Math.max(0, soft - d / 100); dirty = true; }
   if (turning && was && !document.hidden) { slow = Math.max(0, slow + (d > 20 ? 1 : -.25)); if (slow > 8 && fine > .5) { fine = fine > .7 ? .7 : .5; slow = 0; dirty = true; } }
