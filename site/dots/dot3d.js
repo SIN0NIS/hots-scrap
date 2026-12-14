@@ -27,10 +27,12 @@ const DOT = (() => {
   const SUB = [], T3 = [-1 / 3, 0, 1 / 3];
   for (const x of T3) for (const y of T3) for (const z of T3) SUB.push([x, y, z]);
   const FILL = 10, GAP = 2, VOTE = 2, APART = 3, TINY = 1e-6, INNER = 31;   // dots.py 와 같아야 한다
+  const FINE = 4, NEED = .3, CORE = .12, LIGHT = .35;                        // 천 띠: cloth.py 와 같아야 한다
 
   const SIDE = .5, NOD = .5, ROLL = .25, HAIR = 16, DEEP_LOOK = -3, AHEAD = [], HIDE = /^(윗팔|아래팔|무기|방패)/;
   for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x > 0 || !x && (y > 0 || !y && z > 0)) AHEAD.push([x, y, z]);
 
+  const SIDES = [0, 4, 3, 1, 2, 5];                       // 겉면을 적는 차례: 기본 각도에서 보이는 셋(오른쪽·위·앞)이 앞에 이어진다
   const near = x => Math.floor(x + .5 + TINY), slip = x => Math.sign(x) * Math.floor(Math.abs(x) + .5 - TINY);
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], axis = e => [0, 1, 2].map(i => +(i == e));
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -98,13 +100,24 @@ const DOT = (() => {
         }
         for (let i = 0; i < 3; i++) for (let k = 0; k < K; k++) for (let f = 0, v = 0; f < F; f++)
           at[(f * K + k) * 3 + i] = v += step[b++];
+        const go = this.cloth && (c.root = new Int16Array(F * 3));
         for (let i = 0; i < 3; i++) for (let f = 0, v = 0; f < F; f++) {
           v += root[d++];
+          if (go) go[f * 3 + i] = v;
           for (let k = 0; k < K; k++) at[(f * K + k) * 3 + i] += v;
         }
         let t = 0;
         c.end = c.ms.map(m => t += m);
         c.total = t;
+      }
+      if (this.cloth) {                                   // 천 띠의 매듭: 몸의 칸에서 떨어진 자리 (1/4 칸)
+        const N = this.cloth.reduce((a, h) => a + h.n * 6, 0), band = wide(tot * N);
+        let e = 0;
+        for (const c of this.clip) {
+          const F = c.ms.length;
+          c.band = new Int16Array(F * N);
+          for (let i = 0; i < N; i++) for (let f = 0, v = 0; f < F; f++) c.band[f * N + i] = v += band[e++];
+        }
       }
       this.solid = []; this.rods = [];
       this.pics = this.turns.map(() => []);
@@ -281,6 +294,38 @@ const DOT = (() => {
       }
     }
 
+    // 천 띠: 장면의 매듭 사이를 매끄럽게 이어 한 칸 두께로 → [x,y,z,색, …] (cloth.py 의 dots 와 같은 셈, 더하는 차례까지)
+    ribbon(c, f) {
+      const o = this.clip[c], out = [], N = o.band.length / o.ms.length, floor = Math.floor, abs = Math.abs, sqrt = Math.sqrt;
+      let i = f * N;
+      for (const h of this.cloth) {
+        const n = h.n, K = Array.from({ length: n }, (_, j) => [0, 1].map(s => [0, 1, 2].map(e => o.band[i + (j * 2 + s) * 3 + e] / FINE + o.root[f * 3 + e]))), box = new Map();
+        i += n * 6;
+        if (o.pic[f * this.K + h.k] < 0 || this.bare?.[h.k]) continue;
+        const rom = ([a, b, c, d], s, f) => [0, 1, 2].map(e => b[s][e] + .5 * f * ((c[s][e] - a[s][e]) + f * ((2 * a[s][e] - 5 * b[s][e] + 4 * c[s][e] - d[s][e]) + f * (3 * (b[s][e] - c[s][e]) + d[s][e] - a[s][e]))));
+        for (let j = 0; j < n - 1; j++) {
+          const four = [K[Math.max(j - 1, 0)], K[j], K[j + 1], K[Math.min(j + 2, n - 1)]];
+          const d = [0, 1, 2].map(e => (K[j + 1][0][e] + K[j + 1][1][e] - K[j][0][e] - K[j][1][e]) / 2);
+          const far = sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]), m = Math.max(2, Math.ceil(far * 3 - TINY));
+          for (let a = 0; a < m; a++) {
+            const t = (a + .5) / m, u = Math.min((a + .6) / m, 1), p = rom(four, 0, t), q = rom(four, 1, t), r = rom(four, 0, u), s = rom(four, 1, u);
+            const x = q.map((v, e) => v - p[e]), y = r.map((v, e) => (v + s[e]) / 2 - (p[e] + q[e]) / 2);
+            const wide = sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]), g = [y[1] * x[2] - y[2] * x[1], y[2] * x[0] - y[0] * x[2], y[0] * x[1] - y[1] * x[0]];
+            const up = abs(g[2]) / (sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]) + 1e-9), w = Math.max(3, Math.ceil(wide * 4 - TINY)), area = far / m * wide / w;
+            for (let b = 0; b < w; b++) {
+              const v = (b + .5) / w, X = floor(p[0] + x[0] * v + TINY), Y = floor(p[1] + x[1] * v + TINY), Z = Math.max(floor(p[2] + x[2] * v + TINY), 0);      // 바닥에 끌리는 천은 바닥에 깐다
+              const key = ((X + 512) * 1024 + Y + 512) * 1024 + Z;
+              let k = box.get(key);
+              if (!k) box.set(key, k = [X, Y, Z, 0, 0, false]);
+              k[3] += area; k[4] += area * (h.w ? +(v < h.w) : up); k[5] ||= b == w >> 1;
+            }
+          }
+        }
+        for (const [X, Y, Z, a, s, mid] of box.values()) if (a >= NEED - TINY || mid && a >= CORE - TINY) out.push(X, Y, Z, h.c[s / a > LIGHT ? 0 : 1]);
+      }
+      return out;
+    }
+
     /* 장비를 바꿔 낀 영웅. 벗긴 부위는 안 그리고, 새로 쥔 것은 쥐는 자리(hold)의 부위를 따라 움직인다 */
     wear({ off = [], R, L, shield } = {}) {
       const H = Object.create(this), add = [];
@@ -337,6 +382,8 @@ const DOT = (() => {
           if (q >= hi[e]) hi[e] = q + 1;
         }
       }
+      const soft = o.band ? this.ribbon(c, f) : [];
+      for (let j = 0; j < soft.length; j += 4) for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], soft[j + e]); hi[e] = Math.max(hi[e], soft[j + e] + 1); }
       lo[2] = Math.max(lo[2], 0);
       if (lo[0] > hi[0] || lo[2] >= hi[2]) return { lo: [0, 0, 0], n: [1, 1, 1], v: new Uint8Array(1) };
       // 둘레에 GAP 칸의 빈 자리를 두면 이웃을 볼 때 끝을 안 따져도 된다
@@ -355,6 +402,10 @@ const DOT = (() => {
       this.mend(use, V, lo, n, st);
       this.lace(use, V, lo, n, st);
       this.spots(use, V, lo, n, front);
+      for (let j = 0; j < soft.length; j += 4) {          // 천은 빈 칸에만
+        const g = (soft[j] - lo[0]) * st[0] + (soft[j + 1] - lo[1]) * st[1] + soft[j + 2] - lo[2];
+        if (!V[g]) V[g] = soft[j + 3];
+      }
       return { lo, n, v: V };
     }
 
@@ -389,20 +440,23 @@ const DOT = (() => {
       }
     }
 
-    // 겉면: 면 하나 = 네 바이트 (칸 x,y,z · 방향*32+색). 방향 0 +x 1 -x 2 +y 3 -y 4 +z 5 -z
+    // 겉면: 면 하나 = 네 바이트 (칸 x,y,z · 방향*32+색). 방향 0 +x 1 -x 2 +y 3 -y 4 +z 5 -z.
+    // 장면 하나가 한 덩이라 부위끼리 겹친 칸의 안쪽 면은 아예 없다. 방향끼리 모아 적는다(side[i] 부터 side[i+1] 앞까지가 SIDES[i] 쪽)
     faces(c, f) {
       const key = c * 4096 + f;
       let o = this.seen.get(key);
       if (o) return o;
       const { lo, n, v } = this.grid(c, f), dirs = [n[1] * n[2], n[2], 1].flatMap(d => [d, -d]);
-      let a = new Uint8Array(1 << 14), w = 0;
+      const a = dirs.map(() => []);
       for (let x = GAP; x < n[0] - GAP; x++) for (let y = GAP; y < n[1] - GAP; y++)
         for (let z = GAP, g = (x * n[1] + y) * n[2] + GAP; z < n[2] - GAP; z++, g++) {
           if (!v[g]) continue;
-          if (w + 24 > a.length) { const b = new Uint8Array(a.length * 2); b.set(a); a = b; }
-          for (let d = 0; d < 6; d++) if (!v[g + dirs[d]]) { a[w] = x; a[w + 1] = y; a[w + 2] = z; a[w + 3] = d << 5 | v[g]; w += 4; }
+          for (let d = 0; d < 6; d++) if (!v[g + dirs[d]]) a[d].push(x, y, z, d << 5 | v[g]);
         }
-      o = { lo, a: a.slice(0, w), n: w / 4 };
+      const all = SIDES.map(d => a[d]), side = [0];
+      for (const b of all) side.push(side.at(-1) + b.length / 4);
+      o = { lo, a: new Uint8Array(side[6] * 4), n: side[6], side };
+      all.forEach((b, i) => o.a.set(b, side[i] * 4));
       this.seen.set(key, o);
       return o;
     }
@@ -493,6 +547,9 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     }
 
+    // view 로 잡은 네모 안만 지운다 (그 칸만 다시 그릴 때. 캔버스는 preserveDrawingBuffer 로)
+    wipe(color) { const gl = this.gl; gl.clearColor(...color, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); }
+
     // x,y,w,h: 캔버스 화소(왼쪽 위부터) · az 옆으로 도는 각 · el 위에서 보는 각(라디안) · px 한 칸의 화소 · at 화면 가운데의 칸
     view({ x = 0, y = 0, w, h, az = .49, el = .24, px, at = [0, 0, 12] }) {
       const gl = this.gl, H = gl.canvas.height, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
@@ -524,23 +581,27 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
       if (c < 0) return () => {};
       const gl = this.gl, u = this.u, o = hero.faces(c, f), own = o.gpu ??= new Map();
       if (!own.has(this)) own.set(this, this.buffer(o.a));
-      const b = own.get(this), tint = hero.tint ??= new Float32Array([0, 0, 0, ...hero.pal.flat().map(e => e / 255)]);
+      const b = own.get(this), cy = Math.cos(yaw), sy = Math.sin(yaw), e = this.now.d, X = cy * e[0] + sy * e[1], Y = cy * e[1] - sy * e[0], run = [];
+      SIDES.forEach((s, i) => {                           // 눈을 보는 쪽의 면만, 이어진 것은 한 번에
+        if ([X, -X, Y, -Y, e[2], -e[2]][s] <= 1e-6 || o.side[i] == o.side[i + 1]) return;
+        if (run.length && run.at(-1)[1] == o.side[i]) run.at(-1)[1] = o.side[i + 1]; else run.push([o.side[i], o.side[i + 1]]);
+      });
+      const tint = hero.tint ??= new Float32Array([0, 0, 0, ...hero.pal.flat().map(e => e / 255)]);
       return () => {
         gl.uniform3fv(u.pal, tint); gl.uniform3f(u.lo, ...o.lo); gl.uniform3f(u.at, ...at);
-        gl.uniform2f(u.yaw, Math.cos(yaw), Math.sin(yaw));
-        gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribIPointer(this.la, 4, gl.UNSIGNED_BYTE, 0, 0);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, o.n);
+        gl.uniform2f(u.yaw, cy, sy); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        for (const [p, q] of run) { gl.vertexAttribIPointer(this.la, 4, gl.UNSIGNED_BYTE, 0, p * 4); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, q - p); }
       };
     }
 
     /* units: [{hero, c, f, at:[x,y,z], yaw(라디안), mount:{hero,c,f}}]. 먼 것부터 그린다.
        ink 선 색: 'own' 이웃한 도트의 색을 어둡게(dark 배) | '#rrggbb' 한 색으로 · rim 바깥 선 굵기(1.8 = 도트 0.8칸) · inner 안쪽 선은 바깥의 몇 배 ·
-       line: 'auto' 방향 따라 | 'out' 바깥만 | 'both' 바깥+안쪽 | 'none' */
-    draw(units, { ink = 'own', dark = .26, rim = 1.8, inner = .45, line = 'auto', min = 1.2 } = {}) {
+       line: 'auto' 방향 따라 | 'out' 바깥만 | 'both' 바깥+안쪽 | 'none' · quick 돌리는 동안처럼 잠깐 볼 때: 선을 덜 겹쳐 긋는다 */
+    draw(units, { ink = 'own', dark = .26, rim = 1.8, inner = .45, line = 'auto', min = 1.2, quick = false } = {}) {
       const gl = this.gl, u = this.u, { w, h, px, d, lean } = this.now, own = ink == 'own', pen = own ? [0, 0, 0, 1 - dark] : [...rgb(ink), 1];
       const depth = q => { const a = q.at || [0, 0, 0]; return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; };
       const t = Math.max(px * 24 * rim / 55, min), cell = 1 / this.deep, thin = inner * ({ auto: lean, both: 1 }[line] ?? 0);
-      const n = t > 3 ? 12 : 8;
+      const n = quick ? 6 : t > 3 ? 12 : 8;
       const ring = (t, z, what) => {
         for (let i = 0; i < n; i++) {
           const e = i * 2 * Math.PI / n;
@@ -556,7 +617,7 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
           if (own) {                                      // 제 색의 선은 앞에 있는 도트의 색을 따라야 하므로 깊이를 본다
             gl.clear(gl.DEPTH_BUFFER_BIT); gl.depthRange(.998, 1); ring(t, 0, all); gl.depthRange(0, 1);
           } else { gl.disable(gl.DEPTH_TEST); ring(t, 0, all); gl.enable(gl.DEPTH_TEST); }
-          if (thin) ring(t * thin, 2.2, all);
+          if (thin && !quick) ring(t * thin, 2.2, all);
         }
         gl.uniform3f(u.off, 0, 0, 0); gl.uniform4f(u.paint, 0, 0, 0, 0);
         if (!mount) { hero(); continue; }

@@ -69,7 +69,7 @@
   #tags .box::before { content:''; position:absolute; inset:3px; border:1px solid currentColor; border-radius:10px; opacity:.28; }      /* 칸막이 */
   #tags a { display:flex; flex-direction:column; justify-content:flex-end; padding:0 6px 8px; }                     /* 전체 화면: 이름은 발밑 */
   #tags a .t { pointer-events:auto; }
-  #tags a:hover::before { opacity:.55; } #tags a:hover .t { text-decoration:underline; }
+  #tags a:hover::before, #tags a.hot::before { opacity:.55; } #tags a:hover .t { text-decoration:underline; }
   #tags b.box { padding-top:9px; }
   #tags .t, #tags i { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #tags i { font-style:normal; font-weight:400; font-size:12px; opacity:.88; }
