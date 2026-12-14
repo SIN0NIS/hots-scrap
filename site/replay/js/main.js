@@ -394,6 +394,25 @@ addEventListener('drop', ev=>{
   ev.preventDefault(); openFiles(fs);
 });
 
+/* 예제 경기의 선수 이름을 가린다(2026-12-14 사용자 "가려줘"). 이름은 players[].name 과 "이름(영웅)" 꼴 열쇠·값에만 있다 */
+function maskNames(raw){
+  let en=false; try{ en=localStorage.getItem('scrap.lang')==='en'; }catch(e){}
+  const full=new Map();
+  for(const [i,p] of Object.entries(raw.players||{})){
+    const to=(en?'Player ':'플레이어 ')+(+i+1);
+    full.set(`${p.name}(${p.hero})`, `${to}(${p.hero})`); p.name=to;
+  }
+  const fix=s=>full.get(s)||s;
+  const go=o=>{
+    if(typeof o==='string') return fix(o);
+    if(!o||typeof o!=='object'||ArrayBuffer.isView(o)||o instanceof Map||o instanceof Set) return o;
+    if(Array.isArray(o)){ for(let i=0;i<o.length;i++) if(o[i]&&typeof o[i]!=='number') o[i]=go(o[i]); return o; }
+    for(const k of Object.keys(o)){ const v=go(o[k]), k2=fix(k); if(k2!==k) delete o[k]; o[k2]=v; }
+    return o;
+  };
+  return go(raw);
+}
+
 /* --- 예제 리플레이 --- */
 const sampleSel=document.getElementById('sampleSel');
 // 데모는 내장 데이터라 파싱도 인터넷도 필요 없다 — file:// 에서도 된다
@@ -413,14 +432,14 @@ if(location.protocol!=='file:' && typeof SAMPLE_DB!=='undefined'){
 sampleSel.onchange=async ()=>{
   const f=sampleSel.value; if(!f) return;
   sampleSel.value='';
-  if(f==='__demo__'){ load(DEMO_REPLAY); setStatus('데모 리플레이 — 재생을 누르세요'); return; }
+  if(f==='__demo__'){ load(maskNames(DEMO_REPLAY)); setStatus('데모 리플레이 — 재생을 누르세요'); return; }
   try{
     showLoading('샘플 내려받는 중…');
     const res=await fetch(f);
     if(!res.ok) throw new Error('HTTP '+res.status);
     const blob=await res.blob();
     hideLoading();
-    const raw=await parseReplay(new File([blob], f.split('/').pop()));
+    const raw=maskNames(await parseReplay(new File([blob], f.split('/').pop())));
     load(raw);
     setStatus('파싱 완료 — 재생을 누르세요');
   }catch(err){ hideLoading(); alert('샘플 로드 실패: '+err.message); setStatus(''); }

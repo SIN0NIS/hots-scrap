@@ -50,3 +50,5 @@
 
 - 리플레이: `replay/?src=<URL>` (`?replay=` 동일), 허용 호스트는 `replay/js/main.js` 의 `SRC_ALLOW`
 - 빌드: `builds/?b=[T코드,영웅]`, `builds/?hero=<hyperlinkId>` (자료 적재 뒤에 실행되도록 `__bootQuery` 로 미뤄 둠)
+
+- **예제 경기의 선수 이름은 가린다**(2026-12-14, 사용자 "가려줘"): `main.js` `maskNames` 가 예제를 열 때 "플레이어 N"(영어판 Player N)으로 바꾼다. 내 파일을 직접 연 경기는 그대로. `demo_replay.js` 는 자료 속 이름도 가려 두었지만, `samples/*.StormReplay` 원본 파일 안에는 이름이 남아 있다.
