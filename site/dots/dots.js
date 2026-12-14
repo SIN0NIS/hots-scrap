@@ -33,7 +33,7 @@ const ground = () => S.b === 'auto' ? (theme() === 'dark' ? 'dark' : 'gray') : S
 
 // ---- 일꾼: 장면의 겉면을 화면과 따로 만든다. 지금 보일 것(want)부터, 놀 때는 보이는 칸의 다음 장면들을 미리. 일꾼을 못 쓰면 그리면서 조금씩 만든다
 const kin = {}, busy = new Set(); let hand = null, want = [], ahead = true;
-try { hand = new Worker('bake.js');
+try { hand = new Worker('bake.js' + new URL(document.currentScript.src).search);          // 재생기와 같은 판(?v=)으로
   hand.onmessage = ({ data: { id, key, o } }) => { busy.delete(id + key); if (o) kin[id].seen.set(key, o); else lone(); some = true; feed(); };
   hand.onerror = e => { e.preventDefault?.(); lone(); };
 } catch { hand = null; }
