@@ -70,7 +70,7 @@ def chain_builds(a):
             ("diff_heroes_data.py",), ("diff_heroes_data.py", "--ptr"),
             ("diff_heroes_data_en.py",)]                             # 영어판 변경점(있는 것은 건너뛴다)
     if a.live:                                                       # 변천도는 본 서버 빌드 전부가 필요하다
-        plan += [("fetch_heroes_data.py", "--pull"), ("build_series.py",)]
+        plan += [("fetch_heroes_data.py", "--pull"), ("build_series.py",), (SOFT, "build_series.py", "--en")]
     plan += [("build_talent_data.py",), (SOFT, "fetch_missing_icons.py")]
     return plan + ([] if a.no_index else index_tail(prepare=a.prepare))
 

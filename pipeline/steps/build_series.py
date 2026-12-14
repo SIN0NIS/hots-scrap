@@ -10,6 +10,9 @@
    items:[{id, kind, name, type, level, icon, cooldown:[..], energy:[..], energyLabel,
            segments:[{from,to, text, slots:[{label, values:[..]}]}]}]}
   배열은 builds 와 같은 길이, 없는 빌드는 null.
+
+--en 은 같은 시계열을 영어 게임 글로 만든다 → series_en/ (화면은 영어판일 때 이쪽을 받고, 없으면 한국어판).
+  영어 글(_enus)이 없는 빌드는 빼고 만든다. 빠진 빌드가 이미 만든 판보다 많아지면 덮지 않는다.
 """
 import difflib
 import json
@@ -18,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import diff_heroes_data as D  # noqa: E402
 from diff_heroes_data import load_norm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +29,8 @@ PN = ROOT / "site" / "data" / "patchnotes"
 OUT = PN / "series"
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 SCALE = re.compile(r"\(\+[\d.]+%\)")
-CD = re.compile(r"(\d+(?:\.\d+)?)\s*초")
+CD = re.compile(r"(\d+(?:\.\d+)?)\s*(?:초|seconds?)", re.I)
+EN = "--en" in sys.argv
 RES = re.compile(r"^([^:：]+)[:：]\s*(\d+(?:\.\d+)?)")
 
 
@@ -48,6 +53,12 @@ def slots_of(text):
     t = SCALE.sub("", text or "")
     out = []
     for m in NUM.finditer(t):
+        if EN:   # 영어는 같은 글자 수로는 뜻이 안 잡힌다 — 더 길게, 낱말이 안 잘리게
+            a = re.sub(r"^\S*\s", "", t[max(0, m.start() - 26):m.start()]) if m.start() > 26 else t[:m.start()]
+            b = t[m.end():m.end() + 34]
+            b = b if m.end() + 34 >= len(t) else re.sub(r"\s\S*$", "", b)
+            out.append((fnum(m.group()), re.sub(r"\s+", " ", a + "N" + b).strip()))
+            continue
         a = t[max(0, m.start() - 9):m.start()]
         b = t[m.end():m.end() + 20]
         lab = re.sub(r"\s+", " ", (a + "N" + b).replace("\n", " ")).strip()
@@ -110,12 +121,48 @@ class Item:
             seg["slots"][k]["values"][i] = v
 
 
+def en_files(b):
+    """영어 글이 있는 빌드의 (영웅 자료, 영어 글). 없으면 None"""
+    if b.get("repo") == "heroes-data":
+        h, e = ROOT / b["herodata"], ROOT / b["kokr"].replace("_kokr", "_enus")
+        return (D.load(h), D.load(e)) if h.exists() and e.exists() else None
+    if not (ROOT / "vendor/heroes-data2/heroesdata" / b["version"]).exists():
+        return None
+    import build_talent_data as B
+    return B.resolve(b["version"], "enus")
+
+
+def en_norms(builds):
+    """빌드 차례대로 영어 정규화본 — 못 읽은 값은 비교기가 앞 빌드 값으로 채운다(한국어판의 fills 와 같은 규칙)"""
+    prev = pb = None
+    for b in builds:
+        got = en_files(b)
+        if got is None:
+            continue
+        n = D.normalize(*got)
+        if prev is not None:
+            D.diff_builds(prev, n, D.gen_of(pb) == D.gen_of(b), D.Fills())
+        prev, pb = n, b
+        yield b, n
+
+
 def main():
+    global OUT
     builds = sorted([b for b in load(PN / "builds.json") if not b["isPtr"]], key=lambda b: b["build"])  # 빌드 번호가 곧 시간순
+    norms = None
+    if "--en" in sys.argv:
+        OUT = PN / "series_en"
+        norms = list(en_norms(builds))
+        builds = [b for b, _ in norms]
+        old = next(iter(sorted(OUT.glob("*.json"))), None) if OUT.is_dir() else None
+        have = len(json.loads(old.read_text(encoding="utf-8"))["builds"]) if old else 0
+        if len(builds) < max(have, 2):
+            print(f"영어 글이 있는 빌드 {len(builds)}개 — 이미 만든 판({have}개)보다 적어 그대로 둔다")
+            return
     n = len(builds)
     heroes = {}  # hid → {"stats":..., "items": {key: Item}, "name":...}
     for i, b in enumerate(builds):
-        norm = load_norm(b)   # 못 읽은 값을 앞 빌드 값으로 이어 쓴 정규화본(fills 적용)
+        norm = norms[i][1] if norms else load_norm(b)   # 못 읽은 값을 앞 빌드 값으로 이어 쓴 정규화본(fills 적용)
         print(f"  [{i + 1}/{n}] {b['version']} {b['date']}", file=sys.stderr)
         for hid, h in norm.items():
             H = heroes.setdefault(hid, {"name": h["name"], "stats": {k: [None] * n for k in ("life", "regen", "damage", "period", "range", "speed")}, "items": {}})

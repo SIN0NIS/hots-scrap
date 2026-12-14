@@ -1312,7 +1312,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
     try {
       [doc, series] = await Promise.all([
         getJSON(`${PN_EN ? "heroes_en" : "heroes"}/${id}.json`),
-        hv === 'graph' && !HEROES[id].noSeries ? getJSON(`series/${id}.json`).catch(() => null) : null,
+        hv === 'graph' && !HEROES[id].noSeries ? (PN_EN ? getJSON(`series_en/${id}.json`).catch(() => getJSON(`series/${id}.json`)) : getJSON(`series/${id}.json`)).catch(() => null) : null,
       ]);
     } catch (e) {}
     if (q().get('id') !== id || (q().get('hv') || 'time') !== hv) return;   // 받는 사이 다른 화면으로 갔다
@@ -1770,7 +1770,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
   const ymTxt = k => `${+k.slice(0, 4)}년 ${+k.slice(5, 7)}월`;
   const mIdx = k => +k.slice(0, 4) * 12 + +k.slice(5, 7);
   const addM = (k, n) => { let y = +k.slice(0, 4), m = +k.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return `${y}-${String(m + 1).padStart(2, '0')}`; };
-  const WD = ['일', '월', '화', '수', '목', '금', '토'], WORD = [1, 2, 3, 4, 5, 6, 0];
+  const WD = PN_EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'], WORD = [1, 2, 3, 4, 5, 6, 0];
 
   let CAL = null;
   function calData() {
@@ -1896,7 +1896,7 @@ window.rowTitle = function (r) { try { if (localStorage.getItem('scrap.lang') ==
       <span><i class="rnd dat"></i>데이터 변경만</span><span><i class="hollow"></i>테스트 서버</span>
       <span><i class="dens"></i>본 서버 3건 이상인 달</span><span><i class="band"></i>3개월 이상 공백(전체 기준)</span></div>`;
     let out = `<div class="cal"><div class="cal-top"><h2 class="cal-ttl">패치 달력</h2>${legend}</div><div class="cal-scroll"><div class="cal-hd"><span></span>${
-      Array.from({ length: 12 }, (_, i) => `<span>${i + 1}<span class="mo">월</span></span>`).join('')}<span class="sumh">연 요약</span></div>`;
+      Array.from({ length: 12 }, (_, i) => PN_EN ? `<span>${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[i]}</span>` : `<span>${i + 1}<span class="mo">월</span></span>`).join('')}<span class="sumh">연 요약</span></div>`;
     C.years.forEach(y => {
       const cells = [];
       for (let m = 1; m <= 12; m++) {

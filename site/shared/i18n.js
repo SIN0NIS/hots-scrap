@@ -24,7 +24,7 @@
   if (LANG !== 'en') return;
   document.documentElement.setAttribute('lang', 'en');
 
-  var DICT = null, PATS = [], PATN = {};
+  var DICT = null, PATS = [], PATN = {}, SQ = {}, NT = {};
   var NUMG = /-?[0-9][0-9,]*(?:\.[0-9]+)?/g;   // 꼴 바로 찾기의 숫자(NUM 과 같은 모양)
   // 화면 이름 = 사이트 뿌리 다음 첫 폴더(builds/ → builds, 뿌리 → hub). <html data-i18n> 로 바꿀 수 있다
   var rel = location.href.indexOf(BASE) === 0 ? location.href.slice(BASE.length) : location.pathname.replace(/^\//, '');
@@ -32,12 +32,22 @@
   var page = document.documentElement.getAttribute('data-i18n') || (sc && sc.getAttribute('data-page'))
     || (seg.length > 1 ? seg[0] : (/^(index\.html)?$/.test(seg[0]) ? 'hub' : seg[0].replace(/\.html$/, '')));
   var files = ['common'].concat(page ? [page] : []);
+  // 범위 그림 설명줄·칸 풀이는 위키와 범위 구경·통계 보기(herodex)가 같은 글을 쓴다 — 한 벌만 둔다
+  if (page === 'wiki' || page === 'herodex') files.push('shape');
   var HANGUL = /[가-힣]/;
   var NUM = '(-?[0-9][0-9,]*(?:\\.[0-9]+)?)';
 
+  function squash(x) { return x.replace(/\s+/g, ''); }
   function addDict(d) {
+    var own = null;
     for (var k in d) {
       if (k.charAt(0) === '_') continue;
+      if (k.charAt(0) === '@') { if (page === 'hero3d' && seg[seg.length - 1].replace(/^[\d-]+_|\.html$/g, '') === k.slice(1)) own = d[k]; continue; }   // 그 영웅만의 스킨 이름
+      // 여러 줄 설명은 화면마다 줄바꿈이 빈칸이 되거나 사라진다 — 빈칸을 모두 뺀 꼴로도 찾는다(긴 글만)
+      if (k.length > 12 && !/\{[ns]\}/.test(k)) {
+        var q = squash(numNorm(k)); if (SQ[q] == null) SQ[q] = d[k];
+        if (/[0-9]/.test(q)) { var qt = q.replace(NUMG, '{n}'); if (!NT[qt]) NT[qt] = [q, d[k]]; }
+      }
       if (/\{n\}/.test(k) && !/\{s\}/.test(k)) {
         // 숫자 자리만 있는 꼴은 바로 찾기 표로(전장 도감처럼 꼴이 수천 개면 정규식을 하나씩 대 보면 느리다)
         PATN[k] = d[k];
@@ -51,16 +61,45 @@
         PATS.push([new RegExp(rx), d[k], kinds, k.replace(/\{[ns]\}/g, '').length]);
       } else { DICT[k] = d[k]; var nk = numNorm(k); if (nk !== k && DICT[nk] == null) DICT[nk] = d[k]; }
     }
+    if (own) addDict(own);
   }
   // 위키는 숫자에 천 단위 쉼표를 넣어 보인다(3651 → 3,651) — 쉼표를 뺀 꼴로도 찾는다
   function numNorm(x) { return x.replace(/(\d),(?=\d{3}(?!\d))/g, '$1'); }
+  /* 낱말표에 문장이 통째로 있는지 — 그대로 → 쉼표 뺀 꼴 → 빈칸 뺀 꼴 → 숫자만 다른 꼴(레벨·판이 달라 수치만 바뀐 설명).
+     숫자만 다를 때는 바뀐 숫자가 한국어와 영어에 같은 횟수로 있을 때만 갈아 끼운다(어느 숫자인지 헷갈리면 그만둔다). */
+  function find(t) {
+    if (DICT[t] != null) return DICT[t];
+    var tn = numNorm(t); if (DICT[tn] != null) return DICT[tn];
+    if (t.length <= 12) return null;
+    var q = squash(tn); if (SQ[q] != null) return SQ[q];
+    var hit = NT[q.replace(NUMG, '{n}')]; if (!hit) return null;
+    var a = hit[0].match(NUMG) || [], b = q.match(NUMG) || [], map = {}, en = numNorm(hit[1]);
+    for (var i = 0; i < a.length; i++) { if (map[a[i]] != null && map[a[i]] !== b[i]) return null; map[a[i]] = b[i]; }
+    var cnt = {}, ec = {}, ens = en.match(NUMG) || [], x;
+    a.forEach(function (n) { cnt[n] = (cnt[n] || 0) + 1; });
+    ens.forEach(function (n) { ec[n] = (ec[n] || 0) + 1; });
+    for (x in map) if (map[x] !== x && cnt[x] !== ec[x]) return null;
+    return en.replace(NUMG, function (n) { return map[n] != null ? map[n] : n; });
+  }
+  // '이름 숫자' 꼴(피해량 62 · 지속시간 1.5초) — 이름이 낱말표에 있을 때만
+  var UNIT = { '초': 's', '회': '×', '번': '×', '배': '×', '도': '°', '%': '%', '': '' };
+  function labelNum(t) {
+    var m = /^(.*[가-힣)]) ([+\-−]?[0-9][0-9,./]*)(초|회|번|배|도|%)?$/.exec(t);
+    return m && DICT[m[1]] != null ? DICT[m[1]] + ' ' + m[2] + UNIT[m[3] || ''] : null;
+  }
   var depth = 0;
+  var LOOSE = page === 'replay';                      // 리플레이는 선수 이름(한글)이 글에 섞인다 — 이름은 그대로 두고 나머지를 옮긴다
+  var PAIR = page === 'wiki' || page === 'herodex';   // '말티엘 망령의 일격' 처럼 이름 둘을 빈칸으로 이은 글
   function trIn(s, d) { var o = depth; depth = d; try { return tr(s); } finally { depth = o; } }
   function tr(s) {
     if (!s || !HANGUL.test(s)) return null;
     var t = s.replace(/\s+/g, ' ').trim();
-    if (DICT[t] != null) return s.replace(t.length === s.length ? s : s.trim(), DICT[t]);
-    var tn = numNorm(t); if (tn !== t && DICT[tn] != null) return DICT[tn];
+    var f = find(t); if (f != null) return s.replace(s.trim(), function () { return f; });
+    // 여러 줄 말풍선 — 줄마다
+    if (depth < 3 && s.trim().indexOf('\n') > 0) {
+      var any = 0, ls = s.split('\n').map(function (x) { if (!HANGUL.test(x)) return x; var y = trIn(x, depth + 1); if (y != null) any++; return y == null ? x : y; });
+      if (any) return ls.join('\n');
+    }
     // 숫자 자리 꼴: 숫자를 {n} 으로 바꾼 모양이 표에 있으면 숫자를 차례대로 채운다
     var nums = [], tpl = t.replace(NUMG, function (m) { nums.push(m); return '{n}'; });
     if (nums.length && PATN[tpl] != null) { var ni = 0; return s.replace(s.trim(), PATN[tpl].replace(/\{n\}/g, function () { return nums[ni++]; })); }
@@ -68,14 +107,41 @@
       var m = PATS[i][0].exec(t);
       if (m) {
         var P = PATS[i];
+        if (LOOSE && P[3] < 4 && t.indexOf(', ') > 0) continue;   // 이름 목록은 아래 ', ' 규칙이 하나씩
         var caps = m.slice(1).map(function (c, ci) {
           if (P[2][ci] !== 's') return c;
           var c2 = c.trim();
           return DICT[c2] != null ? DICT[c2] : (depth < 2 ? (trIn(c2, depth + 1) || c2) : c2);
         });
         var nn = 0, out = P[1].replace(/\{[ns]\}/g, function () { return caps[nn++]; });
+        if (P[3] < 4 && !LOOSE && HANGUL.test(out)) continue;   // 글자가 거의 없는 규칙('{s} ({s})')은 다 옮겨질 때만 — 반만 영어인 줄을 막는다
         return s.replace(s.trim(), out);
       }
+    }
+    var ln = labelNum(t); if (ln != null) return s.replace(s.trim(), function () { return ln; });
+    // '가 · 나 · 다' — 조각마다 옮긴다. 한 조각이라도 못 옮기면 통째로 한국어로 둔다(반만 영어인 줄을 만들지 않는다)
+    if (depth < 3 && /(^| )[·—→+]( |$)/.test(t)) {
+      var ok2 = true, outs = t.split(/((?:^| )[·—→+](?: |$))/).map(function (x, xi) {
+        if (xi % 2 || !HANGUL.test(x)) return x;
+        var y = trIn(x, depth + 1); if (y == null || (HANGUL.test(y) && !LOOSE)) ok2 = false; return y;
+      });
+      if (ok2) return s.replace(s.trim(), function () { return outs.join(''); });
+    }
+    // '이름 (덧말)' — 둘 다 옮길 수 있을 때만
+    var pr = depth < 3 && /^([^()]+) ?\(([^()]+)\)$/.exec(t);
+    if (pr) {
+      var p1 = HANGUL.test(pr[1]) ? trIn(pr[1].trim(), depth + 1) : pr[1].trim(), p2 = HANGUL.test(pr[2]) ? trIn(pr[2], depth + 1) : pr[2];
+      if (p1 != null && p2 != null && !HANGUL.test(p1 + p2)) return s.replace(s.trim(), function () { return p1 + ' (' + p2 + ')'; });
+    }
+    if (PAIR && t.length < 40) {
+      for (var sp = t.indexOf(' '); sp > 0; sp = t.indexOf(' ', sp + 1)) {
+        var l = t.slice(0, sp), rr = t.slice(sp + 1);
+        if ((DICT[l] != null || /^([QWERDZ][12]?|Active [0-9])$/.test(l)) && DICT[rr] != null) { var both = (DICT[l] != null ? DICT[l] : l) + ' ' + DICT[rr]; return s.replace(s.trim(), function () { return both; }); }
+      }
+    }
+    if (depth < 3 && t.indexOf(', ') > 0 && !/[.다]$/.test(t)) {
+      var ok3 = true, cs = t.split(/, (?![^()]*\))/).map(function (x) { if (!HANGUL.test(x)) return x; var y = trIn(x, depth + 1); if (y == null || (HANGUL.test(y) && !LOOSE)) ok3 = false; return y; });
+      if (ok3 && cs.length > 1) return s.replace(s.trim(), function () { return cs.join(', '); });
     }
     // 이름 목록 — 'A, B, C' · 'A · B' · 'A / B' 는 조각이 모두 낱말표에 있으면 조각마다 옮긴다
     var seps = [', ', ' · ', ' / ', '·'];
@@ -198,7 +264,7 @@
       if (!ok) continue;
       // 이미 영어로 바꾼 조각은 바꾸기 전 글로 읽는다(링크 속 이름이 먼저 바뀌어도 문장 전체를 맞출 수 있게)
       var t = origText(el).replace(/\s+/g, ' ').trim();
-      if (t.length > 6 && HANGUL.test(t)) { var bt = DICT[t] != null ? DICT[t] : DICT[numNorm(t)]; if (bt != null) el.textContent = bt; }
+      if (t.length > 6 && HANGUL.test(t)) { var bt = find(t); if (bt != null) el.textContent = bt; }
     }
   }
   var _flush = flush;
