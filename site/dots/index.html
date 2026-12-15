@@ -48,6 +48,9 @@
   #view:focus-visible { outline-offset:-3px; }
   #acts { display:flex; gap:6px; padding:8px 14px; overflow-x:auto; scrollbar-width:none; }
   #acts::-webkit-scrollbar { display:none; }
+  #forms { display:flex; align-items:center; gap:6px; padding:0 14px 8px; overflow-x:auto; scrollbar-width:none; }      /* 영웅 화면의 변신 줄 */
+  #forms::-webkit-scrollbar { display:none; }
+  #forms > span { flex:0 0 auto; font-size:12px; font-weight:700; color:var(--gold); margin-right:2px; }
 
   /* 설정 칸 + 보는 자리 */
   #body { flex:1 1 auto; min-height:0; display:flex; position:relative; }
@@ -96,7 +99,7 @@
     #body { flex-direction:column; }
     #panel { display:none; order:2; flex:0 0 52%; border-right:0; border-top:1px solid var(--line); padding-bottom:24px; }
     #panel.open { display:block; }
-    #top { padding:8px 10px 0; gap:6px; } #acts { padding:8px 10px; }
+    #top { padding:8px 10px 0; gap:6px; } #acts { padding:8px 10px; } #forms { padding:0 10px 8px; }
     #about { display:none; } h1 { flex:1 1 0; min-width:0; font-size:17px; }
     #find { width:118px; }
     #foot { flex-direction:column; align-items:stretch; padding:6px 10px; } #play { justify-content:center; flex-wrap:wrap; } #reel { flex:1 0 100%; order:-1; margin:0 4px; } #seek { width:0; } #hint { flex:0 0 auto; text-align:center; }
@@ -125,6 +128,7 @@
     <button class="b" id="set" type="button" aria-expanded="false" aria-controls="panel">설정</button>
   </div>
   <nav id="acts" aria-label="동작"></nav>
+  <nav id="forms" aria-label="변신" hidden></nav>
 </div>
 <div id="body">
   <aside id="panel" aria-label="설정"></aside>
@@ -141,7 +145,7 @@
   <p id="hint"></p>
 </div>
 <!-- dot3d.js·dots.js·bake.js 가운데 하나라도 고치면 ?v= 를 함께 올린다(브라우저에 남은 옛 파일과 섞이면 화면이 깨진다) -->
-<script src="dot3d.js?v=172"></script>
-<script src="dots.js?v=172"></script>
+<script src="dot3d.js?v=173"></script>
+<script src="dots.js?v=173"></script>
 </body>
 </html>

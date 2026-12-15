@@ -3,6 +3,7 @@
    이 파일과 index.html 만 손으로 고친다. 설명은 docs/apps/dots.md.
 
    전체 화면은 고른 동작 하나를 모든 영웅으로(멈춘 모습, 마우스로 가리킨 영웅만 움직인다), 영웅 하나를 열면 동작 9개를 3×3 으로.
+   변신(list.json 의 forms)은 전체 화면에 따로 나오지 않는다: 그 영웅을 열면 «변신» 줄이 생기고, 누르면 변신한 모습의 동작 9개가 바로 나온다.
    모든 영웅이 같은 박자(BEAT)로 움직이고, 장면이 바뀐 칸만 다시 그린다. 받는 것은 화면에 보이는 영웅뿐.
    화면은 60fps 로 돈다: 오래 걸리는 셈(장면의 겉면)은 일꾼(bake.js)이 따로 하고, 돌리는 동안은 안쪽 선을 지우고, 그래도 느린 기기에서는 화소를 줄인다. */
 'use strict';
@@ -23,7 +24,7 @@ const BEAT = 33, PACE = .99;                               // 한 프레임(ms, 
 const BACK = { gray: [.361, .380, .459], dark: [.13, .16, .23], light: [.80, .84, .90] };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 // h 영웅 번호(-1 전체) · r 역할 · t 분류 · k 동작 · z 크기 · p 방향 · run 재생 중인가 · v 빠르기 · o 외곽선 · w 선 굵기(칸) · l 선 색 · b 배경
-const S = { h: -1, r: '', t: '', k: '서 있기', z: 'real', p: 0, run: !calm, v: 1, o: 'auto', w: .5, l: 'own', b: 'auto', q: '' };
+const S = { h: -1, r: '', t: '', k: '서 있기', z: 'real', p: 0, run: !calm, v: 1, o: 'auto', w: .5, l: 'own', b: 'auto', q: '', from: -1 };   // from 변신을 열기 전에 보던 영웅
 let D = [], P, ver = '', count = 0, one = -1, cells = [], full = 0, back = 0, home = 0, clock = 0, dirty = true, some = false, hot = null, az, el, zm, horse = null;
 const reset = () => { [az, el] = VIEW[S.p]; zm = 1; }; reset();
 // dirty 모두 다시 그린다 · some 바뀐 칸만 · hot 전체 화면에서 가리킨 칸. 시각은 하나(clock)고, 멈춰 놓고 프레임을 넘기면 칸마다 어긋난 만큼을 shift 에 적는다
@@ -79,7 +80,7 @@ function chips(box, key, opts) {
   });
 }
 function build() {
-  const uniq = (key, order) => [['모두', '']].concat([...new Set(D.map(h => h[key]))].filter(Boolean).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(x => [x, x]));
+  const uniq = (key, order) => [['모두', '']].concat([...new Set(D.filter(h => !h.form).map(h => h[key]))].filter(Boolean).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(x => [x, x]));
   const panel = $('#panel');
   for (const [name, key, opts, only] of PANEL) {
     const s = document.createElement('section'); if (only === 0) s.dataset.all = '';
@@ -100,6 +101,7 @@ function press() {
   $('#pause').classList.toggle('run', S.run); const act = S.run ? '멈춤' : '재생'; if (press.act !== act) $('#pause span').textContent = press.act = act;
   document.body.classList.toggle('one', !!o);
   const who = o ? call(o) : '도트 3D 뷰어'; if (press.who !== who) $('#who').textContent = press.who = who;       // 영어판이 바꿔 둔 글을 건드리지 않게 바뀔 때만
+  forms(o);
   const a = $('#about'), want = o ? `${[o.role, o.role2].filter(Boolean).map(r => `<span>${esc(r)}</span>`).join(' · ')} · <span>${esc(o.type)}</span> · <span>동작 ${Object.keys(o.slot).length}개</span>`
     : `<span>영웅 ${count}명 · 동작 ${SLOTS.length}개</span>`;
   if (press.about !== want) a.innerHTML = press.about = want;
@@ -107,10 +109,23 @@ function press() {
   tags.className = ground() === 'light' ? 'ink' : ''; $('#msg').style.color = ground() === 'light' ? '#1c2536' : '#f5f7fc'; dirty = true;
 }
 
+// ---- 변신 줄: 영웅(또는 그 변신)을 보고 있을 때만. [기본 모습, 변신…] 을 누르면 그 모습의 동작 9개로 바로 간다
+// 바이킹의 습격 함선처럼 여러 영웅이 함께 쓰는 변신은 «기본 모습» 이 들어온 영웅(S.from)으로 돌아간다
+const idx = id => D.findIndex(h => h.id === id);
+function family(i) { const o = D[i]; if (!o) return null;
+  const base = !o.form ? i : D[S.from]?.forms?.includes(o.id) ? S.from : idx(o.of[0]);
+  return D[base]?.forms ? [base, ...D[base].forms.map(idx).filter(j => j >= 0)] : null; }
+function forms(o) { const box = $('#forms'), f = o && family(S.h), want = f ? f.join() + '|' + S.h : '';
+  box.hidden = !f; if (forms.was === want) return; forms.was = want; if (!f) { box.innerHTML = ''; return; }
+  const name = (j, n) => n ? '기본 모습' : EN ? D[j].en.split(' · ').pop() : D[j].label;
+  box.innerHTML = '<span>변신</span>' + f.map((j, n) => `<button type="button" class="b" aria-pressed="${j === S.h}">${esc(name(j, !n))}</button>`).join('');
+  box.querySelectorAll('button').forEach((b, n) => b.onclick = () => { if (f[n] !== S.h) go(f[n], true, one); }); }
+
 // ---- 어느 영웅을 보나: 주소 ?hero=<id> 와 늘 같다
 const at = q => { q = (q || '').toLowerCase(); return q ? D.findIndex(h => [h.id, h.ko, h.en, ...h.also || []].some(n => (n || '').toLowerCase() === q)) : -1; };
 function go(i, push = true, keep = -1) {                  // keep: 크게 보던 동작을 다음 영웅에서도
   if (S.h < 0) home = view.scrollTop;
+  if (i >= 0 && !D[i].form) S.from = i;
   S.h = i; one = keep; start(); zm = 1;
   if (i >= 0) S.q = find.value = '';
   if (push) history.pushState(null, '', i < 0 ? location.pathname : '?hero=' + encodeURIComponent(D[i].id));
@@ -139,12 +154,12 @@ const only = (H, hit) => H.skill.map(s => ({ ...s, names: s.names.filter(n => (n
 function slot(H, k) {                                       // 동작 한 칸
   if (k === '공격' || k === '스킬') { const l = only(H, k === '공격'); return l.length ? skill(H, l[0]) : null; }
   const m = H.mini.find(m => m.ko === k); return m ? mini(H, m) : null; }
-const search = q => scrapSearch.filter(D, q, h => [h.ko, h.en, h.id, ...h.also || []]);
+const search = q => scrapSearch.filter(D.filter(h => !h.form), q, h => [h.ko, h.en, h.id, ...h.also || []]);       // 변신은 그 영웅 안에서만
 function items() {
   if (S.h >= 0) return load(S.h) ? SLOTS.map(k => ({ i: S.h, k, title: k, sub: [], names: [], fit: flat(D[S.h].slot[k] || stand(S.h)) })) : [];
   const hit = S.q ? new Set(search(S.q)) : null;
   return D.map((h, i) => ({ i, k: S.k, title: call(h), sub: [], names: [] }))
-    .filter(t => { const h = D[t.i]; return (!hit || hit.has(h)) && (!S.r || h.role === S.r || h.role2 === S.r) && (!S.t || h.type === S.t); });
+    .filter(t => { const h = D[t.i]; return !h.form && (!hit || hit.has(h)) && (!S.r || h.role === S.r || h.role2 === S.r) && (!S.t || h.type === S.t); });
 }
 
 // ---- 늘어놓기
@@ -336,7 +351,7 @@ addEventListener('keydown', e => { if (e.key === '/' && !/input|select|textarea/
 const sheet = open => { $('#panel').classList.toggle('open', open); $('#set').setAttribute('aria-expanded', open); $('#set').setAttribute('aria-pressed', open); };
 $('#set').onclick = () => sheet(!$('#panel').classList.contains('open'));
 $('#all').onclick = () => go(-1);
-const turnTo = d => go((S.h + d + D.length) % D.length, true, one);
+const turnTo = d => { let i = D[S.h].form ? family(S.h)[0] : S.h; do i = (i + d + D.length) % D.length; while (D[i].form); go(i, true, one); };      // 앞뒤 영웅(변신은 건너뛴다)
 $('#prev').onclick = () => turnTo(-1); $('#next').onclick = () => turnTo(1);
 find.oninput = () => { const q = find.value.trim(); if (S.h >= 0) { home = 0; go(-1); } S.q = q; view.scrollTop = 0; show(); };
 find.onkeydown = e => { if (e.key !== 'Enter' || e.isComposing || !S.q) return; const h = search(S.q)[0]; if (h) { find.blur(); go(D.indexOf(h)); } };
@@ -349,7 +364,7 @@ cv.addEventListener('webglcontextrestored', () => location.reload());
 // ---- 시작
 say('받는 중…');
 fetch('list.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-  D = j.heroes; ver = j.v; count = j.count;
+  D = j.heroes.concat((j.forms || []).map(f => ({ ...f, form: true }))); ver = j.v; count = j.count;     // 변신은 영웅 뒤에 붙여 두고 목록에서는 뺀다
   for (const h of D) if (h.pair) {                                             // 짝이 설 자리만큼 넓게
     for (const f of Object.values(h.slot)) { for (const k of [1, 2]) f[k] = Math.max(f[k], 14) + Math.abs(h.pair.at[0]) / 2; f[3] = Math.max(f[3], 22) + Math.abs(h.pair.at[1]) / 2; } }
   P = new DOT.Painter(cv, { preserveDrawingBuffer: true }); build();

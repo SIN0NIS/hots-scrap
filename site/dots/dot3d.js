@@ -13,6 +13,7 @@
    hero.line(skill)           스킬 하나의 시간줄 {list:[{c, f, e 끝나는 때, s 단계}], total}
    hero.type    '인간형' '아인형' '천사형' '괴물형' '동물형' '기계형'
    hero.limb    부위마다 이름: '머리' '몸통' '윗팔 R' … '무기' '방패' '등짐' '날개' '망토' '옷'
+   hero.glow    스스로 빛나는 색 번호들(pal 의 0부터, 없으면 안 적힘) — 면 방향 밝기 없이 고르게 그린다 (집정관의 빛 덩어리 몸)
 
    hero.pair    늘 함께 다니는 유닛 {id:'RexxarMisha', ko:'미샤', at:[옆에 설 자리], stand:'서 있는 동작', play:{'공격':'Attack', …}} (렉사르만)
 
@@ -574,13 +575,13 @@ const DOT = (() => {
   // ------------------------------------------------------------------ 그리기 (WebGL2)
   const VS = `#version 300 es
 precision highp float;precision highp int;
-in uvec4 a;in uvec2 b;uniform mat4 m;uniform vec3 off,lo,at,ring;uniform vec2 yaw;uniform vec3 pal[31];out vec3 v;
+in uvec4 a;in uvec2 b;uniform mat4 m;uniform vec3 off,lo,at,ring;uniform vec2 yaw;uniform vec3 pal[31];uniform uint lit;out vec3 v;
 const vec2 Q[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
 vec3 turn(vec3 p){return vec3(yaw.x*p.x-yaw.y*p.y,yaw.y*p.x+yaw.x*p.y,p.z);}
 void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID%6];float e=float(gl_VertexID/6)*6.2831853/ring.z;   // 선: 여섯 꼭짓점마다 둘레의 다음 자리로
   if((f&1)==0)q[x]+=1.;q[(x+1)%3]+=c.x*float(b.x);q[(x+2)%3]+=c.y*float(b.y);
-  vec3 n=vec3(0);n[x]=(f&1)==0?1.:-1.;n=turn(n);       // 밝기: 위 1 · 앞뒤 .9 · 옆 .78 · 아래 .55
-  v=pal[int(a.w&31u)]*dot(n*n,vec3(.78,.9,n.z>0.?1.:.55));
+  vec3 n=vec3(0);n[x]=(f&1)==0?1.:-1.;n=turn(n);       // 밝기: 위 1 · 앞뒤 .9 · 옆 .78 · 아래 .55 (스스로 빛나는 색은 어느 면이나 1)
+  uint i=a.w&31u;v=pal[i]*(((lit>>i)&1u)==1u?1.:dot(n*n,vec3(.78,.9,n.z>0.?1.:.55)));
   gl_Position=m*vec4(turn(q+lo)+at,1);gl_Position.xyz+=off+vec3(cos(e)*ring.x,sin(e)*ring.y,0);}`;
   const FS = `#version 300 es
 precision mediump float;in vec3 v;uniform vec4 paint;out vec4 o;
@@ -598,7 +599,7 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
         gl.attachShader(p, o);
       }
       gl.linkProgram(p); gl.useProgram(p);
-      this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint', 'ring'].map(n => [n, gl.getUniformLocation(p, n)]));
+      this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint', 'ring', 'lit'].map(n => [n, gl.getUniformLocation(p, n)]));
       this.la = gl.getAttribLocation(p, 'a'); this.lb = gl.getAttribLocation(p, 'b');
       for (const l of [this.la, this.lb]) { gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); }
       this.tile = this.buffer(new Uint8Array([0, 0, 0, 4 << 5, 1, 1]));
@@ -663,8 +664,9 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
         if (run.length && run.at(-1)[1] == o.side[i]) run.at(-1)[1] = o.side[i + 1]; else run.push([o.side[i], o.side[i + 1]]);
       });
       const tint = hero.tint ??= new Float32Array([0, 0, 0, ...hero.pal.flat().map(e => e / 255)]);
+      const lit = hero.lit ??= (hero.glow || []).reduce((m, i) => (m | 1 << i + 1) >>> 0, 0);   // 스스로 빛나는 색: 색 번호(1~30)마다 한 비트
       return () => {
-        gl.uniform3fv(u.pal, tint); gl.uniform3f(u.lo, ...o.lo); gl.uniform3f(u.at, ...at);
+        gl.uniform3fv(u.pal, tint); gl.uniform1ui(u.lit, lit); gl.uniform3f(u.lo, ...o.lo); gl.uniform3f(u.at, ...at);
         gl.uniform2f(u.yaw, cy, sy); gl.bindBuffer(gl.ARRAY_BUFFER, b);
         for (const [p, q] of run) { this.at(p); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6 * this.k, q - p); }
       };
