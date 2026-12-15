@@ -14,6 +14,8 @@
    hero.type    '인간형' '아인형' '천사형' '괴물형' '동물형' '기계형'
    hero.limb    부위마다 이름: '머리' '몸통' '윗팔 R' … '무기' '방패' '등짐' '날개' '망토' '옷'
    hero.glow    스스로 빛나는 색 번호들(pal 의 0부터, 없으면 안 적힘) — 면 방향 밝기 없이 고르게 그린다 (집정관의 빛 덩어리 몸)
+   hero.fx      몸에 붙어 늘 도는 이펙트(태사다르 집정관만: 몸 입자·빛 구체, 이펙트시험/집정관/site_fx.py) — draw 의 유닛에 t(ms)를 주면 몸 다음에 그린다.
+                {s 배율(발밑 기준), fps, lo, n, pal, cells 장면마다 칸 수, sph {c, r, rgb, rim}} · hero.fxAt(t) 그때의 장면 번호(fx 가 없으면 -1)
 
    hero.pair    늘 함께 다니는 유닛 {id:'RexxarMisha', ko:'미샤', at:[옆에 설 자리], stand:'서 있는 동작', play:{'공격':'Attack', …}} (렉사르만)
 
@@ -81,6 +83,7 @@ const DOT = (() => {
     constructor(raw) {
       const len = new DataView(raw.buffer, raw.byteOffset).getUint32(0, true);
       Object.assign(this, JSON.parse(new TextDecoder().decode(raw.subarray(4, 4 + len))));
+      if (this.fx) { const F = this.fx, t = raw.subarray(raw.length - F.bytes); let q = 0; F.fr = F.cells.map(n => t.subarray(q, q += n * 4)); }   // 이펙트 칸은 파일 맨 끝
       let p = 4 + len;
       const take = n => raw.subarray(p, p += n);
       const wide = n => {                                 // 아래 바이트들, 위 바이트들 → int16
@@ -128,6 +131,8 @@ const DOT = (() => {
     }
 
     find(name) { return this.clip.findIndex(c => c.n == name); }
+
+    fxAt(t) { const F = this.fx; if (!F) return -1; const n = F.fr.length; return (Math.floor(t * F.fps / 1000) % n + n) % n; }
 
     frameAt(c, t, loop = this.clip[c].loop) {
       const o = this.clip[c];
@@ -586,6 +591,18 @@ void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID%6]
   const FS = `#version 300 es
 precision mediump float;in vec3 v;uniform vec4 paint;out vec4 o;
 void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
+  // 이펙트 칸(hero.fx): 빛 칸은 면 방향 밝기 없이 고르게. 구체는 비눗방울처럼 가장자리만 진하게 — 비침 = mix(가운데, 가장자리, (1 − |겉면 방향·보는 방향|)²)
+  const FXV = `#version 300 es
+precision highp float;precision highp int;
+in uvec4 a;in uvec2 b;uniform mat4 m;uniform vec3 lo,at,sc,vd;uniform vec2 yaw,fr;uniform float s;uniform vec3 pal[31];out vec3 v;out float fa;
+const vec2 Q[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
+vec3 turn(vec3 p){return vec3(yaw.x*p.x-yaw.y*p.y,yaw.y*p.x+yaw.x*p.y,p.z);}
+void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID%6];
+  if((f&1)==0)q[x]+=1.;q[(x+1)%3]+=c.x*float(b.x);q[(x+2)%3]+=c.y*float(b.y);
+  v=pal[a.w&31u];gl_Position=m*vec4(turn((q+lo)*s)+at,1);
+  fa=1.;if(fr.y>=0.){float r=1.-abs(dot(normalize(vec3(a.xyz)+.5+lo-sc),vd));fa=mix(fr.x,fr.y,r*r);}}`;
+  const FXF = `#version 300 es
+precision mediump float;in vec3 v;in float fa;out vec4 o;void main(){o=vec4(v,fa);}`;
   const rgb = s => [1, 3, 5].map(i => parseInt(s.substr(i, 2), 16) / 255);
 
   class Painter {
@@ -598,7 +615,7 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
         if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
         gl.attachShader(p, o);
       }
-      gl.linkProgram(p); gl.useProgram(p);
+      gl.linkProgram(p); gl.useProgram(p); this.p = p;
       this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint', 'ring', 'lit'].map(n => [n, gl.getUniformLocation(p, n)]));
       this.la = gl.getAttribLocation(p, 'a'); this.lb = gl.getAttribLocation(p, 'b');
       for (const l of [this.la, this.lb]) { gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); }
@@ -641,7 +658,7 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
       gl.uniformMatrix4fv(this.u.m, false, m);
       // 안쪽 선은 비스듬히 볼 때만: 앞·옆·뒤·위에서 15도 안이면 없고 22도를 넘으면 다 나온다
       const lean = Math.acos(Math.min(1, Math.max(...d.map(Math.abs)))) * 180 / Math.PI;
-      this.now = { w, h, px, d, lean: Math.max(0, Math.min(1, (lean - 15) / 7)) };
+      this.now = { w, h, px, d, m, lean: Math.max(0, Math.min(1, (lean - 15) / 7)) };
     }
 
     // 바닥 네모 (가운데 x,y · 한 변 size 칸)
@@ -712,6 +729,45 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
         }
         gl.disable(gl.STENCIL_TEST);
       }
+      this.aura(units);
+    }
+
+    /* 몸에 붙어 늘 도는 이펙트(hero.fx): 유닛에 t(ms)가 있을 때만, 몸을 다 그린 뒤 선 없이.
+       입자 = 빛 칸(깊이를 써서 몸 뒤는 가려진다) · 구체 = 더하기 빛(깊이 안 씀 — 앞뒤 겉면이 다 보이고 몸 뒤는 몸이 가린다) */
+    aura(units) {
+      const list = units.filter(q => q.hero?.fx && q.t != null && q.c >= 0);
+      if (!list.length) return;
+      const gl = this.gl, { m, d } = this.now, F = this.fxp ??= (() => {
+        const p = gl.createProgram();
+        for (const [t, s] of [[gl.VERTEX_SHADER, FXV], [gl.FRAGMENT_SHADER, FXF]]) {
+          const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+          if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+          gl.attachShader(p, o);
+        }
+        gl.bindAttribLocation(p, this.la, 'a'); gl.bindAttribLocation(p, this.lb, 'b'); gl.linkProgram(p);     // 몸과 같은 자리의 입력(나눔 1)
+        return { p, u: Object.fromEntries(['m', 'lo', 'at', 'sc', 'vd', 'yaw', 'fr', 's', 'pal'].map(n => [n, gl.getUniformLocation(p, n)])) };
+      })(), u = F.u;
+      gl.useProgram(F.p); gl.uniformMatrix4fv(u.m, false, m);
+      const put = o => { gl.uniform3f(u.lo, ...o.lo); gl.bindBuffer(gl.ARRAY_BUFFER, o.b); this.at(0); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, o.n); };
+      for (const q of list) {
+        const fx = q.hero.fx, yaw = q.yaw || 0, cy = Math.cos(yaw), sy = Math.sin(yaw), at = q.at || [0, 0, 0], own = fx.gpu ??= new Map();
+        if (!own.has(this)) own.set(this, { fr: [] });
+        const g = own.get(this), i = q.hero.fxAt(q.t), sp = fx.sph;
+        const tint = fx.tint ??= (() => { const t = new Float32Array(93); [...fx.pal, sp?.rgb].forEach((c, j) => c && t.set(c.map(e => e / 255), (j + 1) * 3)); return t; })();   // 1~ 입자 색, 다음 = 구체 색
+        const cells = (lo, n, put1) => { const v = new Uint8Array(n[0] * n[1] * n[2]); put1(v); const o = quads({ lo, n, v }); return { lo, n: o.n, b: this.buffer(o.a) }; };
+        gl.uniform3fv(u.pal, tint); gl.uniform1f(u.s, fx.s); gl.uniform3f(u.at, ...at); gl.uniform2f(u.yaw, cy, sy); gl.uniform2f(u.fr, 0, -1);
+        put(g.fr[i] ??= cells(fx.lo, fx.n, v => { const a = fx.fr[i]; for (let k = 0; k < a.length; k += 4) v[(a[k] * fx.n[1] + a[k + 1]) * fx.n[2] + a[k + 2]] = a[k + 3]; }));
+        if (!sp) continue;
+        // 구체 칸: |가운데까지 거리 − r| < .5 인 한 칸 껍질, 바닥 위만 (이펙트시험/집정관/bake_archon.py 와 같은 식)
+        g.sph ??= (() => { const lo = sp.c.map(e => Math.floor(e - sp.r - 1)), N = Math.ceil(2 * sp.r) + 3, tone = fx.pal.length + 1;
+          return cells(lo, [N, N, N], v => { for (let x = 0, k = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++, k++) {
+            const w = [x + lo[0] + .5, y + lo[1] + .5, z + lo[2] + .5]; if (w[2] >= 0 && Math.abs(Math.hypot(w[0] - sp.c[0], w[1] - sp.c[1], w[2] - sp.c[2]) - sp.r) < .5) v[k] = tone; } }); })();
+        gl.uniform3f(u.sc, ...sp.c); gl.uniform3f(u.vd, cy * d[0] + sy * d[1], cy * d[1] - sy * d[0], d[2]); gl.uniform2f(u.fr, ...sp.rim);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+        put(g.sph);
+        gl.disable(gl.BLEND); gl.depthMask(true);
+      }
+      gl.useProgram(this.p);
     }
   }
   return { Hero, Painter, open, load, gears, quads, mesh };

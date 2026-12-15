@@ -253,10 +253,10 @@ function draw() {
     const t = S.h >= 0 || c === hot ? now(c) : c.rest; let j = c.line.list.findIndex(p => t < p.e); if (j < 0) j = c.line.list.length - 1;
     const p = c.line.list[j], no = nth(c.cut, p, t, j ? c.line.list[j - 1].e : 0); c.pos = j; c.no = no >= 0 ? no : c.no || 0;        // no 지금 몇째 프레임
     let mount = null; if (c.mount) { const M = ride(); if (!M) continue; const k = M.find(c.mount); mount = { hero: M, c: k, f: M.frameAt(k, t) }; }
-    let who = [{ hero: H, c: p.c, f: p.f, at: [0, 0, c.up], up: c.up, mount }]; const m = mate(c, H, t); if (m) who.push(m);
+    let who = [{ hero: H, c: p.c, f: p.f, at: [0, 0, c.up], up: c.up, mount, t: H.fx && (S.h >= 0 || c === hot) ? beat() + (shift.get(key(c)) || 0) : 0 }]; const m = mate(c, H, t); if (m) who.push(m);   // t: 몸에 붙은 이펙트(집정관)는 동작과 따로 돈다
     if (!c.last) who = c.ask ||= who;                        // 빈칸은 처음 시킨 장면이 올 때까지 그것을 기다린다
     if (who.map(u => ready(u) & ready(u.mount)).every(Boolean)) c.last = who; else if (c.last) who = c.last; else continue;      // 아직 안 된 장면이면 앞 장면 그대로
-    const face = who.map(u => [u.c, u.f, u.mount?.f]).join();
+    const face = who.map(u => [u.c, u.f, u.mount?.f, u.hero.fxAt?.(u.t)]).join();
     if (c.was !== p.s) { c.was = p.s; c.el.forEach((u, i) => u.className = i === p.s ? 'on' : ''); }
     if (c.em) { const s = S.run ? '' : `${c.no + 1} / `; if (c.em.textContent !== s) c.em.textContent = s; }
     if (one >= 0) bar(c);
