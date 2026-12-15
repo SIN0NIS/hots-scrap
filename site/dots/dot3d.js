@@ -574,14 +574,14 @@ const DOT = (() => {
   // ------------------------------------------------------------------ 그리기 (WebGL2)
   const VS = `#version 300 es
 precision highp float;precision highp int;
-in uvec4 a;in uvec2 b;uniform mat4 m;uniform vec3 off,lo,at;uniform vec2 yaw;uniform vec3 pal[31];out vec3 v;
+in uvec4 a;in uvec2 b;uniform mat4 m;uniform vec3 off,lo,at,ring;uniform vec2 yaw;uniform vec3 pal[31];out vec3 v;
 const vec2 Q[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
 vec3 turn(vec3 p){return vec3(yaw.x*p.x-yaw.y*p.y,yaw.y*p.x+yaw.x*p.y,p.z);}
-void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID];
+void main(){int f=int(a.w>>5u),x=f>>1;vec3 q=vec3(a.xyz);vec2 c=Q[gl_VertexID%6];float e=float(gl_VertexID/6)*6.2831853/ring.z;   // 선: 여섯 꼭짓점마다 둘레의 다음 자리로
   if((f&1)==0)q[x]+=1.;q[(x+1)%3]+=c.x*float(b.x);q[(x+2)%3]+=c.y*float(b.y);
   vec3 n=vec3(0);n[x]=(f&1)==0?1.:-1.;n=turn(n);       // 밝기: 위 1 · 앞뒤 .9 · 옆 .78 · 아래 .55
   v=pal[int(a.w&31u)]*dot(n*n,vec3(.78,.9,n.z>0.?1.:.55));
-  gl_Position=m*vec4(turn(q+lo)+at,1);gl_Position.xyz+=off;}`;
+  gl_Position=m*vec4(turn(q+lo)+at,1);gl_Position.xyz+=off+vec3(cos(e)*ring.x,sin(e)*ring.y,0);}`;
   const FS = `#version 300 es
 precision mediump float;in vec3 v;uniform vec4 paint;out vec4 o;
 void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
@@ -598,11 +598,12 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
         gl.attachShader(p, o);
       }
       gl.linkProgram(p); gl.useProgram(p);
-      this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint'].map(n => [n, gl.getUniformLocation(p, n)]));
+      this.u = Object.fromEntries(['m', 'off', 'lo', 'at', 'yaw', 'pal', 'paint', 'ring'].map(n => [n, gl.getUniformLocation(p, n)]));
       this.la = gl.getAttribLocation(p, 'a'); this.lb = gl.getAttribLocation(p, 'b');
       for (const l of [this.la, this.lb]) { gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); }
       this.tile = this.buffer(new Uint8Array([0, 0, 0, 4 << 5, 1, 1]));
       this.deep = 400;                                    // 앞뒤로 이만큼(칸)까지 그린다
+      this.k = 1; gl.uniform3f(this.u.ring, 0, 0, 1);    // 한 번에 몇 벌(선을 그을 때만 여럿)
     }
 
     at(p) {                                               // 네모 p 부터 읽게: 여섯 바이트마다 [x,y,z,방향·색] [두 축의 길이]
@@ -665,23 +666,25 @@ void main(){o=vec4(mix(v,paint.rgb,paint.a),1);}`;
       return () => {
         gl.uniform3fv(u.pal, tint); gl.uniform3f(u.lo, ...o.lo); gl.uniform3f(u.at, ...at);
         gl.uniform2f(u.yaw, cy, sy); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-        for (const [p, q] of run) { this.at(p); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, q - p); }
+        for (const [p, q] of run) { this.at(p); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6 * this.k, q - p); }
       };
     }
 
     /* units: [{hero, c, f, at:[x,y,z], yaw(라디안), mount:{hero,c,f}}]. 먼 것부터 그린다.
-       ink 선 색: 'own' 이웃한 도트의 색을 어둡게(dark 배) | '#rrggbb' 한 색으로 · rim 바깥 선 굵기(1.8 = 도트 0.8칸) · inner 안쪽 선은 바깥의 몇 배 ·
+       ink 선 색: 'own' 이웃한 도트의 색을 어둡게(dark 배) | '#rrggbb' 한 색으로 · width 바깥 선 굵기(칸: 굵게 0.5 · 얇게 0.2) ·
+       rim 예전 꼴의 굵기(1.8 = 0.8칸, 주면 width 대신) · min 가장 가는 선(화소) · inner 안쪽 선은 바깥의 몇 배 ·
        line: 'auto' 방향 따라 | 'out' 바깥만 | 'both' 바깥+안쪽 | 'none' · quick 돌리는 동안처럼 잠깐 볼 때: 선을 덜 겹쳐 긋는다 */
-    draw(units, { ink = 'own', dark = .26, rim = 1.8, inner = .45, line = 'auto', min = 1.2, quick = false } = {}) {
+    draw(units, { ink = 'own', dark = .26, width = .5, rim, inner = .45, line = 'auto', min = 1.2, quick = false } = {}) {
       const gl = this.gl, u = this.u, { w, h, px, d, lean } = this.now, own = ink == 'own', pen = own ? [0, 0, 0, 1 - dark] : [...rgb(ink), 1];
       const depth = q => { const a = q.at || [0, 0, 0]; return a[0] * d[0] + a[1] * d[1] + a[2] * d[2]; };
-      const t = Math.max(px * 24 * rim / 55, min), cell = 1 / this.deep, thin = inner * ({ auto: lean, both: 1 }[line] ?? 0);
-      const n = quick ? 6 : t > 3 ? 12 : 8;
+      const t = Math.max(px * (rim == null ? width : rim * 24 / 55), min), cell = 1 / this.deep, thin = inner * ({ auto: lean, both: 1 }[line] ?? 0);
+      // 선 = 모델을 둘레 n 곳으로 옮겨 그린 것. 옮긴 자리 사이가 벌면 모서리마다 톱니(깊이 ≈ π·굵기/n 화소)가 생기므로
+      // 굵을수록 n 을 늘려 톱니를 반 화소 안으로. n 벌은 한 번의 그리기로 그린다(꼭짓점 번호가 몇 번째 자리인지 알려 준다)
       const ring = (t, z, what) => {
-        for (let i = 0; i < n; i++) {
-          const e = i * 2 * Math.PI / n;
-          gl.uniform3f(u.off, Math.cos(e) * t * 2 / w, Math.sin(e) * t * 2 / h, z * cell); what();
-        }
+        const n = Math.min(quick ? 32 : 256, Math.max(8, Math.ceil(2 * Math.PI * t)));
+        gl.uniform3f(u.off, 0, 0, z * cell); gl.uniform3f(u.ring, t * 2 / w, t * 2 / h, n); this.k = n;
+        what();
+        gl.uniform3f(u.ring, 0, 0, 1); this.k = 1;
       };
       for (const q of [...units].sort((a, b) => depth(a) - depth(b))) {
         const at = q.at || [0, 0, 0], yaw = q.yaw || 0, hero = this.skin(q, at, yaw);

@@ -22,8 +22,8 @@ const VIEW = [[.49, .24], [0, 0], [Math.PI / 2, 0], [Math.PI, 0], [0, 65 * Math.
 const BEAT = 33, PACE = .99;                               // 한 프레임(ms, 초당 30장). 굽는 쪽(dots.py 의 TICK)과 같다 · 시계를 조금 늦춰 한 프레임이 60Hz 화면의 꼭 두 번이 되게 한다(33.3ms)
 const BACK = { gray: [.361, .380, .459], dark: [.13, .16, .23], light: [.80, .84, .90] };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
-// h 영웅 번호(-1 전체) · r 역할 · t 분류 · k 동작 · z 크기 · p 방향 · run 재생 중인가 · v 빠르기 · o 외곽선 · l 선 색 · b 배경
-const S = { h: -1, r: '', t: '', k: '서 있기', z: 'real', p: 0, run: !calm, v: 1, o: 'auto', l: 'own', b: 'auto', q: '' };
+// h 영웅 번호(-1 전체) · r 역할 · t 분류 · k 동작 · z 크기 · p 방향 · run 재생 중인가 · v 빠르기 · o 외곽선 · w 선 굵기(칸) · l 선 색 · b 배경
+const S = { h: -1, r: '', t: '', k: '서 있기', z: 'real', p: 0, run: !calm, v: 1, o: 'auto', w: .5, l: 'own', b: 'auto', q: '' };
 let D = [], P, ver = '', count = 0, one = -1, cells = [], full = 0, back = 0, home = 0, clock = 0, dirty = true, some = false, hot = null, az, el, zm, horse = null;
 const reset = () => { [az, el] = VIEW[S.p]; zm = 1; }; reset();
 // dirty 모두 다시 그린다 · some 바뀐 칸만 · hot 전체 화면에서 가리킨 칸. 시각은 하나(clock)고, 멈춰 놓고 프레임을 넘기면 칸마다 어긋난 만큼을 shift 에 적는다
@@ -67,6 +67,7 @@ const PANEL = [
   ['크기', 'z', [['실제 비율', 'real'], ['칸에 맞춤', 'fit']], 0],
   ['빠르기', 'v', [['보통', 1], ['천천히', .3], ['아주 천천히', .1]]],
   ['외곽선', 'o', [['자동', 'auto'], ['바깥만', 'out'], ['바깥+안쪽', 'both'], ['없음', 'none']]],
+  ['선 굵기', 'w', [['굵게', .5], ['얇게', .2]]],
   ['선 색', 'l', [['제 색', 'own'], ['검정', '#000000'], ['흰색', '#ffffff'], ['파랑', '#4099ff'], ['빨강', '#ff4538']]],
   ['배경', 'b', [['자동', 'auto'], ['회색', 'gray'], ['어둡게', 'dark'], ['밝게', 'light']]]];
 function chips(box, key, opts) {
@@ -254,7 +255,7 @@ function draw() {
     if (!all) P.wipe(bg);
     P.floor(Math.min(far * 1.8, 80), shade);
     if (who[0].c < 0) continue;
-    P.draw(who, { ink: S.l, line: S.o, min: 1.2 * q, inner: .45 * soft, quick: turning && (S.h < 0 || fine < 1) });       // 모두를 돌리는 동안은 선을 가볍게
+    P.draw(who, { ink: S.l, line: S.o, width: S.w, min: 1.2 * q, inner: .45 * soft, quick: turning && (S.h < 0 || fine < 1) });       // 모두를 돌리는 동안은 선을 가볍게
   }
   feed();
 }
